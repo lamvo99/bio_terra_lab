@@ -1,0 +1,88 @@
+import { defineField, defineType } from "sanity";
+import {
+  confidenceField,
+  publishedAtField,
+  sourcesField,
+  statusField,
+  summaryField,
+  updatedAtField,
+} from "../_helpers";
+
+export const glossaryTerm = defineType({
+  name: "glossaryTerm",
+  title: "Glossary term",
+  type: "document",
+  groups: [
+    { name: "content", title: "Content", default: true },
+    { name: "relations", title: "Related content" },
+    { name: "editorial", title: "Editorial & sources" },
+    { name: "seo", title: "SEO" },
+  ],
+  fields: [
+    defineField({
+      name: "term",
+      title: "Term",
+      type: "string",
+      group: "content",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      group: "content",
+      options: { source: "term", maxLength: 80 },
+      validation: (rule) => rule.required(),
+    }),
+    summaryField("A single-sentence definition used in listings and search."),
+    defineField({
+      name: "definition",
+      title: "Full definition",
+      type: "blockContent",
+      group: "content",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "alsoKnownAs",
+      title: "Also known as",
+      type: "array",
+      of: [{ type: "string" }],
+      group: "content",
+    }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "reference",
+      to: [{ type: "category" }],
+      group: "content",
+    }),
+    defineField({
+      name: "tags",
+      title: "Tags",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "tag" }] }],
+      group: "content",
+    }),
+    defineField({
+      name: "relatedTerms",
+      title: "Related terms",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "glossaryTerm" }] }],
+      group: "relations",
+    }),
+    defineField({
+      name: "relatedGuides",
+      title: "Read more",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "guide" }] }],
+      group: "relations",
+    }),
+    publishedAtField(),
+    updatedAtField(),
+    sourcesField(),
+    confidenceField(),
+    statusField(),
+    defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
+  ],
+  preview: { select: { title: "term", subtitle: "summary" } },
+});

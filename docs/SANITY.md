@@ -1,0 +1,77 @@
+# Sanity setup
+
+## Project
+
+| Setting | Value |
+|---|---|
+| Project ID | `ild69yhn` |
+| Dataset | `production` |
+| API version | `2026-05-25` |
+| Studio path | `/studio` |
+
+The API version lives in one place: `sanity/env.ts`. Frontend, Studio, scripts and the webhook all read it from there.
+
+## Clients
+
+- `sanity/lib/client.ts` — public read client, CDN enabled, no token.
+- `sanity/lib/serverClient.ts` — server-only write client (`import "server-only"`), no CDN, token required.
+- `sanity/lib/image.ts` — image URL builder for the Sanity CDN.
+- `sanity/lib/queries.ts` — every GROQ query and projection.
+
+The browser never receives `SANITY_API_TOKEN`.
+
+## Schema deployment
+
+Sanity does not require a separate schema "deploy" for an embedded Studio: the Studio is part of the Next.js build and reads `sanity.config.ts`.
+
+Validate the schema locally:
+
+```bash
+npm run sanity:check
+```
+
+This runs `sanity schema extract` and writes `schema.json`, which will fail if the schema cannot be loaded.
+
+## Content workflow
+
+Statuses: `draft`, `review`, `published`, `needs-update`.
+
+- Only `status == "published"` documents are queried by the public site.
+- The custom desk structure groups content by domain (plants, materials, ecosystems, learning) and includes editorial workflow views.
+- `siteSettings` is a singleton and cannot be duplicated or deleted from the Studio.
+
+## Seeding
+
+See `scripts/sanity/seed.ts`. The script:
+
+1. loads `.env.local`,
+2. validates the in-memory content set,
+3. writes a JSON backup if the dataset is not empty,
+4. stages all documents without references,
+5. writes the full linked documents,
+6. verifies counts, slugs and missing published slugs.
+
+Reference integrity is validated in `scripts/sanity/validate.ts`, which is also covered by unit tests.
+
+## Revalidation webhook
+
+Endpoint: `POST /api/revalidate`.
+
+Configure a Sanity webhook for create/update/delete events with:
+
+- URL: `https://<your-domain>/api/revalidate`
+- HTTP method: POST
+- Header: `x-bioterralab-secret: <SANITY_REVALIDATE_SECRET>`
+- Projection: `{_type, "slug": slug}`
+
+The route verifies the secret with a timing-safe comparison, validates the payload with Zod, and revalidates only the relevant cache tags and paths.
+
+## Caching
+
+`src/lib/sanity/fetch.ts` wraps `client.fetch` with a 5-minute default revalidation, per-type cache tags (`sanity:plant`, `sanity:material`, …), and one retry for transport failures. The webhook clears only the affected tags.
+
+The server reads from the Sanity API directly (`useCdn: false`) rather than through the CDN. Next.js provides the cache layer with tag-based invalidation; during acceptance testing the CDN edge intermittently closed idle connections, while direct API reads were stable. If you prefer CDN reads, switch `useCdn` in `sanity/lib/client.ts` and keep the same cache tags.
+
+## Studio access
+
+Sanity Studio signs users in through Sanity's own authentication. There is no hard-coded Studio username or password. Use Sanity project members and roles to control access.
