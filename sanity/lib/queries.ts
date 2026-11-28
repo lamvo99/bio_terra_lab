@@ -85,7 +85,10 @@ export const toolCardProjection = `{
 /* -------------------------------- Settings -------------------------------- */
 
 export const siteSettingsQuery = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
-  title, tagline, description, siteUrl, contactEmail, footerNote, announcement, socials
+  title, tagline, description, siteUrl, contactEmail, footerNote, announcement, socials,
+  heroLabel,
+  "heroImage": heroImage${imageFields},
+  "heroScape": heroScape->${scapeCardProjection}
 }`;
 
 /* --------------------------------- Plants --------------------------------- */
@@ -133,6 +136,8 @@ export const plantDetailQuery = `*[_type == "plant" && slug.current == $slug && 
 }`;
 
 export const plantsForGroupQuery = `*[_type == "plant" && status == "published" && plantGroup == $group] | order(title asc) ${plantCardProjection}`;
+
+export const plantsForGroupsQuery = `*[_type == "plant" && status == "published" && plantGroup in $groups] | order(featured desc, title asc) [0...6] ${plantCardProjection}`;
 
 export const plantOptionsQuery = `*[_type == "plant" && status == "published"] | order(title asc){
   _id, title, slug, scientificName, plantGroup, difficulty, lightLevel, humidity, temperature,
@@ -193,6 +198,7 @@ export const terrariumTypeDetailQuery = `*[_type == "terrariumType" && slug.curr
   wateringStrategy, typicalDimensions, difficulty, setupSteps, maintenance,
   publishedAt, updatedAt, lastReviewedAt,
   "mainImage": mainImage${imageFields},
+  "gallery": gallery[]${imageFields},
   "commonProblems": commonProblems[]->${problemCardProjection},
   "relatedTools": relatedTools[]->${toolCardProjection},
   "relatedScapes": relatedScapes[]->${scapeCardProjection},
@@ -349,7 +355,7 @@ export const toolByKeyQuery = `*[_type == "tool" && status == "published" && too
 /* ------------------------------- Homepage -------------------------------- */
 export const homepageQuery = `{
   "plants": *[_type == "plant" && status == "published"] | order(featured desc, title asc) [0...8] ${plantCardProjection},
-  "terrariumTypes": *[_type == "terrariumType" && status == "published"] | order(featured desc, title asc) [0...6] ${terrariumTypeCardProjection},
+  "terrariumTypes": *[_type == "terrariumType" && status == "published"] | order(featured desc, title asc) [0...10] ${terrariumTypeCardProjection},
   "guides": *[_type == "guide" && status == "published"] | order(featured desc, publishedAt desc) [0...3] ${guideCardProjection},
   "scapes": *[_type == "scape" && status == "published"] | order(featured desc, title asc) [0...6] ${scapeCardProjection},
   "materials": *[_type == "material" && status == "published"] | order(featured desc, title asc) [0...4] ${materialCardProjection},

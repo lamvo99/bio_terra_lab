@@ -4,12 +4,43 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { siteSettingsQuery } from "@/sanity/lib/queries";
+import { imageUrl } from "@/sanity/lib/image";
 import type { SiteSettings } from "@/types/content";
 import { siteUrl } from "@/sanity/env";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  let settings: SiteSettings | null = null;
+  try {
+    settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, {}, [tags.settings]);
+  } catch {
+    settings = null;
+  }
+
+  const hero = settings?.heroImage;
+  const ogImage = hero?.image ? imageUrl(hero.image, 1200, 630) : null;
+
+  return {
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      siteName: settings?.title ?? "BioTerraLab",
+      title: "BioTerraLab — Build your own little world",
+      description:
+        settings?.description ??
+        "Plants, materials, naturalistic designs and practical tools for miniature ecosystems.",
+      url: siteUrl,
+      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: hero?.alt ?? "BioTerraLab" }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "BioTerraLab — Build your own little world",
+      description:
+        settings?.description ??
+        "Plants, materials, naturalistic designs and practical tools for miniature ecosystems.",
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
+  };
+}
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   let settings: SiteSettings | null = null;

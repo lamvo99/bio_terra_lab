@@ -55,7 +55,7 @@ export async function ToolPage({
 
   return (
     <>
-      <div className="border-b border-border bg-cream/50">
+      <div className="border-b border-border bg-mist/50">
         <div className="container-page py-8 md:py-10">
           <Breadcrumbs
             items={[
@@ -77,7 +77,7 @@ export async function ToolPage({
       {children}
 
       {tool?.relatedGuides && tool.relatedGuides.length > 0 ? (
-        <section aria-labelledby="related-guides" className="border-t border-border bg-cream/40">
+        <section aria-labelledby="related-guides" className="border-t border-border bg-mist/40">
           <div className="container-page py-14">
             <SectionHeading eyebrow="Before you build" title="Related reading" />
             <div className="mt-8">

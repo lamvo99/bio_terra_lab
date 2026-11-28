@@ -1,69 +1,77 @@
-import Image from "next/image";
 import type { ImageWithAlt } from "@/types/content";
 import { urlForImage } from "@/sanity/lib/image";
-import { artUrl } from "@/lib/content/art";
 import { cn } from "@/lib/utils";
-
-type Variant = "tropical" | "fern" | "moss" | "stone" | "water" | "desert" | "carnivorous" | "default";
 
 interface SanityImageProps {
   image?: ImageWithAlt | null;
-  fallbackSeed: string;
-  fallbackVariant?: Variant;
+  fallbackSeed?: string;
   alt?: string;
   sizes?: string;
   priority?: boolean;
   className?: string;
   imageClassName?: string;
+  /** Show "Photograph pending" when no asset exists. Disable for purely decorative slots. */
+  showPendingLabel?: boolean;
 }
 
+const WIDTHS = [400, 640, 900, 1200, 1600, 2000];
+
 /**
- * Renders an uploaded Sanity image through the image CDN, or generated
- * botanical artwork served from the cached `/api/art` route when no licensed
- * photograph exists.
+ * Renders an uploaded Sanity image through the Sanity image CDN.
+ *
+ * A plain responsive <img> is used deliberately: the Sanity CDN already
+ * handles format negotiation (AVIF/WebP) and resizing, and passing a custom
+ * loader function across the Server/Client Component boundary is not allowed.
  */
 export function SanityImage({
   image,
-  fallbackSeed,
-  fallbackVariant = "default",
   alt,
   sizes = "(max-width: 768px) 100vw, 50vw",
   priority,
   className,
   imageClassName,
+  showPendingLabel = true,
 }: SanityImageProps) {
   const asset = image?.image?.asset;
   const builder = asset ? urlForImage(image.image) : null;
 
   if (builder) {
-    const src = builder.width(1800).url();
+    const src = builder.width(1200).url();
+    const srcSet = WIDTHS.map((width) => `${builder.width(width).quality(82).url()} ${width}w`).join(", ");
     return (
-      <span className={cn("relative block h-full w-full overflow-hidden bg-cream", className)}>
-        <Image
+      <span className={cn("relative block h-full w-full overflow-hidden bg-mist", className)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={src}
-          alt={alt ?? image?.alt ?? "Terrarium photograph"}
-          fill
+          srcSet={srcSet}
           sizes={sizes}
-          priority={priority}
-          loader={({ width, quality }) => builder.width(width).quality(quality ?? 80).url()}
-          className={cn("object-cover", imageClassName)}
+          alt={alt ?? image?.alt ?? "Ecological photograph"}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          className={cn("h-full w-full object-cover", imageClassName)}
         />
       </span>
     );
   }
 
   return (
-    <span className={cn("relative block h-full w-full overflow-hidden bg-cream", className)}>
-      {/* Generated SVG is a local, immutable asset; next/image would add no value for it. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={artUrl(fallbackSeed, fallbackVariant)}
-        alt={alt ?? ""}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
-        className={cn("h-full w-full object-cover", imageClassName)}
-      />
+    <span
+      className={cn(
+        "placeholder-surface relative flex h-full w-full items-center justify-center overflow-hidden",
+        className,
+      )}
+    >
+      <span className="flex flex-col items-center gap-1.5 px-4 text-center">
+        <svg viewBox="0 0 40 24" className="h-5 w-10 text-moss/55" fill="none" aria-hidden="true">
+          <path d="M2 20h36M7 20V9m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Zm22 4V6m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Z" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+        </svg>
+        {showPendingLabel ? (
+          <span className="text-[0.5rem] font-semibold uppercase tracking-[0.18em] text-muted/70">
+            Photograph pending
+          </span>
+        ) : null}
+      </span>
     </span>
   );
 }

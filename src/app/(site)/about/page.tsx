@@ -83,7 +83,7 @@ export default function AboutPage() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-md border border-border bg-cream/50 p-5">
+          <div className="rounded-md border border-border bg-mist/50 p-5">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Editorial desk</p>
             <p className="mt-2 text-sm leading-relaxed text-charcoal/85">
               BioTerraLab Editorial Team writes and reviews the database. Grower observations are credited separately and

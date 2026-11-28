@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/navigation";
+import { SanityImage } from "@/components/content/sanity-image";
 import { EmptyState } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { searchQuery } from "@/sanity/lib/queries";
@@ -30,6 +31,7 @@ export const metadata: Metadata = buildMetadata({
 
 interface SearchRow extends Pick<BaseCard, "_id" | "_type" | "title" | "summary" | "slug"> {
   kind?: string | null;
+  mainImage?: BaseCard["mainImage"];
 }
 
 export default async function SearchPage({
@@ -118,11 +120,21 @@ export default async function SearchPage({
                         href={hrefForType(row._type, row.slug?.current)}
                         className="group flex items-baseline justify-between gap-6 py-4"
                       >
-                        <span className="min-w-0">
-                          <span className="block font-display text-lg text-deep-forest group-hover:text-forest">
-                            {row.title}
+                        <span className="flex min-w-0 items-start gap-3">
+                          <span className="relative mt-0.5 h-14 w-14 shrink-0 overflow-hidden border border-border bg-mist">
+                            <SanityImage
+                              image={row.mainImage}
+                              alt={row.mainImage?.alt ?? row.title}
+                              sizes="56px"
+                              showPendingLabel={false}
+                            />
                           </span>
-                          <span className="mt-0.5 line-clamp-2 block text-[0.8125rem] text-muted">{row.summary}</span>
+                          <span className="min-w-0">
+                            <span className="block font-display text-lg text-deep-forest group-hover:text-forest">
+                              {row.title}
+                            </span>
+                            <span className="mt-0.5 line-clamp-2 block text-[0.8125rem] text-muted">{row.summary}</span>
+                          </span>
                         </span>
                         <span aria-hidden="true" className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
                           →

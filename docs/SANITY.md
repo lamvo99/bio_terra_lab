@@ -72,6 +72,14 @@ The route verifies the secret with a timing-safe comparison, validates the paylo
 
 The server reads from the Sanity API directly (`useCdn: false`) rather than through the CDN. Next.js provides the cache layer with tag-based invalidation; during acceptance testing the CDN edge intermittently closed idle connections, while direct API reads were stable. If you prefer CDN reads, switch `useCdn` in `sanity/lib/client.ts` and keep the same cache tags.
 
+## Photography assets
+
+Images are stored as Sanity assets with structured rights metadata (creator, source, source URL, licence, licence URL, rights status, attribution flag). See `docs/IMAGES.md`.
+
+- `scripts/sanity/import-images.ts` imports verified CC0 / public-domain / CC BY / CC BY-SA photography from Wikimedia Commons.
+- `scripts/sanity/image-audit.ts` reports coverage and metadata gaps.
+- The public frontend never hotlinks external images; it reads only the Sanity image CDN.
+
 ## Studio access
 
 Sanity Studio signs users in through Sanity's own authentication. There is no hard-coded Studio username or password. Use Sanity project members and roles to control access.

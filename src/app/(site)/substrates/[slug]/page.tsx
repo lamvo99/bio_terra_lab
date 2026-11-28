@@ -160,7 +160,7 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
           </div>
 
           {recipe.drainageLayer ? (
-            <div className="rounded-md border border-border bg-cream/50 p-4">
+            <div className="rounded-md border border-border bg-mist/50 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Drainage layer</p>
               <p className="mt-2 text-[0.8125rem] leading-relaxed text-charcoal/85">{recipe.drainageLayer}</p>
             </div>

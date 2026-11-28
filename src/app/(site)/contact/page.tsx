@@ -21,7 +21,7 @@ export default function ContactPage() {
 
       <div className="container-page grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,38rem)_20rem] lg:gap-16">
         <div>
-          <div className="rounded-md border border-border bg-cream/50 p-6">
+          <div className="rounded-md border border-border bg-mist/50 p-6">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Email</p>
             <a
               href="mailto:hello@bioterralab.com"

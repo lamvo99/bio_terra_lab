@@ -5,6 +5,7 @@ import { GuideCardItem, PlantCardItem } from "@/components/cards";
 import { SourceList, TableOfContents } from "@/components/content/article-parts";
 import { PortableText } from "@/components/content/portable-text";
 import { SanityImage } from "@/components/content/sanity-image";
+import { ImageCredit } from "@/components/content/image-credit";
 import { ShareButtons } from "@/components/content/share-buttons";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { Badge, ConfidenceBadge } from "@/components/ui/primitives";
@@ -98,12 +99,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <SanityImage
             image={guide.mainImage}
             fallbackSeed={`guide-${slug}`}
-            fallbackVariant="fern"
             alt={`${guide.title} illustration`}
             sizes="(max-width: 1024px) 100vw, 896px"
             priority
           />
         </div>
+        <ImageCredit image={guide.mainImage} className="pr-1" align="right" />
       </header>
 
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">
@@ -178,7 +179,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </div>
 
       {guide.relatedPlants && guide.relatedPlants.length > 0 ? (
-        <section className="border-t border-border bg-cream/40">
+        <section className="border-t border-border bg-mist/40">
           <div className="container-page py-14">
             <h2 className="font-display text-2xl text-deep-forest">Plants in this guide</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

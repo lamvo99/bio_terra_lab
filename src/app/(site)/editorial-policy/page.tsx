@@ -106,7 +106,7 @@ export default function EditorialPolicyPage() {
         </div>
 
         <aside className="space-y-4 text-sm leading-relaxed">
-          <div className="rounded-md border border-border bg-cream/50 p-5">
+          <div className="rounded-md border border-border bg-mist/50 p-5">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">In short</p>
             <ul className="mt-2 space-y-2 text-charcoal/85">
               <li>Claims need sources.</li>

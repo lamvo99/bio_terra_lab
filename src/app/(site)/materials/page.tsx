@@ -96,7 +96,7 @@ export default async function MaterialsPage({
               </div>
             ) : (
               <div className="mt-6">
-                <CardGrid>
+                <CardGrid className="lg:grid-cols-2">
                   {materials.map((material) => (
                     <MaterialCardItem key={material._id} material={material} />
                   ))}

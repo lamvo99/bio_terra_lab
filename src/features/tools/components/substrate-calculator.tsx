@@ -79,7 +79,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
           </Field>
 
           {useCustom ? (
-            <fieldset className="rounded-md border border-border bg-cream/40 p-3">
+            <fieldset className="rounded-md border border-border bg-mist/40 p-3">
               <legend className="px-1 text-[0.75rem] font-medium text-charcoal">Custom ingredients</legend>
               <div className="space-y-2">
                 {custom.map((row, index) => (
@@ -126,7 +126,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
               ) : null}
             </fieldset>
           ) : (
-            <div className="rounded-md border border-border bg-cream/40 px-3 py-2.5">
+            <div className="rounded-md border border-border bg-mist/40 px-3 py-2.5">
               <p className="text-[0.6875rem] uppercase tracking-[0.1em] text-muted">Ratio</p>
               <p className="mt-1 text-[0.8125rem] text-charcoal">
                 {selectedRecipe?.components.map((component) => `${component.parts} ${component.name}`).join(" : ")}

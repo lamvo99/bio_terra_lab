@@ -43,8 +43,25 @@ export interface ImageWithAlt {
   image?: SanityImageAsset | null;
   alt?: string | null;
   caption?: string | null;
+  creator?: string | null;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  licenseName?: string | null;
+  licenseUrl?: string | null;
+  rightsStatus?:
+    | "verified_free"
+    | "public_domain"
+    | "cc0"
+    | "cc_by"
+    | "cc_by_sa"
+    | "licensed"
+    | "permission_required"
+    | "unknown"
+    | null;
+  attributionRequired?: boolean | null;
   attribution?: string | null;
   license?: string | null;
+  internalNotes?: string | null;
 }
 
 export interface Seo {
@@ -223,6 +240,7 @@ export interface TerrariumTypeCard extends BaseCard {
 }
 
 export interface TerrariumTypeDetail extends TerrariumTypeCard {
+  gallery?: ImageWithAlt[] | null;
   humidityProfile?: string | null;
   ventilationProfile?: string | null;
   suitablePlantGroups?: PlantGroup[] | null;
@@ -415,6 +433,9 @@ export interface SiteSettings {
   siteUrl?: string | null;
   contactEmail?: string | null;
   footerNote?: string | null;
+  heroImage?: ImageWithAlt | null;
+  heroLabel?: string | null;
+  heroScape?: ScapeCard | null;
   announcement?: {
     enabled?: boolean | null;
     text?: string | null;
@@ -456,6 +477,13 @@ export interface PortableTextBlock {
   // Custom blocks
   alt?: string | null;
   caption?: string | null;
+  creator?: string | null;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  licenseName?: string | null;
+  licenseUrl?: string | null;
+  rightsStatus?: string | null;
+  attributionRequired?: boolean | null;
   image?: SanityImageAsset | null;
   title?: string | null;
   hasHeaderRow?: boolean | null;

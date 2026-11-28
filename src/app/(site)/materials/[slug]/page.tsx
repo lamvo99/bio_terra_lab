@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MaterialCardItem, SubstrateCardItem } from "@/components/cards";
+import { SanityImage } from "@/components/content/sanity-image";
+import { ImageCredit } from "@/components/content/image-credit";
 import { SourceList } from "@/components/content/article-parts";
 import { PortableText } from "@/components/content/portable-text";
 import { Breadcrumbs } from "@/components/ui/navigation";
@@ -50,6 +52,20 @@ export default async function MaterialPage({ params }: { params: Promise<{ slug:
           <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">{material.title}</h1>
           <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal/85">{material.summary}</p>
 
+          {material.mainImage?.image?.asset ? (
+            <figure className="mt-8">
+              <div className="relative aspect-[16/9] overflow-hidden border border-border bg-mist">
+                <SanityImage
+                  image={material.mainImage}
+                  alt={material.mainImage.alt ?? material.title}
+                  sizes="(max-width: 1024px) 100vw, 62vw"
+                  priority
+                />
+              </div>
+              <ImageCredit image={material.mainImage} align="right" />
+            </figure>
+          ) : null}
+
           {material.body ? (
             <div className="mt-8">
               <PortableText value={material.body} />
@@ -58,7 +74,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ slug:
 
           {material.advantages?.length || material.limitations?.length ? (
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-md border border-border bg-cream/40 p-4">
+              <div className="rounded-md border border-border bg-mist/40 p-4">
                 <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-forest">Advantages</h2>
                 <ul className="mt-2 space-y-1.5">
                   {(material.advantages ?? []).map((item) => (
@@ -136,7 +152,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ slug:
             ) : null}
           </div>
 
-          <FactGrid className="mt-4 rounded-md border border-border bg-cream/40 p-4">
+          <FactGrid className="mt-4 rounded-md border border-border bg-mist/40 p-4">
             <div>
               <dt className="text-[0.6875rem] uppercase tracking-[0.1em] text-muted">Type</dt>
               <dd className="mt-1 text-sm">{titleCase(material.materialType)}</dd>

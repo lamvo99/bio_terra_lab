@@ -16,3 +16,16 @@ export function urlForImage(source: ImageSource | null | undefined): ImageUrlBui
   return builder.image(source as Image).auto("format").fit("max");
 }
 
+/** Returns a sized CDN URL, or null when the document has no image. */
+export function imageUrl(
+  source: ImageSource | null | undefined,
+  width: number,
+  height?: number,
+  quality = 82,
+): string | null {
+  const sized = urlForImage(source);
+  if (!sized) return null;
+  const builderWithSize = height ? sized.width(width).height(height) : sized.width(width);
+  return builderWithSize.quality(quality).url();
+}
+

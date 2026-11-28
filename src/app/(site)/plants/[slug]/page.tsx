@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PlantCardItem, plantArtVariant } from "@/components/cards";
+import { PlantCardItem } from "@/components/cards";
 import { SanityImage } from "@/components/content/sanity-image";
+import { ImageCredit } from "@/components/content/image-credit";
 import { SourceList } from "@/components/content/article-parts";
 import { PortableText } from "@/components/content/portable-text";
 import { Breadcrumbs } from "@/components/ui/navigation";
@@ -44,7 +45,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PlantPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const plant = await getPlant(slug);
-  const variant = plantArtVariant(plant.plantGroup);
   const temp =
     plant.temperature?.minC != null && plant.temperature?.maxC != null
       ? `${plant.temperature.minC}–${plant.temperature.maxC} °C`
@@ -52,7 +52,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
 
   return (
     <article>
-      <div className="border-b border-border bg-cream/40">
+      <div className="border-b border-border bg-mist/40">
         <div className="container-page py-7">
           <Breadcrumbs
             items={[
@@ -80,11 +80,10 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal/85">{plant.summary}</p>
 
             <div className="mt-8 overflow-hidden rounded-md border border-border">
-              <div className="aspect-[16/9]">
+              <div className="aspect-[4/3]">
                 <SanityImage
                   image={plant.mainImage}
                   fallbackSeed={slug}
-                  fallbackVariant={variant}
                   alt={`${plant.title} botanical illustration`}
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   priority
@@ -98,6 +97,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                 <span>{plant.family ? `Family: ${plant.family}` : ""}</span>
               </div>
             </div>
+            <ImageCredit image={plant.mainImage} className="pr-1" align="right" />
           </div>
 
           <aside aria-label="Key facts" className="lg:pt-2">
@@ -237,7 +237,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <dl className="space-y-4 rounded-md border border-border bg-cream/40 p-4">
+            <dl className="space-y-4 rounded-md border border-border bg-mist/40 p-4">
               <MetaItem label="Group" value={titleCase(plant.plantGroup)} />
               <MetaItem label="Family" value={plant.family ?? "—"} />
               <MetaItem label="Origin" value={plant.origin ?? "—"} />

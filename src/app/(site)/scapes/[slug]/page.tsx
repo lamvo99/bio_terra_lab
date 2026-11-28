@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideCardItem } from "@/components/cards";
 import { SanityImage } from "@/components/content/sanity-image";
-import { PortableText } from "@/components/content/portable-text";
+import { ImageCredit } from "@/components/content/image-credit";import { PortableText } from "@/components/content/portable-text";
 import { SourceList } from "@/components/content/article-parts";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { Badge, ConfidenceBadge } from "@/components/ui/primitives";
@@ -56,12 +56,12 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
             <SanityImage
               image={scape.mainImage}
               fallbackSeed={slug}
-              fallbackVariant="fern"
               alt={`${scape.title} scape illustration`}
               sizes="(max-width: 1024px) 100vw, 55vw"
               priority
             />
           </div>
+          <ImageCredit image={scape.mainImage} className="mt-2 px-1" align="right" />
         </div>
         <div className="flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2">
@@ -161,6 +161,31 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           ) : null}
 
           <SourceList sources={scape.sources} />
+
+          {scape.gallery && scape.gallery.filter((image) => image.image?.asset).length > 0 ? (
+            <section aria-labelledby="gallery" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Gallery</p>
+              <h2 id="gallery" className="mt-3 font-display text-3xl text-forest">
+                Further views
+              </h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {scape.gallery
+                  .filter((image) => image.image?.asset)
+                  .map((image) => (
+                    <figure key={image.image?.asset?._ref ?? image.alt ?? "gallery"}>
+                      <div className="relative aspect-[4/3] overflow-hidden border border-border bg-mist">
+                        <SanityImage
+                          image={image}
+                          alt={image.alt ?? scape.title}
+                          sizes="(max-width: 768px) 100vw, 45vw"
+                        />
+                      </div>
+                      <ImageCredit image={image} />
+                    </figure>
+                  ))}
+              </div>
+            </section>
+          ) : null}
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -200,7 +225,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           ) : null}
 
           {cost ? (
-            <div className="rounded-md border border-border bg-cream/50 p-4 text-[0.75rem] leading-relaxed text-muted">
+            <div className="rounded-md border border-border bg-mist/50 p-4 text-[0.75rem] leading-relaxed text-muted">
               <p className="font-medium text-charcoal">Cost estimate</p>
               <p className="mt-1">
                 {cost.currency ?? "USD"} {cost.min ?? "?"}–{cost.max ?? "?"} · {cost.region ?? "region not stated"}
@@ -219,7 +244,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
       </div>
 
       {scape.relatedGuides && scape.relatedGuides.length > 0 ? (
-        <section className="border-t border-border bg-cream/40">
+        <section className="border-t border-border bg-mist/40">
           <div className="container-page py-14">
             <h2 className="font-display text-2xl text-deep-forest">Related guides</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

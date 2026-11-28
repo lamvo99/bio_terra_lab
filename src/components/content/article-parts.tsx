@@ -7,7 +7,7 @@ export function TableOfContents({ blocks }: { blocks?: PortableTextBlock[] | nul
   if (headings.length < 3) return null;
 
   return (
-    <nav aria-label="On this page" className="rounded-md border border-border bg-cream/50 p-5">
+    <nav aria-label="On this page" className="rounded-md border border-border bg-mist/50 p-5">
       <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">On this page</p>
       <ol className="mt-3 space-y-2">
         {headings.map((heading) => (

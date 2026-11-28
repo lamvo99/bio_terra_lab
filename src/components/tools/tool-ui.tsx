@@ -24,7 +24,7 @@ export function ToolShell({
           <p className="mt-1 text-[0.8125rem] text-muted">{intro}</p>
           <div className="mt-6 space-y-5">{form}</div>
         </section>
-        <section aria-label="Results" className="rounded-md border border-border bg-cream/40 p-5 md:p-6">
+        <section aria-label="Results" className="rounded-md border border-border bg-mist/40 p-5 md:p-6">
           {results}
         </section>
       </div>
@@ -345,7 +345,7 @@ export function ResetButton({ onClick }: { onClick: () => void }) {
 
 export function ToolMethod({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-md border border-border bg-cream/50 p-5 text-[0.8125rem] leading-relaxed text-muted">
+    <div className="rounded-md border border-border bg-mist/50 p-5 text-[0.8125rem] leading-relaxed text-muted">
       <p className="mb-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-charcoal">How this works</p>
       {children}
     </div>

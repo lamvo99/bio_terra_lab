@@ -40,6 +40,25 @@ export const siteSettings = defineType({
       validation: (rule) => rule.email(),
     }),
     defineField({
+      name: "heroImage",
+      title: "Homepage hero image",
+      type: "imageWithAlt",
+      description: "The primary photograph in the homepage hero. Must have verified rights and descriptive alt text.",
+    }),
+    defineField({
+      name: "heroLabel",
+      title: "Homepage hero label",
+      type: "string",
+      initialValue: "A field guide to miniature ecosystems",
+    }),
+    defineField({
+      name: "heroScape",
+      title: "Homepage hero featured build",
+      type: "reference",
+      to: [{ type: "scape" }],
+      description: "Optional build shown in the hero metadata panel.",
+    }),
+    defineField({
       name: "footerNote",
       title: "Footer note",
       type: "text",

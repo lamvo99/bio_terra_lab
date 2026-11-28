@@ -135,7 +135,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-border bg-cream/50">
+    <header className="border-b border-border bg-mist/50">
       <div className="container-page py-12 md:py-16">
         {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
         <h1 className="max-w-4xl text-4xl leading-[1.05] md:text-5xl lg:text-[3.5rem]">{title}</h1>

@@ -32,6 +32,15 @@ export const terrariumType = defineType({
     summaryField(),
     mainImageField(),
     defineField({
+      name: "gallery",
+      title: "Gallery",
+      type: "array",
+      of: [{ type: "imageWithAlt" }],
+      group: "content",
+      description: "Additional photographs showing the ecosystem from different angles. Each image needs its own alt text and rights.",
+      validation: (rule) => rule.max(8),
+    }),
+    defineField({
       name: "enclosureType",
       title: "Enclosure",
       type: "string",

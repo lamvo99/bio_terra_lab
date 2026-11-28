@@ -5,6 +5,7 @@ import { ArticleCardItem, GuideCardItem } from "@/components/cards";
 import { SourceList, TableOfContents } from "@/components/content/article-parts";
 import { PortableText } from "@/components/content/portable-text";
 import { SanityImage } from "@/components/content/sanity-image";
+import { ImageCredit } from "@/components/content/image-credit";
 import { ShareButtons } from "@/components/content/share-buttons";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { Badge, ConfidenceBadge } from "@/components/ui/primitives";
@@ -82,12 +83,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <SanityImage
             image={article.mainImage}
             fallbackSeed={`article-${slug}`}
-            fallbackVariant="tropical"
             alt={`${article.title} illustration`}
             sizes="(max-width: 1024px) 100vw, 896px"
             priority
           />
         </div>
+        <ImageCredit image={article.mainImage} className="pr-1" align="right" />
       </header>
 
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">
@@ -95,7 +96,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <PortableText value={article.body} />
 
           {article.affiliateProducts && article.affiliateProducts.length > 0 ? (
-            <section aria-labelledby="products" className="mt-10 rounded-md border border-border bg-cream/50 p-5">
+            <section aria-labelledby="products" className="mt-10 rounded-md border border-border bg-mist/50 p-5">
               <h2 id="products" className="font-display text-xl text-deep-forest">
                 Products mentioned
               </h2>
@@ -131,7 +132,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <TableOfContents blocks={article.body} />
           {article.author ? (
-            <div className="rounded-md border border-border bg-cream/40 p-4">
+            <div className="rounded-md border border-border bg-mist/40 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">About the author</p>
               <p className="mt-2 text-[0.875rem] font-medium text-charcoal">{article.author.name}</p>
               {article.author.role ? <p className="text-[0.75rem] text-muted">{article.author.role}</p> : null}
@@ -147,7 +148,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </div>
 
       {article.relatedArticles && article.relatedArticles.length > 0 ? (
-        <section className="border-t border-border bg-cream/40">
+        <section className="border-t border-border bg-mist/40">
           <div className="container-page py-14">
             <h2 className="font-display text-2xl text-deep-forest">Related essays</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">

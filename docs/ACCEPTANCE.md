@@ -42,13 +42,14 @@ Verified against the running production build on 28 November 2026. Anything mark
 ## Quality
 
 - [x] 62 unit tests pass
-- [x] 24 E2E checks pass (2 project-specific skips by design)
+- [x] 28 E2E checks pass (2 project-specific skips by design)
 - [x] 169 discovered internal URLs return 200 (crawl from the homepage and sitemap)
 - [x] Lighthouse on the homepage: Accessibility 100, Best Practices 100, SEO 100
-- [x] No horizontal overflow at 1440 px and 390 px on the pages audited
+- [x] No horizontal overflow at 1440 px, 768 px and 390 px on audited pages
 - [x] No console errors on main pages (Studio emits none after CORS configuration)
 - [x] Build output has no client-side secrets
-- [x] Generated artwork served from a cached route; `/plants` HTML is 112 kB raw / 15.6 kB gzipped, homepage 188 kB raw / 23 kB gzipped
+- [x] Image overhaul: 72 content covers + 12 gallery + 1 hero in use; 0 metadata issues; 58.1% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
+- [x] Visual overhaul report: `docs/VISUAL_REPORT.md`; image audit: `docs/image-audit-report.md`
 
 ## Production
 

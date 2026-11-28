@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ScapeCardItem, SubstrateCardItem } from "@/components/cards";
+import { PlantCardItem, ScapeCardItem, SubstrateCardItem } from "@/components/cards";
 import { SourceList } from "@/components/content/article-parts";
+import { ImageCredit } from "@/components/content/image-credit";
 import { PortableText } from "@/components/content/portable-text";
+import { SanityImage } from "@/components/content/sanity-image";
 import { Breadcrumbs } from "@/components/ui/navigation";
-import { Badge, ConfidenceBadge } from "@/components/ui/primitives";
-import { DetailFact } from "@/components/ui/detail";
+import { ConfidenceBadge } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
-import { terrariumTypeDetailQuery } from "@/sanity/lib/queries";
-import { slugsByTypeQuery } from "@/sanity/lib/queries";
+import { plantsForGroupsQuery, terrariumTypeDetailQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { formatDate, humanLevel } from "@/lib/utils";
-import type { TerrariumTypeDetail } from "@/types/content";
+import type { PlantCard, TerrariumTypeDetail } from "@/types/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -39,72 +39,184 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
   );
   if (!ecosystem) notFound();
 
+  const groups = ecosystem.suitablePlantGroups ?? [];
+  const plants =
+    groups.length > 0
+      ? await sanityFetch<PlantCard[]>(plantsForGroupsQuery, { groups }, [tags.plant])
+      : [];
+
   const dimensions = ecosystem.typicalDimensions;
+  const gallery = (ecosystem.gallery ?? []).filter((item) => item.image?.asset);
+  const hasSetup = Boolean(ecosystem.setupSteps?.length);
+  const hasEnvironment = Boolean(
+    ecosystem.humidityProfile || ecosystem.ventilationProfile || ecosystem.lightingNeeds || ecosystem.wateringStrategy,
+  );
 
   return (
-    <article className="container-page py-8 md:py-12">
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Ecosystems", href: "/terrarium-types" },
-          { label: ecosystem.title },
-        ]}
-      />
-
-      <header className="mt-7 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="forest">{humanLevel(ecosystem.enclosureType)} system</Badge>
-          {ecosystem.difficulty ? <Badge tone="neutral">{humanLevel(ecosystem.difficulty)}</Badge> : null}
-          <ConfidenceBadge value={ecosystem.editorialConfidence} />
-        </div>
-        <h1 className="mt-3 text-4xl leading-[1.03] md:text-5xl">{ecosystem.title}</h1>
-        <p className="mt-4 text-[1.0625rem] leading-relaxed text-charcoal/85">{ecosystem.summary}</p>
-      </header>
-
-      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <DetailFact label="Enclosure" text={humanLevel(ecosystem.enclosureType)} />
-        <DetailFact label="Humidity" text={ecosystem.humidityProfile} />
-        <DetailFact label="Ventilation" text={ecosystem.ventilationProfile} />
-        <DetailFact
-          label="Typical size"
-          text={
-            dimensions
-              ? `${dimensions.width ?? "?"} × ${dimensions.length ?? "?"} × ${dimensions.height ?? "?"} ${dimensions.unit ?? "cm"}`
-              : "Not specified"
-          }
+    <article>
+      <div className="container-page py-6">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Ecosystems", href: "/terrarium-types" },
+            { label: ecosystem.title },
+          ]}
         />
       </div>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+      {/* Cinematic cover */}
+      <header className="container-page pb-10">
+        <div className="relative overflow-hidden border border-border bg-mist">
+          <div className="relative aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9] lg:max-h-[42rem]">
+            <SanityImage
+              image={ecosystem.mainImage}
+              alt={ecosystem.mainImage?.alt ?? `${ecosystem.title} ecosystem`}
+              sizes="100vw"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/90 via-deep-forest/25 to-transparent" />
+
+            <div className="absolute inset-x-0 bottom-0 p-5 text-cream sm:p-8 lg:p-10">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-paper/95 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-forest">
+                  {humanLevel(ecosystem.enclosureType)} ecosystem
+                </span>
+                {ecosystem.difficulty ? (
+                  <span className="border border-cream/35 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-cream/90">
+                    {humanLevel(ecosystem.difficulty)}
+                  </span>
+                ) : null}
+                <ConfidenceBadge value={ecosystem.editorialConfidence} />
+              </div>
+              <h1 className="mt-3 max-w-4xl text-[2.6rem] leading-[1.02] text-white sm:text-5xl lg:text-[4rem]">
+                {ecosystem.title}
+              </h1>
+              <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-cream/85 sm:text-base">
+                {ecosystem.summary}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.6875rem] text-cream/75">
+                {ecosystem.humidityProfile ? <span>{ecosystem.humidityProfile.split(".")[0]}</span> : null}
+                {dimensions ? (
+                  <span>
+                    {dimensions.width} × {dimensions.length} × {dimensions.height} {dimensions.unit}
+                  </span>
+                ) : null}
+                {ecosystem.lastReviewedAt ? <span>Reviewed {formatDate(ecosystem.lastReviewedAt)}</span> : null}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {hasSetup ? (
+                  <a
+                    href="#setup"
+                    className="inline-flex h-10 items-center bg-paper px-4 text-[0.8125rem] font-medium text-forest transition-colors hover:bg-mist"
+                  >
+                    Setup sequence
+                  </a>
+                ) : null}
+                {ecosystem.relatedScapes && ecosystem.relatedScapes.length > 0 ? (
+                  <a
+                    href="#scapes"
+                    className="inline-flex h-10 items-center border border-cream/40 px-4 text-[0.8125rem] font-medium text-cream transition-colors hover:bg-cream/10"
+                  >
+                    Example builds
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+        <ImageCredit image={ecosystem.mainImage} className="mt-2.5 pr-1" align="right" />
+      </header>
+
+      <div className="container-page grid gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
         <div>
           {ecosystem.body ? <PortableText value={ecosystem.body} /> : null}
 
-          <section aria-labelledby="lighting" className="mt-10">
-            <h2 id="lighting" className="font-display text-2xl text-deep-forest">
-              Lighting & watering
-            </h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <DetailFact label="Lighting needs" text={ecosystem.lightingNeeds} />
-              <DetailFact label="Watering strategy" text={ecosystem.wateringStrategy} />
-            </div>
-          </section>
-
-          {ecosystem.setupSteps && ecosystem.setupSteps.length > 0 ? (
-            <section aria-labelledby="setup" className="mt-12">
-              <h2 id="setup" className="font-display text-2xl text-deep-forest">
-                Setup sequence
+          {hasEnvironment ? (
+            <section aria-labelledby="environment" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Environment</p>
+              <h2 id="environment" className="mt-3 font-display text-3xl text-forest">
+                Conditions this ecosystem creates
               </h2>
-              <ol className="mt-5 space-y-4">
-                {ecosystem.setupSteps.map((step, index) => (
-                  <li key={step.title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest/20 bg-forest/5 font-display text-sm text-forest">
-                      {index + 1}
-                    </span>
+              <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                {[
+                  ["Humidity", ecosystem.humidityProfile],
+                  ["Ventilation", ecosystem.ventilationProfile],
+                  ["Lighting", ecosystem.lightingNeeds],
+                  ["Watering", ecosystem.wateringStrategy],
+                ]
+                  .filter(([, value]) => Boolean(value))
+                  .map(([label, value]) => (
+                    <div key={label} className="border-t border-border pt-3">
+                      <dt className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">{label}</dt>
+                      <dd className="mt-1.5 text-[0.875rem] leading-relaxed text-charcoal/85">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </section>
+          ) : null}
+
+          {ecosystem.suitablePlantGroups && ecosystem.suitablePlantGroups.length > 0 ? (
+            <section aria-labelledby="plants" className="mt-12 border-t border-border pt-8">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="eyebrow">Planting</p>
+                  <h2 id="plants" className="mt-3 font-display text-3xl text-forest">
+                    Plants that suit this system
+                  </h2>
+                </div>
+                <Link href="/plants" className="text-[0.75rem] font-medium text-forest link-underline">
+                  Browse the database
+                </Link>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {ecosystem.suitablePlantGroups.map((group) => (
+                  <span
+                    key={group}
+                    className="border border-border bg-paper px-3 py-1.5 text-[0.6875rem] uppercase tracking-[0.1em] text-charcoal/80"
+                  >
+                    {humanLevel(group)}
+                  </span>
+                ))}
+              </div>
+              {plants.length > 0 ? (
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                  {plants.slice(0, 4).map((plant) => (
+                    <PlantCardItem key={plant._id} plant={plant} />
+                  ))}
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+
+          {ecosystem.suitableSubstrates && ecosystem.suitableSubstrates.length > 0 ? (
+            <section aria-labelledby="substrates" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Ground layer</p>
+              <h2 id="substrates" className="mt-3 font-display text-3xl text-forest">
+                Substrate recipes
+              </h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {ecosystem.suitableSubstrates.map((recipe) => (
+                  <SubstrateCardItem key={recipe._id} recipe={recipe} />
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {hasSetup ? (
+            <section id="setup" aria-labelledby="setup-heading" className="mt-12 scroll-mt-24 border-t border-border pt-8">
+              <p className="eyebrow">Sequence</p>
+              <h2 id="setup-heading" className="mt-3 font-display text-3xl text-forest">
+                Setup overview
+              </h2>
+              <ol className="mt-6 space-y-5">
+                {ecosystem.setupSteps?.map((step, index) => (
+                  <li key={step.title} className="grid grid-cols-[2.25rem_1fr] gap-3 border-t border-border pt-4">
+                    <span className="font-display text-lg text-sage">{String(index + 1).padStart(2, "0")}</span>
                     <div>
                       <p className="text-[0.9375rem] font-medium text-charcoal">{step.title}</p>
-                      <p className="mt-0.5 text-[0.875rem] leading-relaxed text-muted">{step.description}</p>
+                      <p className="mt-1 text-[0.875rem] leading-relaxed text-muted">{step.description}</p>
                       {step.durationMinutes ? (
-                        <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.1em] text-forest/70">
+                        <p className="mt-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-forest/70">
                           ~{step.durationMinutes} min
                         </p>
                       ) : null}
@@ -116,28 +228,56 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
           ) : null}
 
           {ecosystem.maintenance ? (
-            <section aria-labelledby="maintenance" className="mt-12">
-              <h2 id="maintenance" className="font-display text-2xl text-deep-forest">
+            <section aria-labelledby="maintenance" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Stewardship</p>
+              <h2 id="maintenance" className="mt-3 font-display text-3xl text-forest">
                 Maintenance
               </h2>
-              <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-charcoal/85">{ecosystem.maintenance}</p>
+              <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-charcoal/85">{ecosystem.maintenance}</p>
+            </section>
+          ) : null}
+
+          {gallery.length > 0 ? (
+            <section aria-labelledby="gallery" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Gallery</p>
+              <h2 id="gallery" className="mt-3 font-display text-3xl text-forest">
+                Inside the build
+              </h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {gallery.map((image) => (
+                  <figure key={image.image?.asset?._ref ?? image.alt ?? "gallery"}>
+                    <div className="relative aspect-[4/3] overflow-hidden border border-border bg-mist">
+                      <SanityImage
+                        image={image}
+                        alt={image.alt ?? ecosystem.title}
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                      />
+                    </div>
+                    <ImageCredit image={image} />
+                  </figure>
+                ))}
+              </div>
             </section>
           ) : null}
 
           {ecosystem.commonProblems && ecosystem.commonProblems.length > 0 ? (
-            <section aria-labelledby="problems" className="mt-12">
-              <h2 id="problems" className="font-display text-2xl text-deep-forest">
+            <section aria-labelledby="problems" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Troubleshooting</p>
+              <h2 id="problems" className="mt-3 font-display text-3xl text-forest">
                 Common problems
               </h2>
-              <ul className="mt-3 divide-y divide-border border-y border-border">
+              <ul className="mt-4 divide-y divide-border border-y border-border">
                 {ecosystem.commonProblems.map((problem) => (
                   <li key={problem._id}>
                     <Link
                       href={`/problems/${problem.slug.current}`}
-                      className="flex items-center justify-between gap-4 py-3 text-[0.9375rem] text-charcoal hover:text-forest"
+                      className="group flex items-center justify-between gap-4 py-3.5"
                     >
-                      {problem.title}
-                      <span aria-hidden="true">→</span>
+                      <span>
+                        <span className="block text-[0.9375rem] text-charcoal group-hover:text-forest">{problem.title}</span>
+                        <span className="mt-0.5 line-clamp-1 block text-[0.75rem] text-muted">{problem.summary}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-muted">→</span>
                     </Link>
                   </li>
                 ))}
@@ -148,22 +288,33 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
           <SourceList sources={ecosystem.sources} />
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          {ecosystem.suitablePlantGroups && ecosystem.suitablePlantGroups.length > 0 ? (
-            <div className="rounded-md border border-border bg-paper p-4">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Suitable plant groups</p>
-              <ul className="mt-2 space-y-1 text-[0.8125rem] text-charcoal/85">
-                {ecosystem.suitablePlantGroups.map((group) => (
-                  <li key={group}>{humanLevel(group)}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+          <div className="border border-border bg-paper p-5">
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">Field parameters</p>
+            <dl className="mt-4 space-y-4">
+              {[
+                ["Enclosure", humanLevel(ecosystem.enclosureType)],
+                ["Difficulty", humanLevel(ecosystem.difficulty)],
+                [
+                  "Typical size",
+                  dimensions
+                    ? `${dimensions.width} × ${dimensions.length} × ${dimensions.height} ${dimensions.unit}`
+                    : "—",
+                ],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-[0.5625rem] uppercase tracking-[0.14em] text-muted">{label}</dt>
+                  <dd className="mt-0.5 text-[0.8125rem] text-charcoal">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {dimensions?.note ? <p className="mt-4 border-t border-border pt-3 text-[0.75rem] text-muted">{dimensions.note}</p> : null}
+          </div>
 
           {ecosystem.relatedTools && ecosystem.relatedTools.length > 0 ? (
-            <div className="rounded-md border border-border bg-paper p-4">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Useful tools</p>
-              <ul className="mt-2 space-y-2">
+            <div className="border border-border bg-paper p-5">
+              <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">Tools</p>
+              <ul className="mt-3 space-y-2">
                 {ecosystem.relatedTools.map((tool) => (
                   <li key={tool._id}>
                     <Link
@@ -184,44 +335,45 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
             </div>
           ) : null}
 
-          {dimensions?.note ? (
-            <p className="rounded-md border border-border bg-cream/50 p-4 text-[0.8125rem] leading-relaxed text-muted">
-              {dimensions.note}
-            </p>
-          ) : null}
-
-          {ecosystem.lastReviewedAt ? (
-            <p className="text-[0.6875rem] text-muted">Last reviewed {formatDate(ecosystem.lastReviewedAt)}</p>
+          {ecosystem.relatedScapes && ecosystem.relatedScapes.length > 0 ? (
+            <div className="border border-border bg-mist/60 p-5">
+              <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">Example builds</p>
+              <ul className="mt-3 space-y-2">
+                {ecosystem.relatedScapes.slice(0, 3).map((scape) => (
+                  <li key={scape._id}>
+                    <Link href={`/scapes/${scape.slug.current}`} className="link-underline text-[0.8125rem] text-charcoal">
+                      {scape.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
         </aside>
       </div>
 
-      {ecosystem.suitableSubstrates && ecosystem.suitableSubstrates.length > 0 ? (
-        <section className="mt-16 border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Substrate recipes</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ecosystem.suitableSubstrates.map((recipe) => (
-              <SubstrateCardItem key={recipe._id} recipe={recipe} />
-            ))}
+      {ecosystem.relatedScapes && ecosystem.relatedScapes.length > 0 ? (
+        <section id="scapes" className="scroll-mt-24 border-y border-border bg-mist/50">
+          <div className="container-page py-14">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Inspiration</p>
+                <h2 className="mt-3 font-display text-3xl text-forest">Builds in this format</h2>
+              </div>
+              <Link href="/scapes" className="text-[0.75rem] font-medium text-forest link-underline">
+                Full scape library
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {ecosystem.relatedScapes.map((scape) => (
+                <ScapeCardItem key={scape._id} scape={scape} />
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
 
-      {ecosystem.relatedScapes && ecosystem.relatedScapes.length > 0 ? (
-        <section className="mt-16 border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Example builds</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ecosystem.relatedScapes.map((scape) => (
-              <ScapeCardItem key={scape._id} scape={scape} />
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <div className="h-14" />
     </article>
   );
-}
-
-export async function generateStaticParams() {
-  const slugs = await sanityFetch<string[]>(slugsByTypeQuery, { type: "terrariumType" }, [tags.terrariumType]);
-  return slugs.map((slug) => ({ slug }));
 }

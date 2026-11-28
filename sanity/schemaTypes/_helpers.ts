@@ -185,6 +185,6 @@ export function mainImageField() {
     type: "imageWithAlt",
     group: "content",
     description:
-      "Optional. Upload an image you have the rights to use. Without an image the site renders a generated botanical artwork so pages never show broken media.",
+      "Upload a licensed photograph. Alt text and rights metadata are required. Without an image the site shows a neutral 'photograph pending' surface rather than a fake illustration.",
   });
 }

@@ -4,15 +4,16 @@ import { SanityImage } from "@/components/content/sanity-image";
 import {
   CardGrid,
   GuideCardItem,
+  MaterialCardItem,
   PlantCardItem,
-  ScapeCardItem,
   TerrariumTypeCardItem,
   ToolCardItem,
 } from "@/components/cards";
 import { NewsletterSignup } from "@/components/forms/newsletter-signup";
+import { ImageCredit } from "@/components/content/image-credit";
 import { ButtonLink, SectionHeading } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
-import { homepageQuery } from "@/sanity/lib/queries";
+import { homepageQuery, siteSettingsQuery } from "@/sanity/lib/queries";
 import { formatDate, humanLevel } from "@/lib/utils";
 import { hrefForType } from "@/lib/content/routes";
 import type {
@@ -22,6 +23,7 @@ import type {
   MaterialCard,
   PlantCard,
   ScapeCard,
+  SiteSettings,
   TerrariumTypeCard,
   ToolSummary,
 } from "@/types/content";
@@ -101,31 +103,56 @@ export default async function HomePage() {
   ]);
 
   const featuredScape = data.scapes.find((scape) => scape.featured) ?? data.scapes[0];
-  const featuredPlants = data.plants.slice(0, 8);
+  const hasImage = (item: { mainImage?: ImageWithAlt | null }) => Boolean(item.mainImage?.image?.asset?._ref);
+  const featuredPlants = data.plants.filter(hasImage).slice(0, 8);
+  const featuredEcosystems = data.terrariumTypes.filter(hasImage).slice(0, 6);
+  const homeGuides = data.guides.filter(hasImage).slice(0, 3);
+  const homeMaterials = data.materials.filter(hasImage).slice(0, 4);
   const newsletterConfigured = Boolean(process.env.NEWSLETTER_PROVIDER_API_KEY);
+
+  let settings: SiteSettings | null = null;
+  try {
+    settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, {}, [tags.settings]);
+  } catch (error) {
+    console.error("Homepage settings unavailable", error instanceof Error ? error.message : error);
+  }
+
+  const heroImage = settings?.heroImage ?? featuredScape?.mainImage ?? null;
+  const heroScape = settings?.heroScape ?? featuredScape;
+  const heroLabel = settings?.heroLabel ?? "A living field guide to miniature ecosystems";
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="container-page grid items-center gap-12 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:py-20">
-          <div>
-            <p className="eyebrow">A field guide to miniature ecosystems</p>
-            <h1 className="mt-5 text-[2.75rem] leading-[0.98] tracking-[-0.03em] text-deep-forest sm:text-[3.5rem] lg:text-[4.35rem]">
+      <section className="relative border-b border-border bg-cream">
+        <div className="container-page grid items-stretch gap-10 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0 lg:py-0">
+          <div className="flex flex-col justify-center lg:py-20 lg:pr-14">
+            <p className="eyebrow">{heroLabel}</p>
+            <h1 className="mt-5 max-w-xl text-[2.9rem] leading-[0.94] tracking-[-0.035em] text-deep-forest sm:text-[3.6rem] lg:text-[4.5rem]">
               Build your own
               <br />
-              <em className="font-normal italic text-moss">little world.</em>
+              <em className="font-normal italic text-clay">little world.</em>
             </h1>
             <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted">
               Explore plants, materials, naturalistic designs and practical tools to create thriving miniature
               ecosystems — with sources, confidence levels and no invented care data.
             </p>
 
-            <form action="/search" method="get" role="search" className="mt-8 max-w-xl">
+            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-forest/70">
+              <span>Terrariums</span>
+              <span aria-hidden="true" className="text-sage">·</span>
+              <span>Paludariums</span>
+              <span aria-hidden="true" className="text-sage">·</span>
+              <span>Moss & ferns</span>
+              <span aria-hidden="true" className="text-sage">·</span>
+              <span>Miniature forests</span>
+            </p>
+
+            <form action="/search" method="get" role="search" className="mt-7 max-w-xl">
               <label htmlFor="hero-search" className="sr-only">
                 Search plants, materials, guides or topics
               </label>
-              <div className="flex flex-col gap-2 rounded-md border border-border bg-paper p-1.5 shadow-soft sm:flex-row">
+              <div className="flex flex-col gap-2 border border-border bg-paper p-1.5 sm:flex-row">
                 <input
                   id="hero-search"
                   name="q"
@@ -135,7 +162,7 @@ export default async function HomePage() {
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded bg-forest px-5 text-sm font-medium text-white transition-colors hover:bg-deep-forest"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-sm bg-forest px-5 text-sm font-medium text-white transition-colors hover:bg-deep-forest"
                 >
                   Search
                   <span aria-hidden="true">→</span>
@@ -143,7 +170,7 @@ export default async function HomePage() {
               </div>
             </form>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <ButtonLink href="/plants" size="lg">
                 Explore the database
               </ButtonLink>
@@ -152,56 +179,76 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
 
-            <dl className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-5 text-[0.75rem] text-muted">
-              <div>
-                <dt className="inline">Records: </dt>
-                <dd className="inline font-medium text-charcoal">{data.stats.plants} plants</dd>
-              </div>
-              <div>
-                <dt className="sr-only">Materials</dt>
-                <dd className="font-medium text-charcoal">{data.stats.materials} materials</dd>
-              </div>
-              <div>
-                <dt className="sr-only">Guides</dt>
-                <dd className="font-medium text-charcoal">{data.stats.guides} guides</dd>
-              </div>
-              <div>
-                <dt className="sr-only">Scapes</dt>
-                <dd className="font-medium text-charcoal">{data.stats.scapes} scapes</dd>
-              </div>
+            <dl className="mt-9 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-4">
+              {[
+                { label: "Plant records", value: data.stats.plants },
+                { label: "Materials", value: data.stats.materials },
+                { label: "Guides", value: data.stats.guides },
+                { label: "Scape builds", value: data.stats.scapes },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <dt className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">{stat.label}</dt>
+                  <dd className="mt-0.5 font-display text-2xl text-forest">{stat.value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
 
-          <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-cream shadow-soft sm:aspect-[5/5] lg:aspect-[4/5]">
+          <div className="relative lg:my-8 lg:-mr-4">
+            <div className="relative aspect-[4/3] overflow-hidden border border-border bg-mist sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[34rem]">
               <SanityImage
-                image={null}
-                fallbackSeed="misty-ravine-hero"
-                fallbackVariant="fern"
-                alt="Illustrated fern ravine terrarium"
-                sizes="(max-width: 1024px) 100vw, 48vw"
+                image={heroImage}
+                alt={heroImage?.alt ?? "A planted terrarium in soft natural light"}
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 priority
               />
-              {featuredScape ? (
-                <Link
-                  href={`/scapes/${featuredScape.slug.current}`}
-                  className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-md border border-white/30 bg-deep-forest/85 px-4 py-3 text-cream backdrop-blur-sm transition-colors hover:bg-deep-forest"
-                >
-                  <span>
-                    <span className="block text-[0.625rem] uppercase tracking-[0.16em] text-cream/60">
-                      Featured build
-                    </span>
-                    <span className="mt-0.5 block font-display text-lg text-white">{featuredScape.title}</span>
-                  </span>
-                  <span aria-hidden="true" className="text-lg">
-                    →
-                  </span>
-                </Link>
-              ) : null}
+              <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/45 via-transparent to-transparent" />
+              <span className="absolute right-4 top-4 bg-paper/90 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-forest">
+                Field study № 01
+              </span>
             </div>
-            <p className="mt-3 text-right text-[0.6875rem] text-muted">
-              Illustrations are generated for records without licensed photography.
-            </p>
+
+            {heroScape && hasImage(heroScape) ? (
+              <div className="relative z-10 border border-border bg-paper p-5 sm:-mt-8 sm:ml-6 sm:mr-10 lg:absolute lg:bottom-6 lg:left-6 lg:right-10 lg:mt-0 lg:ml-0 lg:mr-0 lg:max-w-md">
+                <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-earth">Featured build</p>
+                <h2 className="mt-1.5 font-display text-[1.55rem] leading-tight text-forest">
+                  <Link href={`/scapes/${heroScape.slug.current}`} className="hover:text-forest/80">
+                    {heroScape.title}
+                  </Link>
+                </h2>
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-[0.6875rem] text-muted">
+                  <span>{heroScape.ecosystemType?.title ?? "Naturalistic scape"}</span>
+                  <span aria-hidden="true" className="text-sage">/</span>
+                  <span>{humanLevel(heroScape.buildDifficulty)} build</span>
+                  {heroScape.setupTimeHours ? (
+                    <>
+                      <span aria-hidden="true" className="text-sage">/</span>
+                      <span>~{heroScape.setupTimeHours} h</span>
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            ) : (
+              <div className="relative z-10 border border-border bg-paper p-5 sm:-mt-8 sm:ml-6 sm:mr-10 lg:absolute lg:bottom-6 lg:left-6 lg:right-10 lg:mt-0 lg:ml-0 lg:mr-0 lg:max-w-md">
+                <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-earth">Inside the field guide</p>
+                <p className="mt-1.5 font-display text-[1.55rem] leading-tight text-forest">
+                  {data.stats.plants} species records, {data.stats.materials} materials and {data.stats.guides} practical
+                  guides.
+                </p>
+                <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-[0.6875rem] text-muted">
+                  <span>Each record states its confidence level.</span>
+                  <Link href="/plants" className="font-medium text-forest hover:underline">
+                    Browse →
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {heroImage?.creator || heroImage?.sourceName ? (
+              <div className="mt-2 lg:absolute lg:-bottom-7 lg:right-0 lg:mt-0 lg:bg-cream/90 lg:px-2">
+                <ImageCredit image={heroImage} align="right" className="mt-0" />
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -239,65 +286,44 @@ export default async function HomePage() {
         />
         <div className="mt-8">
           <CardGrid>
-            {data.terrariumTypes.slice(0, 6).map((ecosystem) => (
+            {featuredEcosystems.map((ecosystem) => (
               <TerrariumTypeCardItem key={ecosystem._id} ecosystem={ecosystem} />
             ))}
           </CardGrid>
         </div>
       </section>
 
-      {/* Featured scape */}
-      {featuredScape ? (
-        <section aria-labelledby="featured-scape" className="bg-deep-forest text-cream">
-          <div className="container-page grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="relative min-h-[22rem] lg:min-h-[30rem]">
-              <SanityImage
-                image={featuredScape.mainImage}
-                fallbackSeed={featuredScape.slug.current}
-                fallbackVariant="fern"
-                alt={`${featuredScape.title} illustration`}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-              />
-            </div>
-            <div className="flex flex-col justify-center px-2 py-12 lg:px-12 lg:py-16">
-              <p className="text-[0.6875rem] uppercase tracking-[0.16em] text-cream/70">Featured build</p>
-              <h2 id="featured-scape" className="mt-3 font-display text-3xl text-white md:text-[2.6rem]">
-                {featuredScape.title}
-              </h2>
-              <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-cream/75">{featuredScape.summary}</p>
-              <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-cream/15 pt-5 text-sm">
-                <div>
-                  <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-cream/70">Ecosystem</dt>
-                  <dd className="mt-1 text-cream/90">{featuredScape.ecosystemType?.title ?? "—"}</dd>
-                </div>
-                <div>
-                  <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-cream/70">Build</dt>
-                  <dd className="mt-1 text-cream/90">
-                    {humanLevel(featuredScape.buildDifficulty)} · ~{featuredScape.setupTimeHours ?? "?"} h
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-cream/70">Dimensions</dt>
-                  <dd className="mt-1 text-cream/90">
-                    {featuredScape.dimensions
-                      ? `${featuredScape.dimensions.width} × ${featuredScape.dimensions.length} × ${featuredScape.dimensions.height} ${featuredScape.dimensions.unit}`
-                      : "—"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-cream/70">Container</dt>
-                  <dd className="mt-1 text-cream/90">{featuredScape.containerType ?? "—"}</dd>
-                </div>
-              </dl>
-              <div className="mt-7">
-                <ButtonLink href={`/scapes/${featuredScape.slug.current}`} variant="inverse">
-                  Open the build
-                </ButtonLink>
-              </div>
+      {/* Field note */}
+      <section aria-labelledby="field-note" className="bg-deep-forest text-cream">
+        <div className="container-page grid gap-8 py-14 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-16 lg:py-20">
+          <div>
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-cream/60">Field note 01</p>
+            <h2 id="field-note" className="mt-4 max-w-3xl font-display text-[2rem] leading-[1.14] text-white md:text-[2.8rem]">
+              A terrarium is not a plant in a jar. It is a climate you design — light, air, water and time, held inside
+              glass.
+            </h2>
+          </div>
+          <div className="lg:pb-2">
+            <p className="text-[0.9375rem] leading-relaxed text-cream/75">
+              Start with the environment, then choose the planting. Our guides explain the order of decisions, and the
+              calculators turn them into quantities you can actually buy.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink href="/guides/choose-container" variant="inverse" size="sm">
+                Read the container guide
+              </ButtonLink>
+              <ButtonLink
+                href="/editorial-policy"
+                variant="ghost"
+                size="sm"
+                className="text-cream/80 hover:bg-cream/10"
+              >
+                Editorial standards
+              </ButtonLink>
             </div>
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
       {/* Plants */}
       <section aria-labelledby="plants-heading" className="container-page py-16">
@@ -334,7 +360,7 @@ export default async function HomePage() {
       </section>
 
       {/* Guides */}
-      <section aria-labelledby="guides-heading" className="border-y border-border bg-cream/50">
+      <section aria-labelledby="guides-heading" className="border-y border-border bg-mist/50">
         <div className="container-page py-16">
           <SectionHeading
             eyebrow="Learning path"
@@ -348,7 +374,7 @@ export default async function HomePage() {
           />
           <div className="mt-8">
             <CardGrid>
-              {data.guides.map((guide) => (
+              {homeGuides.map((guide) => (
                 <GuideCardItem key={guide._id} guide={guide} />
               ))}
             </CardGrid>
@@ -375,31 +401,29 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Inspiration */}
-      <section aria-labelledby="inspiration-heading" className="border-t border-border bg-paper">
+      {/* Materials */}
+      <section aria-labelledby="materials-heading" className="border-t border-border bg-paper">
         <div className="container-page py-16">
           <SectionHeading
-            eyebrow="Inspiration library"
-            title="Scapes with a reason behind them"
-            intro="Each build lists its plants, materials, substrate and the decisions that make the composition work."
+            eyebrow="Materials library"
+            title="The ground layer, honestly described"
+            intro="Drainage, aeration, water retention and safety — with the limitations stated as clearly as the advantages."
             action={
-              <ButtonLink href="/scapes" variant="secondary">
+              <ButtonLink href="/materials" variant="secondary">
                 Open the library
               </ButtonLink>
             }
           />
-          <div className="mt-8">
-            <CardGrid>
-              {data.scapes.slice(0, 3).map((scape) => (
-                <ScapeCardItem key={scape._id} scape={scape} />
-              ))}
-            </CardGrid>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {homeMaterials.map((material) => (
+              <MaterialCardItem key={material._id} material={material} />
+            ))}
           </div>
         </div>
       </section>
 
       {/* Recently updated */}
-      <section aria-labelledby="updated-heading" className="border-y border-border bg-cream/50">
+      <section aria-labelledby="updated-heading" className="border-y border-border bg-mist/50">
         <div className="container-page grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHeading

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { PortableTextBlock, PortableTextSpan } from "@/types/content";
+import type { ImageWithAlt } from "@/types/content";
 import { SanityImage } from "@/components/content/sanity-image";
+import { ImageCredit } from "@/components/content/image-credit";
 import { hrefForType } from "@/lib/content/routes";
 import { blockText, headingId } from "@/lib/content/portable-text";
 
@@ -142,6 +144,21 @@ export function PortableText({ value, prose = true }: { value?: PortableTextBloc
             />
           </span>
           {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+          <ImageCredit
+            image={{
+              image: block.image,
+              alt: block.alt,
+              caption: block.caption,
+              creator: block.creator,
+              sourceName: block.sourceName,
+              sourceUrl: block.sourceUrl,
+              licenseName: block.licenseName,
+              licenseUrl: block.licenseUrl,
+              rightsStatus: block.rightsStatus as ImageWithAlt["rightsStatus"],
+              attributionRequired: block.attributionRequired,
+            }}
+            className="mt-1.5"
+          />
         </figure>,
       );
       continue;

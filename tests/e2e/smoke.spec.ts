@@ -39,8 +39,12 @@ async function assertNoHorizontalOverflow(page: Page) {
 test("homepage renders with real content and no console errors", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Build your own");
-  await expect(page.getByRole("link", { name: /Misty Ravine/i }).first()).toBeVisible();
-  await expect(page.getByText(/\d+ plants/)).toBeVisible();
+  await expect(page.getByText("Plant records")).toBeVisible();
+  await expect(page.getByText("Inside the field guide")).toBeVisible();
+  const heroImage = page.locator("main img").first();
+  await expect(heroImage).toBeVisible();
+  const width = await heroImage.evaluate((element) => (element as HTMLImageElement).naturalWidth);
+  expect(width).toBeGreaterThan(0);
   await assertNoHorizontalOverflow(page);
   await assertNoConsoleErrors();
 });
@@ -103,6 +107,23 @@ test("scape detail lists plants and build steps", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Misty Ravine");
   await expect(page.getByRole("heading", { name: "Planting plan" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Build sequence" })).toBeVisible();
+});
+
+test("ecosystem detail renders a photographic hero and key conditions", async ({ page }) => {
+  await page.goto("/terrarium-types/closed-tropical");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Closed tropical terrarium");
+  await expect(page.getByRole("heading", { name: "Conditions this ecosystem creates" })).toBeVisible();
+  const heroImage = page.locator("header img").first();
+  await expect(heroImage).toBeVisible();
+  const width = await heroImage.evaluate((element) => (element as HTMLImageElement).naturalWidth);
+  expect(width).toBeGreaterThan(0);
+  await assertNoHorizontalOverflow(page);
+});
+
+test("plant detail exposes image credit when a licensed photo exists", async ({ page }) => {
+  await page.goto("/plants/ficus-pumila");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Creeping fig");
+  await expect(page.getByText(/Wikimedia Commons/i).first()).toBeVisible();
 });
 
 test("terrarium size calculator returns correct volume and rejects invalid input", async ({ page }) => {

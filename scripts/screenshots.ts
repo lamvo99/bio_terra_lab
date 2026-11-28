@@ -12,6 +12,8 @@ const targets: { path: string; name: string; fullPage?: boolean }[] = [
   { path: "/scapes/misty-ravine", name: "scape" },
   { path: "/tools/terrarium-size-calculator", name: "tool" },
   { path: "/terrarium-types", name: "ecosystems" },
+  { path: "/terrarium-types/closed-tropical", name: "ecosystem-detail" },
+  { path: "/materials", name: "materials" },
   { path: "/studio", name: "studio", fullPage: false },
 ];
 

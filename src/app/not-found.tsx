@@ -32,7 +32,7 @@ export default function NotFound() {
         </p>
       </div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-border">
-        <SanityImage image={null} fallbackSeed="not-found" fallbackVariant="moss" alt="" sizes="(max-width: 768px) 100vw, 50vw" />
+        <SanityImage image={null} fallbackSeed="not-found" alt="" sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
     </div>
   );

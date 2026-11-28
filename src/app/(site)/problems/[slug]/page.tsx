@@ -123,7 +123,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
               </div>
             ) : null}
             {problem.longTermPrevention && problem.longTermPrevention.length > 0 ? (
-              <div className="rounded-md border border-border bg-cream/50 p-5">
+              <div className="rounded-md border border-border bg-mist/50 p-5">
                 <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-forest">
                   Long-term prevention
                 </h2>
@@ -187,7 +187,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           {problem.relatedGuides && problem.relatedGuides.length > 0 ? (
-            <div className="rounded-md border border-border bg-cream/50 p-4">
+            <div className="rounded-md border border-border bg-mist/50 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Read next</p>
               <ul className="mt-2 space-y-2">
                 {problem.relatedGuides.map((guide) => (

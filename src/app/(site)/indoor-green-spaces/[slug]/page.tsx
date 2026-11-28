@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PlantCardItem, ScapeCardItem } from "@/components/cards";
+import { ImageCredit } from "@/components/content/image-credit";
+import { SanityImage } from "@/components/content/sanity-image";
 import { PortableText } from "@/components/content/portable-text";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { Badge } from "@/components/ui/primitives";
@@ -48,6 +50,20 @@ export default async function IndoorSpacePage({ params }: { params: Promise<{ sl
         <h1 className="mt-3 text-4xl leading-[1.03] md:text-5xl">{space.title}</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-charcoal/85">{space.summary}</p>
       </header>
+
+      {space.mainImage?.image?.asset ? (
+        <figure className="mt-8">
+          <div className="relative aspect-[16/9] overflow-hidden border border-border bg-mist">
+            <SanityImage
+              image={space.mainImage}
+              alt={space.mainImage.alt ?? space.title}
+              sizes="100vw"
+              priority
+            />
+          </div>
+          <ImageCredit image={space.mainImage} align="right" />
+        </figure>
+      ) : null}
 
       <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <DetailFact label="Room context" text={space.roomContext} />
@@ -115,7 +131,7 @@ export default async function IndoorSpacePage({ params }: { params: Promise<{ sl
           ) : null}
 
           {space.relatedTools && space.relatedTools.length > 0 ? (
-            <div className="rounded-md border border-border bg-cream/50 p-4">
+            <div className="rounded-md border border-border bg-mist/50 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Tools</p>
               <ul className="mt-2 space-y-2">
                 {space.relatedTools.map((tool) => (

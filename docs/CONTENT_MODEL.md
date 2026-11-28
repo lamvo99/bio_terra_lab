@@ -29,6 +29,8 @@ Ferns and mosses share almost every care field with other plants: light, humidit
 
 `summary`, `mainImage` (image + required alt when present), `body` (Portable Text), `sources` (references to `source`), `editorialConfidence`, `status`, `lastReviewedAt`, `seo`.
 
+Image objects (`mainImage`, gallery items, inline images) store: image asset + hotspot, alt, caption, creator, source name, source URL, licence name, licence URL, rights status, attribution-required flag and internal notes. Rights status is a controlled enum and `unknown` is blocked when an asset is present. See `docs/IMAGES.md`.
+
 Confidence values:
 
 - `verified`

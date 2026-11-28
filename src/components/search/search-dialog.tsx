@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { BaseCard } from "@/types/content";
+import { SanityImage } from "@/components/content/sanity-image";
 import { hrefForType, typeLabel } from "@/lib/content/routes";
 import { cn } from "@/lib/utils";
 
 interface SearchResult extends Pick<BaseCard, "_id" | "_type" | "title" | "summary" | "slug"> {
   kind?: string | null;
+  mainImage?: BaseCard["mainImage"];
 }
 
 const RECENT_KEY = "bioterralab:recent-searches";
@@ -299,6 +301,14 @@ export function SearchDialog({
                             index === active ? "bg-cream" : "hover:bg-cream/70",
                           )}
                         >
+                          <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-border bg-mist">
+                            <SanityImage
+                              image={result.mainImage}
+                              alt={result.mainImage?.alt ?? result.title}
+                              sizes="44px"
+                              showPendingLabel={false}
+                            />
+                          </span>
                           <span className="mt-0.5 shrink-0 rounded border border-border bg-paper px-1.5 py-0.5 text-[0.625rem] uppercase tracking-wide text-muted">
                             {typeLabel(result._type)}
                           </span>
