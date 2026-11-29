@@ -29,7 +29,7 @@ export function ShareButtons({ title, path }: { title: string; path: string }) {
       <button
         type="button"
         onClick={share}
-        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-[0.8125rem] text-forest transition-colors hover:border-forest/40 hover:bg-cream"
+        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-3 text-[0.8125rem] text-ink transition-colors hover:border-brand/40 hover:bg-page"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
           <path

@@ -448,7 +448,7 @@ export const scapes: SeedDocument[] = [
     title: "Tiny Taiga",
     summary:
       "An open, cool-climate display of grass-like plants and moss cushions, arranged like a northern forest floor.",
-    ecosystem: "terrarium-open-desert",
+    ecosystem: "terrarium-temperate-open",
     containerType: "Shallow stone trough",
     dimensions: { width: 35, length: 25, height: 12, unit: "cm" },
     difficulty: "moderate",
@@ -527,7 +527,7 @@ export const scapes: SeedDocument[] = [
     title: "Peat Bog Study",
     summary:
       "A carnivorous plant tray with sundews, a Venus flytrap and living sphagnum. Not a tropical terrarium, and all the better for it.",
-    ecosystem: "terrarium-open-desert",
+    ecosystem: "terrarium-bog",
     containerType: "Deep plastic tray, no drainage holes",
     dimensions: { width: 30, length: 20, height: 12, unit: "cm" },
     difficulty: "advanced",

@@ -48,24 +48,24 @@ const COLUMNS = [
 export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
   const email = settings?.contactEmail ?? "hello@bioterralab.com";
   return (
-    <footer className="mt-24 border-t border-border bg-deep-forest text-cream/80">
+    <footer className="mt-24 border-t border-line bg-deep text-inverse/80">
       <div className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2.6fr]">
           <div className="max-w-sm">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-cream">
+            <Link href="/" className="inline-flex items-center gap-2.5 text-inverse">
               <LogoMark className="h-10 w-10" />
-              <span className="font-display text-2xl tracking-[-0.02em] text-white">BioTerraLab</span>
+              <span className="font-display text-2xl tracking-[-0.02em] text-inverse">BioTerraLab</span>
             </Link>
-            <p className="mt-5 text-sm leading-relaxed text-cream/70">
+            <p className="mt-5 text-sm leading-relaxed text-inverse/70">
               {settings?.description ??
                 "Explore plants, materials, naturalistic designs and practical tools to create thriving miniature ecosystems."}
             </p>
             <p className="mt-4 text-sm">
-              <a href={`mailto:${email}`} className="link-underline text-cream/90">
+              <a href={`mailto:${email}`} className="link-underline text-inverse/90">
                 {email}
               </a>
             </p>
-            <p className="mt-6 text-[0.6875rem] leading-relaxed text-cream/65">
+            <p className="mt-6 text-[0.6875rem] leading-relaxed text-inverse/65">
               {settings?.footerNote ??
                 "BioTerraLab is an independent educational resource. We do not sell livestock and we do not guarantee biological outcomes."}
             </p>
@@ -74,7 +74,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {COLUMNS.map((column) => (
               <div key={column.title}>
-                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-cream/65">
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-inverse/65">
                   {column.title}
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -83,7 +83,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
                       <Link
                         href={link.href}
                         prefetch={false}
-                        className="text-[0.8125rem] text-cream/75 transition-colors hover:text-white"
+                        className="text-[0.8125rem] text-inverse/75 transition-colors hover:text-inverse"
                       >
                         {link.label}
                       </Link>
@@ -95,11 +95,11 @@ export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-6 text-[0.6875rem] text-cream/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-inverse/10 pt-6 text-[0.6875rem] text-inverse/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} BioTerraLab. Educational content, not professional advice.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>Editorial confidence levels are shown on every technical record.</span>
-            <Link href="/editorial-policy" className="hover:text-cream">
+            <Link href="/editorial-policy" className="hover:text-inverse">
               How we work
             </Link>
           </div>

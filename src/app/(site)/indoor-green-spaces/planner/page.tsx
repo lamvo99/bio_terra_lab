@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
 export default function RoomPlannerPage() {
   return (
     <>
-      <div className="border-b border-border bg-mist/50">
+      <div className="border-b border-line bg-sunken/50">
         <div className="container-page py-8 md:py-10">
           <Breadcrumbs
             items={[

@@ -12,9 +12,9 @@ export const metadata: Metadata = buildMetadata({
 
 function Level({ name, children }: { name: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-md border border-border bg-paper p-4">
-      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-forest">{name}</p>
-      <p className="mt-1.5 text-[0.875rem] leading-relaxed text-charcoal/85">{children}</p>
+    <div className="rounded-md border border-line bg-surface p-4">
+      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">{name}</p>
+      <p className="mt-1.5 text-[0.875rem] leading-relaxed text-ink/85">{children}</p>
     </div>
   );
 }
@@ -106,39 +106,39 @@ export default function EditorialPolicyPage() {
         </div>
 
         <aside className="space-y-4 text-sm leading-relaxed">
-          <div className="rounded-md border border-border bg-mist/50 p-5">
+          <div className="rounded-md border border-line bg-sunken/50 p-5">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">In short</p>
-            <ul className="mt-2 space-y-2 text-charcoal/85">
+            <ul className="mt-2 space-y-2 text-ink/85">
               <li>Claims need sources.</li>
               <li>Uncertainty is shown, not hidden.</li>
               <li>Corrections are welcome.</li>
               <li>No fake social proof.</li>
             </ul>
           </div>
-          <div className="rounded-md border border-border bg-paper p-5 text-muted">
-            <p className="font-medium text-charcoal">Report an error</p>
+          <div className="rounded-md border border-line bg-surface p-5 text-muted">
+            <p className="font-medium text-ink">Report an error</p>
             <p className="mt-1">
-              <a href="mailto:hello@bioterralab.com" className="link-underline text-forest">
+              <a href="mailto:hello@bioterralab.com" className="link-underline text-ink">
                 hello@bioterralab.com
               </a>
             </p>
             <p className="mt-2">Include the URL, the claim and a source if you have one.</p>
           </div>
-          <div className="border-t border-border pt-4">
+          <div className="border-t border-line pt-4">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Related policies</p>
             <ul className="mt-2 space-y-1.5">
               <li>
-                <Link href="/privacy" className="link-underline text-forest">
+                <Link href="/privacy" className="link-underline text-ink">
                   Privacy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="link-underline text-forest">
+                <Link href="/terms" className="link-underline text-ink">
                   Terms of use
                 </Link>
               </li>
               <li>
-                <Link href="/affiliate-disclosure" className="link-underline text-forest">
+                <Link href="/affiliate-disclosure" className="link-underline text-ink">
                   Affiliate disclosure
                 </Link>
               </li>

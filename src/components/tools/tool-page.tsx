@@ -7,6 +7,7 @@ import { SourceList } from "@/components/content/article-parts";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { toolByKeyQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { siteUrl } from "@/sanity/env";
 import type { GuideSummary, SourceRef } from "@/types/content";
 
 export interface ToolRecord {
@@ -52,10 +53,22 @@ export async function ToolPage({
   const tool = await getToolRecord(toolKey);
   const title = tool?.title ?? fallbackTitle;
   const summary = tool?.summary ?? fallbackDescription;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: title,
+    description: summary,
+    url: `${siteUrl}/tools/${slug}`,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
 
   return (
     <>
-      <div className="border-b border-border bg-mist/50">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <div className="border-b border-line bg-sunken/50">
         <div className="container-page py-8 md:py-10">
           <Breadcrumbs
             items={[
@@ -77,7 +90,7 @@ export async function ToolPage({
       {children}
 
       {tool?.relatedGuides && tool.relatedGuides.length > 0 ? (
-        <section aria-labelledby="related-guides" className="border-t border-border bg-mist/40">
+        <section aria-labelledby="related-guides" className="border-t border-line bg-sunken/40">
           <div className="container-page py-14">
             <SectionHeading eyebrow="Before you build" title="Related reading" />
             <div className="mt-8">

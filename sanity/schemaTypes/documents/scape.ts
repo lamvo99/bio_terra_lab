@@ -48,6 +48,26 @@ export const scape = defineType({
     defineField({ name: "containerType", title: "Container type", type: "string", group: "facts" }),
     defineField({ name: "dimensions", title: "Dimensions", type: "dimensions", group: "facts" }),
     defineField({
+      name: "layers",
+      title: "Substrate layers",
+      type: "array",
+      group: "facts",
+      description: "Optional explicit depths. When empty the interface derives layers from the substrate recipe and container height.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "scapeLayer",
+          fields: [
+            defineField({ name: "label", title: "Label", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "depthCm", title: "Depth (cm)", type: "number", validation: (rule) => rule.min(0).max(100) }),
+            defineField({ name: "colorToken", title: "Colour token", type: "string" }),
+            defineField({ name: "material", title: "Material", type: "reference", to: [{ type: "material" }] }),
+            defineField({ name: "notes", title: "Notes", type: "text", rows: 2 }),
+          ],
+        }),
+      ],
+    }),
+    defineField({
       name: "plantList",
       title: "Plant list",
       type: "array",
@@ -65,6 +85,19 @@ export const scape = defineType({
             }),
             defineField({ name: "quantity", title: "Quantity", type: "string" }),
             defineField({ name: "role", title: "Design role", type: "string" }),
+            defineField({
+              name: "zone",
+              title: "Placement zone",
+              type: "string",
+              options: {
+                list: [
+                  { title: "Back", value: "back" },
+                  { title: "Middle", value: "mid" },
+                  { title: "Front", value: "front" },
+                  { title: "Water / marginal", value: "water" },
+                ],
+              },
+            }),
           ],
           preview: {
             select: { title: "plant.title", subtitle: "role" },

@@ -24,26 +24,26 @@ export default function NotFound() {
         </div>
         <p className="mt-6 text-sm text-muted">
           Or return to the{" "}
-          <Link href="/" className="link-underline text-forest">
+          <Link href="/" className="link-underline text-ink">
             homepage
           </Link>
           .
         </p>
       </div>
-      <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden border border-border bg-deep-forest p-6 text-cream md:p-8">
-        <div className="flex items-center justify-between gap-4 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-cream/55">
+      <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden border border-line bg-deep p-6 text-inverse md:p-8">
+        <div className="flex items-center justify-between gap-4 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-inverse/55">
           <span>Field note</span>
           <span>404 / Not in archive</span>
         </div>
         <div className="flex flex-col items-center text-center">
-          <p aria-hidden="true" className="font-display text-[5.5rem] leading-none text-cream/[0.08] md:text-[7rem]">
+          <p aria-hidden="true" className="font-display text-[5.5rem] leading-none text-inverse/[0.08] md:text-[7rem]">
             404
           </p>
-          <svg viewBox="0 0 40 24" className="mt-2 h-10 w-20 text-cream/25" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 40 24" className="mt-2 h-10 w-20 text-inverse/25" fill="none" aria-hidden="true">
             <path d="M2 20h36M7 20V9m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Zm22 4V6m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Z" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
           </svg>
         </div>
-        <p className="border-t border-cream/15 pt-3 text-[0.6875rem] leading-relaxed text-cream/60">
+        <p className="border-t border-inverse/15 pt-3 text-[0.6875rem] leading-relaxed text-inverse/60">
           No species, build or essay lives at this address. The archive is still here.
         </p>
       </div>

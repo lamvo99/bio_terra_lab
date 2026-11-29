@@ -28,13 +28,13 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" className="group inline-flex items-center gap-2.5">
-      <LogoMark className="h-9 w-9 text-forest transition-transform duration-300 group-hover:rotate-6" />
+      <LogoMark className="h-9 w-9 text-ink transition-transform duration-300 group-hover:rotate-6" />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-medium tracking-[-0.02em] text-deep-forest">
+        <span className="font-display text-[1.35rem] font-medium tracking-[-0.02em] text-ink">
           BioTerraLab
         </span>
         {!compact ? (
-          <span className="mt-1 text-[0.5625rem] font-medium uppercase tracking-[0.22em] text-muted">
+          <span className="mt-1 hidden whitespace-nowrap text-[0.5625rem] font-medium uppercase tracking-[0.22em] text-muted min-[360px]:block">
             Miniature ecosystems
           </span>
         ) : null}

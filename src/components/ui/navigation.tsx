@@ -26,17 +26,17 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
         {items.map((item, index) => (
           <Fragment key={`${item.label}-${index}`}>
             {index > 0 ? (
-              <li aria-hidden="true" className="text-border">
+              <li aria-hidden="true" className="text-line">
                 /
               </li>
             ) : null}
             <li>
               {item.href ? (
-                <Link href={item.href} className="transition-colors hover:text-forest">
+                <Link href={item.href} className="transition-colors hover:text-ink">
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current="page" className="text-charcoal/80">
+                <span aria-current="page" className="text-ink/80">
                   {item.label}
                 </span>
               )}
@@ -76,7 +76,7 @@ export function Pagination({
   const visible = [...pages].filter((value) => value >= 1 && value <= totalPages).sort((a, b) => a - b);
 
   return (
-    <nav aria-label="Pagination" className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+    <nav aria-label="Pagination" className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
       <p className="text-sm text-muted">
         Page {page} of {totalPages}
       </p>
@@ -84,7 +84,7 @@ export function Pagination({
         {page > 1 ? (
           <Link
             href={href(page - 1)}
-            className="rounded-md border border-border px-3 py-2 text-sm text-forest transition-colors hover:border-forest/40 hover:bg-cream"
+            className="rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors hover:border-brand/40 hover:bg-page"
           >
             Previous
           </Link>
@@ -101,8 +101,8 @@ export function Pagination({
                 className={cn(
                   "min-w-9 rounded-md px-2.5 py-2 text-center text-sm transition-colors",
                   value === page
-                    ? "bg-forest text-white"
-                    : "border border-border text-forest hover:border-forest/40 hover:bg-cream",
+                    ? "bg-brand text-inverse"
+                    : "border border-line text-ink hover:border-brand/40 hover:bg-page",
                 )}
               >
                 {value}
@@ -113,7 +113,7 @@ export function Pagination({
         {page < totalPages ? (
           <Link
             href={href(page + 1)}
-            className="rounded-md border border-border px-3 py-2 text-sm text-forest transition-colors hover:border-forest/40 hover:bg-cream"
+            className="rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors hover:border-brand/40 hover:bg-page"
           >
             Next
           </Link>
@@ -135,7 +135,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-border bg-mist/50">
+    <header className="border-b border-line bg-sunken/50">
       <div className="container-page py-12 md:py-16">
         {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
         <h1 className="max-w-4xl text-4xl leading-[1.05] md:text-5xl lg:text-[3.5rem]">{title}</h1>

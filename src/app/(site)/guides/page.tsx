@@ -43,12 +43,15 @@ export default async function GuidesPage({
       />
 
       <div className="container-page py-10 md:py-14">
-        <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
-          <aside aria-label="Filters">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
+          <aside aria-label="Filters" className="min-w-0">
             <div className="lg:sticky lg:top-24">
               <DirectoryFilters
                 basePath="/guides"
                 values={flat}
+                searchLabel="Search guides"
+                searchPlaceholder="Container, substrate or technique"
+                searchId="guide-filter-search"
                 selects={[
                   {
                     name: "difficulty",
@@ -64,10 +67,10 @@ export default async function GuidesPage({
               />
             </div>
           </aside>
-          <div>
+          <div className="min-w-0">
             <h2 className="sr-only">Guides</h2>
-            <p className="border-b border-border pb-4 text-sm text-muted">
-              <span className="font-medium text-charcoal">{guides.length}</span>{" "}
+            <p className="border-b border-line pb-4 text-sm text-muted">
+              <span className="font-medium text-ink">{guides.length}</span>{" "}
               {guides.length === 1 ? "guide" : "guides"}
             </p>
             {guides.length === 0 ? (
@@ -76,7 +79,7 @@ export default async function GuidesPage({
                   title="No guides match"
                   description="Try clearing the level filter or searching for a broader topic such as humidity or substrate."
                   action={
-                    <Link href="/guides" className="text-sm font-medium text-forest underline underline-offset-4">
+                    <Link href="/guides" className="text-sm font-medium text-ink underline underline-offset-4">
                       All guides
                     </Link>
                   }

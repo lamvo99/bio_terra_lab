@@ -14,7 +14,7 @@ interface TypeInput {
   id: string;
   title: string;
   summary: string;
-  enclosure: "closed" | "semi-open" | "open";
+  enclosure: "closed" | "semi-open" | "open" | "bog" | "temperate-open";
   humidity: string;
   ventilation: string;
   groups: PlantGroup[];
@@ -483,6 +483,68 @@ export const terrariumTypes: SeedDocument[] = [
     body: [
       "A miniature forest works when the viewer believes the scale. That means trunks with texture, a floor covered in litter and moss, and plants that read as understory rather than houseplants.",
       "Light is the limiting factor. A dense canopy that looks right on day one will starve the floor within months, so keep a gap in the planting and prune deliberately.",
+    ],
+  }),
+  terrariumType({
+    id: "terrarium-bog",
+    title: "Bog tray",
+    summary:
+      "A permanently wet, open tray for bog plants, carnivorous species and living sphagnum. Water sits at the surface rather than draining away.",
+    enclosure: "bog",
+    humidity: "Very high at the surface; the water table stays at or just below the moss line.",
+    ventilation: "Open air above the tray. Moving air reduces mould on carnivorous leaves.",
+    groups: ["carnivorous", "moss", "groundcover"],
+    lighting: "Bright, unfiltered light. Bog species are adapted to open, sunny ground.",
+    watering: "Keep the tray standing in rainwater. Never use tap water high in minerals for carnivorous plants.",
+    dimensions: { width: 30, length: 20, height: 12, unit: "cm", note: "No drainage holes." },
+    difficulty: "advanced",
+    steps: [
+      { title: "Choose a watertight tray", description: "Use a deep tray without drainage holes and check it does not leak.", minutes: 10 },
+      { title: "Build the peat-free bog mix", description: "Use a low-nutrient, acidic mix; avoid rich compost.", minutes: 15 },
+      { title: "Plant the bog specialists", description: "Place carnivorous plants with their crowns above the water line and fill gaps with sphagnum.", minutes: 30 },
+      { title: "Set the water table", description: "Water from below until the surface is damp but crowns are not submerged.", minutes: 10 },
+    ],
+    maintenance: "Top up with rainwater, remove dead leaves and keep the surface open to moving air.",
+    problems: ["mould-substrate", "algae-glass", "mineral-stains"],
+    tools: ["humidity-planner", "lighting-planner"],
+    scapes: ["scape-peat-bog"],
+    substrates: ["substrate-carnivorous-mix"],
+    tags: ["open-terrarium", "carnivorous", "moss"],
+    confidence: "well-supported",
+    body: [
+      "A bog is not a terrarium with extra water. It is a waterlogged, nutrient-poor habitat where the roots stay wet and the surface stays open.",
+      "Carnivorous plants are the clearest signal that this is a different system. Their roots are adapted to poor, acidic ground, and minerals from tap water can damage them.",
+    ],
+  }),
+  terrariumType({
+    id: "terrarium-temperate-open",
+    title: "Temperate open display",
+    summary:
+      "An open, cool-climate composition of grasses, moss cushions and hardy groundcover. It reads as a piece of northern forest floor rather than a tropical jungle.",
+    enclosure: "temperate-open",
+    humidity: "Moderate, with a drying surface between waterings.",
+    ventilation: "Full room air movement; no lid.",
+    groups: ["groundcover", "moss", "fern", "succulent-arid"],
+    lighting: "Bright, cool light with a distinct day/night cycle.",
+    watering: "Water the substrate, not the foliage, and let the top layer dry slightly.",
+    dimensions: { width: 35, length: 25, height: 12, unit: "cm", note: "Shallow trough." },
+    difficulty: "moderate",
+    steps: [
+      { title: "Set a shallow base", description: "Use a trough with a free-draining mix and a thin drainage layer.", minutes: 15 },
+      { title: "Build the ground plane", description: "Create small mounds and a clear front edge for viewing.", minutes: 20 },
+      { title: "Plant in layers", description: "Place grasses at the back, moss cushions between stones and low groundcover at the front.", minutes: 35 },
+      { title: "Settle the surface", description: "Water gently, then top-dress with grit or moss to keep the crowns dry.", minutes: 15 },
+    ],
+    maintenance: "Trim spent grass, keep the moss cushions damp and remove any decaying material.",
+    problems: ["moss-browning", "yellowing-leaves", "etiolation"],
+    tools: ["lighting-planner", "maintenance-planner", "scape-builder"],
+    scapes: ["scape-tiny-taiga"],
+    substrates: ["substrate-fern-mix", "substrate-moss-mix"],
+    tags: ["open-terrarium", "moss", "groundcover"],
+    confidence: "community-observation",
+    body: [
+      "Temperate displays fail when they are treated like tropical terrariums: sealed, warm and constantly wet. The plants here want cool air, bright light and a surface that dries.",
+      "The design language is restraint. A few grass clumps, moss cushions and one piece of stone can read as a landscape when the scale is consistent.",
     ],
   }),
 ];

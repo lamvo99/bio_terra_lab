@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/newsreader";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 import { siteUrl } from "@/sanity/env";
@@ -8,7 +10,7 @@ import { siteUrl } from "@/sanity/env";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BioTerraLab — Build your own little world",
+    default: "BioTerraLab — Build a small world that lasts",
     template: "%s | BioTerraLab",
   },
   description:
@@ -23,13 +25,13 @@ export const metadata: Metadata = {
     siteName: "BioTerraLab",
     locale: "en_US",
     url: siteUrl,
-    title: "BioTerraLab — Build your own little world",
+    title: "BioTerraLab — Build a small world that lasts",
     description:
       "Explore plants, materials, naturalistic designs and practical tools to create thriving miniature ecosystems.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BioTerraLab — Build your own little world",
+    title: "BioTerraLab — Build a small world that lasts",
     description:
       "Plants, materials, naturalistic designs and practical tools for miniature ecosystems.",
   },
@@ -51,7 +53,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('bioterralab:theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var v=t==='dark'||t==='light'?t:(d?'dark':'light');document.documentElement.dataset.theme=v;document.documentElement.style.colorScheme=v;}catch(e){}})();",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

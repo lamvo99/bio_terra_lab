@@ -31,8 +31,27 @@ export const apiVersion = readPublicEnv(
   "NEXT_PUBLIC_SANITY_API_VERSION",
 );
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-).replace(/\/$/, "");
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const candidate = explicit || (vercelHost ? `https://${vercelHost}` : "") || "http://localhost:3000";
+  let parsed: URL;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    throw new Error(`NEXT_PUBLIC_SITE_URL is not a valid absolute URL: ${candidate}`);
+  }
+  if (!/^https?:$/.test(parsed.protocol)) {
+    throw new Error(`NEXT_PUBLIC_SITE_URL must use http or https: ${candidate}`);
+  }
+  if (process.env.VERCEL_ENV === "production" && ["localhost", "127.0.0.1"].includes(parsed.hostname)) {
+    throw new Error(
+      "NEXT_PUBLIC_SITE_URL resolves to localhost in a Vercel production build. Set the production domain before deploying.",
+    );
+  }
+  return parsed.origin;
+}
+
+export const siteUrl = resolveSiteUrl();
 
 export const studioBasePath = "/studio";

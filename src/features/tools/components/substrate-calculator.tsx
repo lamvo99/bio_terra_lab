@@ -79,8 +79,8 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
           </Field>
 
           {useCustom ? (
-            <fieldset className="rounded-md border border-border bg-mist/40 p-3">
-              <legend className="px-1 text-[0.75rem] font-medium text-charcoal">Custom ingredients</legend>
+            <fieldset className="rounded-md border border-line bg-sunken/40 p-3">
+              <legend className="px-1 text-[0.75rem] font-medium text-ink">Custom ingredients</legend>
               <div className="space-y-2">
                 {custom.map((row, index) => (
                   <div key={row.id} className="grid grid-cols-[1fr_5rem] gap-2">
@@ -113,7 +113,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
               {custom.length < 5 ? (
                 <button
                   type="button"
-                  className="mt-2 text-[0.75rem] text-forest underline decoration-border underline-offset-2"
+                  className="mt-2 text-[0.75rem] text-ink underline decoration-line underline-offset-2"
                   onClick={() =>
                     setCustom((rows) => [
                       ...rows,
@@ -126,9 +126,9 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
               ) : null}
             </fieldset>
           ) : (
-            <div className="rounded-md border border-border bg-mist/40 px-3 py-2.5">
+            <div className="rounded-md border border-line bg-sunken/40 px-3 py-2.5">
               <p className="text-[0.6875rem] uppercase tracking-[0.1em] text-muted">Ratio</p>
-              <p className="mt-1 text-[0.8125rem] text-charcoal">
+              <p className="mt-1 text-[0.8125rem] text-ink">
                 {selectedRecipe?.components.map((component) => `${component.parts} ${component.name}`).join(" : ")}
               </p>
             </div>
@@ -165,7 +165,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
 
           {validation.errors.parts ? <ResultNote tone="danger">{validation.errors.parts}</ResultNote> : null}
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Ratios are by volume, not weight.</p>
             <ResetButton onClick={reset} />
           </div>
@@ -176,7 +176,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
           <div className="space-y-5" aria-live="polite">
             <div>
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Mix to prepare</p>
-              <p className="mt-1 font-display text-4xl text-deep-forest">
+              <p className="mt-1 font-display text-4xl text-ink">
                 {formatLitres(result.totalLitres)}
                 <span className="ml-2 font-sans text-sm text-muted">
                   incl. {result.wastePercent}% waste
@@ -189,19 +189,19 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
 
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-[0.8125rem] font-medium text-charcoal">Shopping list</h3>
+                <h3 className="text-[0.8125rem] font-medium text-ink">Shopping list</h3>
                 <span className="text-[0.6875rem] text-muted">Volume by part</span>
               </div>
               <ul className="space-y-2">
                 {result.lines.map((line) => (
-                  <li key={line.id} className="rounded-md border border-border bg-paper px-3 py-2.5">
+                  <li key={line.id} className="rounded-md border border-line bg-surface px-3 py-2.5">
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-[0.875rem] text-charcoal">{line.name}</span>
-                      <span className="shrink-0 text-[0.8125rem] font-medium text-forest">{formatLitres(line.litres)}</span>
+                      <span className="text-[0.875rem] text-ink">{line.name}</span>
+                      <span className="shrink-0 text-[0.8125rem] font-medium text-ink">{formatLitres(line.litres)}</span>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream">
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-page">
                       <div
-                        className="h-full rounded-full bg-moss"
+                        className="h-full rounded-full bg-leaf"
                         style={{ width: `${Math.max(2, Math.round(line.fraction * 100))}%` }}
                       />
                     </div>
@@ -234,7 +234,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
           </div>
         ) : (
           <div aria-live="polite" className="space-y-3">
-            <p className="font-display text-xl text-deep-forest">Check the inputs</p>
+            <p className="font-display text-xl text-ink">Check the inputs</p>
             <ResultNote tone="danger">Enter a positive target volume and valid parts before calculating.</ResultNote>
           </div>
         )

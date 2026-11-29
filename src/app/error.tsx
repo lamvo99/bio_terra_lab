@@ -27,13 +27,13 @@ export default function GlobalError({
         <button
           type="button"
           onClick={reset}
-          className="inline-flex h-11 items-center rounded-md bg-forest px-5 text-sm font-medium text-white hover:bg-deep-forest"
+          className="inline-flex h-11 items-center rounded-md bg-brand px-5 text-sm font-medium text-inverse hover:bg-deep"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex h-11 items-center rounded-md border border-forest/25 px-5 text-sm font-medium text-forest hover:bg-cream"
+          className="inline-flex h-11 items-center rounded-md border border-brand/25 px-5 text-sm font-medium text-ink hover:bg-page"
         >
           Back to the homepage
         </Link>

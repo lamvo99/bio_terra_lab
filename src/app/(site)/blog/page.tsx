@@ -10,7 +10,7 @@ import type { ArticleSummary, CategoryRef } from "@/types/content";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Journal",
+  title: "Blog",
   description:
     "Longer-form writing on miniature ecosystems: terrarium construction, substrate, moss, ferns, mould prevention and paludarium design.",
   path: "/blog",
@@ -32,18 +32,18 @@ export default async function BlogPage({
   return (
     <>
       <PageHeader
-        eyebrow="Journal"
+        eyebrow="Blog"
         title="Notes from the understory"
         intro="Essays and explainers on how miniature ecosystems actually work — written to be useful after the first read."
       />
 
       <div className="container-page py-10 md:py-14">
-        <nav aria-label="Article categories" className="flex flex-wrap gap-2 border-b border-border pb-6">
+        <nav aria-label="Article categories" className="flex flex-wrap gap-2 border-b border-line pb-6">
           <Link
             href="/blog"
             className={cn(
               "rounded-full border px-3.5 py-1.5 text-[0.8125rem] transition-colors",
-              !category ? "border-forest bg-forest text-white" : "border-border text-charcoal hover:border-forest/35",
+              !category ? "border-brand bg-brand text-inverse" : "border-line text-ink hover:border-brand/35",
             )}
           >
             All essays
@@ -55,8 +55,8 @@ export default async function BlogPage({
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-[0.8125rem] transition-colors",
                 category === item.slug?.current
-                  ? "border-forest bg-forest text-white"
-                  : "border-border text-charcoal hover:border-forest/35",
+                  ? "border-brand bg-brand text-inverse"
+                  : "border-line text-ink hover:border-brand/35",
               )}
             >
               {item.title}
@@ -70,7 +70,7 @@ export default async function BlogPage({
               title="No articles in this category"
               description="Try another category or read all essays."
               action={
-                <Link href="/blog" className="text-sm font-medium text-forest underline underline-offset-4">
+                <Link href="/blog" className="text-sm font-medium text-ink underline underline-offset-4">
                   All essays
                 </Link>
               }

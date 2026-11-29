@@ -10,6 +10,14 @@ A knowledge platform and working toolset for terrariums, paludariums, mossariums
 
 The site is built as a real product: every calculator runs a tested formula, every database page is populated from Sanity, and technical claims carry a visible editorial confidence level.
 
+Design and release documentation:
+
+- [`docs/ui-ux-audit.md`](docs/ui-ux-audit.md) — earlier UI/UX audit
+- [`docs/audit-remediation-matrix.md`](docs/audit-remediation-matrix.md) — current audit remediation
+- [`docs/design-system.md`](docs/design-system.md) and [`docs/ui-ux-redesign-report.md`](docs/ui-ux-redesign-report.md) — implemented Living Laboratory system
+- [`docs/test-plan.md`](docs/test-plan.md) — test scope and results
+- [`docs/production-readiness.md`](docs/production-readiness.md) — release gates and external blockers
+
 ---
 
 ## Requirements
@@ -69,7 +77,12 @@ npm run sanity:validate-content # structural integrity report (offline)
 npm run sanity:seed:dry         # validates the seed set without writing
 npm run sanity:seed             # backs up existing data, then upserts the seed set
 npm run sanity:validate-content -- --remote # compare the seed set with the live dataset
+npx tsx scripts/sanity/migrate-image-alts.ts   # dry-run alt-text remediation
+npx tsx scripts/sanity/normalize-difficulty.ts # dry-run difficulty normalization
+npx tsx scripts/sanity/add-missing-ecosystems.ts # dry-run bog/temperate ecosystem records
 ```
+
+Migrations are non-destructive: run without `--apply` first; `--apply` writes a timestamped backup to `sanity-backups/` before patching.
 
 Seed behaviour:
 
@@ -86,7 +99,7 @@ Target content shipped:
 | Plants (including moss and ferns) | 36 |
 | Materials | 20 |
 | Substrate recipes | 10 |
-| Ecosystem types | 8 |
+| Ecosystem types | 10 |
 | Scapes | 12 |
 | Guides | 12 |
 | Articles | 8 |
@@ -122,18 +135,30 @@ npm run test:e2e
 
 The first E2E run requires the browser: `npx playwright install chromium`.
 
-## 6. Build and start
+## 7. Build and start
 
 ```bash
 npm run build
 npm run start
 ```
 
-## 7. Deployment
+## 8. Release validation
+
+Run this before a production release. It checks the site URL, Sanity configuration, server token and revalidation secret.
+
+```bash
+npm run release:validate
+# local development only:
+npm run release:validate -- --allow-local
+```
+
+A production release must use an HTTPS `NEXT_PUBLIC_SITE_URL` (or Vercel's `VERCEL_PROJECT_PRODUCTION_URL`) and must not fall back to localhost.
+
+## 9. Deployment
 
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the Vercel checklist, environment variables, domain setup, revalidation webhook and Search Console steps.
 
-## 8. Photography
+## 10. Photography
 
 See [`docs/IMAGES.md`](docs/IMAGES.md) for the Sanity image schema, rights statuses, the Wikimedia Commons import pipeline and the coverage audit. The current report is [`docs/image-audit-report.md`](docs/image-audit-report.md).
 
@@ -168,7 +193,7 @@ tests/e2e/           Playwright tests
 
 ## Imagery
 
-BioTerraLab does not use generated illustrations as content photography. Records are illustrated with licensed photographs stored in Sanity, served through the Sanity image CDN. If a record has no verified photograph, the UI shows a clearly labelled deep-forest “No verified photograph” plate on cards and an explicit note on detail pages — never a fake photograph.
+BioTerraLab does not use generated imagery as a false photograph of a species, symptom or build. Records use licensed photographs stored in Sanity, or clearly labelled data-driven botanical/climate/strata/room illustrations. Where no photograph exists, empty developer placeholders are not left in the layout.
 
 Sources, licences, creators and rights status are stored in the CMS. The import pipeline only accepts CC0, public domain, CC BY and CC BY-SA material and never hotlinks an external image. See [`docs/IMAGES.md`](docs/IMAGES.md) and the generated coverage report at [`docs/image-audit-report.md`](docs/image-audit-report.md).
 
@@ -182,6 +207,6 @@ Scapes and problem entries are deliberately left without generic stock photograp
 
 ## Notes and limitations
 
-- No analytics or advertising script is configured. Newsletter signup is disabled until a real provider is connected.
+- No analytics or advertising script is configured. The newsletter form is hidden until a real provider is connected; the public page links to the Blog instead.
 - Search and tool calculations run without storing personal data. Recent search terms live in browser `localStorage` only.
 - The legal pages are clear working drafts; jurisdiction-specific review is required before commercial launch.

@@ -25,7 +25,6 @@ export const LEVEL_OPTIONS = [
 ] as const;
 
 export const DIFFICULTY_OPTIONS = [
-  { title: "Beginner", value: "beginner" },
   { title: "Easy", value: "easy" },
   { title: "Moderate", value: "moderate" },
   { title: "Advanced", value: "advanced" },

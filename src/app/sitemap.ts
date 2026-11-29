@@ -53,10 +53,8 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const routes: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${siteUrl}${route.path}`,
-    lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -81,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         if (!row.slug) continue;
         routes.push({
           url: `${siteUrl}${base}/${row.slug}`,
-          lastModified: row._updatedAt ? new Date(row._updatedAt) : now,
+          lastModified: row._updatedAt ? new Date(row._updatedAt) : undefined,
           changeFrequency: "monthly",
           priority: 0.6,
         });

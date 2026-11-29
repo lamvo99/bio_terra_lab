@@ -3,7 +3,7 @@
  * projections stay consistent and refactors happen in one place.
  */
 
-const imageFields = `{ image{asset, hotspot, crop}, alt, caption, attribution, license }`;
+const imageFields = `{ image{asset, hotspot, crop}, alt, caption, attribution, license, rightsStatus, verificationState, verifiedAt, creator, sourceName, sourceUrl, licenseName, licenseUrl, attributionRequired }`;
 const seoFields = `seo{metaTitle, metaDescription, canonicalUrl, noIndex}`;
 const sourceFields = `sources[]->{_id, title, publisher, url, sourceType, accessedAt}`;
 const tagFields = `tags[]->{_id, title, slug}`;
@@ -12,7 +12,7 @@ const authorFields = `author->{_id, name, slug, role, bio}`;
 
 export const plantCardProjection = `{
   _id, _type, title, slug, summary, featured, editorialConfidence,
-  scientificName, plantGroup, difficulty, lightLevel, humidity, toxicity, growthRate, growthHabit,
+  scientificName, plantGroup, difficulty, lightLevel, humidity, toxicity, growthRate, growthHabit, aquatic,
   "mainImage": mainImage${imageFields},
   "tags": ${tagFields}
 }`;
@@ -40,8 +40,9 @@ export const terrariumTypeCardProjection = `{
 
 export const scapeCardProjection = `{
   _id, _type, title, slug, summary, featured, editorialConfidence,
-  buildDifficulty, dimensions, setupTimeHours, containerType,
+  buildDifficulty, dimensions, setupTimeHours, containerType, layers,
   ecosystemType->{_id, title, slug, enclosureType},
+  "substrateRecipe": substrateRecipe->${substrateCardProjection},
   "mainImage": mainImage${imageFields}
 }`;
 
@@ -93,9 +94,10 @@ export const siteSettingsQuery = `*[_type == "siteSettings" && _id == "siteSetti
 
 /* --------------------------------- Plants --------------------------------- */
 
-export type PlantSort = "name-asc" | "name-desc" | "reviewed" | "difficulty";
+export type PlantSort = "recommended" | "name-asc" | "name-desc" | "reviewed" | "difficulty";
 
 const plantOrder: Record<PlantSort, string> = {
+  recommended: "featured desc, title asc",
   "name-asc": "title asc",
   "name-desc": "title desc",
   reviewed: "lastReviewedAt desc",
@@ -104,7 +106,7 @@ const plantOrder: Record<PlantSort, string> = {
 
 const plantFilters = `_type == "plant" && status == "published"
   && (!defined($group) || plantGroup == $group)
-  && (!defined($difficulty) || difficulty == $difficulty)
+  && (!defined($difficulty) || difficulty in $difficulty)
   && (!defined($light) || lightLevel == $light)
   && (!defined($humidity) || humidity == $humidity)
   && (!defined($toxicity) || toxicity == $toxicity)
@@ -121,8 +123,9 @@ export const plantsCountQuery = `count(*[${plantFilters}])`;
 export const plantDetailQuery = `*[_type == "plant" && slug.current == $slug && status == "published"][0]{
   _id, _type, title, slug, summary, featured, editorialConfidence,
   scientificName, commonNames, synonyms, plantGroup, family, origin, growthHabit, growthRate, difficulty,
-  suitability, lightLevel, lightNotes, temperature, humidity, humidityNotes, moisturePreference,
-  substratePreference, airflow, matureSize, propagation, toxicity, toxicityNotes, petSafety,
+  suitability, lightLevel, lightNotes, temperature, humidity, humidityNotes, humidityRange, luxRange,
+  moisturePreference, substratePreference, airflow, matureSize, propagation, toxicity, toxicityNotes, toxicitySourceUrl,
+  dormancy, aquatic, petSafety,
   incompatibleConditions, publishedAt, updatedAt, lastReviewedAt,
   "mainImage": mainImage${imageFields},
   "commonProblems": commonProblems[]->${problemCardProjection},
@@ -141,7 +144,8 @@ export const plantsForGroupsQuery = `*[_type == "plant" && status == "published"
 
 export const plantOptionsQuery = `*[_type == "plant" && status == "published"] | order(title asc){
   _id, title, slug, scientificName, plantGroup, difficulty, lightLevel, humidity, temperature,
-  moisturePreference, airflow, suitability, toxicity
+  moisturePreference, airflow, suitability, toxicity, aquatic,
+  "mainImage": mainImage${imageFields}
 }`;
 
 /* -------------------------------- Materials ------------------------------- */
@@ -219,11 +223,11 @@ export const scapesListQuery = `*[_type == "scape" && status == "published"
 export const scapeDetailQuery = `*[_type == "scape" && slug.current == $slug && status == "published"][0]{
   _id, _type, title, slug, summary, featured, editorialConfidence,
   containerType, dimensions, hardscape, lighting, humidity, watering, buildDifficulty,
-  setupTimeHours, maintenanceProfile, buildSteps, costEstimate, attribution, publishedAt, updatedAt,
+  setupTimeHours, maintenanceProfile, buildSteps, costEstimate, attribution, publishedAt, updatedAt, layers,
   "mainImage": mainImage${imageFields},
   "gallery": gallery[]${imageFields},
   "ecosystemType": ecosystemType->{_id, title, slug, enclosureType},
-  "plantList": plantList[]{quantity, role, plant->${plantCardProjection}},
+  "plantList": plantList[]{quantity, role, zone, plant->${plantCardProjection}},
   "materials": materials[]->${materialCardProjection},
   "substrateRecipe": substrateRecipe->${substrateCardProjection},
   "relatedGuides": relatedGuides[]->${guideCardProjection},
@@ -235,8 +239,14 @@ export const scapeDetailQuery = `*[_type == "scape" && slug.current == $slug && 
 }`;
 
 export const scapeOptionsQuery = `*[_type == "scape" && status == "published"] | order(title asc){
-  _id, title, slug, buildDifficulty, ecosystemType->{title, slug}, dimensions,
+  _id, title, slug, buildDifficulty, containerType, ecosystemType->{title, slug}, dimensions,
+  "ecosystem": ecosystemType->slug.current,
+  "recipe": substrateRecipe->slug.current,
   "plantIds": plantList[].plant._ref
+}`;
+
+export const plantPresetQuery = `*[_type == "plant" && status == "published" && slug.current == $slug][0]{
+  title, plantGroup
 }`;
 
 /* ---------------------------- Problems / Learn ---------------------------- */

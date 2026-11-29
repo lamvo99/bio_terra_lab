@@ -165,8 +165,8 @@ export function SearchDialog({
         aria-haspopup="dialog"
         className={cn(
           variant === "full"
-            ? "flex h-10 items-center gap-2 rounded-md border border-border bg-paper px-3 text-sm text-muted transition-colors hover:border-forest/35 hover:text-forest"
-            : "inline-flex h-10 w-10 items-center justify-center rounded-md text-forest transition-colors hover:bg-cream",
+            ? "flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-brand/35 hover:text-ink"
+            : "inline-flex h-10 w-10 items-center justify-center rounded-md text-ink transition-colors hover:bg-page",
         )}
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
@@ -176,7 +176,7 @@ export function SearchDialog({
         {variant === "full" ? (
           <>
             <span>{label}</span>
-            <kbd className="ml-2 hidden rounded border border-border bg-cream px-1.5 py-0.5 text-[0.625rem] text-muted sm:inline">
+            <kbd className="ml-2 hidden rounded border border-line bg-page px-1.5 py-0.5 text-[0.625rem] text-muted sm:inline">
               /
             </kbd>
           </>
@@ -190,7 +190,7 @@ export function SearchDialog({
           <button
             type="button"
             aria-label="Close search"
-            className="absolute inset-0 bg-deep-forest/40 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-deep/40 backdrop-blur-[2px]"
             onClick={close}
           />
           <div
@@ -215,13 +215,13 @@ export function SearchDialog({
                 first.focus();
               }
             }}
-            className="relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-md border border-border bg-paper shadow-soft"
+            className="relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-md border border-line bg-surface shadow-soft"
           >
             <h2 id="search-title" className="sr-only">
               Search BioTerraLab
             </h2>
             <form
-              className="flex items-center gap-3 border-b border-border px-4"
+              className="flex items-center gap-3 border-b border-line px-4"
               onSubmit={(event) => {
                 event.preventDefault();
                 if (query.trim()) commit(query);
@@ -238,7 +238,7 @@ export function SearchDialog({
                 placeholder="Search plants, moss, materials, guides…"
                 aria-label="Search query"
                 autoComplete="off"
-                className="h-14 w-full bg-transparent text-[0.9375rem] text-charcoal outline-none placeholder:text-muted"
+                className="h-14 w-full bg-transparent text-[0.9375rem] text-ink outline-none placeholder:text-muted"
               />
               {query ? (
                 <button
@@ -247,7 +247,7 @@ export function SearchDialog({
                     setQuery("");
                     inputRef.current?.focus();
                   }}
-                  className="rounded px-2 py-1 text-xs text-muted hover:text-forest"
+                  className="rounded px-2 py-1 text-xs text-muted hover:text-ink"
                 >
                   Clear
                 </button>
@@ -255,7 +255,7 @@ export function SearchDialog({
               <button
                 type="button"
                 onClick={close}
-                className="hidden rounded border border-border px-1.5 py-1 text-[0.625rem] text-muted sm:inline"
+                className="hidden rounded border border-line px-1.5 py-1 text-[0.625rem] text-muted sm:inline"
               >
                 Esc
               </button>
@@ -269,14 +269,14 @@ export function SearchDialog({
               ) : null}
 
               {status === "error" ? (
-                <p className="px-3 py-6 text-sm text-[#8c3627]" role="alert">
+                <p className="px-3 py-6 text-sm text-[var(--danger)]" role="alert">
                   Search is unavailable right now. Try again in a moment.
                 </p>
               ) : null}
 
               {status !== "loading" && query.trim().length >= 2 && results.length === 0 ? (
                 <div className="px-3 py-6">
-                  <p className="text-sm text-charcoal">No matches for “{query.trim()}”.</p>
+                  <p className="text-sm text-ink">No matches for “{query.trim()}”.</p>
                   <p className="mt-1 text-sm text-muted">
                     Try a genus, a material, or a problem such as “mould” or “humidity”.
                   </p>
@@ -298,11 +298,11 @@ export function SearchDialog({
                           onMouseEnter={() => setActive(index)}
                           className={cn(
                             "flex items-start gap-3 rounded px-3 py-3",
-                            index === active ? "bg-cream" : "hover:bg-cream/70",
+                            index === active ? "bg-page" : "hover:bg-page/70",
                           )}
                         >
                           {result.mainImage?.image?.asset?._ref ? (
-                            <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-border bg-mist">
+                            <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-line bg-sunken">
                               <SanityImage
                                 image={result.mainImage}
                                 alt={result.mainImage?.alt ?? result.title}
@@ -311,11 +311,11 @@ export function SearchDialog({
                               />
                             </span>
                           ) : null}
-                          <span className="mt-0.5 shrink-0 rounded border border-border bg-paper px-1.5 py-0.5 text-[0.625rem] uppercase tracking-wide text-muted">
+                          <span className="mt-0.5 shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 text-[0.625rem] uppercase tracking-wide text-muted">
                             {typeLabel(result._type)}
                           </span>
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-medium text-charcoal">{result.title}</span>
+                            <span className="block truncate text-sm font-medium text-ink">{result.title}</span>
                             {result.summary ? (
                               <span className="mt-0.5 line-clamp-2 block text-[0.8125rem] leading-relaxed text-muted">
                                 {result.summary}
@@ -338,7 +338,7 @@ export function SearchDialog({
                         key={term}
                         type="button"
                         onClick={() => setQuery(term)}
-                        className="rounded-full border border-border bg-paper px-3 py-1 text-xs text-charcoal transition-colors hover:border-forest/30 hover:text-forest"
+                        className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink transition-colors hover:border-brand/30 hover:text-ink"
                       >
                         {term}
                       </button>
@@ -355,10 +355,10 @@ export function SearchDialog({
               ) : null}
             </div>
 
-            <div className="flex items-center justify-between border-t border-border bg-cream/60 px-4 py-2 text-[0.6875rem] text-muted">
+            <div className="flex items-center justify-between border-t border-line bg-page/60 px-4 py-2 text-[0.6875rem] text-muted">
               <span>Search covers published content only.</span>
               {query.trim() ? (
-                <button type="button" onClick={() => commit(query)} className="text-forest hover:underline">
+                <button type="button" onClick={() => commit(query)} className="text-ink hover:underline">
                   View all results
                 </button>
               ) : (

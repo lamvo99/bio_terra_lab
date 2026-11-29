@@ -1,3 +1,5 @@
+> Current full test plan and final results: `docs/test-plan.md`.
+
 # Testing
 
 ## Commands
@@ -53,15 +55,15 @@ Playwright runs against desktop Chrome and a Pixel 7 viewport. Covered flows:
 
 Console errors are collected per test and fail the test if the app logs an uncaught error (known browser noise such as favicon 404s is filtered). Click-driven tests wait for `networkidle` after navigation so the first click always lands on a hydrated page.
 
-Final run: **28 passed, 2 skipped by design** (desktop-only and mobile-only checks). Playwright is configured with one retry because this test machine occasionally takes several seconds to hydrate; the retry did not trigger in the final run.
+Final run: **33 passed, 7 skipped by design** (desktop-only and mobile-only checks). Playwright is configured with one retry because this test machine occasionally takes several seconds to hydrate; the retry did not trigger in the final run.
 
 New coverage for the visual overhaul: homepage photographic hero and naturalWidth check, ecosystem detail cover/conditions, plant image credit, search thumbnails, and the existing calculator flows.
 
 ## Manual checks performed
 
 - Schema extraction (`sanity schema extract`) succeeds.
-- Seed dry run validates 195 documents with no errors.
-- Live seed wrote 195 documents and verified counts and slug uniqueness.
+- Seed dry run validates 197 documents with no errors.
+- Live seed wrote 197 documents and verified counts and slug uniqueness.
 - Production build completes and all routes render.
 - Metadata is rendered inside `<head>` for search-param pages via `htmlLimitedBots`; Lighthouse SEO is 100 on the homepage, plant directory, journal, materials and scapes.
 - Revalidation route rejects unauthorised requests and accepts a valid header (verified locally with `curl`/PowerShell).

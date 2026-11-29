@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { SanityImage } from "@/components/content/sanity-image";
@@ -72,7 +72,7 @@ export default async function SearchPage({
         <label htmlFor="search-page-input" className="sr-only">
           Search BioTerraLab
         </label>
-        <div className="flex flex-col gap-2 rounded-md border border-border bg-paper p-1.5 sm:flex-row">
+        <div className="flex flex-col gap-2 rounded-md border border-line bg-surface p-1.5 sm:flex-row">
           <input
             id="search-page-input"
             name="q"
@@ -81,7 +81,7 @@ export default async function SearchPage({
             placeholder="Plant, material, guide, problem…"
             className="h-11 w-full bg-transparent px-3 text-[0.9375rem] outline-none placeholder:text-muted"
           />
-          <button type="submit" className="h-11 shrink-0 rounded bg-forest px-5 text-sm font-medium text-white">
+          <button type="submit" className="h-11 shrink-0 rounded bg-brand px-5 text-sm font-medium text-inverse">
             Search
           </button>
         </div>
@@ -98,7 +98,7 @@ export default async function SearchPage({
             title={`No results for “${q}”`}
             description="Try a scientific name, a material, or a broader symptom such as mould, light or drainage."
             action={
-              <Link href="/plants" className="text-sm font-medium text-forest underline underline-offset-4">
+              <Link href="/plants" className="text-sm font-medium text-ink underline underline-offset-4">
                 Browse the plant database
               </Link>
             }
@@ -106,14 +106,14 @@ export default async function SearchPage({
         ) : (
           <div className="space-y-10">
             <p className="text-sm text-muted">
-              <span className="font-medium text-charcoal">{results.length}</span> results for “{q}”
+              <span className="font-medium text-ink">{results.length}</span> results for “{q}”
             </p>
             {[...grouped.entries()].map(([type, rows]) => (
               <section key={type} aria-label={typeLabel(type)}>
-                <h2 className="border-b border-border pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {typeLabel(type)} · {rows.length}
+                <h2 className="border-b border-line pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                  {typeLabel(type)} Â· {rows.length}
                 </h2>
-                <ul className="divide-y divide-border">
+                <ul className="divide-y divide-line">
                   {rows.map((row) => (
                     <li key={row._id}>
                       <Link
@@ -122,7 +122,7 @@ export default async function SearchPage({
                       >
                         <span className="flex min-w-0 items-start gap-3">
                           {row.mainImage?.image?.asset?._ref ? (
-                            <span className="relative mt-0.5 h-14 w-14 shrink-0 overflow-hidden border border-border bg-mist">
+                            <span className="relative mt-0.5 h-14 w-14 shrink-0 overflow-hidden border border-line bg-sunken">
                               <SanityImage
                                 image={row.mainImage}
                                 alt={row.mainImage?.alt ?? row.title}
@@ -132,14 +132,14 @@ export default async function SearchPage({
                             </span>
                           ) : null}
                           <span className="min-w-0">
-                            <span className="block font-display text-lg text-deep-forest group-hover:text-forest">
+                            <span className="block font-display text-lg text-ink group-hover:text-ink">
                               {row.title}
                             </span>
                             <span className="mt-0.5 line-clamp-2 block text-[0.8125rem] text-muted">{row.summary}</span>
                           </span>
                         </span>
                         <span aria-hidden="true" className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
-                          →
+                          â†’
                         </span>
                       </Link>
                     </li>

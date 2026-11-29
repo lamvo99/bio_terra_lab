@@ -134,7 +134,7 @@ export function LightingPlanner() {
             />
           </Field>
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">No PPFD numbers are invented here.</p>
             <ResetButton onClick={() => setForm(DEFAULTS)} />
           </div>
@@ -145,7 +145,7 @@ export function LightingPlanner() {
           <div className="space-y-5" aria-live="polite">
             <div>
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Photoperiod</p>
-              <p className="mt-1 font-display text-4xl text-deep-forest">
+              <p className="mt-1 font-display text-4xl text-ink">
                 {result.recommendedMinHours}–{result.recommendedMaxHours}
                 <span className="ml-2 font-sans text-sm text-muted">hours / day</span>
               </p>

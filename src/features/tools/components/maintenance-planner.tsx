@@ -115,7 +115,7 @@ export function MaintenancePlanner() {
                 type="date"
                 value={form.setupDate}
                 onChange={(event) => setForm((current) => ({ ...current, setupDate: event.target.value }))}
-                className="h-11 w-full rounded-md border border-border bg-paper px-3 text-[0.9375rem] outline-none focus:border-forest"
+                className="h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
               />
             </Field>
             <Field label="Time available" htmlFor="preference">
@@ -132,7 +132,7 @@ export function MaintenancePlanner() {
             </Field>
           </div>
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Intervals are a starting point, not a rigid calendar.</p>
             <ResetButton onClick={() => setForm(DEFAULTS)} />
           </div>
@@ -143,7 +143,7 @@ export function MaintenancePlanner() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Observation schedule</p>
-              <p className="mt-1 font-display text-2xl text-deep-forest">
+              <p className="mt-1 font-display text-2xl text-ink">
                 {result.tasks.length} recurring tasks
               </p>
               <p className="mt-1 text-[0.8125rem] text-muted">
@@ -153,7 +153,7 @@ export function MaintenancePlanner() {
             <button
               type="button"
               onClick={printPlan}
-              className="shrink-0 rounded-md border border-border bg-paper px-3 py-2 text-[0.75rem] font-medium text-forest transition-colors hover:border-forest/40 hover:bg-cream"
+              className="shrink-0 rounded-md border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
             >
               Print plan
             </button>
@@ -161,13 +161,13 @@ export function MaintenancePlanner() {
 
           <ol className="space-y-2">
             {result.tasks.map((task) => (
-              <li key={task.id} className="rounded-md border border-border bg-paper px-3.5 py-3">
+              <li key={task.id} className="rounded-md border border-line bg-surface px-3.5 py-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[0.875rem] font-medium text-charcoal">{task.title}</span>
+                  <span className="text-[0.875rem] font-medium text-ink">{task.title}</span>
                   <span className="text-[0.6875rem] text-muted">next {formatDate(task.nextDate)}</span>
                 </div>
                 <p className="mt-1 text-[0.75rem] leading-relaxed text-muted">{task.detail}</p>
-                <p className="mt-1 text-[0.625rem] uppercase tracking-[0.1em] text-forest/80">
+                <p className="mt-1 text-[0.625rem] uppercase tracking-[0.1em] text-ink/80">
                   every {task.intervalDays} days · {task.category}
                 </p>
               </li>

@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { calculateVolume, validateVolumeInput } from "@/features/tools/lib/volume";
 import { calculateSubstrate, formatLitres } from "@/features/tools/lib/substrate";
@@ -66,11 +66,55 @@ const DEFAULTS = {
   lighting: LIGHTING[1]!,
 };
 
-export function ScapeBuilder({ recipes }: { recipes: RecipeOption[] }) {
+export function ScapeBuilder({
+  recipes,
+  presets = [],
+  plantPreset = null,
+}: {
+  recipes: RecipeOption[];
+  presets?: {
+    slug: string;
+    title: string;
+    containerType?: string | null;
+    dimensions?: { width?: number | null; length?: number | null; height?: number | null; unit?: string | null } | null;
+    ecosystem?: string | null;
+    recipe?: string | null;
+  }[];
+  plantPreset?: { title: string; plantGroup?: string | null } | null;
+}) {
   const [form, setForm] = useState({
     ...DEFAULTS,
     recipe: recipes[0]?.id ?? "",
   });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const scapeSlug = params.get("scape");
+    const preset = scapeSlug ? presets.find((item) => item.slug === scapeSlug) : undefined;
+    if (preset) {
+      setForm((current) => ({
+        ...current,
+        name: preset.title,
+        container: preset.containerType ?? current.container,
+        width: String(preset.dimensions?.width ?? current.width),
+        length: String(preset.dimensions?.length ?? current.length),
+        height: String(preset.dimensions?.height ?? current.height),
+        unit: (preset.dimensions?.unit as "cm" | "in" | undefined) ?? current.unit,
+        ecosystem: preset.ecosystem ?? current.ecosystem,
+        recipe: preset.recipe ?? current.recipe,
+      }));
+    }
+    const plantSlug = params.get("plant");
+    if (plantSlug && plantPreset) {
+      setForm((current) => ({
+        ...current,
+        name: `Build for ${plantPreset.title}`,
+        groups: plantPreset.plantGroup && GROUPS.some((group) => group.value === plantPreset.plantGroup)
+          ? [plantPreset.plantGroup]
+          : current.groups,
+      }));
+    }
+  }, [presets, plantPreset]);
 
   const width = Number(form.width);
   const length = Number(form.length);
@@ -259,7 +303,7 @@ export function ScapeBuilder({ recipes }: { recipes: RecipeOption[] }) {
             </Field>
           </div>
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Unit is set to centimetres for this planner.</p>
             <ResetButton onClick={() => setForm({ ...DEFAULTS, recipe: recipes[0]?.id ?? "" })} />
           </div>
@@ -269,18 +313,18 @@ export function ScapeBuilder({ recipes }: { recipes: RecipeOption[] }) {
         <div className="space-y-5">
           <div>
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Plan summary</p>
-            <p className="mt-1 font-display text-2xl text-deep-forest">{form.name || "Untitled scape"}</p>
+            <p className="mt-1 font-display text-2xl text-ink">{form.name || "Untitled scape"}</p>
           </div>
 
           {volume ? (
             <div className="grid grid-cols-2 gap-3 text-[0.8125rem]">
-              <div className="rounded-md border border-border bg-paper px-3 py-2">
+              <div className="rounded-md border border-line bg-surface px-3 py-2">
                 <p className="text-[0.625rem] uppercase tracking-[0.1em] text-muted">Gross volume</p>
-                <p className="mt-0.5 text-charcoal">{volume.grossLiters} L</p>
+                <p className="mt-0.5 text-ink">{volume.grossLiters} L</p>
               </div>
-              <div className="rounded-md border border-border bg-paper px-3 py-2">
+              <div className="rounded-md border border-line bg-surface px-3 py-2">
                 <p className="text-[0.625rem] uppercase tracking-[0.1em] text-muted">Substrate needed</p>
-                <p className="mt-0.5 text-charcoal">{substrate ? formatLitres(substrate.result.totalLitres) : "—"}</p>
+                <p className="mt-0.5 text-ink">{substrate ? formatLitres(substrate.result.totalLitres) : "—"}</p>
               </div>
             </div>
           ) : (
@@ -289,22 +333,22 @@ export function ScapeBuilder({ recipes }: { recipes: RecipeOption[] }) {
 
           {substrate ? (
             <div>
-              <h3 className="text-[0.8125rem] font-medium text-charcoal">Substrate quantities (incl. 10% waste)</h3>
-              <ul className="mt-2 divide-y divide-border rounded-md border border-border bg-paper">
+              <h3 className="text-[0.8125rem] font-medium text-ink">Substrate quantities (incl. 10% waste)</h3>
+              <ul className="mt-2 divide-y divide-line rounded-md border border-line bg-surface">
                 {substrate.result.lines.map((line) => (
                   <li key={line.id} className="flex items-baseline justify-between px-3 py-2 text-[0.8125rem]">
-                    <span className="text-charcoal">{line.name}</span>
-                    <span className="text-forest">{formatLitres(line.litres)}</span>
+                    <span className="text-ink">{line.name}</span>
+                    <span className="text-ink">{formatLitres(line.litres)}</span>
                   </li>
                 ))}
               </ul>
             </div>
           ) : null}
 
-          <ul className="space-y-1.5 text-[0.8125rem] text-charcoal/85">
+          <ul className="space-y-1.5 text-[0.8125rem] text-ink/85">
             {summary.map((line) => (
               <li key={line} className="flex gap-2">
-                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-moss" />
+                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-leaf" />
                 <span>{line}</span>
               </li>
             ))}
@@ -314,20 +358,20 @@ export function ScapeBuilder({ recipes }: { recipes: RecipeOption[] }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-md border border-border bg-paper px-3 py-2 text-[0.75rem] font-medium text-forest hover:border-forest/40"
+              className="rounded-md border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink hover:border-brand/40"
             >
               Print checklist
             </button>
             <button
               type="button"
               onClick={exportJson}
-              className="rounded-md bg-forest px-3 py-2 text-[0.75rem] font-medium text-white hover:bg-deep-forest"
+              className="rounded-md bg-brand px-3 py-2 text-[0.75rem] font-medium text-inverse hover:bg-deep"
             >
               Export plan (JSON)
             </button>
             <Link
               href="/substrates"
-              className="rounded-md px-3 py-2 text-[0.75rem] font-medium text-forest underline decoration-border underline-offset-4"
+              className="rounded-md px-3 py-2 text-[0.75rem] font-medium text-ink underline decoration-line underline-offset-4"
             >
               Browse recipes
             </Link>

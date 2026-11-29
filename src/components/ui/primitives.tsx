@@ -9,10 +9,10 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-forest text-white hover:bg-deep-forest",
-  secondary: "border border-forest/25 bg-transparent text-forest hover:border-forest/50 hover:bg-cream",
-  ghost: "text-forest hover:bg-cream",
-  inverse: "bg-paper text-deep-forest hover:bg-cream",
+  primary: "bg-brand text-inverse hover:bg-deep",
+  secondary: "border border-line bg-transparent text-ink hover:border-leaf/50 hover:bg-sunken",
+  ghost: "text-ink hover:bg-sunken",
+  inverse: "bg-inverse text-deep hover:bg-chlorophyll",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -46,12 +46,12 @@ export function ButtonLink({
 type BadgeTone = "neutral" | "forest" | "moss" | "earth" | "warning" | "danger";
 
 const badgeTones: Record<BadgeTone, string> = {
-  neutral: "bg-cream text-muted border-border",
-  forest: "bg-forest/8 text-forest border-forest/15",
-  moss: "bg-moss/12 text-forest border-moss/25",
-  earth: "bg-earth/10 text-[#6b4f36] border-earth/20",
-  warning: "bg-[#f4e8d6] text-[#7a5220] border-[#e2cba8]",
-  danger: "bg-[#f7e4e0] text-[#8c3627] border-[#e7c4bb]",
+  neutral: "bg-page text-muted border-line",
+  forest: "bg-brand/8 text-ink border-brand/15",
+  moss: "bg-leaf/10 text-ink border-leaf/25",
+  earth: "bg-warm/10 text-warm border-warm/20",
+  warning: "bg-warning/10 text-warning border-warning/30",
+  danger: "bg-danger/10 text-danger border-danger/30",
 };
 
 export function Badge({
@@ -147,8 +147,8 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-md border border-dashed border-border bg-cream/60 px-6 py-14 text-center">
-      <p className="font-display text-2xl text-deep-forest">{title}</p>
+    <div className="rounded-md border border-dashed border-line bg-page/60 px-6 py-14 text-center">
+      <p className="font-display text-2xl text-ink">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">{description}</p>
       {action ? <div className="mt-6 flex justify-center">{action}</div> : null}
     </div>
@@ -160,7 +160,7 @@ export function MetaItem({ label, value }: { label: string; value?: ReactNode })
   return (
     <div>
       <dt className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted">{label}</dt>
-      <dd className="mt-1 text-sm text-charcoal">{value}</dd>
+      <dd className="mt-1 text-sm text-ink">{value}</dd>
     </div>
   );
 }
@@ -179,14 +179,14 @@ export function Notice({
   children: ReactNode;
 }) {
   const tones = {
-    note: "border-border bg-cream/70",
-    tip: "border-moss/30 bg-moss/8",
-    caution: "border-[#e2cba8] bg-[#f8f1e4]",
+    note: "border-line bg-page/70",
+    tip: "border-leaf/30 bg-leaf/8",
+    caution: "border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)]",
   } as const;
   return (
     <aside className={cn("rounded-md border px-5 py-4 text-sm leading-relaxed", tones[tone])}>
-      {title ? <p className="mb-1 font-medium text-deep-forest">{title}</p> : null}
-      <div className="text-[0.9375rem] text-charcoal/85">{children}</div>
+      {title ? <p className="mb-1 font-medium text-ink">{title}</p> : null}
+      <div className="text-[0.9375rem] text-ink/85">{children}</div>
     </aside>
   );
 }

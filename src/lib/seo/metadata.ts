@@ -35,9 +35,13 @@ export function absoluteUrl(path: string): string {
 export function buildMetadata(input: MetaInput): Metadata {
   const description = truncateDescription(input.description);
   const canonical = input.canonicalUrl ?? absoluteUrl(input.path);
+  const ogImage =
+    input.image ??
+    `${siteUrl}/api/og?title=${encodeURIComponent(input.title)}&kind=${encodeURIComponent(input.path === "/" ? "field guide" : "record")}`;
+  const title = input.path === "/" ? { absolute: input.title } : input.title;
 
   return {
-    title: input.title,
+    title,
     description,
     alternates: { canonical },
     robots: input.noIndex ? { index: false, follow: false } : { index: true, follow: true },
@@ -48,7 +52,7 @@ export function buildMetadata(input: MetaInput): Metadata {
       url: canonical,
       siteName: "BioTerraLab",
       locale: "en_US",
-      ...(input.image ? { images: [{ url: input.image, alt: input.title }] } : {}),
+      images: [{ url: ogImage, alt: input.title }],
       ...(input.type === "article"
         ? {
             publishedTime: input.publishedTime ?? undefined,
@@ -61,7 +65,7 @@ export function buildMetadata(input: MetaInput): Metadata {
       card: "summary_large_image",
       title: input.title,
       description,
-      ...(input.image ? { images: [input.image] } : {}),
+      images: [ogImage],
     },
   };
 }

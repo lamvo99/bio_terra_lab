@@ -8,12 +8,21 @@ import { SourceList } from "@/components/content/article-parts";
 import { PortableText } from "@/components/content/portable-text";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { DetailFact } from "@/components/ui/detail";
-import { Badge, ConfidenceBadge, MetaItem } from "@/components/ui/primitives";
+import { Badge, ButtonLink, ConfidenceBadge, MetaItem } from "@/components/ui/primitives";
+import { BotanicalPlate, ClocheFrame, FieldNote, ParamGauge, SpecimenLabel } from "@/components/ui/lab";
+import {
+  difficultyLabel,
+  difficultyLevel,
+  levelGauge,
+  plantGroupLabel,
+} from "@/lib/content/labels";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { plantDetailQuery } from "@/sanity/lib/queries";
 import { slugsByTypeQuery } from "@/sanity/lib/queries";
+import { imageUrl } from "@/sanity/lib/image";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { formatDate, humanLevel, titleCase } from "@/lib/utils";
+import { siteUrl } from "@/sanity/env";
+import { formatDate, humanLevel } from "@/lib/utils";
 import type { PlantDetail } from "@/types/content";
 
 const TOXICITY_LABEL: Record<string, string> = {
@@ -39,6 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/plants/${slug}`,
     noIndex: plant.seo?.noIndex ?? false,
     canonicalUrl: plant.seo?.canonicalUrl,
+    image: imageUrl(plant.mainImage?.image, 1200, 630),
   });
 }
 
@@ -50,10 +60,20 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
       ? `${plant.temperature.minC}–${plant.temperature.maxC} °C`
       : "Not yet verified";
   const hasPhoto = Boolean(plant.mainImage?.image?.asset?._ref);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Taxon",
+    name: plant.title,
+    alternateName: [plant.scientificName, ...(plant.commonNames ?? [])],
+    description: plant.summary,
+    url: `${siteUrl}/plants/${slug}`,
+    ...(plant.family ? { parentTaxon: { "@type": "Taxon", name: plant.family } } : {}),
+  };
 
   return (
     <article>
-      <div className="border-b border-border bg-mist/40">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <div className="border-b border-line bg-sunken/40">
         <div className="container-page py-7">
           <Breadcrumbs
             items={[
@@ -66,137 +86,170 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
       </div>
 
       <div className="container-page py-10 md:py-14">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
           <div>
+            <ClocheFrame
+              label="Specimen"
+              innerClassName="aspect-[4/5]"
+              caption={
+                hasPhoto
+                  ? "Licensed reference photograph. Always check a living specimen before relying on a single image."
+                  : "Data-driven botanical plate. Illustrative, not a species identification."
+              }
+            >
+              {hasPhoto ? (
+                <SanityImage
+                  image={plant.mainImage}
+                  fallbackSeed={slug}
+                  alt={plant.mainImage?.alt ?? `${plant.title} (${plant.scientificName})`}
+                  sizes="(max-width: 1024px) 100vw, 46vw"
+                  priority
+                />
+              ) : (
+                <BotanicalPlate title={plant.title} scientificName={plant.scientificName} />
+              )}
+            </ClocheFrame>
+            {hasPhoto ? <ImageCredit image={plant.mainImage} className="pr-1" align="right" /> : null}
+          </div>
+
+          <div className="flex flex-col justify-center">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="forest">{plant.plantGroup.replace("-", " ")}</Badge>
-              <Badge tone="neutral">{humanLevel(plant.difficulty)}</Badge>
+              <Badge tone="forest">{plantGroupLabel(plant.plantGroup)}</Badge>
+              <Badge tone="neutral">{difficultyLabel(plant.difficulty)}</Badge>
               <ConfidenceBadge value={plant.editorialConfidence} />
             </div>
-            <h1 className="mt-4 text-4xl leading-[1.03] md:text-[3.4rem]">{plant.title}</h1>
-            <p className="mt-2 font-display text-xl italic text-forest/80">{plant.scientificName}</p>
+            <h1 className="mt-4 text-4xl leading-[1.01] md:text-[3.6rem]">{plant.title}</h1>
+            <p className="mt-2 font-display text-xl italic text-ink/80">{plant.scientificName}</p>
             {plant.commonNames && plant.commonNames.length > 0 ? (
               <p className="mt-1 text-sm text-muted">Also called {plant.commonNames.join(", ")}.</p>
             ) : null}
-            <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal/85">{plant.summary}</p>
+            <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{plant.summary}</p>
 
-            <div className="mt-8 overflow-hidden rounded-md border border-border bg-paper">
-              {hasPhoto ? (
-                <div className="aspect-[4/3]">
-                  <SanityImage
-                    image={plant.mainImage}
-                    fallbackSeed={slug}
-                    alt={plant.mainImage?.alt ?? `${plant.title} photograph`}
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    priority
-                  />
-                </div>
-              ) : (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 text-[0.6875rem] text-muted">
-                  <span className="uppercase tracking-[0.14em]">No verified photograph</span>
-                  <span>Species record continues below</span>
-                </div>
-              )}
-              <div
-                className={`flex flex-wrap items-center justify-between gap-2 bg-paper px-4 py-3 text-[0.75rem] text-muted ${
-                  hasPhoto ? "border-t border-border" : ""
-                }`}
+            <div className="mt-7 grid grid-cols-2 gap-4 border-y border-line py-5 sm:grid-cols-4">
+              <ParamGauge
+                label="Light"
+                value={plant.lightLevel ? humanLevel(plant.lightLevel) : "Unverified"}
+                level={levelGauge(plant.lightLevel)}
+                tone="light"
+              />
+              <ParamGauge
+                label="Humidity"
+                value={plant.humidity ? humanLevel(plant.humidity) : "Unverified"}
+                level={levelGauge(plant.humidity)}
+                tone="humidity"
+              />
+              <ParamGauge
+                label="Temperature"
+                value={temp}
+                level={plant.temperature?.minC != null ? 3 : 0}
+                tone="temperature"
+              />
+              <ParamGauge
+                label="Difficulty"
+                value={difficultyLabel(plant.difficulty)}
+                level={difficultyLevel(plant.difficulty)}
+                tone="difficulty"
+              />
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href={`/scapes/planner?plant=${encodeURIComponent(slug)}`}>
+                Add to Scape Builder
+              </ButtonLink>
+              <ButtonLink
+                href={`/tools/plant-compatibility?plants=${encodeURIComponent(plant._id)}`}
+                variant="secondary"
               >
-                <span>
-                  {plant.lightLevel ? `${humanLevel(plant.lightLevel)} light` : "Light not yet verified"} ·{" "}
-                  {plant.humidity ? `${humanLevel(plant.humidity)} humidity` : "Humidity not yet verified"}
-                </span>
-                <span>{plant.family ? `Family: ${plant.family}` : ""}</span>
-              </div>
+                Check compatibility
+              </ButtonLink>
             </div>
-            {hasPhoto ? (
-              <ImageCredit image={plant.mainImage} className="pr-1" align="right" />
-            ) : null}
-          </div>
 
-          <aside aria-label="Key facts" className="lg:pt-2">
-            <div className="rounded-md border border-border bg-paper p-5">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">At a glance</p>
-              <dl className="mt-4 space-y-4">
-                <MetaItem label="Difficulty" value={humanLevel(plant.difficulty)} />
-                <MetaItem label="Light" value={humanLevel(plant.lightLevel)} />
-                <MetaItem label="Humidity" value={humanLevel(plant.humidity)} />
-                <MetaItem label="Temperature" value={temp} />
-                <MetaItem label="Airflow" value={humanLevel(plant.airflow)} />
-                <MetaItem label="Growth rate" value={humanLevel(plant.growthRate)} />
-                <MetaItem
-                  label="Mature size"
-                  value={
+            <SpecimenLabel
+              className="mt-7"
+              items={[
+                { label: "Family", value: plant.family ?? "Not recorded" },
+                { label: "Origin", value: plant.origin ?? "Not recorded" },
+                { label: "Habit", value: plant.growthHabit ?? "Not recorded" },
+                {
+                  label: "Mature size",
+                  value:
                     plant.matureSize?.heightCm || plant.matureSize?.spreadCm
-                      ? `${plant.matureSize?.heightCm ?? "?"} cm high · ${plant.matureSize?.spreadCm ?? "?"} cm spread`
-                      : "Not yet verified"
-                  }
-                />
-                <MetaItem label="Pet safety" value={TOXICITY_LABEL[plant.toxicity ?? "unknown"] ?? "Not yet verified"} />
-              </dl>
-              {plant.lastReviewedAt ? (
-                <p className="mt-5 border-t border-border pt-3 text-[0.6875rem] text-muted">
-                  Last reviewed {formatDate(plant.lastReviewedAt)}
-                </p>
-              ) : null}
-            </div>
+                      ? `${plant.matureSize?.heightCm ?? "?"} × ${plant.matureSize?.spreadCm ?? "?"} cm`
+                      : "Not recorded",
+                },
+                {
+                  label: "Pet safety",
+                  value: TOXICITY_LABEL[plant.toxicity ?? "unknown"] ?? "Not yet verified",
+                },
+                ...(plant.dormancy?.needed
+                  ? [{
+                      label: "Dormancy",
+                      value: [plant.dormancy.months, plant.dormancy.tempC ? `${plant.dormancy.tempC} °C` : null].filter(Boolean).join(" · ") || "Required",
+                    }]
+                  : []),
+                ...(plant.lastReviewedAt
+                  ? [{ label: "Last reviewed", value: formatDate(plant.lastReviewedAt) }]
+                  : []),
+              ]}
+            />
 
             {plant.toxicity === "toxic" || plant.toxicity === "irritant" ? (
-              <div className="mt-4 rounded-md border border-[#e7c4bb] bg-[#f9eae6] px-4 py-3 text-[0.8125rem] leading-relaxed text-[#7c3022]">
-                <p className="font-medium">Handle with care</p>
+              <div className="mt-4 border border-danger/30 bg-danger/10 px-4 py-3 text-[0.8125rem] leading-relaxed text-danger">
+                <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em]">Handle with care</p>
                 <p className="mt-1">{plant.toxicityNotes ?? plant.petSafety}</p>
+                {plant.toxicitySourceUrl ? (
+                  <a href={plant.toxicitySourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="link-underline mt-2 inline-block">
+                    Toxicity source
+                  </a>
+                ) : null}
               </div>
             ) : null}
-          </aside>
+          </div>
         </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
           <div>
+            <FieldNote title="Field note">
+              {plant.airflow
+                ? `Airflow: ${humanLevel(plant.airflow)}. `
+                : "Airflow has not been verified for this record. "}
+              {plant.editorialConfidence
+                ? `Editorial confidence is recorded as ${plant.editorialConfidence.replace("-", " ")}.`
+                : "Editorial confidence is still under review."}
+            </FieldNote>
+
             {plant.body ? <PortableText value={plant.body} /> : null}
 
             <section aria-labelledby="care-heading" className="mt-12">
-              <h2 id="care-heading" className="font-display text-2xl text-deep-forest">
-                Care requirements
+              <h2 id="care-heading" className="font-display text-2xl text-ink">
+                Care notes
               </h2>
+              <p className="mt-1 text-sm text-muted">
+                Environmental values are shown once above. These notes cover what the numbers do not.
+              </p>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                <DetailFact
-                  label="Light"
-                  text={[humanLevel(plant.lightLevel), plant.lightNotes].filter(Boolean).join(" · ")}
-                />
-                <DetailFact
-                  label="Humidity"
-                  text={[humanLevel(plant.humidity), plant.humidityNotes].filter(Boolean).join(" · ")}
-                />
+                <DetailFact label="Light notes" text={plant.lightNotes} fallback="No additional light note." />
+                <DetailFact label="Humidity notes" text={plant.humidityNotes} fallback="No additional humidity note." />
                 <DetailFact label="Moisture" text={plant.moisturePreference} fallback="Not yet verified." />
                 <DetailFact label="Substrate" text={plant.substratePreference} fallback="Not yet verified." />
               </div>
             </section>
 
             <section aria-labelledby="suitability-heading" className="mt-12">
-              <h2 id="suitability-heading" className="font-display text-2xl text-deep-forest">
+              <h2 id="suitability-heading" className="font-display text-2xl text-ink">
                 Where it fits
               </h2>
-              <div className="mt-4 overflow-hidden rounded-md border border-border">
-                <table className="w-full text-[0.875rem]">
-                  <thead className="bg-cream text-left">
-                    <tr>
-                      <th scope="col" className="px-4 py-2.5 font-medium">Ecosystem</th>
-                      <th scope="col" className="px-4 py-2.5 font-medium">Suitability</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      ["Terrarium", plant.suitability?.terrarium],
-                      ["Paludarium", plant.suitability?.paludarium],
-                      ["Bioactive vivarium", plant.suitability?.bioactiveVivarium],
-                    ].map(([label, value]) => (
-                      <tr key={label} className="border-t border-border">
-                        <td className="px-4 py-2.5 text-charcoal">{label}</td>
-                        <td className="px-4 py-2.5 text-muted">{humanLevel(String(value ?? "unknown"))}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {[
+                  ["Terrarium", plant.suitability?.terrarium],
+                  ["Paludarium", plant.suitability?.paludarium],
+                  ["Bioactive vivarium", plant.suitability?.bioactiveVivarium],
+                ].map(([label, value]) => (
+                  <div key={label} className="border border-line bg-surface p-4">
+                    <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">{label}</p>
+                    <p className="mt-1 font-display text-lg text-ink">{humanLevel(String(value ?? "unknown"))}</p>
+                  </div>
+                ))}
               </div>
               {plant.suitability?.notes ? (
                 <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">{plant.suitability.notes}</p>
@@ -205,13 +258,13 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
 
             {plant.incompatibleConditions && plant.incompatibleConditions.length > 0 ? (
               <section aria-labelledby="avoid-heading" className="mt-12">
-                <h2 id="avoid-heading" className="font-display text-2xl text-deep-forest">
+                <h2 id="avoid-heading" className="font-display text-2xl text-ink">
                   Conditions to avoid
                 </h2>
                 <ul className="mt-3 space-y-1.5">
                   {plant.incompatibleConditions.map((condition) => (
-                    <li key={condition} className="flex gap-2 text-[0.9375rem] text-charcoal/85">
-                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-earth" />
+                    <li key={condition} className="flex gap-2 text-[0.9375rem] text-ink/85">
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-warm" />
                       {condition}
                     </li>
                   ))}
@@ -221,10 +274,10 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
 
             {plant.commonProblems && plant.commonProblems.length > 0 ? (
               <section aria-labelledby="problems-heading" className="mt-12">
-                <h2 id="problems-heading" className="font-display text-2xl text-deep-forest">
+                <h2 id="problems-heading" className="font-display text-2xl text-ink">
                   Common problems
                 </h2>
-                <ul className="mt-4 divide-y divide-border border-y border-border">
+                <ul className="mt-4 divide-y divide-line border-y border-line">
                   {plant.commonProblems.map((problem) => (
                     <li key={problem._id}>
                       <Link
@@ -232,7 +285,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                         className="group flex items-center justify-between gap-4 py-3"
                       >
                         <span>
-                          <span className="block text-[0.9375rem] text-charcoal group-hover:text-forest">
+                          <span className="block text-[0.9375rem] text-ink group-hover:text-ink">
                             {problem.title}
                           </span>
                           <span className="mt-0.5 line-clamp-1 block text-[0.8125rem] text-muted">
@@ -251,12 +304,10 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <dl className="space-y-4 rounded-md border border-border bg-mist/40 p-4">
-              <MetaItem label="Group" value={titleCase(plant.plantGroup)} />
-              <MetaItem label="Family" value={plant.family ?? "—"} />
-              <MetaItem label="Origin" value={plant.origin ?? "—"} />
-              <MetaItem label="Growth habit" value={plant.growthHabit ?? "—"} />
-              <MetaItem label="Propagation" value={plant.propagation ?? "—"} />
+            <dl className="space-y-4 border border-line bg-sunken/50 p-4">
+              <MetaItem label="Propagation" value={plant.propagation ?? "Not recorded"} />
+              <MetaItem label="Growth rate" value={humanLevel(plant.growthRate)} />
+              <MetaItem label="Airflow" value={humanLevel(plant.airflow)} />
             </dl>
 
             {plant.careGuides && plant.careGuides.length > 0 ? (
@@ -265,7 +316,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                 <ul className="mt-2 space-y-2">
                   {plant.careGuides.map((guide) => (
                     <li key={guide._id}>
-                      <Link href={`/guides/${guide.slug.current}`} className="link-underline text-sm text-charcoal">
+                      <Link href={`/guides/${guide.slug.current}`} className="link-underline text-sm text-ink">
                         {guide.title}
                       </Link>
                     </li>
@@ -274,13 +325,13 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
               </div>
             ) : null}
 
-            <div className="rounded-md border border-border bg-forest/[0.04] p-4 text-[0.8125rem] leading-relaxed text-charcoal/80">
-              <p className="font-medium text-deep-forest">A note on certainty</p>
+            <div className="rounded-md border border-line bg-brand/[0.04] p-4 text-[0.8125rem] leading-relaxed text-ink/80">
+              <p className="font-medium text-ink">A note on certainty</p>
               <p className="mt-1">
                 Care fields are not interchangeable between cultivars or regions. Use this record as a starting point
                 and observe the plant in your own container.
               </p>
-              <Link href="/editorial-policy" className="mt-2 inline-block text-forest underline underline-offset-4">
+              <Link href="/editorial-policy" className="mt-2 inline-block text-ink underline underline-offset-4">
                 How confidence is assigned
               </Link>
             </div>
@@ -288,8 +339,8 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
         </div>
 
         {plant.compatiblePlants && plant.compatiblePlants.length > 0 ? (
-          <section aria-labelledby="compatible-heading" className="mt-16 border-t border-border pt-10">
-            <h2 id="compatible-heading" className="font-display text-2xl text-deep-forest">
+          <section aria-labelledby="compatible-heading" className="mt-16 border-t border-line pt-10">
+            <h2 id="compatible-heading" className="font-display text-2xl text-ink">
               Plants with similar needs
             </h2>
             <p className="mt-1 text-sm text-muted">

@@ -15,11 +15,17 @@ export function DirectoryFilters({
   values,
   selects,
   hideSearch,
+  searchLabel = "Search plants",
+  searchPlaceholder = "Common or scientific name",
+  searchId = "plant-filter-search",
 }: {
   basePath: string;
   values: Record<string, string | undefined>;
   selects: SelectFilter[];
   hideSearch?: boolean;
+  searchLabel?: string;
+  searchPlaceholder?: string;
+  searchId?: string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -54,15 +60,15 @@ export function DirectoryFilters({
   );
 
   return (
-    <div className={cn("transition-opacity", pending && "opacity-60")} aria-busy={pending}>
+    <div className={cn("min-w-0 transition-opacity", pending && "opacity-60")} aria-busy={pending}>
       <button
         type="button"
         onClick={() => setFiltersOpen((value) => !value)}
         aria-expanded={filtersOpen}
         aria-controls="directory-filters"
-        className="mb-3 flex w-full items-center justify-between border border-border bg-paper px-4 py-3 text-left lg:hidden"
+        className="mb-3 flex w-full items-center justify-between border border-line bg-surface px-4 py-3 text-left lg:hidden"
       >
-        <span className="text-[0.8125rem] font-medium text-forest">
+        <span className="text-[0.8125rem] font-medium text-ink">
           Filters{activeCount > 0 ? ` (${activeCount})` : ""}
         </span>
         <span aria-hidden="true" className="text-lg leading-none text-muted">
@@ -79,21 +85,21 @@ export function DirectoryFilters({
             }}
             className="mb-5"
           >
-            <label htmlFor="plant-filter-search" className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">
-              Search plants
+            <label htmlFor={searchId} className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">
+              {searchLabel}
             </label>
             <div className="mt-1.5 flex gap-1.5">
               <input
-                id="plant-filter-search"
+                id={searchId}
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Common or scientific name"
-                className="h-10 w-full rounded-md border border-border bg-paper px-3 text-sm outline-none focus:border-forest"
+                placeholder={searchPlaceholder}
+                className="h-10 w-full min-w-0 rounded-md border border-line bg-surface px-3 text-sm outline-none focus:border-brand"
               />
               <button
                 type="submit"
-                className="h-10 shrink-0 rounded-md bg-forest px-3 text-sm font-medium text-white hover:bg-deep-forest"
+                className="h-10 shrink-0 rounded-md bg-brand px-3 text-sm font-medium text-inverse hover:bg-deep"
               >
                 Go
               </button>
@@ -114,7 +120,7 @@ export function DirectoryFilters({
                 id={`filter-${select.name}`}
                 value={values[select.name] ?? ""}
                 onChange={(event) => push({ [select.name]: event.target.value || undefined })}
-                className="mt-1.5 h-10 w-full appearance-none rounded-md border border-border bg-paper px-2.5 text-[0.8125rem] text-charcoal outline-none focus:border-forest"
+                className="mt-1.5 h-10 w-full min-w-0 appearance-none rounded-md border border-line bg-surface px-2.5 text-[0.8125rem] text-ink outline-none focus:border-brand"
               >
                 <option value="">All</option>
                 {select.options.map((option) => (
@@ -134,7 +140,7 @@ export function DirectoryFilters({
               setQuery("");
               startTransition(() => router.push(basePath, { scroll: false }));
             }}
-            className="mt-5 text-[0.75rem] font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-forest"
+            className="mt-5 text-[0.75rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-leaf"
           >
             Clear filters
           </button>

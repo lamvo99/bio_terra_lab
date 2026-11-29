@@ -17,6 +17,14 @@ import { slugOf } from "@/lib/content/routes";
 import { formatDate, humanLevel } from "@/lib/utils";
 import { SanityImage } from "@/components/content/sanity-image";
 import { Badge } from "@/components/ui/primitives";
+import { BotanicalPlate, ClocheFrame, EcosystemDiagram, ParamGauge, RoomPlacementDiagram, StrataSection } from "@/components/ui/lab";
+import {
+  buildScapeLayers,
+  difficultyLabel,
+  difficultyLevel,
+  levelGauge,
+  plantGroupLabel,
+} from "@/lib/content/labels";
 import { cn } from "@/lib/utils";
 
 export function CardGrid({ children, className }: { children: ReactNode; className?: string }) {
@@ -42,7 +50,7 @@ function MetaRow({
     <div
       className={cn(
         "flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.6875rem]",
-        inverse ? "text-cream/60" : "text-muted",
+        inverse ? "text-inverse/60" : "text-muted",
         className,
       )}
     >
@@ -52,7 +60,7 @@ function MetaRow({
 }
 
 function Dot() {
-  return <span aria-hidden="true" className="text-border">/</span>;
+  return <span aria-hidden="true" className="text-line">/</span>;
 }
 
 function TitleLink({
@@ -65,7 +73,7 @@ function TitleLink({
   className?: string;
 }) {
   return (
-    <Link href={href} className={cn("transition-colors hover:text-forest/80", className)}>
+    <Link href={href} className={cn("transition-colors hover:text-ink/80", className)}>
       {children}
     </Link>
   );
@@ -73,137 +81,68 @@ function TitleLink({
 
 /* ------------------------------- Plant ---------------------------------- */
 
-function PlantImage({
-  plant,
-  sizes,
-  priority,
-  label,
-}: {
-  plant: PlantCard;
-  sizes: string;
-  priority?: boolean;
-  label: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "relative bg-mist",
-        hasImage(plant.mainImage) ? "aspect-[4/5]" : "aspect-[16/10] sm:aspect-[4/5]",
-      )}
-    >
-      <div className="absolute inset-0 transition-transform duration-[600ms] ease-out group-hover:scale-[1.025]">
-        <SanityImage
-          image={plant.mainImage}
-          fallbackSeed={slugOf(plant)}
-          alt={plant.mainImage?.alt ?? plant.title}
-          sizes={sizes}
-          priority={priority}
-        />
-      </div>
-      <span className="absolute left-0 top-0 bg-paper/95 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-forest/75">
-        {label}
-      </span>
-    </div>
-  );
-}
-
 export function PlantCardItem({ plant, priority }: { plant: PlantCard; priority?: boolean }) {
-  if (plant.plantGroup === "moss") {
-    return (
-      <article className="group flex flex-col border border-border bg-paper transition-colors hover:border-moss/45">
-        <Link href={`/plants/${slugOf(plant)}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
-          <PlantImage
-            plant={plant}
-            sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw"
-            priority={priority}
-            label="Bryophyte"
-          />
-        </Link>
-        <div className="flex flex-1 flex-col border-t border-border p-4">
-          <p className="font-display text-[0.875rem] italic leading-snug text-forest/80">{plant.scientificName}</p>
-          <h3 className="mt-1 font-display text-[1.3rem] leading-[1.15] text-forest">
-            <TitleLink href={`/plants/${slugOf(plant)}`}>{plant.title}</TitleLink>
-          </h3>
-          <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{plant.summary}</p>
-          <div className="mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-border pt-3 text-[0.6875rem] text-muted">
-            <span>{humanLevel(plant.humidity)} humidity</span>
-            <Dot />
-            <span>{humanLevel(plant.lightLevel)} light</span>
-          </div>
-        </div>
-      </article>
-    );
-  }
-
-  if (plant.plantGroup === "fern") {
-    return (
-      <article className="group flex flex-col border border-border bg-paper transition-colors hover:border-moss/45">
-        <Link href={`/plants/${slugOf(plant)}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
-          <PlantImage
-            plant={plant}
-            sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw"
-            priority={priority}
-            label="Fern"
-          />
-        </Link>
-        <div className="flex flex-1 flex-col p-4">
-          <p className="font-display text-[0.875rem] italic leading-snug text-forest/80">{plant.scientificName}</p>
-          <h3 className="mt-1 font-display text-[1.3rem] leading-[1.15] text-forest">
-            <TitleLink href={`/plants/${slugOf(plant)}`}>{plant.title}</TitleLink>
-          </h3>
-          {plant.growthHabit ? (
-            <p className="mt-1.5 line-clamp-1 text-[0.6875rem] uppercase tracking-[0.1em] text-earth">{plant.growthHabit}</p>
-          ) : null}
-          <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{plant.summary}</p>
-          <div className="mt-auto grid grid-cols-2 gap-3 border-t border-border pt-3 text-[0.6875rem]">
-            <div>
-              <span className="block uppercase tracking-[0.14em] text-muted">Light</span>
-              <span className="mt-0.5 block text-charcoal">{humanLevel(plant.lightLevel)}</span>
-            </div>
-            <div>
-              <span className="block uppercase tracking-[0.14em] text-muted">Humidity</span>
-              <span className="mt-0.5 block text-charcoal">{humanLevel(plant.humidity)}</span>
-            </div>
-          </div>
-        </div>
-      </article>
-    );
-  }
-
   return (
-    <article className="group relative flex flex-col border border-border bg-paper transition-colors hover:border-moss/45">
-      <Link href={`/plants/${slugOf(plant)}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
-        <PlantImage
-          plant={plant}
-          sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw"
-          priority={priority}
-          label={humanLevel(plant.plantGroup)}
-        />
+    <article className="group flex h-full flex-col">
+      <Link href={`/plants/${slugOf(plant)}`} className="block" tabIndex={-1} aria-hidden="true">
+        <ClocheFrame
+          label={plantGroupLabel(plant.plantGroup)}
+          innerClassName="aspect-[4/5] bg-sunken"
+          className="transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
+        >
+          <div className="relative h-full w-full">
+            {hasImage(plant.mainImage) ? (
+              <SanityImage
+                image={plant.mainImage}
+                fallbackSeed={slugOf(plant)}
+                alt={plant.mainImage?.alt ?? `${plant.title} (${plant.scientificName})`}
+                sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw"
+                priority={priority}
+              />
+            ) : (
+              <BotanicalPlate title={plant.title} scientificName={plant.scientificName} compact />
+            )}
+          </div>
+        </ClocheFrame>
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="font-display text-[0.9375rem] italic leading-snug text-forest/80">{plant.scientificName}</p>
-        <h3 className="mt-1 font-display text-[1.35rem] leading-[1.15] text-forest">
+      <div className="flex flex-1 flex-col border-t border-line pt-3">
+        <p className="font-mono text-[0.625rem] italic leading-snug text-muted">{plant.scientificName}</p>
+        <h3 className="mt-1 font-display text-[1.35rem] leading-[1.12] text-ink">
           <TitleLink href={`/plants/${slugOf(plant)}`}>{plant.title}</TitleLink>
         </h3>
 
-        <MetaRow className="mt-2">
-          <span>{humanLevel(plant.plantGroup)}</span>
-          <Dot />
-          <span>{humanLevel(plant.difficulty)}</span>
-        </MetaRow>
+        <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{plant.summary}</p>
 
-        <p className="mt-3 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{plant.summary}</p>
+        <div className="mt-3 grid grid-cols-3 gap-2.5">
+          <ParamGauge
+            compact
+            label="Light"
+            value={humanLevel(plant.lightLevel)}
+            level={levelGauge(plant.lightLevel)}
+            tone="light"
+          />
+          <ParamGauge
+            compact
+            label="Humidity"
+            value={humanLevel(plant.humidity)}
+            level={levelGauge(plant.humidity)}
+            tone="humidity"
+          />
+          <ParamGauge
+            compact
+            label="Difficulty"
+            value={difficultyLabel(plant.difficulty)}
+            level={difficultyLevel(plant.difficulty)}
+            tone="difficulty"
+          />
+        </div>
 
-        <div className="mt-auto grid grid-cols-2 gap-3 border-t border-border pt-3 text-[0.6875rem]">
-          <div>
-            <span className="block uppercase tracking-[0.14em] text-muted">Light</span>
-            <span className="mt-0.5 block text-charcoal">{humanLevel(plant.lightLevel)}</span>
-          </div>
-          <div>
-            <span className="block uppercase tracking-[0.14em] text-muted">Humidity</span>
-            <span className="mt-0.5 block text-charcoal">{humanLevel(plant.humidity)}</span>
-          </div>
+        <div className="mt-auto flex items-center justify-between border-t border-line pt-2.5 font-mono text-[0.625rem] text-muted">
+          <span>{plant.toxicity === "unknown" || !plant.toxicity ? "Pet safety unverified" : humanLevel(plant.toxicity)}</span>
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+            →
+          </span>
         </div>
       </div>
     </article>
@@ -214,10 +153,10 @@ export function PlantCardItem({ plant, priority }: { plant: PlantCard; priority?
 
 export function MaterialCardItem({ material }: { material: MaterialCard }) {
   return (
-    <article className="group flex border border-border bg-paper transition-colors hover:border-earth/45">
+    <article className="group flex border border-line bg-surface transition-colors hover:border-warm/45">
       <Link
         href={`/materials/${slugOf(material)}`}
-        className="block w-[38%] min-w-[7.5rem] shrink-0 overflow-hidden bg-mist sm:w-[34%]"
+        className="block w-[38%] min-w-[7.5rem] shrink-0 overflow-hidden bg-sunken sm:w-[34%]"
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -231,23 +170,23 @@ export function MaterialCardItem({ material }: { material: MaterialCard }) {
         </div>
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col border-l border-border p-4">
-        <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-earth">
+      <div className="flex min-w-0 flex-1 flex-col border-l border-line p-4">
+        <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">
           {humanLevel(material.materialType)}
         </p>
-        <h3 className="mt-1.5 font-display text-[1.2rem] leading-tight text-forest">
+        <h3 className="mt-1.5 font-display text-[1.2rem] leading-tight text-ink">
           <TitleLink href={`/materials/${slugOf(material)}`}>{material.title}</TitleLink>
         </h3>
         <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{material.summary}</p>
 
-        <dl className="mt-auto grid grid-cols-2 gap-2 border-t border-border pt-3 text-[0.6875rem]">
+        <dl className="mt-auto grid grid-cols-2 gap-2 border-t border-line pt-3 text-[0.6875rem]">
           <div>
             <dt className="uppercase tracking-[0.12em] text-muted">Retention</dt>
-            <dd className="mt-0.5 text-charcoal">{humanLevel(material.waterRetention)}</dd>
+            <dd className="mt-0.5 text-ink">{humanLevel(material.waterRetention)}</dd>
           </div>
           <div>
             <dt className="uppercase tracking-[0.12em] text-muted">Drainage</dt>
-            <dd className="mt-0.5 text-charcoal">{humanLevel(material.drainage)}</dd>
+            <dd className="mt-0.5 text-ink">{humanLevel(material.drainage)}</dd>
           </div>
         </dl>
       </div>
@@ -269,41 +208,45 @@ export function TerrariumTypeCardItem({
   className?: string;
 }) {
   return (
-    <article className={cn("group relative overflow-hidden border border-border bg-paper", className)}>
+    <article className={cn("group relative overflow-hidden border border-line bg-surface", className)}>
       <Link href={`/terrarium-types/${slugOf(ecosystem)}`} className={cn("block", featured && "sm:h-full")}>
         <div
           className={cn(
-            "relative bg-mist",
+            "relative bg-sunken",
             featured ? "aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-[24rem]" : "aspect-[3/4]",
           )}
         >
           <div className="absolute inset-0 transition-transform duration-[700ms] ease-out group-hover:scale-[1.03]">
-            <SanityImage
-              image={ecosystem.mainImage}
-              fallbackSeed={slugOf(ecosystem)}
-              alt={ecosystem.mainImage?.alt ?? ecosystem.title}
-              sizes={featured ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw"}
-              priority={priority}
-            />
+            {hasImage(ecosystem.mainImage) ? (
+              <SanityImage
+                image={ecosystem.mainImage}
+                fallbackSeed={slugOf(ecosystem)}
+                alt={ecosystem.mainImage?.alt ?? ecosystem.title}
+                sizes={featured ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 30vw"}
+                priority={priority}
+              />
+            ) : (
+              <EcosystemDiagram title={ecosystem.title} enclosure={ecosystem.enclosureType} />
+            )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/90 via-deep-forest/20 to-transparent" />
-          <div className={cn("absolute inset-x-0 bottom-0 text-cream", featured ? "p-6 lg:p-8" : "p-5")}>
-            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-cream/75">
+          <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/20 to-transparent" />
+          <div className={cn("absolute inset-x-0 bottom-0 text-inverse", featured ? "p-6 lg:p-8" : "p-5")}>
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-inverse/75">
               {humanLevel(ecosystem.enclosureType)} ecosystem
             </p>
             <h3
               className={cn(
-                "mt-2 font-display leading-[1.1] text-white",
+                "mt-2 font-display leading-[1.1] text-inverse",
                 featured ? "text-[2rem] lg:text-[2.6rem]" : "text-[1.65rem]",
               )}
             >
               {ecosystem.title}
             </h3>
-            <p className={cn("mt-2 text-[0.8125rem] leading-relaxed text-cream/80", featured ? "max-w-xl" : "line-clamp-2")}>
+            <p className={cn("mt-2 text-[0.8125rem] leading-relaxed text-inverse/80", featured ? "max-w-xl" : "line-clamp-2")}>
               {ecosystem.summary}
             </p>
-            <div className="mt-3 flex items-center justify-between border-t border-cream/20 pt-2.5 text-[0.6875rem] text-cream/70">
-              <span>{humanLevel(ecosystem.difficulty)} build</span>
+            <div className="mt-3 flex items-center justify-between border-t border-inverse/20 pt-2.5 text-[0.6875rem] text-inverse/70">
+              <span>{difficultyLabel(ecosystem.difficulty)} build</span>
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                 →
               </span>
@@ -318,75 +261,66 @@ export function TerrariumTypeCardItem({
 /* --------------------------------- Scape -------------------------------- */
 
 export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?: boolean }) {
-  if (!hasImage(scape.mainImage)) {
-    return (
-      <article className="group flex flex-col border border-border bg-paper">
-        <Link href={`/scapes/${slugOf(scape)}`} className="flex flex-1 flex-col bg-deep-forest p-5 text-cream">
-          <div className="flex items-center justify-between gap-4 text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-cream/60">
-            <span>{scape.ecosystemType?.title ?? "Scape"}</span>
-            <span className="flex items-center gap-1.5">
-              Build plan
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-            </span>
-          </div>
-          <h3 className="mt-8 font-display text-[1.75rem] leading-[1.08] text-white">{scape.title}</h3>
-          <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-cream/70">{scape.summary}</p>
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-cream/15 pt-3 text-[0.6875rem] text-cream/70">
-            <span>
-              {humanLevel(scape.buildDifficulty)} build
-              {scape.setupTimeHours ? ` · ~${scape.setupTimeHours} h` : ""}
-            </span>
-            {scape.dimensions ? (
-              <span>
-                {scape.dimensions.width} × {scape.dimensions.length} × {scape.dimensions.height} {scape.dimensions.unit}
-              </span>
-            ) : null}
-          </div>
-        </Link>
-      </article>
-    );
-  }
+  const height = scape.dimensions?.height ?? 30;
+  const layers = buildScapeLayers(scape.substrateRecipe, height, scape.layers);
 
   return (
-    <article className="group">
-      <Link href={`/scapes/${slugOf(scape)}`} className="block overflow-hidden border border-border bg-paper">
-        <div className="relative aspect-[16/10] bg-mist">
-          <div className="absolute inset-0 transition-transform duration-[650ms] ease-out group-hover:scale-[1.02]">
-            <SanityImage
-              image={scape.mainImage}
-              fallbackSeed={slugOf(scape)}
-              alt={scape.mainImage?.alt ?? scape.title}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority={priority}
+    <article className="group flex h-full flex-col">
+      <Link href={`/scapes/${slugOf(scape)}`} className="block" tabIndex={-1} aria-hidden="true">
+        {hasImage(scape.mainImage) ? (
+          <div className="relative aspect-[16/10] overflow-hidden border border-line bg-sunken">
+            <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+              <SanityImage
+                image={scape.mainImage}
+                fallbackSeed={slugOf(scape)}
+                alt={scape.mainImage?.alt ?? `${scape.title} build`}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                priority={priority}
+              />
+            </div>
+            <span className="absolute left-3 top-3 bg-deep/85 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-inverse backdrop-blur-sm">
+              {scape.ecosystemType?.title ?? "Scape"}
+            </span>
+          </div>
+        ) : (
+          <div className="border border-line bg-surface">
+            <StrataSection
+              compact
+              layers={layers}
+              title="Substrate plan"
+              caption={
+                scape.substrateRecipe
+                  ? scape.substrateRecipe.title
+                  : "Derived from the container height; open the build for material notes."
+              }
             />
           </div>
-          <span className="absolute left-3 top-3 bg-deep-forest/80 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-cream backdrop-blur-sm">
-            {scape.ecosystemType?.title ?? "Scape"}
-          </span>
-        </div>
+        )}
       </Link>
-      <div className="mt-3 flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-display text-[1.45rem] leading-tight text-forest">
+
+      <div className="mt-3 flex flex-1 flex-col border-t border-line pt-3">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="font-display text-[1.4rem] leading-tight text-ink">
             <TitleLink href={`/scapes/${slugOf(scape)}`}>{scape.title}</TitleLink>
           </h3>
-          <p className="mt-1 line-clamp-2 max-w-lg text-[0.875rem] leading-relaxed text-muted">{scape.summary}</p>
+          <span className="shrink-0 pt-1 font-mono text-[0.625rem] text-muted">
+            {scape.setupTimeHours ? `${scape.setupTimeHours} h` : ""}
+          </span>
         </div>
-        <span className="shrink-0 pt-1 text-[0.6875rem] text-muted">
-          {scape.setupTimeHours ? `${scape.setupTimeHours} h` : ""}
-        </span>
+        <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{scape.summary}</p>
+        <MetaRow className="mt-auto pt-3">
+          <span>{difficultyLabel(scape.buildDifficulty)} build</span>
+          {scape.dimensions ? (
+            <>
+              <Dot />
+              <span>
+                {scape.dimensions.width} × {scape.dimensions.length} × {scape.dimensions.height}{" "}
+                {scape.dimensions.unit}
+              </span>
+            </>
+          ) : null}
+        </MetaRow>
       </div>
-      <MetaRow className="mt-2">
-        <span>{humanLevel(scape.buildDifficulty)} build</span>
-        {scape.dimensions ? (
-          <>
-            <Dot />
-            <span>
-              {scape.dimensions.width} × {scape.dimensions.length} × {scape.dimensions.height} {scape.dimensions.unit}
-            </span>
-          </>
-        ) : null}
-      </MetaRow>
     </article>
   );
 }
@@ -395,13 +329,13 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
 
 export function GuideCardItem({ guide }: { guide: GuideSummary }) {
   return (
-    <article className="group border-t border-border pt-4">
+    <article className="group border-t border-line pt-4">
       <div className="flex gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-forest/75">
+          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-ink/75">
             {guide.category?.title ?? "Guide"}
           </p>
-          <h3 className="mt-1.5 font-display text-[1.3rem] leading-[1.2] text-forest">
+          <h3 className="mt-1.5 font-display text-[1.3rem] leading-[1.2] text-ink">
             <TitleLink href={`/guides/${slugOf(guide)}`}>{guide.title}</TitleLink>
           </h3>
           <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{guide.summary}</p>
@@ -411,7 +345,7 @@ export function GuideCardItem({ guide }: { guide: GuideSummary }) {
             href={`/guides/${slugOf(guide)}`}
             tabIndex={-1}
             aria-hidden="true"
-            className="relative h-[5.5rem] w-[5.5rem] shrink-0 overflow-hidden bg-mist"
+            className="relative h-[5.5rem] w-[5.5rem] shrink-0 overflow-hidden bg-sunken"
           >
             <SanityImage
               image={guide.mainImage}
@@ -421,11 +355,11 @@ export function GuideCardItem({ guide }: { guide: GuideSummary }) {
             />
           </Link>
         ) : (
-          <span aria-hidden="true" className="hidden w-4 shrink-0 border-t border-forest/30 pt-2 sm:block" />
+          <span aria-hidden="true" className="hidden w-4 shrink-0 border-t border-brand/30 pt-2 sm:block" />
         )}
       </div>
       <MetaRow className="mt-3">
-        <span>{humanLevel(guide.difficulty)}</span>
+        <span>{difficultyLabel(guide.difficulty)}</span>
         {guide.readingTime ? (
           <>
             <Dot />
@@ -456,15 +390,15 @@ export function ArticleCardItem({
 
   if (!image && featured) {
     return (
-      <article className="group border border-border bg-deep-forest text-cream">
+      <article className="group border border-line bg-deep text-inverse">
         <Link
           href={`/blog/${slugOf(article)}`}
           className="grid gap-8 p-6 md:p-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end lg:p-10"
         >
           <div>
             <MetaRow inverse>
-              <span className="font-semibold uppercase tracking-[0.14em] text-sage">
-                {article.category?.title ?? "Journal"}
+              <span className="font-semibold uppercase tracking-[0.14em] text-chlorophyll">
+                {article.category?.title ?? "Blog"}
               </span>
               {article.publishedAt ? (
                 <>
@@ -473,17 +407,17 @@ export function ArticleCardItem({
                 </>
               ) : null}
             </MetaRow>
-            <h3 className="mt-4 max-w-4xl font-display text-[2.1rem] leading-[1.03] text-white md:text-[3rem]">
+            <h3 className="mt-4 max-w-4xl font-display text-[2.1rem] leading-[1.03] text-inverse md:text-[3rem]">
               {article.title}
             </h3>
-            <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-cream/75">{article.summary}</p>
+            <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-inverse/75">{article.summary}</p>
           </div>
-          <div className="border-t border-cream/20 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <p className="text-[0.6875rem] leading-relaxed text-cream/55">
+          <div className="border-t border-inverse/20 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <p className="text-[0.6875rem] leading-relaxed text-inverse/55">
               {article.author?.name ?? "BioTerraLab editorial team"}
               {article.readingTime ? ` · ${article.readingTime} min read` : ""}
             </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-cream">
+            <span className="mt-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-inverse">
               Read the essay
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
             </span>
@@ -495,11 +429,11 @@ export function ArticleCardItem({
 
   if (!image) {
     return (
-      <article className="group flex flex-col border border-border bg-paper">
+      <article className="group flex flex-col border border-line bg-surface">
         <div className="flex flex-1 flex-col p-5">
           <MetaRow>
-            <span className="font-semibold uppercase tracking-[0.14em] text-moss">
-              {article.category?.title ?? "Journal"}
+            <span className="font-semibold uppercase tracking-[0.14em] text-leaf">
+              {article.category?.title ?? "Blog"}
             </span>
             {article.publishedAt ? (
               <>
@@ -508,21 +442,15 @@ export function ArticleCardItem({
               </>
             ) : null}
           </MetaRow>
-          <h3 className="mt-3 font-display text-[1.4rem] leading-[1.18] text-forest">
+          <h3 className="mt-3 font-display text-[1.4rem] leading-[1.18] text-ink">
             <TitleLink href={`/blog/${slugOf(article)}`}>{article.title}</TitleLink>
           </h3>
           <p className="mt-2 line-clamp-3 text-[0.875rem] leading-relaxed text-muted">{article.summary}</p>
           <MetaRow className="mt-auto pt-4">
-            <span className="text-[0.5625rem] uppercase tracking-[0.14em] text-muted">No photograph</span>
-            {article.author?.name ? (
-              <>
-                <Dot />
-                <span>{article.author.name}</span>
-              </>
-            ) : null}
+            {article.author?.name ? <span>{article.author.name}</span> : null}
             {article.readingTime ? (
               <>
-                <Dot />
+                {article.author?.name ? <Dot /> : null}
                 <span>{article.readingTime} min read</span>
               </>
             ) : null}
@@ -533,9 +461,9 @@ export function ArticleCardItem({
   }
 
   return (
-    <article className="group flex flex-col border border-border bg-paper">
+    <article className="group flex flex-col border border-line bg-surface">
       <Link href={`/blog/${slugOf(article)}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
-        <div className={cn("relative bg-mist", featured ? "aspect-[16/9] lg:aspect-[21/9]" : "aspect-[16/9]")}>
+        <div className={cn("relative bg-sunken", featured ? "aspect-[16/9] lg:aspect-[21/9]" : "aspect-[16/9]")}>
           <div className="absolute inset-0 transition-transform duration-[650ms] ease-out group-hover:scale-[1.025]">
             <SanityImage
               image={article.mainImage}
@@ -548,8 +476,8 @@ export function ArticleCardItem({
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <MetaRow>
-          <span className="font-semibold uppercase tracking-[0.14em] text-moss">
-            {article.category?.title ?? "Journal"}
+          <span className="font-semibold uppercase tracking-[0.14em] text-leaf">
+            {article.category?.title ?? "Blog"}
           </span>
           {article.publishedAt ? (
             <>
@@ -558,7 +486,7 @@ export function ArticleCardItem({
             </>
           ) : null}
         </MetaRow>
-        <h3 className={cn("mt-2 font-display leading-[1.18] text-forest", featured ? "text-[1.7rem] md:text-[2rem]" : "text-[1.4rem]")}>
+        <h3 className={cn("mt-2 font-display leading-[1.18] text-ink", featured ? "text-[1.7rem] md:text-[2rem]" : "text-[1.4rem]")}>
           <TitleLink href={`/blog/${slugOf(article)}`}>{article.title}</TitleLink>
         </h3>
         <p className="mt-2 line-clamp-3 text-[0.875rem] leading-relaxed text-muted">{article.summary}</p>
@@ -589,24 +517,24 @@ export function ProblemCardItem({ problem }: { problem: ProblemSummary }) {
   const severity = problem.severity ?? "moderate";
   const tone =
     severity === "critical" || severity === "high"
-      ? "border-l-clay"
+      ? "border-l-toxic"
       : severity === "moderate"
-        ? "border-l-earth"
-        : "border-l-sage";
+        ? "border-l-warm"
+        : "border-l-leaf";
 
   return (
-    <article className={cn("group border border-l-2 border-border bg-paper p-5 transition-colors hover:border-moss/40", tone)}>
+    <article className={cn("group border border-l-2 border-line bg-surface p-5 transition-colors hover:border-leaf/40", tone)}>
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-earth">
+        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">
           Troubleshooting
         </span>
         <span className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">{SEVERITY_COPY[severity]}</span>
       </div>
-      <h3 className="mt-2 font-display text-[1.3rem] leading-tight text-forest">
+      <h3 className="mt-2 font-display text-[1.3rem] leading-tight text-ink">
         <TitleLink href={`/problems/${slugOf(problem)}`}>{problem.title}</TitleLink>
       </h3>
       <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{problem.summary}</p>
-      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+      <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
         <span className="text-[0.6875rem] text-muted">Diagnose before treating</span>
         <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5">
           →
@@ -620,9 +548,9 @@ export function ProblemCardItem({ problem }: { problem: ProblemSummary }) {
 
 export function GlossaryCardItem({ term }: { term: GlossarySummary }) {
   return (
-    <article className="group flex items-baseline justify-between gap-6 border-b border-border py-4">
+    <article className="group flex items-baseline justify-between gap-6 border-b border-line py-4">
       <div>
-        <h3 className="font-display text-[1.35rem] text-forest">
+        <h3 className="font-display text-[1.35rem] text-ink">
           <TitleLink href={`/glossary/${slugOf(term)}`}>{term.term}</TitleLink>
         </h3>
         <p className="mt-1 line-clamp-2 max-w-2xl text-[0.8125rem] leading-relaxed text-muted">{term.summary}</p>
@@ -639,19 +567,26 @@ export function GlossaryCardItem({ term }: { term: GlossarySummary }) {
 export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
   if (!hasImage(space.mainImage)) {
     return (
-      <article className="group flex min-h-[20rem] flex-col border border-deep-forest/20 bg-deep-forest p-5 text-cream">
-        <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-cream/60">Indoor green world</p>
-        <h3 className="mt-3 font-display text-[1.6rem] leading-[1.1] text-white">
-          <TitleLink href={`/indoor-green-spaces/${slugOf(space)}`} className="hover:text-sage">
-            {space.title}
-          </TitleLink>
-        </h3>
-        <p className="mt-3 line-clamp-3 text-[0.8125rem] leading-relaxed text-cream/75">{space.summary}</p>
-        <div className="mt-auto border-t border-cream/15 pt-3">
-          <p className="text-[0.6875rem] text-cream/65">{space.lightConditions?.split(".")[0] ?? "Room-led concept"}</p>
-          <div className="mt-2 flex items-center justify-between text-[0.6875rem] text-cream/60">
+      <article className="group flex h-full flex-col">
+        <Link href={`/indoor-green-spaces/${slugOf(space)}`} className="block" tabIndex={-1} aria-hidden="true">
+          <RoomPlacementDiagram
+            compact
+            title={space.title}
+            roomContext={space.roomContext}
+            lightConditions={space.lightConditions}
+          />
+        </Link>
+        <div className="flex flex-1 flex-col border-t border-line pt-3">
+          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Indoor green world</p>
+          <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight text-ink">
+            <TitleLink href={`/indoor-green-spaces/${slugOf(space)}`}>{space.title}</TitleLink>
+          </h3>
+          <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{space.summary}</p>
+          <div className="mt-auto flex items-center justify-between border-t border-line pt-3 font-mono text-[0.625rem] text-muted">
             <span>{humanLevel(space.maintenanceLevel)} upkeep</span>
-            <span>No verified photograph</span>
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+              →
+            </span>
           </div>
         </div>
       </article>
@@ -659,10 +594,10 @@ export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
   }
 
   return (
-    <article className="group flex flex-col border border-border bg-paper">
-      <Link href={`/indoor-green-spaces/${slugOf(space)}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
-        <div className="relative aspect-[4/3] bg-mist">
-          <div className="absolute inset-0 transition-transform duration-[650ms] ease-out group-hover:scale-[1.025]">
+    <article className="group flex h-full flex-col">
+      <Link href={`/indoor-green-spaces/${slugOf(space)}`} className="block overflow-hidden border border-line" tabIndex={-1} aria-hidden="true">
+        <div className="relative aspect-[4/3] bg-sunken">
+          <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.025]">
             <SanityImage
               image={space.mainImage}
               fallbackSeed={slugOf(space)}
@@ -672,13 +607,13 @@ export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
           </div>
         </div>
       </Link>
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-forest/75">Indoor green world</p>
-        <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight text-forest">
+      <div className="flex flex-1 flex-col border-t border-line pt-3">
+        <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Indoor green world</p>
+        <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight text-ink">
           <TitleLink href={`/indoor-green-spaces/${slugOf(space)}`}>{space.title}</TitleLink>
         </h3>
         <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{space.summary}</p>
-        <div className="mt-auto flex items-center justify-between border-t border-border pt-3 text-[0.6875rem] text-muted">
+        <div className="mt-auto flex items-center justify-between border-t border-line pt-3 font-mono text-[0.625rem] text-muted">
           <span>{humanLevel(space.maintenanceLevel)} upkeep</span>
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
             →
@@ -693,6 +628,7 @@ export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
 
 export function ToolCardItem({ tool }: { tool: ToolSummary }) {
   const isCore = !["room-planner", "scape-builder"].includes(tool.toolKey);
+  const displayNumber = String(Math.max(1, Math.round((tool.order ?? 10) / 10))).padStart(2, "0");
   const href =
     tool.toolKey === "room-planner"
       ? "/indoor-green-spaces/planner"
@@ -701,16 +637,16 @@ export function ToolCardItem({ tool }: { tool: ToolSummary }) {
         : `/tools/${tool.slug.current}`;
 
   return (
-    <article className="group flex flex-col border border-border bg-paper p-5 transition-colors hover:border-moss/45">
+    <article className="group flex flex-col border border-line bg-surface p-5 transition-colors hover:border-leaf/45">
       <div className="flex items-center justify-between">
-        <span className="font-display text-[0.8125rem] text-muted">{String(tool.order ?? 0).padStart(2, "0")}</span>
+        <span className="font-mono text-[0.8125rem] text-muted">{displayNumber}</span>
         {!isCore ? <Badge tone="earth">Planner</Badge> : null}
       </div>
-      <h3 className="mt-4 font-display text-[1.3rem] leading-tight text-forest">
+      <h3 className="mt-4 font-display text-[1.3rem] leading-tight text-ink">
         <TitleLink href={href}>{tool.title}</TitleLink>
       </h3>
       <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">{tool.summary}</p>
-      <Link href={href} className="mt-4 inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-forest">
+      <Link href={href} className="mt-4 inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-ink">
         Open tool
         <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
           →
@@ -730,12 +666,12 @@ export function SubstrateCardItem({ recipe }: { recipe: SubstrateCard }) {
     .slice(0, 3);
 
   return (
-    <article className="group flex flex-col border border-border bg-paper transition-colors hover:border-earth/45">
+    <article className="group flex flex-col border border-line bg-surface transition-colors hover:border-warm/45">
       {textures.length > 0 ? (
         <Link href={`/substrates/${slugOf(recipe)}`} tabIndex={-1} aria-hidden="true" className="block">
-          <div className="grid grid-cols-3 gap-px border-b border-border bg-border">
+          <div className="grid grid-cols-3 gap-px border-b border-line bg-line">
             {textures.map((material) => (
-              <div key={material._id} className="relative aspect-square bg-mist">
+              <div key={material._id} className="relative aspect-square bg-sunken">
                 <SanityImage
                   image={material.mainImage}
                   fallbackSeed={slugOf(material)}
@@ -748,14 +684,14 @@ export function SubstrateCardItem({ recipe }: { recipe: SubstrateCard }) {
           </div>
         </Link>
       ) : null}
-      <div className="flex items-start justify-between gap-4 border-b border-border p-5">
+      <div className="flex items-start justify-between gap-4 border-b border-line p-5">
         <div>
-          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-earth">Substrate recipe</p>
-          <h3 className="mt-1.5 font-display text-[1.25rem] leading-tight text-forest">
+          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">Substrate recipe</p>
+          <h3 className="mt-1.5 font-display text-[1.25rem] leading-tight text-ink">
             <TitleLink href={`/substrates/${slugOf(recipe)}`}>{recipe.title}</TitleLink>
           </h3>
         </div>
-        <span className="shrink-0 font-display text-[2rem] leading-none text-sage">{parts}</span>
+        <span className="shrink-0 font-display text-[2rem] leading-none text-leaf">{parts}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{recipe.summary}</p>

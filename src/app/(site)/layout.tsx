@@ -83,13 +83,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:text-inverse"
       >
         Skip to content
       </a>
 
       {announcement?.enabled && announcement.text ? (
-        <div className="bg-forest text-white">
+        <div className="bg-brand text-inverse">
           <div className="container-page flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center text-[0.75rem]">
             <span>{announcement.text}</span>
             {announcement.linkHref && announcement.linkLabel ? (

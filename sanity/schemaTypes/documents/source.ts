@@ -27,7 +27,23 @@ export const source = defineType({
       name: "url",
       title: "URL",
       type: "url",
-      validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+      validation: (rule) =>
+        rule.uri({ scheme: ["http", "https"] }).custom((value) => {
+          if (!value) return true;
+          try {
+            const parsed = new URL(value);
+            const path = parsed.pathname.replace(/\/+$/, "");
+            if (!path || path === "/") {
+              return "Link to the specific article or record, not the publisher homepage.";
+            }
+            if (/(^|\/)(search|index|home)(\/|$)/i.test(path)) {
+              return "Link to the specific reference, not a search or index page.";
+            }
+            return true;
+          } catch {
+            return "Enter a valid absolute URL.";
+          }
+        }),
     }),
     defineField({
       name: "sourceType",

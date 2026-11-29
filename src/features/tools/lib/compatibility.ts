@@ -5,10 +5,13 @@ export type CompatibilityStatus = "good" | "workable" | "risky" | "conflict";
 export interface PlantTrait {
   id: string;
   title: string;
+  image?: string | null;
+  plantGroup?: string | null;
   lightLevel?: Level | null;
   humidity?: Level | null;
   temperature?: { minC?: number | null; maxC?: number | null } | null;
   airflow?: Airflow | null;
+  aquatic?: boolean | null;
   suitability?: "excellent" | "good" | "limited" | "not-suitable" | "unknown" | null;
 }
 
@@ -74,6 +77,11 @@ function statusFor(score: number): CompatibilityStatus {
 function assessPlant(trait: PlantTrait, env: EnvironmentInput): PlantAssessment {
   let score = 100;
   const issues: string[] = [];
+
+  if (trait.aquatic) {
+    score -= 18;
+    issues.push("Aquatic or marginal: confirm a permanent water section before planting it in a terrestrial build.");
+  }
 
   if (trait.suitability === "not-suitable") {
     score -= 40;

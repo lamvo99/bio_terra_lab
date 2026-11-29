@@ -46,9 +46,9 @@ export default async function ProblemsPage({
             type="search"
             defaultValue={q}
             placeholder="Search a symptom, e.g. mould or yellow leaves"
-            className="h-11 w-full rounded-md border border-border bg-paper px-3 text-sm outline-none focus:border-forest"
+            className="h-11 w-full rounded-md border border-line bg-surface px-3 text-sm outline-none focus:border-brand"
           />
-          <button type="submit" className="h-11 shrink-0 rounded-md bg-forest px-4 text-sm font-medium text-white">
+          <button type="submit" className="h-11 shrink-0 rounded-md bg-brand px-4 text-sm font-medium text-inverse">
             Search
           </button>
         </form>
@@ -56,8 +56,8 @@ export default async function ProblemsPage({
 
       <div className="container-page py-10 md:py-14">
         <h2 className="sr-only">Troubleshooting entries</h2>
-        <p className="border-b border-border pb-4 text-sm text-muted">
-          <span className="font-medium text-charcoal">{problems.length}</span>{" "}
+        <p className="border-b border-line pb-4 text-sm text-muted">
+          <span className="font-medium text-ink">{problems.length}</span>{" "}
           {problems.length === 1 ? "entry" : "entries"}
           {q ? ` for “${q}”` : ""}
         </p>
@@ -67,7 +67,7 @@ export default async function ProblemsPage({
               title="No matching problems"
               description="Try a broader term such as mould, light, water or pest, or browse all entries."
               action={
-                <Link href="/problems" className="text-sm font-medium text-forest underline underline-offset-4">
+                <Link href="/problems" className="text-sm font-medium text-ink underline underline-offset-4">
                   All troubleshooting entries
                 </Link>
               }

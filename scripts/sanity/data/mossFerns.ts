@@ -221,6 +221,7 @@ export const mossAndFerns: SeedDocument[] = [
     title: "Java moss",
     scientific: "Taxiphyllum barbieri",
     group: "moss",
+    aquatic: true,
     family: "Hypnaceae",
     origin: "Southeast Asia",
     summary:
@@ -264,6 +265,7 @@ export const mossAndFerns: SeedDocument[] = [
     title: "Christmas moss",
     scientific: "Vesicularia montagnei",
     group: "moss",
+    aquatic: true,
     family: "Hypnaceae",
     origin: "Southeast Asia",
     summary:
@@ -469,6 +471,7 @@ export const mossAndFerns: SeedDocument[] = [
     title: "Crystalwort",
     scientific: "Riccia fluitans",
     group: "moss",
+    aquatic: true,
     family: "Ricciaceae",
     origin: "Cosmopolitan",
     summary:

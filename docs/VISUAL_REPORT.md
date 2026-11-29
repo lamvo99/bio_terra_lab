@@ -1,3 +1,5 @@
+> Historical note: the current Living Laboratory redesign is documented in `docs/ui-ux-redesign-report.md`. This report describes the earlier Botanical Editorial pass.
+
 # Visual & image overhaul report
 
 Date: 29 November 2026
@@ -52,14 +54,14 @@ Source: Wikimedia Commons only, through the Commons API. Accepted licences: CC0,
 
 | Metric | Result |
 |---|---:|
-| Content cover images in use | 74 |
+| Content cover images in use | 73 |
 | Gallery images in use | 12 |
 | Homepage hero | 1 |
-| Total photographs in use | 87 |
-| Image-required records | 124 |
-| Coverage | **59.7%** |
+| Total photographs in use | 86 |
+| Image-required records | 126 |
+| Coverage | **57.9%** |
 | Metadata issues (alt/source/licence/rights) | 0 |
-| Licence mix | CC BY-SA 47, CC BY 17, CC0 6, public domain 4 |
+| Licence mix | CC BY-SA 46, CC BY 17, CC0 6, public domain 4 |
 
 Coverage by type:
 
@@ -102,7 +104,7 @@ One duplicate remains: a fern terrarium photograph is used for both the semi-ope
 
 ## 5. Limitations
 
-- This is not a complete photographic archive. 50 records remain explicitly pending; the UI shows a dark “No verified photograph” plate on cards and an explicit note on detail pages rather than an illustration pretending to be a photo.
+- This is not a complete photographic archive. 53 records remain explicitly pending; the UI shows a dark “No verified photograph” plate on cards and an explicit note on detail pages rather than an illustration pretending to be a photo.
 - Wikimedia Commons identification is community-maintained. Plant images were limited to file titles containing the binomial, but a spot-check by an editor is still required before treating any image as a definitive species record.
 - The remaining scape, problem, substrate and indoor records need original photography or an editor with the ability to verify a specific image against the exact build or symptom.
 - Screen-reader testing was automated (Lighthouse/axe, keyboard and focus checks), not carried out with a human assistive-technology user.

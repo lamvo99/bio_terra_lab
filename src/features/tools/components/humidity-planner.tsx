@@ -127,7 +127,7 @@ export function HumidityPlanner() {
             />
           </Field>
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Estimates assume a typical indoor room.</p>
             <ResetButton onClick={() => setForm(DEFAULTS)} />
           </div>
@@ -138,7 +138,7 @@ export function HumidityPlanner() {
           <div className="space-y-5" aria-live="polite">
             <div>
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Target range</p>
-              <p className="mt-1 font-display text-4xl text-deep-forest">
+              <p className="mt-1 font-display text-4xl text-ink">
                 {result.targetMin}–{result.targetMax}
                 <span className="ml-2 font-sans text-sm text-muted">% RH</span>
               </p>

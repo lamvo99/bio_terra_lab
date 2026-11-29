@@ -1,162 +1,119 @@
-# Design system — Botanical Editorial / Living Field Guide
+# Design system — Living Laboratory
 
-This document describes the system actually implemented in `src/app/globals.css`, `src/components/ui`, `src/components/cards`, and the page templates. It is not an aspirational specification.
+This is the implemented system in `src/app/globals.css`, `src/components/ui/lab.tsx`, `src/components/cards`, `src/components/tools` and the page templates. The fuller rationale and before/after review are in `docs/ui-ux-redesign-report.md`.
 
-## 1. Visual direction
+## 1. Direction
 
-BioTerraLab should read as a natural-science journal with the visual confidence of a botanical field guide:
+BioTerraLab is a **botanical field guide crossed with a miniature ecosystem laboratory**: warm paper, specimen labels, glass cloche frames, soil strata, measured environmental data and restrained grow-light accents.
 
-- Warm paper surfaces, forest-ink typography, real photography.
-- Serif display type for editorial hierarchy; sans-serif for UI, data and metadata.
-- Dense enough to be useful, never a generic white SaaS dashboard.
-- Asymmetric compositions where they help discovery; strict grid where users compare data.
-- Photography carries emotion; it is never replaced by decorative illustration.
+- Data is visual: gauges, strata, specimen labels and climate diagrams.
+- The cloche is the signature image frame.
+- Light mode is the default for reading; dark mode is designed for evening photography.
+- One primary action per view; no generic three-column card wall.
+- Borders and paper layers replace heavy shadows.
 
-Anti-patterns: neon green, gradient blobs, glassmorphism, every card rounded, every section a 3-column card grid, empty minimal pages.
+## 2. Colour tokens
 
-## 2. Color tokens
+Defined as CSS variables and exposed to Tailwind with `@theme inline`.
 
-Defined in `@theme` in `src/app/globals.css`.
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `page` | `#F3F0E6` | `#0C1611` | Page background |
+| `surface` | `#FBFAF5` | `#13221A` | Cards, panels, inputs |
+| `sunken` | `#E7E2D2` | `#1B2E23` | Recessed bands, field notes |
+| `ink` | `#14231B` | `#E4EDE2` | Primary text |
+| `muted` | `#4E5E53` | `#9FB4A5` | Secondary text |
+| `line` | `#CFC8B4` | `#2C4235` | Borders/hairlines |
+| `brand` | `#173326` | `#173326` | Brand/dark action surface |
+| `leaf` | `#3E7424` | `#8EE4A6` | Links, active states |
+| `chlorophyll` | `#93C952` | `#8EE4A6` | Primary action/live data |
+| `growlight` | `#9B4DCA` | `#D58BFF` | Secondary lab signal |
+| `warm` | `#755B40` | `#C9A77F` | Specimen/earthy metadata |
+| `toxic` | `#A34A26` | `#E38B65` | Toxicity/caution |
+| `warning` | `#7A5220` | `#D9B06A` | Warning text/rules |
+| `danger` | `#8C3627` | `#E38B65` | Destructive/error |
+| `data-light` | `#E0A43A` | `#F2C266` | Light gauge |
+| `data-humidity` | `#2F6E84` | `#7CC3D6` | Humidity gauge |
+| `data-warm` | `#D08A3A` | `#D08A3A` | Temperature gauge |
+| `inverse` | `#F7F5EF` | `#F7F5EF` | Text on deep/brand panels |
 
-| Token | Value | Role |
-|---|---|---|
-| `--color-forest` / Forest Ink | `#20352B` | Primary text, dark bands, primary UI |
-| `--color-deep-forest` | `#16261E` | Hero overlays, footer, featured panels |
-| `--color-moss` / Botanical Green | `#657B50` | Accent lines, large accents, selected states |
-| `--color-sage` | `#A7B69A` | Secondary accents, separators, numerals |
-| `--color-mist` | `#E8EDE4` | Section bands, image placeholders, soft surfaces |
-| `--color-cream` / Warm Ivory | `#F7F5EF` | Page background |
-| `--color-paper` | `#FFFEFA` | Cards, reading surfaces |
-| `--color-earth` / Bark | `#80664B` | Material accents, category labels |
-| `--color-clay` | `#C47D5A` | Sparse warm accent; borders and rules |
-| `--color-clay-ink` | `#B26A47` | Darkened Clay for large display text (3.8:1) |
-| `--color-charcoal` | `#242923` | Body text |
-| `--color-muted` | `#626E64` | Secondary text; 4.7:1 on mist, 5.3:1 on paper |
-| `--color-border` | `#DDE2D8` | Hairlines, card borders |
+Rules:
 
-Rules enforced:
-
-- Small green labels use `text-forest/75` or `text-forest/80`, not Botanical Green, because `#657B50` on ivory is ~3.9:1.
-- Clay is used for the large hero italic and danger/warning rules only; the hero uses the darkened `clay-ink` because the base Clay measured 2.99:1 on ivory, just below the 3:1 large-text threshold. Small clay text was replaced with Bark.
-- Severity and status always include a text label, not colour alone.
-- Dark sections use cream at ≥60% opacity for small text; 45% was removed after contrast review.
+- `data-theme="light|dark"` is set on `<html>` before paint and persisted under `bioterralab:theme`.
+- Text always accompanies colour: gauge labels, severity labels, toxicity words.
+- `warm` was darkened from the original audit value to pass 4.5:1 on `sunken`.
+- `leaf` is not used as small text on `deep`; use `chlorophyll` there.
+- Semantic tokens are used instead of scattered hex values; hard-coded values remain only inside SVG illustration definitions.
 
 ## 3. Typography
 
-- Display/editorial: **Newsreader Variable** (`--font-display`), self-hosted via Fontsource.
-- Body/UI: **Inter Variable** (`--font-sans`), self-hosted.
-- Body: 16 px base, line-height 1.65; long-form uses 17 px / 1.75.
-- Article measure: `46rem` (`container-reading`), roughly 68–72 characters.
-- Page width: `84rem` (`container-page`).
-- Hierarchy:
-  - Hero H1: 2.9–4.5 rem, leading 0.94–1.05.
-  - Section H2: 1.5–2 rem display.
-  - Card H3: 1.2–1.75 rem.
-  - Eyebrow: 11 px, 600 weight, 0.16em tracking, uppercase, rule line.
-  - Metadata: 11–13 px, muted.
-- Scientific names are italic display text at 80% forest.
-- Numerals in calculators use font-mono where alignment matters.
+- **Fraunces Variable** — display/editorial headings; SOFT 100, WONK 1, opsz 48.
+- **Hanken Grotesk Variable** — body/UI.
+- **IBM Plex Mono** — specimen labels, measurements, scientific metadata, dates, tool numbers.
+- Self-hosted through Fontsource; Vietnamese/Latin-extended subsets included.
+- Body: 16–17 px, line-height 1.65–1.75. Article measure 46 rem. Page container 84 rem.
+- Scientific names are italic; labels are mono uppercase with 0.12–0.18em tracking.
 
-Avoid oversized headings that push actions below the fold; mobile H1 is capped at 2.9 rem.
+## 4. Spacing, radius and surfaces
 
-## 4. Layout and spacing
+- Page padding: 20 px mobile, 32 px tablet, 40 px desktop.
+- Section rhythm: 64–80 px; cards use 16–24 px internal padding.
+- Radii: 4 px small controls, 10 px inputs/buttons, 14 px panels, cloche arch on plant imagery.
+- Surfaces: `page` → `surface` cards → `sunken` recessed bands. Borders are 1 px `line`.
+- Shadows are reserved for comboboxes/overlays (`shadow-lift`); no floating card shadows.
 
-- Page container: 84 rem max, 20 px mobile padding, 32 px tablet, 40 px desktop.
-- Article container: 46 rem.
-- Section rhythm: 56–80 px vertical on mobile/desktop; `py-16` is the default section.
-- Grid: 1 column mobile, 2 tablet, 3 desktop unless a content type defines a different composition.
-- Homepage ecosystems use an asymmetric grid: the first card spans two columns on ≥640 px.
-- Cards use 20 px gutters and 36 px row gaps; reading sections use 32–56 px.
-- Radius: 6 px small controls, 10 px cards/inputs, 14 px large panels. No pill cards; pills only for badges/taxonomy.
-- Elevation: borders first. `shadow-soft` is reserved for overlays and the hero metadata panel.
+## 5. Core components
 
-## 5. Responsive breakpoints
+| Component | Rule |
+|---|---|
+| `ClocheFrame` | Arched frame + glass highlight; label; optional caption |
+| `SpecimenLabel` | Mono key/value rows; family/origin/habit/review |
+| `ParamGauge` | Six segments; text value above; light/humidity/temp/difficulty tones |
+| `StrataSection` | SVG depth-scaled layers + legend; explicit CMS layers or recipe fallback |
+| `BotanicalPlate` | Labelled illustration when a plant photo is missing; never a fake photo |
+| `EcosystemDiagram` | Climate diagram for missing ecosystem photography |
+| `RoomPlacementDiagram` | Top-down room/window/furniture diagram |
+| `LabBench` | Measurement-grid container; input/output columns |
+| `Chip` | Filter/action chip with optional count and active state |
+| `FieldNote` | One editorial note per page |
+| `Callout` | Note/warn/danger, text-first |
+| `ThemeToggle` | Accessible light/dark switch in header and mobile menu |
+| `GuideChecklist` | Interactive “Before you start” checklist |
 
-Tailwind defaults:
-
-- `sm` 640 px — two-column cards.
-- `md` 768 px — two-column editorial splits, legal/support layouts.
-- `lg` 1024 px — three-column databases, sticky sidebars, wide ecosystem card.
-- `xl` 1280 px — header navigation appears; below that the mobile menu is used.
-- `2xl` 1536 px — no additional layout changes.
-
-Tested widths: 1440, 1024, 768, 390, 360 (final QA). No horizontal overflow.
-
-## 6. Image treatment
-
-- All images have a defined aspect ratio per role:
-  - Plant: 4:5 for all groups, with 16:10 no-photograph plates.
-  - Material: square.
-  - Ecosystem: 3:4 portrait, 21:10 when featured/wide; hero 21:9 desktop.
-  - Scape: 16:10.
-  - Article: 16:9; guide thumb: square.
-  - Indoor: 4:3.
-- `object-fit: cover` with Sanity hotspot; alt text from CMS.
-- Hero/LCP images use `loading="eager"` + `fetchPriority="high"`; all others lazy.
-- Sanity CDN supplies responsive `srcSet` at 400/640/900/1200/1600/2000 px; no custom Next image loader (avoids server/client function props).
-- Missing images use a deep-forest “No verified photograph” plate on cards, with a hairline frame and cream label. Large detail heroes are omitted in favour of a text note; never a generated illustration pretending to be a photo.
-- Image credits render creator, source link and licence from Sanity.
-
-## 7. Card principles
-
-Each content type has a distinct composition:
+## 6. Card principles
 
 | Type | Signature |
 |---|---|
-| Plant | Field-guide 4:5 portrait; moss and fern variants change labels and metadata, not the image plate |
-| Moss | Bryophyte label, humidity/light only, compact footer |
-| Fern | Growth habit line, two-column care footer |
-| Material | Horizontal specimen card, square image, Bark label |
-| Substrate | Component-texture triptych, part total, recipe meta |
-| Ecosystem | Image-led overlay card; featured variant spans two columns |
-| Scape | Large photographic card; dark “build plan” fallback when no photo |
-| Guide | Scan-first row, optional square thumbnail |
-| Article | Magazine card with kicker/date and excerpt; a text-first forest feature card when no photograph exists |
+| Plant | 4:5 cloche, italic scientific name, three gauges, safety footer |
+| Material | Horizontal specimen card, square image, retention/drainage |
+| Substrate | Component-texture strip + parts total + recipe meta |
+| Ecosystem | Image or climate diagram, enclosure/build specimen label |
+| Scape | Image or strata cross-section + layer legend |
+| Guide | Scan-first row, optional thumbnail, difficulty/time |
+| Article | Magazine card; text-first feature card when no photo |
 | Problem | Typographic diagnostic card with severity rule |
 | Glossary | Dictionary row, no image |
-| Indoor | Architectural image card; dark text plate when no photo |
-| Tool | Typographic list/feature panel, no stock image |
+| Indoor | Image or room-placement diagram |
+| Tool | Numbered typographic index/feature panel |
 
-## 8. Page-family treatments
+## 7. Page-family treatments
 
-- **Directories** (plants, materials, substrates, scapes, guides, blog, problems, indoor, glossary): a page header, a filter/utility band, then the type-specific card grid. Filters collapse to a labelled disclosure below 1024 px and auto-open when active.
-- **Details** (plant, material, substrate, ecosystem, scape, guide, article, problem, glossary, indoor): breadcrumb, editorial header, content column plus a sticky context rail where useful. A real image is shown only when an asset exists; otherwise the page continues with an explicit no-photograph note.
-- **Tools**: a featured worked example, then a numbered calculator index and planner panels. No stock imagery.
-- **Policy pages**: privacy, terms and affiliate disclosure share the policy rail and last-updated block; editorial policy keeps its “in short” sidebar and links to the other policies.
-- **404**: a deep-forest field-note panel with a typographic 404, not a fake specimen image.
+- **Homepage:** six blocks, only the hero uses a full dark band; live calculation in the lab bench.
+- **Directories:** page header, chip row, filter disclosure on mobile, type-specific cards.
+- **Details:** breadcrumb, editorial header, cloche/specimen or diagram, one field note, sources, related content.
+- **Tools:** `LabBench` input/output, visual score bars/matrix, method note.
+- **Policy pages:** shared policy rail, updated date, editorial prose.
+- **404:** field-note panel, no fake image.
 
-## 9. Buttons, links and forms
+## 8. Responsive
 
-- Primary: Deep Moss/Forest background, paper text, 10 px radius, clear hover, disabled 55% opacity.
-- Secondary: transparent with forest border; ghost: text only.
-- Links in prose use forest with sage underline, offset 0.2em.
-- Inputs: 10 px radius, paper background, 1 px border, forest focus border.
-- All form controls have visible labels (not placeholder-only), unit suffixes, and inline error text linked with `aria-describedby`.
-- Tool results use `aria-live="polite"`; validation errors are real alerts.
+Tested at 1440, 1024, 768, 390, 360 and 320 px. One column below 640 px; two columns at 640–1023; three/five-column compositions from 1024/1280. Mobile filters disclose; theme toggle moves into the mobile menu at the narrowest widths. No horizontal overflow.
 
-## 10. Focus and accessibility
+## 9. Accessibility
 
-- Global `:focus-visible` outline: 2 px forest with 3 px offset.
-- Skip link to `#main`; main is focusable (`tabIndex={-1}`).
-- Search dialog traps Tab, closes on Escape, supports arrow keys and Enter, and has a labelled listbox.
-- Severity is conveyed by a text label plus a left rule; colour is never the only signal.
-- Reduced motion: global media query reduces animation/transition durations.
-- Lighthouse homepage: Accessibility 100, Best Practices 100, SEO 100.
-
-## 11. Correct and incorrect usage
-
-Correct:
-
-- A dark hero band with a licensed terrarium photo, one primary CTA and a paper metadata panel.
-- A plant card with the scientific name above the common name and two care columns.
-- A material card with a square photo and Bark category label.
-- A section that uses mist background to separate editorial bands.
-
-Incorrect:
-
-- Using the same 3-column image/title/excerpt card for plants, materials, articles and glossary terms.
-- Putting Botanical Green 12 px text on ivory.
-- Using a generic terrarium photo as a specific scape or a healthy leaf as a disease symptom.
-- Filling an empty image slot with an AI illustration and labelling it as a photograph.
-- Making every card 24 px rounded with a large shadow.
-- Adding a section solely to fill the page.
+- Semantic landmarks, main-before-footer HTML, heading order repaired.
+- Visible `:focus-visible` outline; skip link.
+- Every icon-only control has an accessible name; dialogs/comboboxes manage focus and keyboard.
+- Axe: 0 WCAG 2.2 AA violations across 8 routes × light/dark.
+- Lighthouse: 100 accessibility on representative routes.
+- Reduced motion respected; colour never sole carrier of meaning.

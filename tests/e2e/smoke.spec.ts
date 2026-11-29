@@ -19,9 +19,8 @@ test.beforeEach(({ page }) => {
 
 async function open(page: Page, path: string) {
   await page.goto(path);
-  // Wait for hydration and local assets before the first click. Without this,
-  // a click can land before Next.js has attached its client navigation handler.
   await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => document.documentElement.dataset.hydrated === "true", { timeout: 15_000 });
 }
 
 async function assertNoConsoleErrors() {
@@ -38,15 +37,31 @@ async function assertNoHorizontalOverflow(page: Page) {
 
 test("homepage renders with real content and no console errors", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Build your own");
-  await expect(page.getByText("Plant records")).toBeVisible();
-  await expect(page.getByText("Inside the field guide")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Build a small world that lasts");
+  await expect(page.getByRole("heading", { name: "A plant list is not a habitat." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Measure before you build." })).toBeVisible();
   const heroImage = page.locator("main img").first();
   await expect(heroImage).toBeVisible();
   const width = await heroImage.evaluate((element) => (element as HTMLImageElement).naturalWidth);
   expect(width).toBeGreaterThan(0);
   await assertNoHorizontalOverflow(page);
   await assertNoConsoleErrors();
+});
+
+test("theme toggle persists across navigation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop theme toggle check");
+  await open(page, "/");
+  const toggle = page.getByRole("button", { name: /Switch to dark theme|Switch to light theme/ });
+  await expect(toggle).toBeVisible();
+  const initial = await page.evaluate(() => document.documentElement.dataset.theme);
+  await toggle.click();
+  const changed = await page.evaluate(() => document.documentElement.dataset.theme);
+  expect(changed).not.toBe(initial);
+  await page.goto("/plants");
+  await page.waitForLoadState("networkidle");
+  const persisted = await page.evaluate(() => document.documentElement.dataset.theme);
+  expect(persisted).toBe(changed);
+  await page.getByRole("button", { name: /Switch to (dark|light) theme/ }).click();
 });
 
 test("main navigation reaches the plant database", async ({ page }, testInfo) => {
@@ -77,15 +92,34 @@ test("search dialog returns results and navigates", async ({ page }) => {
 test("plant directory filters and opens a detail page", async ({ page }) => {
   await open(page, "/plants");
   await expect(page.getByText(/records/).first()).toBeVisible();
-  const filtersButton = page.getByRole("button", { name: /^Filters/ });
-  if (await filtersButton.isVisible()) await filtersButton.click();
-  await page.getByLabel("Plant group").selectOption("fern");
-  await expect(page).toHaveURL(/group=fern/);
+  await page.getByRole("main").getByRole("link", { name: "Ferns", exact: true }).click();
+  await expect(page).toHaveURL(/\/ferns$/, { timeout: 15_000 });
   await expect(page.getByRole("heading", { name: "Boston fern" })).toBeVisible();
   await page.getByRole("heading", { name: "Boston fern" }).getByRole("link").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Boston fern");
-  await expect(page.getByText("At a glance")).toBeVisible();
+  await expect(page.getByText("Field note").first()).toBeVisible();
   await assertNoHorizontalOverflow(page);
+});
+
+test("mobile filter disclosure opens the database filters", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "Mobile-only filter check");
+  await open(page, "/plants");
+  await page.getByRole("button", { name: /^Filters/ }).click();
+  await expect(page.getByLabel("Plant group")).toBeVisible();
+  await page.getByLabel("Plant group").selectOption("moss");
+  await expect(page).toHaveURL(/group=moss/, { timeout: 15_000 });
+});
+
+test("compatibility checker searches and selects plants with a combobox", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop combobox check");
+  await open(page, "/tools/plant-compatibility");
+  const input = page.getByRole("combobox", { name: /Search the plant list/i });
+  await input.fill("ficus");
+  const options = page.getByRole("listbox", { name: "Plant options" }).getByRole("option");
+  await expect(options.first()).toBeVisible();
+  await options.first().click();
+  await expect(page.getByText(/Remove /).first()).toBeVisible();
+  await expect(page.getByText(/1\/8 selected/)).toBeVisible();
 });
 
 test("material detail shows properties and sources", async ({ page }) => {
@@ -109,6 +143,30 @@ test("scape detail lists plants and build steps", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Misty Ravine");
   await expect(page.getByRole("heading", { name: "Planting plan" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Build sequence" })).toBeVisible();
+});
+
+test("new bog and temperate-open ecosystem pages are classified correctly", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop ecosystem classification check");
+  await page.goto("/terrarium-types/bog");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bog tray");
+  await expect(page.getByRole("heading", { name: "Conditions this ecosystem creates" })).toBeVisible();
+  await page.goto("/terrarium-types/temperate-open");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Temperate open display");
+  await expect(page.getByRole("heading", { name: "Conditions this ecosystem creates" })).toBeVisible();
+});
+
+test("guide checklist is interactive and anchors are readable", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop guide checklist check");
+  await page.goto("/guides/build-closed-terrarium");
+  const checkbox = page.getByRole("checkbox").first();
+  await expect(checkbox).not.toBeChecked();
+  await checkbox.check();
+  await expect(checkbox).toBeChecked();
+  const toc = page.getByRole("navigation", { name: "On this page" });
+  if (await toc.isVisible()) {
+    const link = toc.getByRole("link").first();
+    await expect(link).toHaveAttribute("href", /^#(?!h-)/);
+  }
 });
 
 test("ecosystem detail renders a photographic hero and key conditions", async ({ page }) => {
@@ -149,8 +207,9 @@ test("substrate calculator scales a recipe", async ({ page }) => {
 
 test("compatibility checker produces a score and warnings", async ({ page }) => {
   await page.goto("/tools/plant-compatibility");
-  await page.getByRole("searchbox", { name: "Search plants" }).fill("Fittonia");
-  await page.getByRole("checkbox").first().check();
+  await page.getByRole("combobox", { name: /Search the plant list/i }).fill("Fittonia");
+  await expect(page.getByRole("listbox", { name: "Plant options" })).toBeVisible();
+  await page.getByRole("option").first().click();
   await expect(page.getByText(/\/100/)).toBeVisible();
   await expect(page.getByText(/heuristic/i).first()).toBeVisible();
 });

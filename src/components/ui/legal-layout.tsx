@@ -21,13 +21,13 @@ export function LegalLayout({
   return (
     <div className="container-page py-12 md:py-16">
       <div className="grid gap-10 lg:grid-cols-[13rem_minmax(0,44rem)] lg:gap-16">
-        <article className="rich-text order-1 border-t border-border pt-8 lg:order-2 lg:border-t-0 lg:pt-0">
+        <article className="rich-text order-1 border-t border-line pt-8 lg:order-2 lg:border-t-0 lg:pt-0">
           {children}
         </article>
 
         <aside className="order-2 lg:order-1 lg:sticky lg:top-24 lg:self-start">
           <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-muted">Policies</p>
-          <nav aria-label="Policy pages" className="mt-4 border-t border-border">
+          <nav aria-label="Policy pages" className="mt-4 border-t border-line">
             {POLICIES.map((policy) => {
               const active = policy.href === current;
               return (
@@ -36,13 +36,13 @@ export function LegalLayout({
                   href={policy.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-baseline justify-between gap-3 border-b border-border py-2.5 text-[0.8125rem] transition-colors",
-                    active ? "font-medium text-forest" : "text-muted hover:text-forest",
+                    "flex items-baseline justify-between gap-3 border-b border-line py-2.5 text-[0.8125rem] transition-colors",
+                    active ? "font-medium text-ink" : "text-muted hover:text-ink",
                   )}
                 >
                   <span>{policy.label}</span>
                   {active ? (
-                    <span aria-hidden="true" className="text-earth">
+                    <span aria-hidden="true" className="text-warm">
                       ●
                     </span>
                   ) : null}
@@ -52,7 +52,7 @@ export function LegalLayout({
           </nav>
           <p className="mt-6 text-[0.6875rem] leading-relaxed text-muted">
             Last updated
-            <span className="mt-1 block text-charcoal">{updated}</span>
+            <span className="mt-1 block text-ink">{updated}</span>
           </p>
           <p className="mt-4 text-[0.6875rem] leading-relaxed text-muted">
             Plain-language policy for this deployment, not legal advice.

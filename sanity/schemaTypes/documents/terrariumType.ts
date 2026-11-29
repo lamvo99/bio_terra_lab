@@ -50,6 +50,8 @@ export const terrariumType = defineType({
           { title: "Closed", value: "closed" },
           { title: "Semi-open", value: "semi-open" },
           { title: "Open", value: "open" },
+          { title: "Bog / constantly wet", value: "bog" },
+          { title: "Temperate open", value: "temperate-open" },
         ],
         layout: "radio",
       },

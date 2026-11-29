@@ -27,7 +27,7 @@ export function ImageCredit({
         className,
       )}
     >
-      {image.caption ? <span className="text-charcoal/80">{image.caption}</span> : null}
+      {image.caption ? <span className="text-ink/80">{image.caption}</span> : null}
       {hasCredit ? (
         <span>
           {image.creator ? <span>{image.creator}</span> : null}
@@ -38,7 +38,7 @@ export function ImageCredit({
                 href={image.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="underline decoration-border underline-offset-2 hover:text-forest"
+                className="underline decoration-line underline-offset-2 hover:text-ink"
               >
                 {image.sourceName}
               </a>
@@ -54,7 +54,7 @@ export function ImageCredit({
                   href={image.licenseUrl}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="underline decoration-border underline-offset-2 hover:text-forest"
+                  className="underline decoration-line underline-offset-2 hover:text-ink"
                 >
                   {image.licenseName}
                 </a>

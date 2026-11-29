@@ -159,7 +159,7 @@ export function VolumeCalculator() {
             />
           </Field>
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Results update as you type.</p>
             <ResetButton onClick={() => setForm(DEFAULTS)} />
           </div>
@@ -170,7 +170,7 @@ export function VolumeCalculator() {
           <div className="space-y-5" aria-live="polite">
             <div>
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Usable volume</p>
-              <p className="mt-1 font-display text-4xl text-deep-forest">
+              <p className="mt-1 font-display text-4xl text-ink">
                 {result.usableLiters.toLocaleString("en-GB", { maximumFractionDigits: 2 })}
                 <span className="ml-2 font-sans text-sm text-muted">litres</span>
               </p>
@@ -187,8 +187,8 @@ export function VolumeCalculator() {
               <ResultStat label="Gross cubic inches" value={result.grossCubicInches} unit="in³" />
             </div>
 
-            <div className="rounded-md border border-border bg-paper px-4 py-3">
-              <p className="text-[0.8125rem] font-medium text-charcoal">Fill depth used</p>
+            <div className="rounded-md border border-line bg-surface px-4 py-3">
+              <p className="text-[0.8125rem] font-medium text-ink">Fill depth used</p>
               <p className="mt-0.5 text-[0.8125rem] text-muted">
                 {result.fillCm} cm ({form.unit === "cm" ? result.fillCm : (result.fillCm / 2.54).toFixed(1)} in) at{" "}
                 {result.usablePercent}% usable.
@@ -219,7 +219,7 @@ export function VolumeCalculator() {
           </div>
         ) : (
           <div className="space-y-3" aria-live="polite">
-            <p className="font-display text-xl text-deep-forest">Check the measurements</p>
+            <p className="font-display text-xl text-ink">Check the measurements</p>
             <p className="text-sm text-muted">
               Every dimension must be greater than zero. Fill height cannot exceed the container height.
             </p>

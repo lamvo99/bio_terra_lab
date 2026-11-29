@@ -1,11 +1,26 @@
 import type { PortableTextBlock } from "@/types/content";
+import { slugify } from "@/lib/utils/slug";
 
 export function blockText(block: PortableTextBlock): string {
   return (block.children ?? []).map((child) => child.text).join("");
 }
 
 export function headingId(block: PortableTextBlock): string {
-  return `h-${block._key}`;
+  const slug = slugify(blockText(block));
+  return slug || `section-${block._key}`;
+}
+
+export function headingIdMap(blocks?: PortableTextBlock[] | null): Map<string, string> {
+  const ids = new Map<string, string>();
+  const used = new Map<string, number>();
+  for (const block of blocks ?? []) {
+    if (block._type !== "block" || (block.style !== "h2" && block.style !== "h3")) continue;
+    const base = headingId(block);
+    const count = used.get(base) ?? 0;
+    used.set(base, count + 1);
+    ids.set(block._key, count === 0 ? base : `${base}-${count + 1}`);
+  }
+  return ids;
 }
 
 export interface Heading {
@@ -16,10 +31,11 @@ export interface Heading {
 
 export function extractHeadings(blocks?: PortableTextBlock[] | null): Heading[] {
   if (!blocks) return [];
+  const ids = headingIdMap(blocks);
   return blocks
     .filter((block) => block._type === "block" && (block.style === "h2" || block.style === "h3"))
     .map((block) => ({
-      id: headingId(block),
+      id: ids.get(block._key) ?? headingId(block),
       text: blockText(block),
       level: block.style === "h2" ? (2 as const) : (3 as const),
     }))

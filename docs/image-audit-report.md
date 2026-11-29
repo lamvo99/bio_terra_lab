@@ -1,12 +1,12 @@
 # Image audit report
 
-Generated: 2026-11-29T04:25:59.090Z
+Generated: 2026-11-29T12:44:30.886Z
 
 ## Summary
 
-- Published documents audited: **147**
-- Image-required records: **124**; with a cover image: **74** (59.7%)
-- Image-required records without a cover image: **50**
+- Published documents audited: **149**
+- Image-required records: **126**; with a cover image: **73** (57.9%)
+- Image-required records without a cover image: **53**
 - All covers with metadata issues: **0**
 - Gallery images: **12** (metadata issues: 0)
 
@@ -19,7 +19,7 @@ Coverage is measured on published records that are expected to carry a cover pho
 | plant | 36 | 33 | 3 | 92% |
 | material | 20 | 16 | 4 | 80% |
 | substrate | 10 | 0 | 10 | 0% |
-| terrariumType | 8 | 7 | 1 | 88% |
+| terrariumType | 10 | 6 | 4 | 60% |
 | scape | 12 | 0 | 12 | 0% |
 | guide | 12 | 11 | 1 | 92% |
 | article | 8 | 5 | 3 | 63% |
@@ -30,7 +30,7 @@ Coverage is measured on published records that are expected to carry a cover pho
 
 ## Rights status distribution
 
-- `cc_by_sa`: 47
+- `cc_by_sa`: 46
 - `cc_by`: 17
 - `cc0`: 6
 - `public_domain`: 4
@@ -65,7 +65,10 @@ Coverage is measured on published records that are expected to carry a cover pho
 
 ### terrariumType
 
+- Bog tray (`terrarium-bog`)
 - Mossarium (`terrarium-mossarium`)
+- Paludarium (`terrarium-paludarium`)
+- Temperate open display (`terrarium-temperate-open`)
 
 ### scape
 
@@ -122,5 +125,6 @@ None.
 
 - Wikimedia Commons photographs were selected only when the Commons file title matched the record's scientific binomial (plants) or material/topic term, and only when the file metadata declared CC0, public domain, CC BY or CC BY-SA.
 - Species and material identification follows the Commons file title and categories. It is community-maintained, not a herbarium determination. Every imported record keeps the source URL so editors can spot-check it.
-- Scapes and problem records intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. Indoor-space concepts receive a representative interior photograph only when the Commons file clearly depicts that setting; four concepts remain without photography after false-positive candidates (an industrial power plant, a bottle house and a staff room) were rejected.
+- Scapes and problem records intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. Missing scapes use a data-driven strata cross-section, missing ecosystems use a climate diagram, and missing indoor concepts use a room-placement diagram. Indoor-space concepts receive a representative interior photograph only when the Commons file clearly depicts that setting; four concepts remain without photography after false-positive candidates (an industrial power plant, a bottle house and a staff room) were rejected.
+- 19 weak alt values were regenerated from record titles and scientific names; the image itself should still be spot-checked by an editor before treating the alt as a visual description.
 - Images with unknown or permission-required rights must not be published. The schema blocks `unknown` when an asset is present.

@@ -1,6 +1,6 @@
 # Acceptance status
 
-Verified against the running production build on 29 November 2026. Anything marked **manual** requires the project owner.
+Verified against the running production build on 29 November 2026 (final Living Laboratory pass). Anything marked **manual** requires the project owner.
 
 ## Project
 
@@ -17,7 +17,7 @@ Verified against the running production build on 29 November 2026. Anything mark
 - [x] Studio served at `/studio`; Sanity login screen loads
 - [x] CORS origins created for `http://localhost:3000`, `https://bioterralab.com`, `https://www.bioterralab.com`
 - [x] Seed script is idempotent (second run: 195 updated, 0 created)
-- [x] 195 documents, 147 published, no duplicate slugs, no broken references
+- [x] 197 seed documents; live dataset 149 published, no duplicate slugs, no broken references
 - [x] Write token is server-only; not present in `.next/static`
 - [x] Revalidation endpoint returns 401 without the secret and 200 with it
 
@@ -36,21 +36,22 @@ Verified against the running production build on 29 November 2026. Anything mark
 - [x] Six calculators plus the scape builder
 - [x] Legal pages: privacy, terms, editorial policy, affiliate disclosure, contact
 - [x] 404, error boundary, loading skeleton
-- [x] Sitemap (167 URLs) and robots.txt
+- [x] Sitemap (169 URLs) and robots.txt
 - [x] JSON-LD for organization, website, breadcrumbs and articles
 
 ## Quality
 
-- [x] 62 unit tests pass
-- [x] 28 E2E checks pass (2 project-specific skips by design)
-- [x] 169 URLs checked: 167 sitemap pages plus search return 200; the intentional missing route returns 404
-- [x] No broken images and no missing `alt` attributes after scrolling all 169 URLs
-- [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on the homepage, plant directory, journal, materials library and scape library
-- [x] No horizontal overflow at 1440, 1024, 768, 390 and 360 px across 21 representative routes (105 checks), including the open mobile filter panel
+- [x] 68 unit tests pass
+- [x] 33 E2E checks pass; 7 project-specific skips by design
+- [x] 169 sitemap URLs plus search return 200; the intentional missing route returns 404
+- [x] 133 image elements checked across representative routes: 0 persistent broken images, 0 missing `alt` attributes
+- [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on home, plants, plant detail, compatibility, blog and scapes
+- [x] No horizontal overflow at 320, 360, 390, 768, 1024 and 1440 px across audited page families
 - [x] No unexpected console errors across the crawled routes
 - [x] Build output has no client-side secrets
-- [x] Image overhaul: 74 content covers + 12 gallery + 1 hero in use; 0 metadata issues; 59.7% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
-- [x] UI/UX audit and implemented design system: `docs/ui-ux-audit.md`, `docs/design-system.md`
+- [x] Image overhaul: 73 content covers + 12 gallery + 1 hero in use; 0 metadata issues; 57.9% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
+- [x] UI/UX audit, remediation matrix, redesign report and design system: `docs/audit-remediation-matrix.md`, `docs/ui-ux-redesign-report.md`, `docs/design-system.md`
+- [x] Axe WCAG 2.2 AA: 0 violations across 8 routes × light/dark
 
 ## Production
 

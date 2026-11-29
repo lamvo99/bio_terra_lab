@@ -83,9 +83,9 @@ export default function AboutPage() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-md border border-border bg-mist/50 p-5">
+          <div className="rounded-md border border-line bg-sunken/50 p-5">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Editorial desk</p>
-            <p className="mt-2 text-sm leading-relaxed text-charcoal/85">
+            <p className="mt-2 text-sm leading-relaxed text-ink/85">
               BioTerraLab Editorial Team writes and reviews the database. Grower observations are credited separately and
               labelled as experience rather than proof.
             </p>
@@ -93,11 +93,11 @@ export default function AboutPage() {
               Read the editorial policy
             </ButtonLink>
           </div>
-          <div className="rounded-md border border-border bg-paper p-5 text-sm leading-relaxed text-muted">
-            <p className="font-medium text-charcoal">Something to correct?</p>
+          <div className="rounded-md border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
+            <p className="font-medium text-ink">Something to correct?</p>
             <p className="mt-1">
               Email{" "}
-              <a href="mailto:hello@bioterralab.com" className="link-underline text-forest">
+              <a href="mailto:hello@bioterralab.com" className="link-underline text-ink">
                 hello@bioterralab.com
               </a>{" "}
               with the page URL and the source.

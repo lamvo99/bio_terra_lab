@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   checkCompatibility,
   type EnvironmentInput,
@@ -47,14 +47,31 @@ const DEFAULTS = {
 export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [env, setEnv] = useState(DEFAULTS);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get("plants");
+    if (!raw) return;
+    const valid = raw
+      .split(",")
+      .filter((id) => plants.some((plant) => plant.id === id))
+      .slice(0, 8);
+    if (valid.length > 0) setSelected(valid);
+  }, [plants]);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    if (!term) return plants;
-    return plants.filter(
-      (plant) => plant.title.toLowerCase().includes(term),
-    );
+    const matches = term
+      ? plants.filter(
+          (plant) =>
+            plant.title.toLowerCase().includes(term) ||
+            (plant.plantGroup ?? "").toLowerCase().includes(term),
+        )
+      : plants;
+    return matches.slice(0, 12);
   }, [plants, query]);
 
   const selectedPlants = selected
@@ -90,16 +107,120 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
       intro="Choose up to eight plants, then describe the enclosure you can actually provide."
       form={
         <>
-          <Field label="Search plants" htmlFor="plant-search" hint={`${selected.length}/8 selected`}>
-            <input
-              id="plant-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter by name…"
-              className="h-11 w-full rounded-md border border-border bg-paper px-3 text-[0.9375rem] outline-none focus:border-forest"
-            />
-          </Field>
+          <div>
+            <label htmlFor="plant-search" className="block text-[0.8125rem] font-medium text-ink">
+              Search the plant list
+            </label>
+            <p id="plant-search-hint" className="mt-0.5 text-[0.75rem] leading-relaxed text-muted">
+              Type a common or scientific name, or browse. {selected.length}/8 selected.
+            </p>
+            <div
+              className="relative mt-2"
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+              }}
+            >
+              <input
+                id="plant-search"
+                type="search"
+                role="combobox"
+                aria-expanded={open}
+                aria-controls="plant-options"
+                aria-autocomplete="list"
+                aria-describedby="plant-search-hint"
+                aria-activedescendant={open && filtered[activeIndex] ? `plant-option-${filtered[activeIndex]!.id}` : undefined}
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setOpen(true);
+                  setActiveIndex(0);
+                }}
+                onFocus={() => setOpen(true)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    setOpen(true);
+                    setActiveIndex((index) => Math.min(filtered.length - 1, index + 1));
+                  } else if (event.key === "ArrowUp") {
+                    event.preventDefault();
+                    setActiveIndex((index) => Math.max(0, index - 1));
+                  } else if (event.key === "Enter" && open && filtered[activeIndex]) {
+                    event.preventDefault();
+                    const plant = filtered[activeIndex]!;
+                    if (!selected.includes(plant.id) && selected.length < 8) {
+                      setSelected((current) => [...current, plant.id]);
+                    }
+                    setQuery("");
+                    setOpen(false);
+                  } else if (event.key === "Escape") {
+                    setOpen(false);
+                  }
+                }}
+                placeholder="e.g. Ficus pumila, moss, fern…"
+                className="h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-leaf"
+              />
+              {open ? (
+                <ul
+                  id="plant-options"
+                  role="listbox"
+                  aria-label="Plant options"
+                  className="absolute z-30 mt-1 max-h-72 w-full overflow-y-auto border border-line bg-surface p-1 shadow-lift"
+                >
+                  {filtered.length === 0 ? (
+                    <li role="presentation" className="px-2 py-3 text-[0.8125rem] text-muted">
+                      No plants match “{query}”. Try a shorter name or the scientific genus.
+                    </li>
+                  ) : (
+                    filtered.map((plant, index) => {
+                      const checked = selected.includes(plant.id);
+                      const disabled = !checked && selected.length >= 8;
+                      return (
+                        <li
+                          key={plant.id}
+                          id={`plant-option-${plant.id}`}
+                          role="option"
+                          aria-selected={checked}
+                          aria-disabled={disabled}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => {
+                            if (!disabled) {
+                              setSelected((current) =>
+                                current.includes(plant.id)
+                                  ? current.filter((item) => item !== plant.id)
+                                  : [...current, plant.id],
+                              );
+                              setQuery("");
+                              setOpen(false);
+                            }
+                          }}
+                          onMouseEnter={() => setActiveIndex(index)}
+                          className={`flex cursor-pointer items-center gap-2.5 px-2 py-2 text-[0.8125rem] ${
+                            index === activeIndex ? "bg-sunken" : ""
+                          } ${disabled ? "cursor-not-allowed opacity-45" : ""}`}
+                        >
+                          {plant.image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={plant.image} alt="" className="h-8 w-8 shrink-0 object-cover" />
+                          ) : (
+                            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center bg-sunken font-mono text-[0.5rem] text-muted">
+                              {plant.title.slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-ink">{plant.title}</span>
+                            <span className="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-muted">
+                              {humanLevel(plant.lightLevel)} light · {humanLevel(plant.humidity)} humidity
+                            </span>
+                          </span>
+                          {checked ? <span className="font-mono text-[0.625rem] text-leaf">selected</span> : null}
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              ) : null}
+            </div>
+          </div>
 
           {selected.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
@@ -108,46 +229,26 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
                   key={plant.id}
                   type="button"
                   onClick={() => toggle(plant.id)}
-                  className="inline-flex items-center gap-1 rounded-full border border-forest/20 bg-forest/5 px-2.5 py-1 text-[0.75rem] text-forest"
+                  className="inline-flex items-center gap-2 border border-line bg-surface py-1 pl-1 pr-2 text-[0.75rem] text-ink hover:border-leaf/40"
                 >
-                  {plant.title}
-                  <span aria-hidden="true">×</span>
+                  {plant.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={plant.image} alt="" className="h-6 w-6 object-cover" />
+                  ) : null}
+                  <span>{plant.title}</span>
+                  <span aria-hidden="true" className="text-muted">×</span>
                   <span className="sr-only">Remove {plant.title}</span>
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setSelected([])}
+                className="px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-muted underline underline-offset-4 hover:text-ink"
+              >
+                Clear all
+              </button>
             </div>
           ) : null}
-
-          <div className="max-h-60 overflow-y-auto rounded-md border border-border bg-paper p-1.5">
-            {filtered.length === 0 ? (
-              <p className="px-2 py-3 text-sm text-muted">No plants match that filter.</p>
-            ) : (
-              filtered.map((plant) => {
-                const checked = selected.includes(plant.id);
-                const disabled = !checked && selected.length >= 8;
-                return (
-                  <label
-                    key={plant.id}
-                    className={`flex cursor-pointer items-center gap-2.5 rounded px-2 py-1.5 text-[0.8125rem] ${
-                      checked ? "bg-cream" : "hover:bg-cream/60"
-                    } ${disabled ? "cursor-not-allowed opacity-45" : ""}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      disabled={disabled}
-                      onChange={() => toggle(plant.id)}
-                      className="h-4 w-4 accent-[#234a36]"
-                    />
-                    <span className="min-w-0 flex-1">{plant.title}</span>
-                    <span className="shrink-0 text-[0.6875rem] text-muted">
-                      {humanLevel(plant.lightLevel)} · {humanLevel(plant.humidity)}
-                    </span>
-                  </label>
-                );
-              })
-            )}
-          </div>
 
           <div className="grid grid-cols-2 gap-4">
             <Field label="Enclosure" htmlFor="enclosure">
@@ -197,7 +298,7 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
             options={AIRFLOW_OPTIONS}
           />
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Missing fields are reported, not assumed.</p>
             <ResetButton
               onClick={() => {
@@ -215,18 +316,18 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Heuristic score</p>
-                <p className="mt-1 font-display text-4xl text-deep-forest">{result.score}/100</p>
-                <p className="mt-1 text-[0.8125rem] text-charcoal">{result.statusLabel}</p>
+                <p className="mt-1 font-display text-4xl text-ink">{result.score}/100</p>
+                <p className="mt-1 text-[0.8125rem] text-ink">{result.statusLabel}</p>
               </div>
               <div
                 className={`rounded-full border px-3 py-1 text-[0.6875rem] font-medium ${
                   result.status === "good"
-                    ? "border-forest/20 bg-forest/5 text-forest"
+                    ? "border-brand/20 bg-brand/5 text-ink"
                     : result.status === "workable"
-                      ? "border-moss/30 bg-moss/10 text-forest"
+                      ? "border-leaf/30 bg-leaf/10 text-ink"
                       : result.status === "risky"
-                        ? "border-[#e2cba8] bg-[#f8f1e4] text-[#7a5220]"
-                        : "border-[#e7c4bb] bg-[#f9eae6] text-[#8c3627]"
+                        ? "border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)] text-[var(--warning)]"
+                        : "border-[color-mix(in_oklab,var(--danger)_30%,transparent)] bg-[color-mix(in_oklab,var(--danger)_10%,transparent)] text-[var(--danger)]"
                 }`}
               >
                 {result.statusLabel}
@@ -240,17 +341,78 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
               </p>
             ) : null}
 
+            <div className="overflow-x-auto border border-line">
+              <table className="w-full text-left text-[0.6875rem]">
+                <caption className="sr-only">Selected plants compared with the chosen environment</caption>
+                <thead className="bg-sunken">
+                  <tr>
+                    <th scope="col" className="px-2 py-2 font-medium">Plant</th>
+                    <th scope="col" className="px-2 py-2 font-medium">Light</th>
+                    <th scope="col" className="px-2 py-2 font-medium">Humidity</th>
+                    <th scope="col" className="px-2 py-2 font-medium">Temperature</th>
+                    <th scope="col" className="px-2 py-2 font-medium">Airflow</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {selectedPlants.map((plant) => {
+                    const tempMatch =
+                      plant.temperature?.minC == null ||
+                      plant.temperature?.maxC == null ||
+                      (temperature >= plant.temperature.minC && temperature <= plant.temperature.maxC);
+                    const cells = [
+                      {
+                        label: plant.lightLevel === env.light ? "Match" : `Needs ${humanLevel(plant.lightLevel)}`,
+                        ok: plant.lightLevel === env.light,
+                      },
+                      {
+                        label: plant.humidity === env.humidity ? "Match" : `Needs ${humanLevel(plant.humidity)}`,
+                        ok: plant.humidity === env.humidity,
+                      },
+                      {
+                        label: tempMatch ? "Match" : "Outside range",
+                        ok: tempMatch,
+                      },
+                      {
+                        label: plant.airflow === env.airflow ? "Match" : `Needs ${humanLevel(plant.airflow)}`,
+                        ok: plant.airflow === env.airflow,
+                      },
+                    ];
+                    return (
+                      <tr key={plant.id} className="border-t border-line">
+                        <th scope="row" className="max-w-[12rem] truncate px-2 py-2 font-normal text-ink">
+                          {plant.title}
+                        </th>
+                        {cells.map((cell, index) => (
+                          <td key={index} className={`px-2 py-2 ${cell.ok ? "text-leaf" : "text-warm"}`}>
+                            {cell.label}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
             <div className="space-y-2">
               {result.assessments.map((assessment) => (
-                <div key={assessment.id} className="rounded-md border border-border bg-paper px-3 py-2.5">
+                <div key={assessment.id} className="rounded-md border border-line bg-surface px-3 py-2.5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[0.875rem] text-charcoal">{assessment.title}</span>
-                    <span className="text-[0.75rem] font-medium text-forest">{assessment.score}</span>
+                    <span className="text-[0.875rem] text-ink">{assessment.title}</span>
+                    <span className="font-mono text-[0.75rem] font-medium text-leaf">{assessment.score}</span>
+                  </div>
+                  <div className="mt-1.5 flex gap-0.5" aria-hidden="true">
+                    {Array.from({ length: 10 }).map((_, index) => (
+                      <span
+                        key={index}
+                        className={`h-1 flex-1 ${index < Math.round(assessment.score / 10) ? "bg-leaf" : "bg-line"}`}
+                      />
+                    ))}
                   </div>
                   {assessment.issues.length > 0 ? (
                     <ul className="mt-1 space-y-0.5">
                       {assessment.issues.map((issue) => (
-                        <li key={issue} className="text-[0.75rem] text-[#7a5220]">
+                        <li key={issue} className="text-[0.75rem] text-[var(--warning)]">
                           {issue}
                         </li>
                       ))}
@@ -270,7 +432,7 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
           </div>
         ) : (
           <div className="space-y-3" aria-live="polite">
-            <p className="font-display text-xl text-deep-forest">Select plants to begin</p>
+            <p className="font-display text-xl text-ink">Select plants to begin</p>
             <p className="text-sm text-muted">
               The checker compares each plant with the environment you describe, then looks for conflicts between the
               plants themselves.

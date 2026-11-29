@@ -9,6 +9,7 @@ export interface PlantInput {
   title: string;
   scientific: string;
   group: PlantGroup;
+  aquatic?: boolean;
   family?: string;
   origin?: string;
   summary: string;
@@ -25,6 +26,7 @@ export interface PlantInput {
   airflow: Airflow;
   humidityNotes?: string;
   lightNotes?: string;
+  dormancy?: { needed?: boolean; months?: string; tempC?: string; note?: string };
   size?: [number, number];
   propagation: string;
   toxicity: Toxicity;
@@ -56,6 +58,7 @@ export function plant(i: PlantInput): SeedDocument {
     synonyms: i.synonyms ?? [],
     summary: i.summary,
     plantGroup: i.group,
+    aquatic: i.aquatic ?? false,
     family: i.family,
     origin: i.origin,
     growthHabit: i.habit,
@@ -72,6 +75,7 @@ export function plant(i: PlantInput): SeedDocument {
     temperature: { minC: i.temp[0], maxC: i.temp[1] },
     humidity: i.humidity,
     humidityNotes: i.humidityNotes,
+    dormancy: i.dormancy,
     moisturePreference: i.moisture,
     substratePreference: i.substrate,
     airflow: i.airflow,
@@ -758,6 +762,12 @@ export const tropicalPlants: SeedDocument[] = [
     airflow: "moderate",
     lightNotes: "Needs several hours of strong light. A shaded terrarium is not suitable.",
     humidityNotes: "High humidity is tolerated, but stagnant air promotes fungal rot on traps.",
+    dormancy: {
+      needed: true,
+      months: "November–February (northern hemisphere)",
+      tempC: "2–10",
+      note: "Cool, bright winter rest. Reduce watering but do not dry the roots completely.",
+    },
     size: [10, 15],
     propagation: "Division or leaf-pull cuttings; seed is possible but slow.",
     toxicity: "unknown",
@@ -941,6 +951,7 @@ export const tropicalPlants: SeedDocument[] = [
     title: "Anubias nana",
     scientific: "Anubias barteri var. nana",
     group: "aquatic-marginal",
+    aquatic: true,
     family: "Araceae",
     origin: "West Africa",
     summary:

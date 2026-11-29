@@ -7,6 +7,7 @@ import { ButtonLink, EmptyState } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { scapesListQuery, terrariumTypesQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { DIFFICULTY_OPTIONS } from "@/lib/content/labels";
 import type { ScapeCard, TerrariumTypeCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
@@ -38,14 +39,13 @@ export default async function ScapesPage({
     sanityFetch<ScapeCard[]>(scapesListQuery, params, [tags.scape]),
     sanityFetch<TerrariumTypeCard[]>(terrariumTypesQuery, {}, [tags.terrariumType]),
   ]);
-  const withoutPhotography = scapes.filter((scape) => !scape.mainImage?.image?.asset?._ref).length;
 
   return (
     <>
       <PageHeader
         eyebrow="Inspiration library"
         title="Builds you can actually reproduce"
-        intro="Every scape lists its plants, materials, substrate and sequence. No fake likes, no unexplained hero shots."
+        intro="Every build shows its substrate layers, planting plan, materials and sequence. Where no photograph exists, the cross-section carries the information."
       >
         <ButtonLink href="/scapes/planner" variant="secondary">
           Plan your own scape
@@ -53,12 +53,15 @@ export default async function ScapesPage({
       </PageHeader>
 
       <div className="container-page py-10 md:py-14">
-        <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
-          <aside aria-label="Filters">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
+          <aside aria-label="Filters" className="min-w-0">
             <div className="lg:sticky lg:top-24">
               <DirectoryFilters
                 basePath="/scapes"
                 values={flat}
+                searchLabel="Search builds"
+                searchPlaceholder="Ecosystem, material or build name"
+                searchId="scape-filter-search"
                 selects={[
                   {
                     name: "ecosystem",
@@ -71,33 +74,19 @@ export default async function ScapesPage({
                   {
                     name: "difficulty",
                     label: "Build difficulty",
-                    options: [
-                      { value: "beginner", label: "Beginner" },
-                      { value: "easy", label: "Easy" },
-                      { value: "moderate", label: "Moderate" },
-                      { value: "advanced", label: "Advanced" },
-                      { value: "expert", label: "Expert" },
-                    ],
+                    options: DIFFICULTY_OPTIONS,
                   },
                 ]}
               />
             </div>
           </aside>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="sr-only">Builds</h2>
-            <p className="border-b border-border pb-4 text-sm text-muted">
-              <span className="font-medium text-charcoal">{scapes.length}</span>{" "}
+            <p className="border-b border-line pb-4 text-sm text-muted">
+              <span className="font-medium text-ink">{scapes.length}</span>{" "}
               {scapes.length === 1 ? "build" : "builds"}
             </p>
-
-            {withoutPhotography > 0 ? (
-              <p className="mt-4 border-l-2 border-earth/60 pl-3 text-[0.75rem] leading-relaxed text-muted">
-                {withoutPhotography === 1 ? "This build has" : `${withoutPhotography} builds have`} no verified photograph
-                yet. The plan card shows the ecosystem, dimensions, difficulty and build time instead of unrelated stock
-                imagery.
-              </p>
-            ) : null}
 
             {scapes.length === 0 ? (
               <div className="mt-8">
@@ -105,7 +94,7 @@ export default async function ScapesPage({
                   title="No builds match these filters"
                   description="Clear the filters to see the full library, or search for a material such as stone or cork."
                   action={
-                    <Link href="/scapes" className="text-sm font-medium text-forest underline underline-offset-4">
+                    <Link href="/scapes" className="text-sm font-medium text-ink underline underline-offset-4">
                       Reset the library
                     </Link>
                   }

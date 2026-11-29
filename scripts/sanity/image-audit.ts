@@ -223,7 +223,10 @@ async function main() {
     "- Species and material identification follows the Commons file title and categories. It is community-maintained, not a herbarium determination. Every imported record keeps the source URL so editors can spot-check it.",
   );
   lines.push(
-    "- Scapes and problem records intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. Indoor-space concepts receive a representative interior photograph only when the Commons file clearly depicts that setting; four concepts remain without photography after false-positive candidates (an industrial power plant, a bottle house and a staff room) were rejected.",
+    "- Scapes and problem records intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. Missing scapes use a data-driven strata cross-section, missing ecosystems use a climate diagram, and missing indoor concepts use a room-placement diagram. Indoor-space concepts receive a representative interior photograph only when the Commons file clearly depicts that setting; four concepts remain without photography after false-positive candidates (an industrial power plant, a bottle house and a staff room) were rejected.",
+  );
+  lines.push(
+    "- 19 weak alt values were regenerated from record titles and scientific names; the image itself should still be spot-checked by an editor before treating the alt as a visual description.",
   );
   lines.push(
     "- Images with unknown or permission-required rights must not be published. The schema blocks `unknown` when an asset is present.",

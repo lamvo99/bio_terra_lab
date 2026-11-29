@@ -45,7 +45,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
         {term.alsoKnownAs && term.alsoKnownAs.length > 0 ? (
           <p className="mt-2 text-sm text-muted">Also known as {term.alsoKnownAs.join(", ")}.</p>
         ) : null}
-        <p className="mt-4 text-[1.0625rem] leading-relaxed text-charcoal/85">{term.summary}</p>
+        <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/85">{term.summary}</p>
 
         <div className="mt-8">
           <PortableText value={term.definition} />
@@ -55,14 +55,14 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
       </div>
 
       {term.relatedTerms && term.relatedTerms.length > 0 ? (
-        <section className="mx-auto mt-14 max-w-4xl border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Related terms</h2>
+        <section className="mx-auto mt-14 max-w-4xl border-t border-line pt-10">
+          <h2 className="font-display text-2xl text-ink">Related terms</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {term.relatedTerms.map((related) => (
               <li key={related._id}>
                 <Link
                   href={`/glossary/${related.slug.current}`}
-                  className="inline-flex rounded-full border border-border px-3 py-1.5 text-[0.8125rem] text-charcoal hover:border-forest/35 hover:text-forest"
+                  className="inline-flex rounded-full border border-line px-3 py-1.5 text-[0.8125rem] text-ink hover:border-brand/35 hover:text-ink"
                 >
                   {related.term}
                 </Link>
@@ -73,8 +73,8 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
       ) : null}
 
       {term.relatedGuides && term.relatedGuides.length > 0 ? (
-        <section className="mt-14 border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Read more</h2>
+        <section className="mt-14 border-t border-line pt-10">
+          <h2 className="font-display text-2xl text-ink">Read more</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {term.relatedGuides.map((guide) => (
               <GuideCardItem key={guide._id} guide={guide} />

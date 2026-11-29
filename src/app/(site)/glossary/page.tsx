@@ -53,9 +53,9 @@ export default async function GlossaryPage({
             type="search"
             defaultValue={q}
             placeholder="Search a term"
-            className="h-11 w-full rounded-md border border-border bg-paper px-3 text-sm outline-none focus:border-forest"
+            className="h-11 w-full rounded-md border border-line bg-surface px-3 text-sm outline-none focus:border-brand"
           />
-          <button type="submit" className="h-11 shrink-0 rounded-md bg-forest px-4 text-sm font-medium text-white">
+          <button type="submit" className="h-11 shrink-0 rounded-md bg-brand px-4 text-sm font-medium text-inverse">
             Search
           </button>
         </form>
@@ -67,7 +67,7 @@ export default async function GlossaryPage({
             title="No terms match"
             description="Try a shorter search, or browse the full glossary."
             action={
-              <Link href="/glossary" className="text-sm font-medium text-forest underline underline-offset-4">
+              <Link href="/glossary" className="text-sm font-medium text-ink underline underline-offset-4">
                 All terms
               </Link>
             }
@@ -81,7 +81,7 @@ export default async function GlossaryPage({
                   <a
                     key={letter}
                     href={`#letter-${letter}`}
-                    className="flex h-7 w-7 items-center justify-center border border-border bg-paper text-[0.6875rem] text-forest transition-colors hover:border-forest/40 hover:bg-mist"
+                    className="flex h-7 w-7 items-center justify-center border border-line bg-surface text-[0.6875rem] text-ink transition-colors hover:border-brand/40 hover:bg-sunken"
                   >
                     {letter}
                   </a>
@@ -90,8 +90,8 @@ export default async function GlossaryPage({
             </nav>
 
             <div>
-              <p className="border-b border-border pb-4 text-sm text-muted">
-                <span className="font-medium text-charcoal">{terms.length}</span>{" "}
+              <p className="border-b border-line pb-4 text-sm text-muted">
+                <span className="font-medium text-ink">{terms.length}</span>{" "}
                 {terms.length === 1 ? "term" : "terms"}
                 {q ? ` for “${q}”` : ""}
               </p>
@@ -104,17 +104,17 @@ export default async function GlossaryPage({
                     aria-label={`Terms starting with ${letter}`}
                     className="mb-8 break-inside-avoid scroll-mt-24"
                   >
-                    <h2 className="flex items-baseline gap-3 font-display text-[1.6rem] text-forest">
+                    <h2 className="flex items-baseline gap-3 font-display text-[1.6rem] text-ink">
                       {letter}
                       <span className="text-[0.625rem] uppercase tracking-[0.14em] text-muted">{items.length}</span>
                     </h2>
-                    <dl className="mt-2 border-t border-border">
+                    <dl className="mt-2 border-t border-line">
                       {items.map((term) => (
-                        <div key={term._id} className="border-b border-border py-3.5">
+                        <div key={term._id} className="border-b border-line py-3.5">
                           <dt>
                             <Link
                               href={`/glossary/${term.slug.current}`}
-                              className="font-display text-[1.15rem] text-deep-forest transition-colors hover:text-moss"
+                              className="font-display text-[1.15rem] text-ink transition-colors hover:text-leaf"
                             >
                               {term.term}
                             </Link>

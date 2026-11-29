@@ -54,15 +54,15 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
             <ConfidenceBadge value={recipe.editorialConfidence} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">{recipe.title}</h1>
-          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal/85">{recipe.summary}</p>
+          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{recipe.summary}</p>
 
           <section aria-labelledby="ingredients" className="mt-10">
-            <h2 id="ingredients" className="font-display text-2xl text-deep-forest">
+            <h2 id="ingredients" className="font-display text-2xl text-ink">
               Ingredients & ratios
             </h2>
-            <div className="mt-4 overflow-hidden rounded-md border border-border">
+            <div className="mt-4 overflow-hidden rounded-md border border-line">
               <table className="w-full text-[0.875rem]">
-                <thead className="bg-cream text-left">
+                <thead className="bg-page text-left">
                   <tr>
                     <th scope="col" className="px-4 py-2.5 font-medium">Component</th>
                     <th scope="col" className="px-4 py-2.5 font-medium">Parts</th>
@@ -71,9 +71,9 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
                 </thead>
                 <tbody>
                   {components.map((component) => (
-                    <tr key={component.name} className="border-t border-border align-top">
+                    <tr key={component.name} className="border-t border-line align-top">
                       <td className="px-4 py-3">
-                        <span className="text-charcoal">{component.name}</span>
+                        <span className="text-ink">{component.name}</span>
                         {component.notes ? <span className="mt-0.5 block text-[0.75rem] text-muted">{component.notes}</span> : null}
                       </td>
                       <td className="px-4 py-3 text-muted">{component.parts}</td>
@@ -102,13 +102,13 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
 
           {recipe.preparationSteps && recipe.preparationSteps.length > 0 ? (
             <section aria-labelledby="preparation" className="mt-10">
-              <h2 id="preparation" className="font-display text-2xl text-deep-forest">
+              <h2 id="preparation" className="font-display text-2xl text-ink">
                 Preparation
               </h2>
               <ol className="mt-4 space-y-3">
                 {recipe.preparationSteps.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/85">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-[0.6875rem] text-muted">
+                  <li key={step} className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink/85">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-[0.6875rem] text-muted">
                       {index + 1}
                     </span>
                     {step}
@@ -120,10 +120,10 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
 
           {recipe.troubleshooting ? (
             <section aria-labelledby="troubleshooting" className="mt-10">
-              <h2 id="troubleshooting" className="font-display text-2xl text-deep-forest">
+              <h2 id="troubleshooting" className="font-display text-2xl text-ink">
                 Troubleshooting
               </h2>
-              <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-charcoal/85">{recipe.troubleshooting}</p>
+              <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-ink/85">{recipe.troubleshooting}</p>
             </section>
           ) : null}
 
@@ -131,7 +131,7 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-md border border-border bg-paper p-5">
+          <div className="rounded-md border border-line bg-surface p-5">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Profile</p>
             <dl className="mt-4 space-y-3">
               <div>
@@ -153,23 +153,23 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
             </dl>
             {recipe.phRange?.note ? <p className="mt-2 text-[0.75rem] text-muted">{recipe.phRange.note}</p> : null}
             {recipe.lastReviewedAt ? (
-              <p className="mt-4 border-t border-border pt-3 text-[0.6875rem] text-muted">
+              <p className="mt-4 border-t border-line pt-3 text-[0.6875rem] text-muted">
                 Last reviewed {formatDate(recipe.lastReviewedAt)}
               </p>
             ) : null}
           </div>
 
           {recipe.drainageLayer ? (
-            <div className="rounded-md border border-border bg-mist/50 p-4">
+            <div className="rounded-md border border-line bg-sunken/50 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Drainage layer</p>
-              <p className="mt-2 text-[0.8125rem] leading-relaxed text-charcoal/85">{recipe.drainageLayer}</p>
+              <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink/85">{recipe.drainageLayer}</p>
             </div>
           ) : null}
 
           {recipe.useCases && recipe.useCases.length > 0 ? (
-            <div className="rounded-md border border-border bg-paper p-4">
+            <div className="rounded-md border border-line bg-surface p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Use cases</p>
-              <ul className="mt-2 space-y-1 text-[0.8125rem] text-charcoal/85">
+              <ul className="mt-2 space-y-1 text-[0.8125rem] text-ink/85">
                 {recipe.useCases.map((useCase) => (
                   <li key={useCase}>{useCase}</li>
                 ))}
@@ -180,7 +180,7 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
           {recipe.ecosystem ? (
             <Link
               href={`/terrarium-types/${recipe.ecosystem.slug.current}`}
-              className="block rounded-md border border-border bg-forest/[0.04] p-4 text-sm text-forest"
+              className="block rounded-md border border-line bg-brand/[0.04] p-4 text-sm text-ink"
             >
               Designed for: {recipe.ecosystem.title} →
             </Link>
@@ -189,8 +189,8 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
       </div>
 
       {recipe.usedInScapes && recipe.usedInScapes.length > 0 ? (
-        <section className="mt-16 border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Scapes using this recipe</h2>
+        <section className="mt-16 border-t border-line pt-10">
+          <h2 className="font-display text-2xl text-ink">Scapes using this recipe</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recipe.usedInScapes.slice(0, 3).map((scape) => (
               <ScapeCardItem key={scape._id} scape={scape} />

@@ -3,16 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideCardItem } from "@/components/cards";
 import { SanityImage } from "@/components/content/sanity-image";
-import { ImageCredit } from "@/components/content/image-credit";import { PortableText } from "@/components/content/portable-text";
+import { ImageCredit } from "@/components/content/image-credit";
+import { PortableText } from "@/components/content/portable-text";
 import { SourceList } from "@/components/content/article-parts";
 import { Breadcrumbs } from "@/components/ui/navigation";
-import { Badge, ConfidenceBadge } from "@/components/ui/primitives";
+import { Badge, ButtonLink, ConfidenceBadge } from "@/components/ui/primitives";
 import { DetailFact } from "@/components/ui/detail";
+import { StrataSection } from "@/components/ui/lab";
+import { buildScapeLayers, difficultyLabel } from "@/lib/content/labels";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { scapeDetailQuery } from "@/sanity/lib/queries";
 import { slugsByTypeQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { humanLevel } from "@/lib/utils";
 import type { ScapeDetail } from "@/types/content";
 
 async function getScape(slug: string) {
@@ -37,6 +39,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const scape = await getScape(slug);
   const cost = scape.costEstimate;
+  const layers = buildScapeLayers(scape.substrateRecipe, scape.dimensions?.height ?? 30, scape.layers);
 
   return (
     <article>
@@ -51,7 +54,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
       </div>
 
       <div className="container-page grid gap-8 pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-        <div className="relative overflow-hidden rounded-md border border-border">
+        <div className="relative overflow-hidden rounded-md border border-line">
           {scape.mainImage?.image?.asset?._ref ? (
             <>
               <div className="aspect-[4/3]">
@@ -66,41 +69,23 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
               <ImageCredit image={scape.mainImage} className="mt-2 px-1" align="right" />
             </>
           ) : (
-            <div className="flex min-h-[22rem] flex-col justify-between bg-deep-forest p-6 text-cream lg:min-h-[28rem]">
-              <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-cream/55">
-                Build plan · no verified photograph
-              </p>
-              <div>
-                <p className="font-display text-[2.4rem] leading-[1.05] text-white">{scape.title}</p>
-                <p className="mt-2 text-[0.8125rem] text-cream/65">{scape.containerType}</p>
-              </div>
-              <dl className="grid grid-cols-2 gap-4 border-t border-cream/15 pt-4 text-[0.75rem]">
-                <div>
-                  <dt className="text-[0.5625rem] uppercase tracking-[0.14em] text-cream/50">Ecosystem</dt>
-                  <dd className="mt-1 text-cream/85">{scape.ecosystemType?.title ?? "—"}</dd>
-                </div>
-                <div>
-                  <dt className="text-[0.5625rem] uppercase tracking-[0.14em] text-cream/50">Dimensions</dt>
-                  <dd className="mt-1 text-cream/85">
-                    {scape.dimensions
-                      ? `${scape.dimensions.width} × ${scape.dimensions.length} × ${scape.dimensions.height} ${scape.dimensions.unit}`
-                      : "—"}
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <StrataSection
+              layers={layers}
+              title="Annotated substrate cross-section"
+              caption={`Derived from ${scape.substrateRecipe?.title ?? "the build dimensions"}. Depth is scaled to the container; open the substrate recipe for the full mix.`}
+            />
           )}
         </div>
         <div className="flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="forest">{scape.ecosystemType?.title ?? "Scape"}</Badge>
-            {scape.buildDifficulty ? <Badge tone="neutral">{humanLevel(scape.buildDifficulty)} build</Badge> : null}
+            {scape.buildDifficulty ? <Badge tone="neutral">{difficultyLabel(scape.buildDifficulty)} build</Badge> : null}
             <ConfidenceBadge value={scape.editorialConfidence} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.03] md:text-[3.2rem]">{scape.title}</h1>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-charcoal/85">{scape.summary}</p>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/85">{scape.summary}</p>
 
-          <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-border pt-5 text-sm">
+          <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
             <div>
               <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Container</dt>
               <dd className="mt-1">{scape.containerType ?? "—"}</dd>
@@ -127,6 +112,12 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
             </div>
           </dl>
           {scape.attribution ? <p className="mt-4 text-[0.75rem] text-muted">Design: {scape.attribution}</p> : null}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href={`/scapes/planner?scape=${encodeURIComponent(slug)}`}>Rebuild this scape</ButtonLink>
+            <ButtonLink href="/scapes" variant="secondary">
+              Back to the library
+            </ButtonLink>
+          </div>
         </div>
       </div>
 
@@ -135,12 +126,12 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           {scape.body ? <PortableText value={scape.body} /> : null}
 
           <section aria-labelledby="planting" className="mt-12">
-            <h2 id="planting" className="font-display text-2xl text-deep-forest">
+            <h2 id="planting" className="font-display text-2xl text-ink">
               Planting plan
             </h2>
-            <div className="mt-4 overflow-hidden rounded-md border border-border">
+            <div className="mt-4 overflow-hidden rounded-md border border-line">
               <table className="w-full text-[0.875rem]">
-                <thead className="bg-cream text-left">
+                <thead className="bg-page text-left">
                   <tr>
                     <th scope="col" className="px-4 py-2.5 font-medium">Plant</th>
                     <th scope="col" className="px-4 py-2.5 font-medium">Qty</th>
@@ -150,9 +141,9 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
                 <tbody>
                   {(scape.plantList ?? []).map((item, index) =>
                     item.plant ? (
-                      <tr key={`${item.plant._id}-${index}`} className="border-t border-border">
+                      <tr key={`${item.plant._id}-${index}`} className="border-t border-line">
                         <td className="px-4 py-3">
-                          <Link href={`/plants/${item.plant.slug.current}`} className="text-charcoal hover:text-forest">
+                          <Link href={`/plants/${item.plant.slug.current}`} className="text-ink hover:text-ink">
                             {item.plant.title}
                           </Link>
                           <span className="mt-0.5 block text-[0.75rem] italic text-muted">{item.plant.scientificName}</span>
@@ -169,17 +160,17 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
 
           {scape.buildSteps && scape.buildSteps.length > 0 ? (
             <section aria-labelledby="steps" className="mt-12">
-              <h2 id="steps" className="font-display text-2xl text-deep-forest">
+              <h2 id="steps" className="font-display text-2xl text-ink">
                 Build sequence
               </h2>
               <ol className="mt-5 space-y-4">
                 {scape.buildSteps.map((step, index) => (
                   <li key={step.title} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest/20 bg-forest/5 font-display text-sm text-forest">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand/20 bg-brand/5 font-display text-sm text-ink">
                       {index + 1}
                     </span>
                     <div>
-                      <p className="text-[0.9375rem] font-medium text-charcoal">{step.title}</p>
+                      <p className="text-[0.9375rem] font-medium text-ink">{step.title}</p>
                       <p className="mt-0.5 text-[0.875rem] leading-relaxed text-muted">{step.description}</p>
                     </div>
                   </li>
@@ -191,9 +182,9 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           <SourceList sources={scape.sources} />
 
           {scape.gallery && scape.gallery.filter((image) => image.image?.asset).length > 0 ? (
-            <section aria-labelledby="gallery" className="mt-12 border-t border-border pt-8">
+            <section aria-labelledby="gallery" className="mt-12 border-t border-line pt-8">
               <p className="eyebrow">Gallery</p>
-              <h2 id="gallery" className="mt-3 font-display text-3xl text-forest">
+              <h2 id="gallery" className="mt-3 font-display text-3xl text-ink">
                 Further views
               </h2>
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -201,7 +192,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
                   .filter((image) => image.image?.asset)
                   .map((image) => (
                     <figure key={image.image?.asset?._ref ?? image.alt ?? "gallery"}>
-                      <div className="relative aspect-[4/3] overflow-hidden border border-border bg-mist">
+                      <div className="relative aspect-[4/3] overflow-hidden border border-line bg-sunken">
                         <SanityImage
                           image={image}
                           alt={image.alt ?? scape.title}
@@ -218,11 +209,11 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           {scape.substrateRecipe ? (
-            <div className="rounded-md border border-border bg-paper p-4">
+            <div className="rounded-md border border-line bg-surface p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Substrate</p>
               <Link
                 href={`/substrates/${scape.substrateRecipe.slug.current}`}
-                className="mt-1 block text-[0.9375rem] text-charcoal hover:text-forest"
+                className="mt-1 block text-[0.9375rem] text-ink hover:text-ink"
               >
                 {scape.substrateRecipe.title} →
               </Link>
@@ -238,12 +229,12 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           </div>
 
           {scape.materials && scape.materials.length > 0 ? (
-            <div className="rounded-md border border-border bg-paper p-4">
+            <div className="rounded-md border border-line bg-surface p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Materials</p>
               <ul className="mt-2 space-y-1">
                 {scape.materials.map((material) => (
                   <li key={material._id}>
-                    <Link href={`/materials/${material.slug.current}`} className="link-underline text-[0.8125rem] text-charcoal">
+                    <Link href={`/materials/${material.slug.current}`} className="link-underline text-[0.8125rem] text-ink">
                       {material.title}
                     </Link>
                   </li>
@@ -253,8 +244,8 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           ) : null}
 
           {cost ? (
-            <div className="rounded-md border border-border bg-mist/50 p-4 text-[0.75rem] leading-relaxed text-muted">
-              <p className="font-medium text-charcoal">Cost estimate</p>
+            <div className="rounded-md border border-line bg-sunken/50 p-4 text-[0.75rem] leading-relaxed text-muted">
+              <p className="font-medium text-ink">Cost estimate</p>
               <p className="mt-1">
                 {cost.currency ?? "USD"} {cost.min ?? "?"}–{cost.max ?? "?"} · {cost.region ?? "region not stated"}
               </p>
@@ -264,7 +255,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
 
           <Link
             href="/scapes/planner"
-            className="block rounded-md border border-forest/20 bg-forest/[0.04] p-4 text-sm text-forest"
+            className="block rounded-md border border-brand/20 bg-brand/[0.04] p-4 text-sm text-ink"
           >
             Plan a variation of this build →
           </Link>
@@ -272,9 +263,9 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
       </div>
 
       {scape.relatedGuides && scape.relatedGuides.length > 0 ? (
-        <section className="border-t border-border bg-mist/40">
+        <section className="border-t border-line bg-sunken/40">
           <div className="container-page py-14">
-            <h2 className="font-display text-2xl text-deep-forest">Related guides</h2>
+            <h2 className="font-display text-2xl text-ink">Related guides</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {scape.relatedGuides.map((guide) => (
                 <GuideCardItem key={guide._id} guide={guide} />

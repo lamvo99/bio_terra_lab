@@ -1,25 +1,25 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { SanityImage } from "@/components/content/sanity-image";
-import {
-  CardGrid,
-  GuideCardItem,
-  MaterialCardItem,
-  PlantCardItem,
-  TerrariumTypeCardItem,
-  ToolCardItem,
-} from "@/components/cards";
-import { NewsletterSignup } from "@/components/forms/newsletter-signup";
+import { GuideCardItem, PlantCardItem, ScapeCardItem } from "@/components/cards";
 import { ImageCredit } from "@/components/content/image-credit";
-import { ButtonLink, SectionHeading } from "@/components/ui/primitives";
+import { MiniVolume } from "@/features/tools/components/mini-volume";
+import { NewsletterSignup } from "@/components/forms/newsletter-signup";
+import { ButtonLink } from "@/components/ui/primitives";
+import {
+  BotanicalPlate,
+  Chip,
+  ClocheFrame,
+  EcosystemDiagram,
+  LabBench,
+  SpecimenLabel,
+} from "@/components/ui/lab";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { homepageQuery, siteSettingsQuery } from "@/sanity/lib/queries";
-import { formatDate, humanLevel } from "@/lib/utils";
-import { hrefForType } from "@/lib/content/routes";
+import { difficultyLabel, ecosystemLabel } from "@/lib/content/labels";
 import type {
   ArticleSummary,
   GuideSummary,
-  ImageWithAlt,
   MaterialCard,
   PlantCard,
   ScapeCard,
@@ -29,21 +29,11 @@ import type {
 } from "@/types/content";
 
 export const metadata: Metadata = {
-  title: "BioTerraLab — Build your own little world",
+  title: { absolute: "BioTerraLab — Build a small world that lasts" },
   description:
-    "A field guide to terrariums, paludariums and indoor green worlds: species records, materials, substrate recipes and working calculators.",
+    "A living laboratory for terrariums, paludariums and indoor green worlds: species records, materials, substrate recipes and working calculators.",
   alternates: { canonical: "/" },
 };
-
-interface RecentlyUpdated {
-  _id: string;
-  _type: string;
-  _updatedAt: string;
-  title: string;
-  slug: { current: string };
-  summary: string;
-  mainImage?: ImageWithAlt | null;
-}
 
 interface HomepageData {
   plants: PlantCard[];
@@ -53,43 +43,16 @@ interface HomepageData {
   materials: MaterialCard[];
   articles: ArticleSummary[];
   tools: ToolSummary[];
-  recentlyUpdated: RecentlyUpdated[];
   stats: { plants: number; materials: number; guides: number; scapes: number };
 }
 
-const QUICK_PATHS = [
-  {
-    number: "01",
-    title: "Start with a container",
-    copy: "Understand closed, semi-open and open systems before choosing a plant.",
-    href: "/terrarium-types",
-    link: "Compare ecosystem types",
-  },
-  {
-    number: "02",
-    title: "Find a plant that fits",
-    copy: "Filter the database by light, humidity, difficulty and growth habit.",
-    href: "/plants",
-    link: "Open the plant database",
-  },
-  {
-    number: "03",
-    title: "Calculate the quantities",
-    copy: "Work out usable volume, substrate amounts and which plants agree.",
-    href: "/tools",
-    link: "Use the tools",
-  },
+const WORKFLOW = [
+  { step: "01", label: "Dimensions", href: "/tools/terrarium-size-calculator" },
+  { step: "02", label: "Substrate", href: "/tools/substrate-calculator" },
+  { step: "03", label: "Plant selection", href: "/tools/plant-compatibility" },
+  { step: "04", label: "Lighting", href: "/tools/lighting-planner" },
+  { step: "05", label: "Maintenance", href: "/tools/maintenance-planner" },
 ];
-
-const TYPE_LABELS: Record<string, string> = {
-  plant: "Plant",
-  material: "Material",
-  substrate: "Substrate",
-  guide: "Guide",
-  article: "Article",
-  problem: "Problem",
-  scape: "Scape",
-};
 
 export default async function HomePage() {
   const data = await sanityFetch<HomepageData>(homepageQuery, {}, [
@@ -102,14 +65,6 @@ export default async function HomePage() {
     tags.tool,
   ]);
 
-  const featuredScape = data.scapes.find((scape) => scape.featured) ?? data.scapes[0];
-  const hasImage = (item: { mainImage?: ImageWithAlt | null }) => Boolean(item.mainImage?.image?.asset?._ref);
-  const featuredPlants = data.plants.filter(hasImage).slice(0, 8);
-  const featuredEcosystems = data.terrariumTypes.filter(hasImage).slice(0, 6);
-  const homeGuides = data.guides.filter(hasImage).slice(0, 3);
-  const homeMaterials = data.materials.filter(hasImage).slice(0, 4);
-  const newsletterConfigured = Boolean(process.env.NEWSLETTER_PROVIDER_API_KEY);
-
   let settings: SiteSettings | null = null;
   try {
     settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, {}, [tags.settings]);
@@ -117,52 +72,50 @@ export default async function HomePage() {
     console.error("Homepage settings unavailable", error instanceof Error ? error.message : error);
   }
 
+  const featuredScape = data.scapes[0];
   const heroImage = settings?.heroImage ?? featuredScape?.mainImage ?? null;
   const heroScape = settings?.heroScape ?? featuredScape;
-  const heroLabel = settings?.heroLabel ?? "A living field guide to miniature ecosystems";
+  const heroMatchesScape =
+    heroImage?.image?.asset?._ref &&
+    heroScape?.mainImage?.image?.asset?._ref &&
+    heroImage.image.asset._ref === heroScape.mainImage.image.asset._ref;
+  const ecosystems = data.terrariumTypes.slice(0, 6);
+  const plants = data.plants.slice(0, 5);
+  const scapes = data.scapes.slice(0, 4);
+  const guides = data.guides.slice(0, 3);
+  const newsletterConfigured = Boolean(process.env.NEWSLETTER_PROVIDER_API_KEY);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative border-b border-border bg-cream">
-        <div className="container-page grid items-stretch gap-10 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0 lg:py-0">
-          <div className="flex flex-col justify-center lg:py-20 lg:pr-14">
-            <p className="eyebrow">{heroLabel}</p>
-            <h1 className="mt-5 max-w-xl text-[2.9rem] leading-[0.94] tracking-[-0.035em] text-deep-forest sm:text-[3.6rem] lg:text-[4.5rem]">
-              Build your own
-              <br />
-              <em className="font-normal italic text-clay-ink">little world.</em>
+      {/* 01 — Hero */}
+      <section className="relative overflow-hidden bg-deep text-inverse">
+        <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(142,228,166,0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(142,228,166,0.09)_1px,transparent_1px)] [background-size:2.5rem_2.5rem]" />
+        <div className="container-page relative grid gap-10 py-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16 lg:py-20">
+          <div>
+            <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-chlorophyll">Living laboratory · field guide</p>
+            <h1 className="mt-5 max-w-2xl font-display text-[3rem] leading-[0.96] tracking-[-0.04em] text-inverse sm:text-[4rem] lg:text-[4.8rem]">
+              Build a small world that lasts.
             </h1>
-            <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted">
-              Explore plants, materials, naturalistic designs and practical tools to create thriving miniature
-              ecosystems — with sources, confidence levels and no invented care data.
-            </p>
-
-            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-forest/70">
-              <span>Terrariums</span>
-              <span aria-hidden="true" className="text-sage">·</span>
-              <span>Paludariums</span>
-              <span aria-hidden="true" className="text-sage">·</span>
-              <span>Moss & ferns</span>
-              <span aria-hidden="true" className="text-sage">·</span>
-              <span>Miniature forests</span>
+            <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-inverse/72">
+              A working field guide to terrariums, paludariums and indoor green worlds. Start with the climate, measure
+              the container, then choose plants that can live together.
             </p>
 
             <form action="/search" method="get" role="search" className="mt-7 max-w-xl">
               <label htmlFor="hero-search" className="sr-only">
                 Search plants, materials, guides or topics
               </label>
-              <div className="flex flex-col gap-2 border border-border bg-paper p-1.5 sm:flex-row">
+              <div className="flex flex-col gap-2 border border-inverse/20 bg-surface/8 p-1.5 backdrop-blur-sm sm:flex-row">
                 <input
                   id="hero-search"
                   name="q"
                   type="search"
-                  placeholder="Try “moss”, “Ficus pumila”, “drainage”…"
-                  className="h-11 w-full bg-transparent px-3 text-[0.9375rem] outline-none placeholder:text-muted"
+                  placeholder="Search a plant, material or problem…"
+                  className="h-11 w-full bg-transparent px-3 text-[0.9375rem] text-inverse outline-none placeholder:text-inverse/45"
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-sm bg-forest px-5 text-sm font-medium text-white transition-colors hover:bg-deep-forest"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 bg-chlorophyll px-5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-accent-contrast transition-[filter] hover:brightness-95"
                 >
                   Search
                   <span aria-hidden="true">→</span>
@@ -170,304 +123,267 @@ export default async function HomePage() {
               </div>
             </form>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/plants" size="lg">
-                Explore the database
-              </ButtonLink>
-              <ButtonLink href="/terrarium-types" variant="secondary" size="lg">
-                Find your first terrarium
-              </ButtonLink>
-            </div>
-
-            <dl className="mt-9 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-4">
-              {[
-                { label: "Plant records", value: data.stats.plants },
-                { label: "Materials", value: data.stats.materials },
-                { label: "Guides", value: data.stats.guides },
-                { label: "Scape builds", value: data.stats.scapes },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <dt className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">{stat.label}</dt>
-                  <dd className="mt-0.5 font-display text-2xl text-forest">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="relative lg:my-8 lg:-mr-4">
-            <div className="relative aspect-[4/3] overflow-hidden border border-border bg-mist sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[34rem]">
-              <SanityImage
-                image={heroImage}
-                alt={heroImage?.alt ?? "A planted terrarium in soft natural light"}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/45 via-transparent to-transparent" />
-              <span className="absolute right-4 top-4 bg-paper/90 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-forest">
-                Field study № 01
-              </span>
-            </div>
-
-            {heroScape && hasImage(heroScape) ? (
-              <div className="relative z-10 border border-border bg-paper p-5 sm:-mt-8 sm:ml-6 sm:mr-10 lg:absolute lg:bottom-6 lg:left-6 lg:right-10 lg:mt-0 lg:ml-0 lg:mr-0 lg:max-w-md">
-                <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-earth">Featured build</p>
-                <h2 className="mt-1.5 font-display text-[1.55rem] leading-tight text-forest">
-                  <Link href={`/scapes/${heroScape.slug.current}`} className="hover:text-forest/80">
-                    {heroScape.title}
-                  </Link>
-                </h2>
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-[0.6875rem] text-muted">
-                  <span>{heroScape.ecosystemType?.title ?? "Naturalistic scape"}</span>
-                  <span aria-hidden="true" className="text-sage">/</span>
-                  <span>{humanLevel(heroScape.buildDifficulty)} build</span>
-                  {heroScape.setupTimeHours ? (
-                    <>
-                      <span aria-hidden="true" className="text-sage">/</span>
-                      <span>~{heroScape.setupTimeHours} h</span>
-                    </>
-                  ) : null}
-                </div>
-              </div>
-            ) : (
-              <div className="relative z-10 border border-border bg-paper p-5 sm:-mt-8 sm:ml-6 sm:mr-10 lg:absolute lg:bottom-6 lg:left-6 lg:right-10 lg:mt-0 lg:ml-0 lg:mr-0 lg:max-w-md">
-                <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-earth">Inside the field guide</p>
-                <p className="mt-1.5 font-display text-[1.55rem] leading-tight text-forest">
-                  {data.stats.plants} species records, {data.stats.materials} materials and {data.stats.guides} practical
-                  guides.
-                </p>
-                <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-[0.6875rem] text-muted">
-                  <span>Each record states its confidence level.</span>
-                  <Link href="/plants" className="font-medium text-forest hover:underline">
-                    Browse →
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {heroImage?.creator || heroImage?.sourceName ? (
-              <div className="mt-2 lg:absolute lg:-bottom-7 lg:right-0 lg:mt-0 lg:bg-cream/90 lg:px-2">
-                <ImageCredit image={heroImage} align="right" className="mt-0" />
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      {/* Quick paths */}
-      <section aria-labelledby="quick-paths" className="container-page py-14">
-        <h2 id="quick-paths" className="sr-only">
-          Where to start
-        </h2>
-        <div className="grid gap-6 border-b border-border pb-12 md:grid-cols-3 md:gap-10">
-          {QUICK_PATHS.map((path) => (
-            <div key={path.number} className="border-t border-forest/20 pt-5">
-              <span className="text-[0.6875rem] tracking-[0.12em] text-muted">{path.number}</span>
-              <h3 className="mt-3 font-display text-xl text-deep-forest">{path.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{path.copy}</p>
-              <Link href={path.href} className="mt-3 inline-block text-[0.8125rem] font-medium text-forest link-underline">
-                {path.link}
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Ecosystems */}
-      <section aria-labelledby="ecosystems-heading" className="container-page pb-16">
-        <SectionHeading
-          eyebrow="Choose a format"
-          title="Not every plant belongs in a jar"
-          intro="The enclosure decides humidity, airflow and how much work the build will need. Start with the environment, then choose the planting."
-          action={
-            <ButtonLink href="/terrarium-types" variant="secondary">
-              All ecosystem types
-            </ButtonLink>
-          }
-        />
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredEcosystems.map((ecosystem, index) => (
-            <TerrariumTypeCardItem
-              key={ecosystem._id}
-              ecosystem={ecosystem}
-              featured={index === 0}
-              className={index === 0 ? "sm:col-span-2" : undefined}
-              priority={index < 2}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Field note */}
-      <section aria-labelledby="field-note" className="bg-deep-forest text-cream">
-        <div className="container-page grid gap-8 py-14 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-16 lg:py-20">
-          <div>
-            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-cream/60">Field note 01</p>
-            <h2 id="field-note" className="mt-4 max-w-3xl font-display text-[2rem] leading-[1.14] text-white md:text-[2.8rem]">
-              A terrarium is not a plant in a jar. It is a climate you design — light, air, water and time, held inside
-              glass.
-            </h2>
-          </div>
-          <div className="lg:pb-2">
-            <p className="text-[0.9375rem] leading-relaxed text-cream/75">
-              Start with the environment, then choose the planting. Our guides explain the order of decisions, and the
-              calculators turn them into quantities you can actually buy.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <ButtonLink href="/guides/choose-container" variant="inverse" size="sm">
-                Read the container guide
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/scapes/planner" variant="inverse" size="lg">
+                Design a scape
               </ButtonLink>
               <Link
-                href="/editorial-policy"
-                className="inline-flex h-9 items-center border border-cream/30 px-3.5 text-[0.8125rem] font-medium text-cream transition-colors hover:bg-cream/10"
+                href="/plants"
+                className="inline-flex h-12 items-center border border-inverse/30 px-5 text-[0.9375rem] font-medium text-inverse transition-colors hover:bg-inverse/10"
               >
-                Editorial standards
+                Browse the plant database
               </Link>
             </div>
+
+            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-inverse/45">
+              <span>{data.stats.plants} species records</span>
+              <span aria-hidden="true">·</span>
+              <span>{data.stats.materials} materials</span>
+              <span aria-hidden="true">·</span>
+              <span>{data.stats.scapes} build plans</span>
+            </p>
+          </div>
+
+          <div className="relative">
+            <ClocheFrame
+              label="Field study 01"
+              innerClassName="aspect-[4/5] sm:aspect-[7/8] bg-surface/10"
+              caption="A living system, not a product photograph. Each record states its confidence and source."
+            >
+              {heroImage?.image?.asset?._ref ? (
+                <SanityImage
+                  image={heroImage}
+                  alt={heroImage.alt ?? "A planted enclosure in soft natural light"}
+                  sizes="(max-width: 1024px) 100vw, 44vw"
+                  priority
+                />
+              ) : (
+                <BotanicalPlate title={heroScape?.title ?? "BioTerraLab"} scientificName={heroScape?.title} />
+              )}
+            </ClocheFrame>
+            {heroScape ? (
+              <div className="mt-3 flex items-end justify-between gap-4 border-t border-inverse/15 pt-3">
+                <div>
+                  <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-inverse/45">
+                    {heroMatchesScape ? "Featured build" : "Field study"}
+                  </p>
+                  {heroMatchesScape ? (
+                    <Link
+                      href={`/scapes/${heroScape.slug.current}`}
+                      className="mt-1 inline-block font-display text-xl text-inverse hover:text-chlorophyll"
+                    >
+                      {heroScape.title}
+                    </Link>
+                  ) : (
+                    <Link href="/scapes" className="mt-1 inline-block font-display text-xl text-inverse hover:text-chlorophyll">
+                      Browse the build library
+                    </Link>
+                  )}
+                </div>
+                <span className="font-mono text-[0.625rem] text-inverse/55">
+                  {heroMatchesScape
+                    ? `${difficultyLabel(heroScape.buildDifficulty)}${heroScape.setupTimeHours ? ` · ${heroScape.setupTimeHours} h` : ""}`
+                    : "Living systems · measured notes"}
+                </span>
+              </div>
+            ) : null}
+            {heroImage?.creator || heroImage?.sourceName ? <ImageCredit image={heroImage} className="mt-2" align="right" /> : null}
           </div>
         </div>
       </section>
 
-      {/* Plants */}
-      <section aria-labelledby="plants-heading" className="container-page py-16">
-        <SectionHeading
-          eyebrow="Plant database"
-          title="Species that earn their place"
-          intro="Commonly grown terrarium plants with honest notes on light, moisture, toxicity and where they fail."
-          action={
-            <ButtonLink href="/plants" variant="secondary">
-              Browse all plants
-            </ButtonLink>
-          }
-        />
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredPlants.map((plant, index) => (
-            <PlantCardItem key={plant._id} plant={plant} priority={index < 2} />
-          ))}
-        </div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
-          <span className="text-charcoal">Also browse:</span>
-          <Link href="/moss" className="link-underline">
-            Moss
-          </Link>
-          <Link href="/ferns" className="link-underline">
-            Ferns
-          </Link>
-          <Link href="/materials" className="link-underline">
-            Materials
-          </Link>
-          <Link href="/substrates" className="link-underline">
-            Substrate recipes
-          </Link>
-        </div>
-      </section>
-
-      {/* Guides */}
-      <section aria-labelledby="guides-heading" className="border-y border-border bg-mist/50">
-        <div className="container-page py-16">
-          <SectionHeading
-            eyebrow="Learning path"
-            title="Read before you plant"
-            intro="Short, practical guides built around decisions rather than shopping lists."
-            action={
-              <ButtonLink href="/guides" variant="secondary">
-                All guides
-              </ButtonLink>
-            }
-          />
-          <div className="mt-8">
-            <CardGrid>
-              {homeGuides.map((guide) => (
-                <GuideCardItem key={guide._id} guide={guide} />
-              ))}
-            </CardGrid>
+      {/* 02 — Ecosystem chooser */}
+      <section aria-labelledby="ecosystems-heading" className="container-page py-16">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-warm">01 / choose the environment</p>
+            <h2 id="ecosystems-heading" className="mt-3 font-display text-[2.2rem] leading-[1.02] text-ink md:text-[3rem]">
+              A plant list is not a habitat.
+            </h2>
+            <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
+              Sealed, vented and open systems hold different air. Pick the enclosure first; the planting follows.
+            </p>
           </div>
+          <ButtonLink href="/terrarium-types" variant="secondary">
+            Compare all {data.terrariumTypes.length} environments
+          </ButtonLink>
         </div>
-      </section>
 
-      {/* Tools */}
-      <section aria-labelledby="tools-heading" className="container-page py-16">
-        <SectionHeading
-          eyebrow="Working tools"
-          title="Numbers, not guesswork"
-          intro="Every calculator runs real formulas in your browser. Nothing is sent to a server, and every result explains its assumptions."
-          action={
-            <ButtonLink href="/tools" variant="secondary">
-              All tools
-            </ButtonLink>
-          }
-        />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.tools.slice(0, 6).map((tool) => (
-            <ToolCardItem key={tool._id} tool={tool} />
+          {ecosystems.map((ecosystem) => (
+            <Link
+              key={ecosystem._id}
+              href={`/terrarium-types/${ecosystem.slug.current}`}
+              className="group flex flex-col border border-line bg-surface"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-sunken">
+                {ecosystem.mainImage?.image?.asset?._ref ? (
+                  <SanityImage
+                    image={ecosystem.mainImage}
+                    fallbackSeed={ecosystem.slug.current}
+                    alt={ecosystem.mainImage?.alt ?? `${ecosystem.title} enclosure`}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                ) : (
+                  <EcosystemDiagram title={ecosystem.title} enclosure={ecosystem.enclosureType} />
+                )}
+                <span className="absolute left-3 top-3 bg-surface/90 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-ink">
+                  {ecosystemLabel(ecosystem.enclosureType)}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="font-display text-[1.35rem] leading-tight text-ink group-hover:text-leaf">{ecosystem.title}</h3>
+                <p className="mt-1.5 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{ecosystem.summary}</p>
+                <div className="mt-auto pt-4">
+                  <SpecimenLabel
+                    className="border-y-0"
+                    items={[
+                      { label: "Enclosure", value: ecosystemLabel(ecosystem.enclosureType) },
+                      { label: "Build", value: difficultyLabel(ecosystem.difficulty) },
+                    ]}
+                  />
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Materials */}
-      <section aria-labelledby="materials-heading" className="border-t border-border bg-paper">
+      {/* 03 — Plant bench */}
+      <section aria-labelledby="plants-heading" className="border-y border-line bg-sunken/55">
         <div className="container-page py-16">
-          <SectionHeading
-            eyebrow="Materials library"
-            title="The ground layer, honestly described"
-            intro="Drainage, aeration, water retention and safety — with the limitations stated as clearly as the advantages."
-            action={
-              <ButtonLink href="/materials" variant="secondary">
-                Open the library
-              </ButtonLink>
-            }
-          />
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {homeMaterials.map((material) => (
-              <MaterialCardItem key={material._id} material={material} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recently updated */}
-      <section aria-labelledby="updated-heading" className="border-y border-border bg-mist/50">
-        <div className="container-page grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <SectionHeading
-              eyebrow="Recently updated"
-              title="Knowledge that gets maintained"
-              intro="Technical records carry a review date. When evidence is thin, the page says so rather than filling the gap."
-            />
-            <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href="/editorial-policy" variant="secondary" size="sm">
-                Read our editorial policy
-              </ButtonLink>
-              <ButtonLink href="/about" variant="ghost" size="sm">
-                About BioTerraLab
-              </ButtonLink>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-warm">02 / specimen bench</p>
+              <h2 id="plants-heading" className="mt-3 font-display text-[2.2rem] leading-[1.02] text-ink md:text-[3rem]">
+                Plants with measured needs.
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Chip href="/plants?light=low">Low light</Chip>
+              <Chip href="/plants?toxicity=non-toxic">Pet safe</Chip>
+              <Chip href="/moss">Moss</Chip>
+              <Chip href="/ferns">Ferns</Chip>
             </div>
           </div>
-          <ul className="divide-y divide-border border-y border-border">
-            {data.recentlyUpdated.map((item) => (
-              <li key={item._id}>
-                <Link
-                  href={hrefForType(item._type, item.slug.current)}
-                  className="group flex items-start justify-between gap-6 py-4"
-                >
-                  <span>
-                    <span className="text-[0.625rem] uppercase tracking-[0.14em] text-muted">
-                      {TYPE_LABELS[item._type] ?? "Record"}
-                    </span>
-                    <span className="mt-1 block font-display text-lg leading-snug text-deep-forest group-hover:text-forest">
-                      {item.title}
-                    </span>
-                  </span>
-                  <span className="shrink-0 pt-1 text-right text-[0.6875rem] text-muted">
-                    {formatDate(item._updatedAt, { day: "numeric", month: "short", year: "numeric" })}
-                  </span>
-                </Link>
-              </li>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {plants.map((plant, index) => (
+              <PlantCardItem key={plant._id} plant={plant} priority={index < 2} />
             ))}
-          </ul>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+            <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted">
+              {data.stats.plants} records · light · humidity · difficulty · pet safety
+            </p>
+            <ButtonLink href="/plants" variant="secondary" size="sm">
+              Open the full database
+            </ButtonLink>
+          </div>
         </div>
       </section>
 
-      <NewsletterSignup configured={newsletterConfigured} />
+      {/* 04 — Lab bench */}
+      <section aria-labelledby="lab-heading" className="container-page py-16">
+        <div className="max-w-2xl">
+          <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-warm">03 / the lab bench</p>
+          <h2 id="lab-heading" className="mt-3 font-display text-[2.2rem] leading-[1.02] text-ink md:text-[3rem]">
+            Measure before you build.
+          </h2>
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+            One live calculation, then the rest of the workflow. Values move forward between tools instead of being
+            re-entered from scratch.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <LabBench className="p-5 md:p-6">
+            <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
+              <div>
+                <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Live calculation</p>
+                <h3 className="mt-1 font-display text-xl text-ink">Container volume</h3>
+              </div>
+              <span className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">01 / 05</span>
+            </div>
+            <div className="mt-5">
+              <MiniVolume />
+            </div>
+            <Link href="/tools/terrarium-size-calculator" className="mt-4 inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink link-underline">
+              Open the full calculator <span aria-hidden="true">→</span>
+            </Link>
+          </LabBench>
+
+          <div className="border border-line bg-surface p-5">
+            <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Workflow</p>
+            <ol className="mt-3 divide-y divide-line">
+              {WORKFLOW.map((item) => (
+                <li key={item.step}>
+                  <Link href={item.href} className="group flex items-center justify-between gap-4 py-3">
+                    <span className="flex items-center gap-3">
+                      <span className="font-mono text-[0.625rem] text-muted">{item.step}</span>
+                      <span className="text-[0.875rem] text-ink group-hover:text-leaf">{item.label}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-0.5">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Chip href="/tools">All tools</Chip>
+              <Chip href="/scapes/planner">Scape builder</Chip>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 — Build gallery */}
+      <section aria-labelledby="gallery-heading" className="border-y border-line bg-surface">
+        <div className="container-page py-16">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-warm">04 / build gallery</p>
+              <h2 id="gallery-heading" className="mt-3 font-display text-[2.2rem] leading-[1.02] text-ink md:text-[3rem]">
+                Cross-sections, not mood boards.
+              </h2>
+              <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
+                Every build shows its substrate layers, planting zones and the materials you actually need.
+              </p>
+            </div>
+            <ButtonLink href="/scapes" variant="secondary">
+              Full scape library
+            </ButtonLink>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {scapes.map((scape, index) => (
+              <ScapeCardItem key={scape._id} scape={scape} priority={index < 2} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06 — Field notes + newsletter */}
+      <section aria-labelledby="notes-heading" className="container-page py-16">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-warm">05 / field notes</p>
+            <h2 id="notes-heading" className="mt-3 font-display text-[2.2rem] leading-[1.02] text-ink md:text-[3rem]">
+              Notes from the understory.
+            </h2>
+          </div>
+          <ButtonLink href="/blog" variant="secondary">
+            Read the Blog
+          </ButtonLink>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {guides.map((guide) => (
+            <GuideCardItem key={guide._id} guide={guide} />
+          ))}
+        </div>
+        <div className="mt-10">
+          <NewsletterSignup configured={newsletterConfigured} />
+        </div>
+      </section>
     </>
   );
 }

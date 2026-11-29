@@ -21,11 +21,11 @@ export default function ContactPage() {
 
       <div className="container-page grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,38rem)_20rem] lg:gap-16">
         <div>
-          <div className="rounded-md border border-border bg-mist/50 p-6">
+          <div className="rounded-md border border-line bg-sunken/50 p-6">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Email</p>
             <a
               href="mailto:hello@bioterralab.com"
-              className="mt-2 block font-display text-2xl text-deep-forest underline decoration-border underline-offset-4 hover:decoration-forest"
+              className="mt-2 block font-display text-2xl text-ink underline decoration-line underline-offset-4 hover:decoration-leaf"
             >
               hello@bioterralab.com
             </a>
@@ -68,20 +68,20 @@ export default function ContactPage() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-md border border-border bg-paper p-5 text-sm leading-relaxed text-muted">
-            <p className="font-medium text-charcoal">Before you email</p>
+          <div className="rounded-md border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
+            <p className="font-medium text-ink">Before you email</p>
             <p className="mt-1">
               The troubleshooting section covers mould, algae, root rot, pests and light problems. It may answer the
               question faster.
             </p>
-            <Link href="/problems" className="mt-3 inline-block text-forest underline underline-offset-4">
+            <Link href="/problems" className="mt-3 inline-block text-ink underline underline-offset-4">
               Open troubleshooting
             </Link>
           </div>
-          <div className="rounded-md border border-border bg-paper p-5 text-sm leading-relaxed text-muted">
-            <p className="font-medium text-charcoal">Editorial policy</p>
+          <div className="rounded-md border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
+            <p className="font-medium text-ink">Editorial policy</p>
             <p className="mt-1">How sources, confidence levels and corrections are handled.</p>
-            <Link href="/editorial-policy" className="mt-3 inline-block text-forest underline underline-offset-4">
+            <Link href="/editorial-policy" className="mt-3 inline-block text-ink underline underline-offset-4">
               Read the policy
             </Link>
           </div>

@@ -61,6 +61,8 @@ export interface ImageWithAlt {
   attributionRequired?: boolean | null;
   attribution?: string | null;
   license?: string | null;
+  verificationState?: "unverified" | "source_verified" | "editor_verified" | null;
+  verifiedAt?: string | null;
   internalNotes?: string | null;
 }
 
@@ -122,6 +124,7 @@ export interface PlantCard extends BaseCard {
   scientificName: string;
   plantGroup: PlantGroup;
   difficulty: Difficulty;
+  aquatic?: boolean | null;
   lightLevel?: Level | null;
   humidity?: Level | null;
   toxicity?: Toxicity | null;
@@ -148,6 +151,10 @@ export interface PlantDetail extends PlantCard {
   moisturePreference?: string | null;
   substratePreference?: string | null;
   airflow?: Airflow | null;
+  humidityRange?: { min?: number | null; max?: number | null } | null;
+  luxRange?: { min?: number | null; max?: number | null } | null;
+  dormancy?: { needed?: boolean | null; months?: string | null; tempC?: string | null; note?: string | null } | null;
+  toxicitySourceUrl?: string | null;
   matureSize?: { heightCm?: number | null; spreadCm?: number | null; note?: string | null } | null;
   propagation?: string | null;
   toxicityNotes?: string | null;
@@ -235,7 +242,7 @@ export interface DimensionBlock {
 
 export interface TerrariumTypeCard extends BaseCard {
   _type: "terrariumType";
-  enclosureType: "closed" | "semi-open" | "open";
+  enclosureType: "closed" | "semi-open" | "open" | "bog" | "temperate-open";
   difficulty?: Difficulty | null;
   humidity?: string | null;
 }
@@ -265,6 +272,14 @@ export interface ScapePlant {
   plant: PlantCard | null;
   quantity?: string | null;
   role?: string | null;
+  zone?: "back" | "mid" | "front" | "water" | null;
+}
+
+export interface ScapeLayerRecord {
+  label: string;
+  depthCm?: number | null;
+  colorToken?: string | null;
+  notes?: string | null;
 }
 
 export interface ScapeCard extends BaseCard {
@@ -274,6 +289,8 @@ export interface ScapeCard extends BaseCard {
   dimensions?: DimensionBlock | null;
   setupTimeHours?: number | null;
   containerType?: string | null;
+  substrateRecipe?: SubstrateCard | null;
+  layers?: ScapeLayerRecord[] | null;
 }
 
 export interface ScapeDetail extends ScapeCard {

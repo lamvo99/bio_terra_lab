@@ -56,16 +56,16 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
             <ConfidenceBadge value={problem.editorialConfidence} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.04] md:text-5xl">{problem.title}</h1>
-          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal/85">{problem.summary}</p>
+          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{problem.summary}</p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {problem.symptoms && problem.symptoms.length > 0 ? (
-              <div className="rounded-md border border-border bg-paper p-5">
-                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-forest">Symptoms</h2>
+              <div className="rounded-md border border-line bg-surface p-5">
+                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">Symptoms</h2>
                 <ul className="mt-2 space-y-1.5">
                   {problem.symptoms.map((symptom) => (
-                    <li key={symptom} className="flex gap-2 text-[0.875rem] leading-relaxed text-charcoal/85">
-                      <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-moss" />
+                    <li key={symptom} className="flex gap-2 text-[0.875rem] leading-relaxed text-ink/85">
+                      <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-leaf" />
                       {symptom}
                     </li>
                   ))}
@@ -73,14 +73,14 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
               </div>
             ) : null}
             {problem.likelyCauses && problem.likelyCauses.length > 0 ? (
-              <div className="rounded-md border border-border bg-paper p-5">
-                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-earth">
+              <div className="rounded-md border border-line bg-surface p-5">
+                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-warm">
                   Likely causes
                 </h2>
                 <ul className="mt-2 space-y-1.5">
                   {problem.likelyCauses.map((cause) => (
-                    <li key={cause} className="flex gap-2 text-[0.875rem] leading-relaxed text-charcoal/85">
-                      <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-earth" />
+                    <li key={cause} className="flex gap-2 text-[0.875rem] leading-relaxed text-ink/85">
+                      <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-warm" />
                       {cause}
                     </li>
                   ))}
@@ -91,13 +91,13 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
 
           {problem.diagnosticSteps && problem.diagnosticSteps.length > 0 ? (
             <section aria-labelledby="diagnose" className="mt-10">
-              <h2 id="diagnose" className="font-display text-2xl text-deep-forest">
+              <h2 id="diagnose" className="font-display text-2xl text-ink">
                 Check this first
               </h2>
               <ol className="mt-4 space-y-3">
                 {problem.diagnosticSteps.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/85">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-[0.6875rem] text-muted">
+                  <li key={step} className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink/85">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-[0.6875rem] text-muted">
                       {index + 1}
                     </span>
                     {step}
@@ -109,13 +109,13 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {problem.immediateActions && problem.immediateActions.length > 0 ? (
-              <div className="rounded-md border border-[#e2cba8] bg-[#f8f1e4] p-5">
-                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[#7a5220]">
+              <div className="rounded-md border border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)] p-5">
+                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[var(--warning)]">
                   Immediate actions
                 </h2>
                 <ul className="mt-2 space-y-1.5">
                   {problem.immediateActions.map((action) => (
-                    <li key={action} className="text-[0.875rem] leading-relaxed text-[#6f4a1c]">
+                    <li key={action} className="text-[0.875rem] leading-relaxed text-[var(--warning)]">
                       {action}
                     </li>
                   ))}
@@ -123,13 +123,13 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
               </div>
             ) : null}
             {problem.longTermPrevention && problem.longTermPrevention.length > 0 ? (
-              <div className="rounded-md border border-border bg-mist/50 p-5">
-                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-forest">
+              <div className="rounded-md border border-line bg-sunken/50 p-5">
+                <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">
                   Long-term prevention
                 </h2>
                 <ul className="mt-2 space-y-1.5">
                   {problem.longTermPrevention.map((item) => (
-                    <li key={item} className="text-[0.875rem] leading-relaxed text-charcoal/85">
+                    <li key={item} className="text-[0.875rem] leading-relaxed text-ink/85">
                       {item}
                     </li>
                   ))}
@@ -157,12 +157,12 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           {problem.affectedPlants && problem.affectedPlants.length > 0 ? (
-            <div className="rounded-md border border-border bg-paper p-4">
+            <div className="rounded-md border border-line bg-surface p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Commonly affected</p>
               <ul className="mt-2 space-y-1">
                 {problem.affectedPlants.map((plant) => (
                   <li key={plant._id}>
-                    <Link href={`/plants/${plant.slug.current}`} className="link-underline text-[0.8125rem] text-charcoal">
+                    <Link href={`/plants/${plant.slug.current}`} className="link-underline text-[0.8125rem] text-ink">
                       {plant.title}
                     </Link>
                   </li>
@@ -172,12 +172,12 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           {problem.relatedProblems && problem.relatedProblems.length > 0 ? (
-            <div className="rounded-md border border-border bg-paper p-4">
+            <div className="rounded-md border border-line bg-surface p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Related problems</p>
               <ul className="mt-2 space-y-1">
                 {problem.relatedProblems.map((related) => (
                   <li key={related._id}>
-                    <Link href={`/problems/${related.slug.current}`} className="link-underline text-[0.8125rem] text-charcoal">
+                    <Link href={`/problems/${related.slug.current}`} className="link-underline text-[0.8125rem] text-ink">
                       {related.title}
                     </Link>
                   </li>
@@ -187,12 +187,12 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           {problem.relatedGuides && problem.relatedGuides.length > 0 ? (
-            <div className="rounded-md border border-border bg-mist/50 p-4">
+            <div className="rounded-md border border-line bg-sunken/50 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Read next</p>
               <ul className="mt-2 space-y-2">
                 {problem.relatedGuides.map((guide) => (
                   <li key={guide._id}>
-                    <Link href={`/guides/${guide.slug.current}`} className="link-underline text-[0.8125rem] text-charcoal">
+                    <Link href={`/guides/${guide.slug.current}`} className="link-underline text-[0.8125rem] text-ink">
                       {guide.title}
                     </Link>
                   </li>
@@ -204,8 +204,8 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {problem.affectedPlants && problem.affectedPlants.length > 0 ? (
-        <section className="mt-16 border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Affected plants</h2>
+        <section className="mt-16 border-t border-line pt-10">
+          <h2 className="font-display text-2xl text-ink">Affected plants</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {problem.affectedPlants.slice(0, 3).map((plant) => (
               <PlantCardItem key={plant._id} plant={plant} />
@@ -215,8 +215,8 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
       ) : null}
 
       {problem.relatedGuides && problem.relatedGuides.length > 0 ? (
-        <section className="mt-16 border-t border-border pt-10">
-          <h2 className="font-display text-2xl text-deep-forest">Guides that help</h2>
+        <section className="mt-16 border-t border-line pt-10">
+          <h2 className="font-display text-2xl text-ink">Guides that help</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {problem.relatedGuides.map((guide) => (
               <GuideCardItem key={guide._id} guide={guide} />

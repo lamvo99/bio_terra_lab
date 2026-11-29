@@ -5,7 +5,7 @@ import type { ImageWithAlt } from "@/types/content";
 import { SanityImage } from "@/components/content/sanity-image";
 import { ImageCredit } from "@/components/content/image-credit";
 import { hrefForType } from "@/lib/content/routes";
-import { blockText, headingId } from "@/lib/content/portable-text";
+import { blockText, headingIdMap } from "@/lib/content/portable-text";
 
 function renderSpan(span: PortableTextSpan, block: PortableTextBlock): ReactNode {
   let content: ReactNode = span.text;
@@ -51,10 +51,11 @@ function BlockChildren({ block }: { block: PortableTextBlock }) {
 
 export function PortableText({ value, prose = true }: { value?: PortableTextBlock[] | null; prose?: boolean }) {
   if (!value || value.length === 0) {
-    return <p className="text-sm text-muted">No body content has been published for this record yet.</p>;
+    return null;
   }
 
   const rendered: ReactNode[] = [];
+  const ids = headingIdMap(value);
   let listBuffer: { type: "bullet" | "number"; items: PortableTextBlock[] } | null = null;
 
   const flushList = () => {
@@ -84,14 +85,14 @@ export function PortableText({ value, prose = true }: { value?: PortableTextBloc
       const tone = block.tone ?? "note";
       const toneClass =
         tone === "caution"
-          ? "border-[#e2cba8] bg-[#f8f1e4]"
+          ? "border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)]"
           : tone === "tip"
-            ? "border-moss/30 bg-moss/8"
-            : "border-border bg-cream/80";
+            ? "border-leaf/30 bg-leaf/8"
+            : "border-line bg-page/80";
       rendered.push(
         <aside key={block._key} className={`my-8 rounded-md border px-5 py-4 ${toneClass}`}>
-          {block.title ? <p className="mb-1 text-sm font-semibold text-deep-forest">{block.title}</p> : null}
-          <p className="text-[0.9375rem] leading-relaxed text-charcoal/85">{block.text}</p>
+          {block.title ? <p className="mb-1 text-sm font-semibold text-ink">{block.title}</p> : null}
+          <p className="text-[0.9375rem] leading-relaxed text-ink/85">{block.text}</p>
         </aside>,
       );
       continue;
@@ -102,7 +103,7 @@ export function PortableText({ value, prose = true }: { value?: PortableTextBloc
       rendered.push(
         <figure key={block._key} className="my-8 overflow-x-auto">
           {block.title ? (
-            <figcaption className="mb-2 font-display text-lg text-deep-forest">{block.title}</figcaption>
+            <figcaption className="mb-2 font-display text-lg text-ink">{block.title}</figcaption>
           ) : null}
           <table>
             {block.hasHeaderRow && head ? (
@@ -172,13 +173,13 @@ export function PortableText({ value, prose = true }: { value?: PortableTextBloc
 
     if (style === "h2") {
       rendered.push(
-        <h2 key={block._key} id={headingId(block)}>
+        <h2 key={block._key} id={ids.get(block._key)}>
           <BlockChildren block={block} />
         </h2>,
       );
     } else if (style === "h3") {
       rendered.push(
-        <h3 key={block._key} id={headingId(block)}>
+        <h3 key={block._key} id={ids.get(block._key)}>
           <BlockChildren block={block} />
         </h3>,
       );

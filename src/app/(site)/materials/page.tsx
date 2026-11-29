@@ -64,12 +64,15 @@ export default async function MaterialsPage({
         intro="Drainage, aeration, water retention and safety — with the limitations stated as clearly as the advantages."
       />
       <div className="container-page py-10 md:py-14">
-        <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
-          <aside aria-label="Filters">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
+          <aside aria-label="Filters" className="min-w-0">
             <div className="lg:sticky lg:top-24">
               <DirectoryFilters
                 basePath="/materials"
                 values={flat}
+                searchLabel="Search materials"
+                searchPlaceholder="Material, use or property"
+                searchId="material-filter-search"
                 selects={[
                   { name: "type", label: "Material type", options: TYPES },
                   { name: "ecosystem", label: "Suitable for", options: ECOSYSTEMS },
@@ -77,10 +80,10 @@ export default async function MaterialsPage({
               />
             </div>
           </aside>
-          <div>
+          <div className="min-w-0">
             <h2 className="sr-only">Material records</h2>
-            <p className="border-b border-border pb-4 text-sm text-muted">
-              <span className="font-medium text-charcoal">{materials.length}</span>{" "}
+            <p className="border-b border-line pb-4 text-sm text-muted">
+              <span className="font-medium text-ink">{materials.length}</span>{" "}
               {materials.length === 1 ? "material" : "materials"}
             </p>
             {materials.length === 0 ? (
@@ -89,7 +92,7 @@ export default async function MaterialsPage({
                   title="No materials match"
                   description="Try a different type or ecosystem, or clear the filters to see the whole library."
                   action={
-                    <Link href="/materials" className="text-sm font-medium text-forest underline underline-offset-4">
+                    <Link href="/materials" className="text-sm font-medium text-ink underline underline-offset-4">
                       Reset the library
                     </Link>
                   }

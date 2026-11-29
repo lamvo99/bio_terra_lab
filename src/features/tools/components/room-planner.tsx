@@ -180,7 +180,7 @@ export function RoomPlanner() {
             </Field>
           </div>
 
-          <div className="flex items-center justify-between border-t border-border pt-4">
+          <div className="flex items-center justify-between border-t border-line pt-4">
             <p className="text-[0.75rem] text-muted">Suggestions, not an environmental guarantee.</p>
             <ResetButton onClick={() => setForm(DEFAULTS)} />
           </div>
@@ -193,17 +193,17 @@ export function RoomPlanner() {
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Suggested formats</p>
               <ol className="mt-2 space-y-2">
                 {result.recommendations.map((recommendation, index) => (
-                  <li key={recommendation.key} className="rounded-md border border-border bg-paper px-3.5 py-3">
+                  <li key={recommendation.key} className="rounded-md border border-line bg-surface px-3.5 py-3">
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-display text-lg text-deep-forest">
+                      <span className="font-display text-lg text-ink">
                         {index + 1}. {recommendation.title}
                       </span>
-                      <Link href={recommendation.href} className="shrink-0 text-[0.75rem] font-medium text-forest">
+                      <Link href={recommendation.href} className="shrink-0 text-[0.75rem] font-medium text-ink">
                         View →
                       </Link>
                     </div>
                     <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted">{recommendation.why}</p>
-                    <p className="mt-1 text-[0.6875rem] text-forest/80">
+                    <p className="mt-1 text-[0.6875rem] text-ink/80">
                       Plant groups: {recommendation.plantGroups.join(", ")}
                     </p>
                   </li>
@@ -211,14 +211,14 @@ export function RoomPlanner() {
               </ol>
             </div>
 
-            <div className="space-y-2 rounded-md border border-border bg-paper px-4 py-3">
-              <p className="text-[0.8125rem] text-charcoal">
+            <div className="space-y-2 rounded-md border border-line bg-surface px-4 py-3">
+              <p className="text-[0.8125rem] text-ink">
                 <span className="font-medium">Display:</span> {result.displayType}
               </p>
-              <p className="text-[0.8125rem] text-charcoal">
+              <p className="text-[0.8125rem] text-ink">
                 <span className="font-medium">Lighting:</span> {result.lightingAdvice}
               </p>
-              <p className="text-[0.8125rem] text-charcoal">
+              <p className="text-[0.8125rem] text-ink">
                 <span className="font-medium">Maintenance:</span> {result.maintenanceProfile}
               </p>
             </div>

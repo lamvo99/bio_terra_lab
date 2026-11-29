@@ -110,6 +110,26 @@ export const imageWithAlt = defineType({
       description: "Optional free-text licence label kept for older records.",
     }),
     defineField({
+      name: "verificationState",
+      title: "Verification state",
+      type: "string",
+      options: {
+        list: [
+          { title: "Unverified", value: "unverified" },
+          { title: "Source checked", value: "source_verified" },
+          { title: "Editor verified", value: "editor_verified" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "unverified",
+      description: "Source checked means the file page and licence were opened; editor verified means the subject was also checked against the record.",
+    }),
+    defineField({
+      name: "verifiedAt",
+      title: "Verified on",
+      type: "date",
+    }),
+    defineField({
       name: "internalNotes",
       title: "Internal notes",
       type: "text",

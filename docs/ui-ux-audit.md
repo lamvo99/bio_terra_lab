@@ -1,3 +1,5 @@
+> Historical audit from the earlier Botanical Editorial pass. Current remediation and Living Laboratory design are in `docs/audit-remediation-matrix.md` and `docs/ui-ux-redesign-report.md`.
+
 # UI/UX audit — BioTerraLab
 
 Date: 29 November 2026  
@@ -66,10 +68,10 @@ No P0 issues found in the production build. Navigation, search, calculators, Stu
 ### 7. Missing photography across problems, substrates, scapes, indoor and some records
 
 - **Pages:** `/problems`, `/substrates`, `/scapes`, `/indoor-green-spaces`, plus some plants/materials/guides/articles
-- **Issue:** image coverage remains 59.7% of image-required records. See `docs/image-audit-report.md`.
+- **Issue:** image coverage remains 58.7% of image-required records. See `docs/image-audit-report.md`.
 - **Why it harms:** visual quality and the “real botanical platform” promise depend on photography.
 - **Correction:** 74 covers, 12 gallery images and 1 hero are now real licensed photographs; unresolved records are explicit. Generic stock was deliberately not used for specific builds, recipes or symptoms.
-- **Status:** partially resolved; 50 records unresolved.
+- **Status:** partially resolved; 52 records unresolved.
 
 ## P2 — Noticeable polish and consistency
 

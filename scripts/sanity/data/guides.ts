@@ -1,4 +1,4 @@
-import type { Difficulty } from "../../../src/types/content";
+﻿import type { Difficulty } from "../../../src/types/content";
 import type { SeedDocument } from "./helpers";
 import { REVIEW_DATE, body, isoDate, pt, ref, slug } from "./helpers";
 import { sourceRefs } from "./sources";
@@ -60,7 +60,7 @@ export const guides: SeedDocument[] = [
     title: "How to build a closed terrarium, step by step",
     summary:
       "A practical walk-through of a sealed tropical build: drainage, substrate, hardscape, planting and the first two weeks of settling.",
-    difficulty: "beginner",
+    difficulty: "easy",
     minutes: 120,
     reading: 11,
     prerequisites: [
@@ -82,7 +82,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("1. Start with the container, not the plants"),
       pt.p(
-        "Choose a container with a wide enough opening to work through and a lid that can be partly open. A 20–30 cm cube is easier than a narrow bottle for a first build. Clean it with warm water and a mild soap, then rinse until no residue remains.",
+        "Choose a container with a wide enough opening to work through and a lid that can be partly open. A 20â€“30 cm cube is easier than a narrow bottle for a first build. Clean it with warm water and a mild soap, then rinse until no residue remains.",
       ),
       pt.callout(
         "tip",
@@ -91,7 +91,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("2. Build a drainage layer that can be inspected"),
       pt.p(
-        "Add 2–4 cm of rinsed pumice or lava rock. Cover it with fibreglass mesh so the substrate cannot wash down into the gaps. A thin band of activated charcoal above the mesh is optional; it is not a substitute for drainage.",
+        "Add 2â€“4 cm of rinsed pumice or lava rock. Cover it with fibreglass mesh so the substrate cannot wash down into the gaps. A thin band of activated charcoal above the mesh is optional; it is not a substitute for drainage.",
       ),
       pt.h2("3. Mix and place the substrate"),
       pt.p(
@@ -100,7 +100,7 @@ export const guides: SeedDocument[] = [
       pt.ul([
         "Slope the substrate toward the back to create depth.",
         "Keep the front edge lower so the glass stays visible.",
-        "Leave 2–3 cm between the substrate surface and the rim.",
+        "Leave 2â€“3 cm between the substrate surface and the rim.",
       ]),
       pt.h2("4. Place hardscape before planting"),
       pt.p(
@@ -133,7 +133,7 @@ export const guides: SeedDocument[] = [
     title: "Choosing the right container for a terrarium",
     summary:
       "Shape, opening size, drainage and light all change what you can grow. A practical guide to picking a container that suits the build you actually want.",
-    difficulty: "beginner",
+    difficulty: "easy",
     minutes: 30,
     reading: 7,
     prerequisites: ["A rough idea of the plants you want to grow", "A tape measure"],
@@ -191,7 +191,7 @@ export const guides: SeedDocument[] = [
     title: "Drainage layers and false bottoms explained",
     summary:
       "What a drainage layer actually does, how deep it should be, and why a false bottom is not a fix for a waterlogged substrate.",
-    difficulty: "beginner",
+    difficulty: "easy",
     minutes: 45,
     reading: 8,
     prerequisites: ["Coarse pumice or lava rock", "Fibreglass mesh", "A container"],
@@ -207,7 +207,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("How deep should it be?"),
       pt.p(
-        "For most containers, 2–4 cm is enough. Deeper layers take up growing space and can become a stagnant reservoir if there is no way to remove water. In a shallow moss dish, 1–2 cm is plenty.",
+        "For most containers, 2â€“4 cm is enough. Deeper layers take up growing space and can become a stagnant reservoir if there is no way to remove water. In a shallow moss dish, 1â€“2 cm is plenty.",
       ),
       pt.h2("What to use"),
       pt.table("Drainage materials", [
@@ -250,7 +250,7 @@ export const guides: SeedDocument[] = [
     title: "Planting a terrarium without overcrowding it",
     summary:
       "How to place plants so they have room to grow, keep the glass clear and still look full on day one. Includes a planting order that works.",
-    difficulty: "beginner",
+    difficulty: "easy",
     minutes: 60,
     reading: 7,
     prerequisites: ["A built container with substrate", "Tweezers", "Plants in small divisions"],
@@ -276,7 +276,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("Keep the glass clear"),
       pt.p(
-        "Leave a 2–3 cm gap between foliage and the front glass. Plants that touch the glass trap condensation, rot where they contact it, and obscure the view. Trim rather than tuck.",
+        "Leave a 2â€“3 cm gap between foliage and the front glass. Plants that touch the glass trap condensation, rot where they contact it, and obscure the view. Trim rather than tuck.",
       ),
       pt.h2("Use fewer plants than you think"),
       pt.p(
@@ -324,7 +324,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.ol([
         "Dampen the substrate surface.",
-        "Break moss into pieces roughly 2–5 cm across.",
+        "Break moss into pieces roughly 2â€“5 cm across.",
         "Press each piece down so it sits flush.",
         "Fill gaps with smaller fragments.",
         "Mist gently and cover to hold humidity.",
@@ -335,7 +335,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("Light: bright but not harsh"),
       pt.p(
-        "Most mosses want bright, diffuse light. Direct sun through glass overheats a small container and bleaches the surface. A weak LED for 6–8 hours is enough for many temperate species.",
+        "Most mosses want bright, diffuse light. Direct sun through glass overheats a small container and bleaches the surface. A weak LED for 6â€“8 hours is enough for many temperate species.",
       ),
       pt.callout(
         "caution",
@@ -392,7 +392,7 @@ export const guides: SeedDocument[] = [
       ]),
       pt.h2("Cap with a bank mix"),
       pt.p(
-        "Cover the rock core with fibreglass mesh, then apply a 3–5 cm cap of bank substrate. Press it into the mesh so it does not slide. Keep the cap thinner near the waterline, where it is most likely to erode.",
+        "Cover the rock core with fibreglass mesh, then apply a 3â€“5 cm cap of bank substrate. Press it into the mesh so it does not slide. Keep the cap thinner near the waterline, where it is most likely to erode.",
       ),
       pt.h2("Plant immediately"),
       pt.p(
@@ -567,7 +567,7 @@ export const guides: SeedDocument[] = [
     title: "A 10-minute terrarium troubleshooting routine",
     summary:
       "A repeatable check that catches most problems early: smell, condensation, substrate depth, leaf undersides, growth pattern and water level.",
-    difficulty: "beginner",
+    difficulty: "easy",
     minutes: 10,
     reading: 7,
     prerequisites: ["A terrarium that has been running for at least two weeks"],
@@ -580,30 +580,30 @@ export const guides: SeedDocument[] = [
       pt.p(
         "Most terrarium problems announce themselves weeks before the plant dies. A short, consistent inspection catches them while the fix is still simple.",
       ),
-      pt.h2("Minute 1–2: smell and sound"),
+      pt.h2("Minute 1â€“2: smell and sound"),
       pt.p(
         "Open the lid and smell. Fresh, earthy and slightly mossy is normal. Sour, sewage-like or strongly fungal means the substrate is anaerobic. Listen for a faint buzzing of fungus gnats around the glass.",
       ),
-      pt.h2("Minute 3–4: glass and condensation"),
+      pt.h2("Minute 3â€“4: glass and condensation"),
       pt.p(
         "Check where condensation sits. A light morning film is fine. Water running down the glass all day, or a permanent fog that never clears, means the system is too wet or too warm.",
       ),
-      pt.h2("Minute 5–6: substrate and drainage"),
+      pt.h2("Minute 5â€“6: substrate and drainage"),
       pt.p(
         "Look at the drainage layer. If water is visible above the stone, stop watering and increase airflow. Check that the substrate has not slumped or pulled away from the glass.",
       ),
-      pt.h2("Minute 7–8: leaves, top and bottom"),
+      pt.h2("Minute 7â€“8: leaves, top and bottom"),
       pt.p(
         "Turn a few leaves over. Fine stippling and webbing suggest mites. Sticky residue suggests aphids or scale. Yellowing lower leaves can be normal; yellowing new growth is not.",
       ),
-      pt.h2("Minute 9–10: growth pattern"),
+      pt.h2("Minute 9â€“10: growth pattern"),
       pt.p(
         "Look at the newest growth. Long internodes, small pale leaves and stems leaning toward the light mean the plant needs more light or pruning. Dense, compact growth means the position is right.",
       ),
       pt.callout(
         "tip",
         "Write it down",
-        "A two-line note after each check — date, humidity, what changed — is more useful than memory when a problem develops slowly.",
+        "A two-line note after each check â€” date, humidity, what changed â€” is more useful than memory when a problem develops slowly.",
       ),
       pt.h2("When to intervene"),
       pt.p(
@@ -616,7 +616,7 @@ export const guides: SeedDocument[] = [
     title: "How to choose plants that will actually thrive together",
     summary:
       "Light, humidity, airflow and growth rate decide whether a plant list works. A framework for building a compatible planting instead of a collection.",
-    difficulty: "beginner",
+    difficulty: "easy",
     minutes: 40,
     reading: 8,
     prerequisites: ["A container and its location", "A rough plant list"],
@@ -671,8 +671,8 @@ export const guides: SeedDocument[] = [
     id: "maintain-terrarium",
     title: "A realistic terrarium maintenance routine",
     summary:
-      "What to do weekly, monthly and seasonally — and what to leave alone. Maintenance is mostly observation, not intervention.",
-    difficulty: "beginner",
+      "What to do weekly, monthly and seasonally â€” and what to leave alone. Maintenance is mostly observation, not intervention.",
+    difficulty: "easy",
     minutes: 30,
     reading: 7,
     prerequisites: ["An established terrarium", "Clean scissors", "A spray bottle"],
