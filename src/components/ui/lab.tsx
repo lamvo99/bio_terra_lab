@@ -340,12 +340,12 @@ export function RoomPlacementDiagram({
   const windowH = windowSide === "top" ? 5 : 44;
 
   return (
-    <figure className={cn("overflow-hidden border border-line bg-sunken", className)}>
+    <figure className={cn("aspect-[4/3] overflow-hidden border border-line bg-sunken", className)}>
       <svg
         viewBox="0 0 100 72"
         role="img"
         aria-label={`Room placement diagram for ${title}. ${lightLabel}. ${furniture === "shelf" ? "Shelf" : "Table"} position.`}
-        className={cn("w-full", compact ? "h-32" : "h-64")}
+        className="h-full w-full"
       >
         <rect x="1" y="1" width="98" height="70" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.6" />
         <g opacity="0.55" stroke="var(--line)" strokeWidth="0.35">

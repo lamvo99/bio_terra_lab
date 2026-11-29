@@ -34,8 +34,15 @@ if (!siteUrl) {
 check("NEXT_PUBLIC_SANITY_PROJECT_ID", process.env.NEXT_PUBLIC_SANITY_PROJECT_ID);
 check("NEXT_PUBLIC_SANITY_DATASET", process.env.NEXT_PUBLIC_SANITY_DATASET);
 check("NEXT_PUBLIC_SANITY_API_VERSION", process.env.NEXT_PUBLIC_SANITY_API_VERSION);
-check("SANITY_API_TOKEN", process.env.SANITY_API_TOKEN);
 check("SANITY_REVALIDATE_SECRET", process.env.SANITY_REVALIDATE_SECRET);
+
+if (process.env.SANITY_API_TOKEN) {
+  warnings.push(
+    "SANITY_API_TOKEN is present. The public runtime only needs anonymous read access; keep the write token limited to seed/migration environments unless a server-side write feature is intentionally enabled.",
+  );
+} else {
+  warnings.push("SANITY_API_TOKEN is not set; this is correct for the public read-only runtime.");
+}
 
 if (process.env.NEWSLETTER_PROVIDER_API_KEY) {
   warnings.push("Newsletter provider key is present; verify the provider, list and consent flow before enabling the form.");

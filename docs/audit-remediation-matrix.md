@@ -62,7 +62,7 @@ Source: `Báo cáo Audit & Redesign Bio Terra Lab` (26 pages, 29 November 2026).
 | DATA-04 | Toxicity lacks source-specific verification | Schema supports `toxicitySourceUrl`; no bulk toxicity changes without a specific source. Fittonia remains unverified | Schema and UI | **Open — source review** |
 | DATA-05 | Source URLs generic / homepage links | Schema rejects root URLs/search pages; UI does not hyperlink generic URLs; legacy data still needs editor cleanup | Unit test `sourceUrlIsSpecific`; source rendering | **Partial** |
 | DATA-06 | Scape layers/zones absent | Added optional `layers[]` and `zone` fields; UI derives layers from recipe/dimensions when absent | Schema; strata rendering | **Fixed** |
-| DATA-07 | Paludarium hero used an axolotl/aquatic photograph that did not represent a land-water build | Removed the image reference (asset preserved; backup in `sanity-backups/paludarium-image-backup-*.json`); hero now uses a neutral dark field with the structured conditions below | Backup; `/terrarium-types/paludarium` | **Fixed** |
+| DATA-07 | Paludarium hero and gallery used an axolotl/aquatic photograph that did not represent a land-water build | Removed the main image and gallery references (assets preserved; backups in `sanity-backups/paludarium-*-backup-*.json`); hero now uses a neutral dark field with the structured conditions below | Backups; `/terrarium-types/paludarium` | **Fixed** |
 
 ## Remaining external or editorial blockers
 

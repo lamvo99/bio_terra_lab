@@ -36,8 +36,10 @@ NEXT_PUBLIC_SANITY_PROJECT_ID=ild69yhn
 NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2026-05-25
 NEXT_PUBLIC_SITE_URL=https://<verified-custom-domain>
-SANITY_API_TOKEN=<server-only>
 SANITY_REVALIDATE_SECRET=<new production secret>
+# Optional for the public runtime; required only for seed/migration jobs.
+# Do not expose this to the browser or reuse the local token.
+SANITY_API_TOKEN=<server-only, migration scope only>
 ```
 
 Optional:
@@ -79,7 +81,7 @@ Do not use `--allow-local` for a release.
    - Add a Vercel redirect from `bio-terra-lab.vercel.app` to `https://bioterralab.com` (301) at the project/domain level.
    - Verify with `curl -I`.
 4. **Production Sanity values**
-   - Confirm project/dataset/API version and a server-only token exist in Production.
+   - Confirm project/dataset/API version and a server-only token exist only where seed/migration jobs run.
    - Create a new `SANITY_REVALIDATE_SECRET`; update the Sanity webhook to the production URL; verify 401 without secret and 200 with it.
 5. **Preview protection**
    - The app sends `X-Robots-Tag: noindex, nofollow` when `VERCEL_ENV=preview`. Confirm the header on a live preview deployment.
@@ -96,6 +98,8 @@ Do not use `--allow-local` for a release.
 
 The application build is release-shaped, but the audit’s highest-severity production issue — the custom domain and canonical origin — is still external to the codebase. Shipping now would leave the public brand domain on a parking page and would make the Vercel URL the only working origin. That is a release blocker, not a code defect.
 
-Additional release concern: `npm audit --omit=dev` reports **29 transitive advisories** (16 moderate, 11 high, 2 critical), concentrated in Sanity Studio/CLI packages such as `adm-zip`, `decompress` and `@sanity/runtime-cli`. The public site bundle is not the same as the Studio dependency tree, but a Studio/dependency upgrade is required before a clean security sign-off. `npm audit fix --force` proposes a breaking `sanity@6` upgrade and was not applied without a migration review.
+Additional release concern: after upgrading Next.js from `15.5.22` to the patched `15.5.29`, adding a `sharp@0.35.6` override and upgrading direct `zod` to `4.6.7`, `npm audit --omit=dev` reports **29 transitive advisories**: 18 moderate, 10 high and 1 critical. The full tree including development dependencies reports 32 (19 moderate, 10 high, 3 critical). The single critical advisory is `decompress`, reached through `sanity@3 → @sanity/cli`; it is an archive-extraction utility used by Studio/CLI tooling, not by a public request handler or the public browser bundle. The high `postcss` advisory is inside Next.js’s nested dependency; fixing it requires a Next 16 major upgrade. The remaining high packages are Sanity Studio/CLI tooling (`@architect/*`, `@sanity/cli`, `@sanity/codegen`, `@sanity/runtime-cli`, `adm-zip`, `glob`, `zod`). A Studio major upgrade is required to clear them; `npm audit fix --force` proposes `sanity@6` and must not be applied without a dedicated upgrade branch and Studio validation.
+
+The public runtime uses anonymous Sanity reads and does not need `SANITY_API_TOKEN`. Do not add a write token to the public runtime merely because the Studio dependency tree has advisories.
 
 Once items 1–4 are completed and `npm run release:validate` passes without `--allow-local`, and the dependency advisory set is triaged, the codebase can be re-evaluated for **READY FOR PRODUCTION DEPLOYMENT**.

@@ -345,7 +345,7 @@ export const articles: SeedDocument[] = [
   }),
   article({
     id: "preventing-mold",
-    title: "Preventing Mold in a Terrarium",
+    title: "Preventing Mould in a Terrarium",
     summary:
       "Mould is a symptom of wet, still, nutrient-rich conditions. How to tell harmless surface bloom from a system that is going anaerobic.",
     category: "troubleshooting",

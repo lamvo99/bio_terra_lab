@@ -1,6 +1,6 @@
 # Image audit report
 
-Generated: 2026-11-29T12:44:30.886Z
+Generated: 2026-11-29T17:14:16.044Z
 
 ## Summary
 
@@ -8,7 +8,7 @@ Generated: 2026-11-29T12:44:30.886Z
 - Image-required records: **126**; with a cover image: **73** (57.9%)
 - Image-required records without a cover image: **53**
 - All covers with metadata issues: **0**
-- Gallery images: **12** (metadata issues: 0)
+- Gallery images: **10** (metadata issues: 0)
 
 Coverage is measured on published records that are expected to carry a cover photograph. Glossary terms and calculator tools are typographic by design and excluded from the denominator.
 
@@ -92,7 +92,7 @@ Coverage is measured on published records that are expected to carry a cover pho
 ### article
 
 - A Beginner's Guide to Building a Closed Terrarium (`article-beginner-closed-terrarium`)
-- Preventing Mold in a Terrarium (`article-preventing-mold`)
+- Preventing Mould in a Terrarium (`article-preventing-mold`)
 - Understanding Drainage Layers and Substrate (`article-drainage-and-substrate`)
 
 ### problem

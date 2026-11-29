@@ -55,9 +55,9 @@ Source: Wikimedia Commons only, through the Commons API. Accepted licences: CC0,
 | Metric | Result |
 |---|---:|
 | Content cover images in use | 73 |
-| Gallery images in use | 12 |
+| Gallery images in use | 10 |
 | Homepage hero | 1 |
-| Total photographs in use | 86 |
+| Total photographs in use | 84 |
 | Image-required records | 126 |
 | Coverage | **57.9%** |
 | Metadata issues (alt/source/licence/rights) | 0 |

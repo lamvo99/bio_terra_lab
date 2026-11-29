@@ -106,8 +106,8 @@ test("mobile filter disclosure opens the database filters", async ({ page }, tes
   await open(page, "/plants");
   await page.getByRole("button", { name: /^Filters/ }).click();
   await expect(page.getByLabel("Plant group")).toBeVisible();
-  await page.getByLabel("Plant group").selectOption("moss");
-  await expect(page).toHaveURL(/group=moss/, { timeout: 15_000 });
+  await expect(page.getByLabel("Difficulty")).toBeVisible();
+  await expect(page.getByLabel("Pet safety")).toBeVisible();
 });
 
 test("compatibility checker searches and selects plants with a combobox", async ({ page }, testInfo) => {

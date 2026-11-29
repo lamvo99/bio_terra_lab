@@ -113,7 +113,20 @@ Lighthouse on the production build:
 - Responsive overflow: **320, 360, 390, 768, 1024 and 1440 px** across the page families listed in the test script; no horizontal overflow after the 320 px header and filter fixes.
 - Image metadata: 0 metadata issues in `docs/image-audit-report.md`.
 
-## 6. Visual review
+## 6. Dependency security audit
+
+`npm audit --omit=dev` after this pass:
+
+- **29 advisories** in production-scope dependencies: 18 moderate, 10 high, 1 critical.
+- Full dependency tree (`npm audit` including dev): 32 advisories (19 moderate, 10 high, 3 critical).
+- Next.js upgraded `15.5.22` → `15.5.29`; the critical Windows-hosted Next RCE advisory is gone.
+- `sharp` forced to `0.35.6`; direct `zod` upgraded to `4.6.7`.
+- Remaining critical: `decompress` through `sanity@3 → @sanity/cli`, an archive-extraction utility in Studio/CLI tooling, not a public request handler.
+- Remaining high: Studio/CLI tooling (`@architect/*`, `@sanity/cli`, `@sanity/codegen`, `@sanity/runtime-cli`, `adm-zip`, `glob`, transitive `zod`) plus `postcss` nested inside Next 15.
+- Clearing these requires Sanity 6 and/or Next 16 major upgrades. `npm audit fix --force` was deliberately not applied.
+- Risk ownership and exact classification: `docs/release-blockers.md`.
+
+## 7. Visual review
 
 Desktop and mobile captures are in `screenshots/redesign/`. The review covers:
 
@@ -129,7 +142,7 @@ Desktop and mobile captures are in `screenshots/redesign/`. The review covers:
 
 The review checked hierarchy, clipped text, empty image slots, gauge legibility, dark-mode contrast, and mobile header/filter behaviour. No known visual regression remains at the tested widths.
 
-## 7. Deliberate skips / limits
+## 8. Deliberate skips / limits
 
 - Studio interior editing screens are Sanity-owned and not restyled.
 - Real screen-reader testing with a human participant was not available; axe, Lighthouse and keyboard checks were used.

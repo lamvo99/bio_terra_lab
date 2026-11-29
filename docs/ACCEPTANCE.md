@@ -49,7 +49,7 @@ Verified against the running production build on 29 November 2026 (final Living 
 - [x] No horizontal overflow at 320, 360, 390, 768, 1024 and 1440 px across audited page families
 - [x] No unexpected console errors across the crawled routes
 - [x] Build output has no client-side secrets
-- [x] Image overhaul: 73 content covers + 12 gallery + 1 hero in use; 0 metadata issues; 57.9% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
+- [x] Image overhaul: 73 content covers + 10 gallery + 1 hero in use; 0 metadata issues; 57.9% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
 - [x] UI/UX audit, remediation matrix, redesign report and design system: `docs/audit-remediation-matrix.md`, `docs/ui-ux-redesign-report.md`, `docs/design-system.md`
 - [x] Axe WCAG 2.2 AA: 0 violations across 8 routes × light/dark
 
