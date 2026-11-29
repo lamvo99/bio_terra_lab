@@ -79,16 +79,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <ShareButtons title={article.title} path={`/blog/${slug}`} />
           </span>
         </div>
-        <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-md border border-border">
-          <SanityImage
-            image={article.mainImage}
-            fallbackSeed={`article-${slug}`}
-            alt={`${article.title} illustration`}
-            sizes="(max-width: 1024px) 100vw, 896px"
-            priority
-          />
-        </div>
-        <ImageCredit image={article.mainImage} className="pr-1" align="right" />
+        {article.mainImage?.image?.asset?._ref ? (
+          <>
+            <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-md border border-border">
+              <SanityImage
+                image={article.mainImage}
+                fallbackSeed={`article-${slug}`}
+                alt={article.mainImage?.alt ?? `${article.title} photograph`}
+                sizes="(max-width: 1024px) 100vw, 896px"
+                priority
+              />
+            </div>
+            <ImageCredit image={article.mainImage} className="pr-1" align="right" />
+          </>
+        ) : (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-border py-4 text-[0.6875rem] text-muted">
+            <span className="uppercase tracking-[0.14em]">No verified photograph</span>
+            <span>Essay continues below</span>
+          </div>
+        )}
       </header>
 
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">

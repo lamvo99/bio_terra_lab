@@ -95,16 +95,25 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <ShareButtons title={guide.title} path={`/guides/${slug}`} />
           </span>
         </div>
-        <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-md border border-border">
-          <SanityImage
-            image={guide.mainImage}
-            fallbackSeed={`guide-${slug}`}
-            alt={`${guide.title} illustration`}
-            sizes="(max-width: 1024px) 100vw, 896px"
-            priority
-          />
-        </div>
-        <ImageCredit image={guide.mainImage} className="pr-1" align="right" />
+        {guide.mainImage?.image?.asset?._ref ? (
+          <>
+            <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-md border border-border">
+              <SanityImage
+                image={guide.mainImage}
+                fallbackSeed={`guide-${slug}`}
+                alt={guide.mainImage?.alt ?? `${guide.title} photograph`}
+                sizes="(max-width: 1024px) 100vw, 896px"
+                priority
+              />
+            </div>
+            <ImageCredit image={guide.mainImage} className="pr-1" align="right" />
+          </>
+        ) : (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-border py-4 text-[0.6875rem] text-muted">
+            <span className="uppercase tracking-[0.14em]">No verified photograph</span>
+            <span>Guide continues below</span>
+          </div>
+        )}
       </header>
 
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">

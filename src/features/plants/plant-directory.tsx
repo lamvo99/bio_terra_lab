@@ -128,6 +128,7 @@ export async function PlantDirectory({
         </aside>
 
         <div>
+          <h2 className="sr-only">Plant records</h2>
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-4">
             <p className="text-sm text-muted">
               <span className="font-medium text-charcoal">{total}</span>{" "}

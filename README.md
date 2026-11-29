@@ -168,7 +168,7 @@ tests/e2e/           Playwright tests
 
 ## Imagery
 
-BioTerraLab does not use generated illustrations as content photography. Records are illustrated with licensed photographs stored in Sanity, served through the Sanity image CDN. If a record has no verified photograph, the UI shows a neutral, clearly labelled “Photograph pending” surface — never a fake photograph.
+BioTerraLab does not use generated illustrations as content photography. Records are illustrated with licensed photographs stored in Sanity, served through the Sanity image CDN. If a record has no verified photograph, the UI shows a clearly labelled deep-forest “No verified photograph” plate on cards and an explicit note on detail pages — never a fake photograph.
 
 Sources, licences, creators and rights status are stored in the CMS. The import pipeline only accepts CC0, public domain, CC BY and CC BY-SA material and never hotlinks an external image. See [`docs/IMAGES.md`](docs/IMAGES.md) and the generated coverage report at [`docs/image-audit-report.md`](docs/image-audit-report.md).
 
@@ -178,7 +178,7 @@ npm run images:import
 npm run images:audit
 ```
 
-Scapes, problem entries and indoor-space concepts are deliberately left without generic stock photography: a generic terrarium photo would misrepresent a specific build or a specific symptom. Those records are listed in the audit report until original or correctly matched photography is supplied.
+Scapes and problem entries are deliberately left without generic stock photography: a generic terrarium photo would misrepresent a specific build or a specific symptom. Indoor concepts receive a representative interior photograph only when the source clearly depicts that setting. Unresolved records are listed in the audit report until original or correctly matched photography is supplied.
 
 ## Notes and limitations
 

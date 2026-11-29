@@ -37,6 +37,7 @@ export default async function IndoorSpacesPage() {
           />
         ) : (
           <CardGrid>
+            <h2 className="sr-only">Indoor green spaces</h2>
             {spaces.map((space) => (
               <IndoorSpaceCardItem key={space._id} space={space} />
             ))}

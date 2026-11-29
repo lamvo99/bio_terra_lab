@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Keep page metadata in <head> for every client, not only known bots.
+  // Dynamic pages with searchParams otherwise stream metadata at the end of
+  // <body>, which Lighthouse and some crawlers do not associate with the page.
+  htmlLimitedBots: /.*/i,
   images: {
     remotePatterns: [
       {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/navigation";
+import { LegalLayout } from "@/components/ui/legal-layout";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -21,9 +22,8 @@ export default function TermsPage() {
         intro={`Last updated ${UPDATED}. Plain-language terms for using this site. This is not legal advice.`}
       />
 
-      <div className="container-page py-12 md:py-16">
-        <div className="rich-text mx-auto max-w-2xl">
-          <h2>1. Educational purpose</h2>
+      <LegalLayout current="/terms" updated={UPDATED}>
+        <h2>1. Educational purpose</h2>
           <p>
             BioTerraLab publishes educational material about terrariums, paludariums and indoor plant cultivation. It is
             general information, not professional horticultural, veterinary, medical, structural or legal advice.
@@ -45,7 +45,7 @@ export default function TermsPage() {
 
           <h2>4. Intellectual property</h2>
           <p>
-            Text, layout, generated illustrations and original photography on this site are owned by BioTerraLab or used
+            Text, layout, original photography and design on this site are owned by BioTerraLab or used
             under licence. You may quote short excerpts with attribution and a link. Do not republish substantial portions
             or use the content to train commercial models without written permission.
           </p>
@@ -97,8 +97,7 @@ export default function TermsPage() {
             Governing law and jurisdiction must be confirmed for the operating entity before commercial launch. This
             document is a working draft for that review, not a substitute for legal advice.
           </p>
-        </div>
-      </div>
+      </LegalLayout>
     </>
   );
 }

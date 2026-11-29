@@ -52,16 +52,44 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
 
       <div className="container-page grid gap-8 pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
         <div className="relative overflow-hidden rounded-md border border-border">
-          <div className="aspect-[4/3]">
-            <SanityImage
-              image={scape.mainImage}
-              fallbackSeed={slug}
-              alt={`${scape.title} scape illustration`}
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              priority
-            />
-          </div>
-          <ImageCredit image={scape.mainImage} className="mt-2 px-1" align="right" />
+          {scape.mainImage?.image?.asset?._ref ? (
+            <>
+              <div className="aspect-[4/3]">
+                <SanityImage
+                  image={scape.mainImage}
+                  fallbackSeed={slug}
+                  alt={`${scape.title} scape photograph`}
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  priority
+                />
+              </div>
+              <ImageCredit image={scape.mainImage} className="mt-2 px-1" align="right" />
+            </>
+          ) : (
+            <div className="flex min-h-[22rem] flex-col justify-between bg-deep-forest p-6 text-cream lg:min-h-[28rem]">
+              <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-cream/55">
+                Build plan · no verified photograph
+              </p>
+              <div>
+                <p className="font-display text-[2.4rem] leading-[1.05] text-white">{scape.title}</p>
+                <p className="mt-2 text-[0.8125rem] text-cream/65">{scape.containerType}</p>
+              </div>
+              <dl className="grid grid-cols-2 gap-4 border-t border-cream/15 pt-4 text-[0.75rem]">
+                <div>
+                  <dt className="text-[0.5625rem] uppercase tracking-[0.14em] text-cream/50">Ecosystem</dt>
+                  <dd className="mt-1 text-cream/85">{scape.ecosystemType?.title ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.5625rem] uppercase tracking-[0.14em] text-cream/50">Dimensions</dt>
+                  <dd className="mt-1 text-cream/85">
+                    {scape.dimensions
+                      ? `${scape.dimensions.width} × ${scape.dimensions.length} × ${scape.dimensions.height} ${scape.dimensions.unit}`
+                      : "—"}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          )}
         </div>
         <div className="flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2">

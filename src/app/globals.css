@@ -11,8 +11,9 @@
   --color-paper: #fffefa;
   --color-earth: #80664b;
   --color-clay: #c47d5a;
+  --color-clay-ink: #b26a47;
   --color-charcoal: #242923;
-  --color-muted: #68736a;
+  --color-muted: #626e64;
   --color-border: #dde2d8;
   --color-white: #ffffff;
 
@@ -232,14 +233,6 @@
     font-size: 1.3rem;
     line-height: 1.5;
     color: var(--color-deep-forest);
-  }
-
-  .placeholder-surface {
-    background-color: var(--color-mist);
-    background-image:
-      linear-gradient(135deg, rgb(32 53 43 / 0.035) 25%, transparent 25%),
-      linear-gradient(225deg, rgb(32 53 43 / 0.035) 25%, transparent 25%);
-    background-size: 28px 28px;
   }
 
   .rich-text table {

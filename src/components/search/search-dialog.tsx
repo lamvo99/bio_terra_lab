@@ -238,7 +238,7 @@ export function SearchDialog({
                 placeholder="Search plants, moss, materials, guides…"
                 aria-label="Search query"
                 autoComplete="off"
-                className="h-14 w-full bg-transparent text-[0.9375rem] text-charcoal outline-none placeholder:text-muted/80"
+                className="h-14 w-full bg-transparent text-[0.9375rem] text-charcoal outline-none placeholder:text-muted"
               />
               {query ? (
                 <button
@@ -301,14 +301,16 @@ export function SearchDialog({
                             index === active ? "bg-cream" : "hover:bg-cream/70",
                           )}
                         >
-                          <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-border bg-mist">
-                            <SanityImage
-                              image={result.mainImage}
-                              alt={result.mainImage?.alt ?? result.title}
-                              sizes="44px"
-                              showPendingLabel={false}
-                            />
-                          </span>
+                          {result.mainImage?.image?.asset?._ref ? (
+                            <span className="relative h-11 w-11 shrink-0 overflow-hidden border border-border bg-mist">
+                              <SanityImage
+                                image={result.mainImage}
+                                alt={result.mainImage?.alt ?? result.title}
+                                sizes="44px"
+                                showPendingLabel={false}
+                              />
+                            </span>
+                          ) : null}
                           <span className="mt-0.5 shrink-0 rounded border border-border bg-paper px-1.5 py-0.5 text-[0.625rem] uppercase tracking-wide text-muted">
                             {typeLabel(result._type)}
                           </span>

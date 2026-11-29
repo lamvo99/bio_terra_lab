@@ -1,12 +1,12 @@
 # Image audit report
 
-Generated: 2026-11-28T06:48:12.081Z
+Generated: 2026-11-29T04:25:59.090Z
 
 ## Summary
 
 - Published documents audited: **147**
-- Image-required records: **124**; with a cover image: **72** (58.1%)
-- Image-required records without a cover image: **52**
+- Image-required records: **124**; with a cover image: **74** (59.7%)
+- Image-required records without a cover image: **50**
 - All covers with metadata issues: **0**
 - Gallery images: **12** (metadata issues: 0)
 
@@ -24,7 +24,7 @@ Coverage is measured on published records that are expected to carry a cover pho
 | guide | 12 | 11 | 1 | 92% |
 | article | 8 | 5 | 3 | 63% |
 | problem | 12 | 0 | 12 | 0% |
-| indoorGreenSpace | 6 | 0 | 6 | 0% |
+| indoorGreenSpace | 6 | 2 | 4 | 33% |
 | glossaryTerm *(optional)* | 15 | 0 | 15 | 0% |
 | tool *(optional)* | 8 | 0 | 8 | 0% |
 
@@ -32,8 +32,8 @@ Coverage is measured on published records that are expected to carry a cover pho
 
 - `cc_by_sa`: 47
 - `cc_by`: 17
-- `cc0`: 5
-- `public_domain`: 3
+- `cc0`: 6
+- `public_domain`: 4
 
 ## Documents still missing a licensed cover image
 
@@ -110,11 +110,9 @@ Coverage is measured on published records that are expected to carry a cover pho
 ### indoorGreenSpace
 
 - Desk green world (`indoor-desk-green-world`)
-- Living room focal piece (`indoor-living-room-focal-piece`)
 - Low-light apartment greenery (`indoor-low-light-apartment`)
 - Miniature forest display (`indoor-miniature-forest-display`)
 - Shelf ecosystem (`indoor-shelf-ecosystem`)
-- Window-side plant scene (`indoor-window-side-scene`)
 
 ## Images requiring metadata review
 
@@ -124,5 +122,5 @@ None.
 
 - Wikimedia Commons photographs were selected only when the Commons file title matched the record's scientific binomial (plants) or material/topic term, and only when the file metadata declared CC0, public domain, CC BY or CC BY-SA.
 - Species and material identification follows the Commons file title and categories. It is community-maintained, not a herbarium determination. Every imported record keeps the source URL so editors can spot-check it.
-- Scapes, problems and indoor-space concepts intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. These remain explicitly pending until original or correctly matched photography is supplied.
+- Scapes and problem records intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. Indoor-space concepts receive a representative interior photograph only when the Commons file clearly depicts that setting; four concepts remain without photography after false-positive candidates (an industrial power plant, a bottle house and a staff room) were rejected.
 - Images with unknown or permission-required rights must not be published. The schema blocks `unknown` when an asset is present.

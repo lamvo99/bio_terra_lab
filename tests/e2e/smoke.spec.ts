@@ -77,6 +77,8 @@ test("search dialog returns results and navigates", async ({ page }) => {
 test("plant directory filters and opens a detail page", async ({ page }) => {
   await open(page, "/plants");
   await expect(page.getByText(/records/).first()).toBeVisible();
+  const filtersButton = page.getByRole("button", { name: /^Filters/ });
+  if (await filtersButton.isVisible()) await filtersButton.click();
   await page.getByLabel("Plant group").selectOption("fern");
   await expect(page).toHaveURL(/group=fern/);
   await expect(page.getByRole("heading", { name: "Boston fern" })).toBeVisible();

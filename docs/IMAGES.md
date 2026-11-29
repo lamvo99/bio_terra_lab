@@ -62,17 +62,17 @@ npm run images:audit               # coverage + metadata report
 
 ## Editorial rules
 
-- Do not assign a generic photograph to a specific scape, problem or indoor concept. A generic scene would misrepresent the build or symptom. Those records remain explicitly pending.
+- Do not assign a generic photograph to a specific scape, problem or indoor concept. A generic scene would misrepresent the build or symptom. Indoor concepts may use a representative interior photograph only when the source clearly depicts that setting.
 - Do not label a genus-level photo as a species. For plants, only import when the source file title matches the binomial.
 - Wikimedia Commons identification is community-maintained. The importer stores the file page and an internal note asking editors to spot-check species records.
 - Do not reuse one image across unrelated species or materials.
 - Do not use AI-generated imagery as a species, symptom or material record.
-- If no suitable image exists, keep the neutral “photograph pending” surface and list the record in the audit report.
+- If no suitable image exists, keep the labelled “No verified photograph” plate and list the record in the audit report.
 
 ## Frontend behaviour
 
 - Sanity images are served through the Sanity image CDN with responsive widths and `next/image` sizing.
 - Hero/LCP images use `priority`; below-the-fold images lazy-load.
 - Captions and credits are rendered from Sanity metadata via `ImageCredit`.
-- Missing images show a neutral paper-and-grid placeholder labelled “Photograph pending”, never a generated illustration pretending to be a photo.
+- Missing images show a clearly labelled deep-forest “No verified photograph” plate on cards, and detail pages continue with an explicit note instead of reserving an empty hero. Never a generated illustration pretending to be a photo.
 - Open Graph images come from the site hero image when available.

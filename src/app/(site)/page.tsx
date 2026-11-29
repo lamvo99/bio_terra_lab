@@ -131,7 +131,7 @@ export default async function HomePage() {
             <h1 className="mt-5 max-w-xl text-[2.9rem] leading-[0.94] tracking-[-0.035em] text-deep-forest sm:text-[3.6rem] lg:text-[4.5rem]">
               Build your own
               <br />
-              <em className="font-normal italic text-clay">little world.</em>
+              <em className="font-normal italic text-clay-ink">little world.</em>
             </h1>
             <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted">
               Explore plants, materials, naturalistic designs and practical tools to create thriving miniature
@@ -158,7 +158,7 @@ export default async function HomePage() {
                   name="q"
                   type="search"
                   placeholder="Try “moss”, “Ficus pumila”, “drainage”…"
-                  className="h-11 w-full bg-transparent px-3 text-[0.9375rem] outline-none placeholder:text-muted/80"
+                  className="h-11 w-full bg-transparent px-3 text-[0.9375rem] outline-none placeholder:text-muted"
                 />
                 <button
                   type="submit"
@@ -284,12 +284,16 @@ export default async function HomePage() {
             </ButtonLink>
           }
         />
-        <div className="mt-8">
-          <CardGrid>
-            {featuredEcosystems.map((ecosystem) => (
-              <TerrariumTypeCardItem key={ecosystem._id} ecosystem={ecosystem} />
-            ))}
-          </CardGrid>
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredEcosystems.map((ecosystem, index) => (
+            <TerrariumTypeCardItem
+              key={ecosystem._id}
+              ecosystem={ecosystem}
+              featured={index === 0}
+              className={index === 0 ? "sm:col-span-2" : undefined}
+              priority={index < 2}
+            />
+          ))}
         </div>
       </section>
 
@@ -312,14 +316,12 @@ export default async function HomePage() {
               <ButtonLink href="/guides/choose-container" variant="inverse" size="sm">
                 Read the container guide
               </ButtonLink>
-              <ButtonLink
+              <Link
                 href="/editorial-policy"
-                variant="ghost"
-                size="sm"
-                className="text-cream/80 hover:bg-cream/10"
+                className="inline-flex h-9 items-center border border-cream/30 px-3.5 text-[0.8125rem] font-medium text-cream transition-colors hover:bg-cream/10"
               >
                 Editorial standards
-              </ButtonLink>
+              </Link>
             </div>
           </div>
         </div>

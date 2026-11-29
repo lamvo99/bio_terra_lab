@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/navigation";
+import { LegalLayout } from "@/components/ui/legal-layout";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -8,6 +9,8 @@ export const metadata: Metadata = buildMetadata({
     "BioTerraLab's policy on affiliate links, sponsored content and editorial independence.",
   path: "/affiliate-disclosure",
 });
+
+const UPDATED = "18 October 2026";
 
 export default function AffiliateDisclosurePage() {
   return (
@@ -18,9 +21,8 @@ export default function AffiliateDisclosurePage() {
         intro="At the time of writing, no affiliate links are active on BioTerraLab. This page explains the policy that will apply if that changes."
       />
 
-      <div className="container-page py-12 md:py-16">
-        <div className="rich-text mx-auto max-w-2xl">
-          <h2>Current status</h2>
+      <LegalLayout current="/affiliate-disclosure" updated={UPDATED}>
+        <h2>Current status</h2>
           <p>
             This deployment contains no monetised affiliate links. If you see an external product link on an article, it
             is there for reference, not commission. The only advertising slots that exist are structural placeholders;
@@ -55,8 +57,7 @@ export default function AffiliateDisclosurePage() {
             Email <a href="mailto:hello@bioterralab.com">hello@bioterralab.com</a> if a link or recommendation looks
             inconsistent with this policy.
           </p>
-        </div>
-      </div>
+      </LegalLayout>
     </>
   );
 }

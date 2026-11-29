@@ -70,8 +70,8 @@ export default function EditorialPolicyPage() {
           <h2>Images</h2>
           <p>
             Uploaded photography must be licensed or owned, with credit and licence recorded in the CMS. When a record has
-            no licensed photograph, the site renders a generated botanical illustration and says so. We do not hotlink
-            images from other websites.
+            no licensed photograph, the site shows an explicit no-photograph plate rather than substituting unrelated
+            stock or a generated image. We do not hotlink images from other websites.
           </p>
 
           <h2>Tool claims</h2>
@@ -123,6 +123,26 @@ export default function EditorialPolicyPage() {
               </a>
             </p>
             <p className="mt-2">Include the URL, the claim and a source if you have one.</p>
+          </div>
+          <div className="border-t border-border pt-4">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Related policies</p>
+            <ul className="mt-2 space-y-1.5">
+              <li>
+                <Link href="/privacy" className="link-underline text-forest">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="link-underline text-forest">
+                  Terms of use
+                </Link>
+              </li>
+              <li>
+                <Link href="/affiliate-disclosure" className="link-underline text-forest">
+                  Affiliate disclosure
+                </Link>
+              </li>
+            </ul>
           </div>
         </aside>
       </div>

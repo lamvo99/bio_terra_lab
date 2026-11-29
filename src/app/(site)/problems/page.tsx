@@ -55,6 +55,7 @@ export default async function ProblemsPage({
       </PageHeader>
 
       <div className="container-page py-10 md:py-14">
+        <h2 className="sr-only">Troubleshooting entries</h2>
         <p className="border-b border-border pb-4 text-sm text-muted">
           <span className="font-medium text-charcoal">{problems.length}</span>{" "}
           {problems.length === 1 ? "entry" : "entries"}

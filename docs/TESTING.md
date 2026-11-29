@@ -63,6 +63,7 @@ New coverage for the visual overhaul: homepage photographic hero and naturalWidt
 - Seed dry run validates 195 documents with no errors.
 - Live seed wrote 195 documents and verified counts and slug uniqueness.
 - Production build completes and all routes render.
+- Metadata is rendered inside `<head>` for search-param pages via `htmlLimitedBots`; Lighthouse SEO is 100 on the homepage, plant directory, journal, materials and scapes.
 - Revalidation route rejects unauthorised requests and accepts a valid header (verified locally with `curl`/PowerShell).
 - Studio route loads (Sanity auth screen / Studio shell).
 

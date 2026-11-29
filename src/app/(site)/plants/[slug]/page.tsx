@@ -49,6 +49,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
     plant.temperature?.minC != null && plant.temperature?.maxC != null
       ? `${plant.temperature.minC}–${plant.temperature.maxC} °C`
       : "Not yet verified";
+  const hasPhoto = Boolean(plant.mainImage?.image?.asset?._ref);
 
   return (
     <article>
@@ -79,17 +80,28 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             ) : null}
             <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-charcoal/85">{plant.summary}</p>
 
-            <div className="mt-8 overflow-hidden rounded-md border border-border">
-              <div className="aspect-[4/3]">
-                <SanityImage
-                  image={plant.mainImage}
-                  fallbackSeed={slug}
-                  alt={`${plant.title} botanical illustration`}
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  priority
-                />
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-paper px-4 py-3 text-[0.75rem] text-muted">
+            <div className="mt-8 overflow-hidden rounded-md border border-border bg-paper">
+              {hasPhoto ? (
+                <div className="aspect-[4/3]">
+                  <SanityImage
+                    image={plant.mainImage}
+                    fallbackSeed={slug}
+                    alt={plant.mainImage?.alt ?? `${plant.title} photograph`}
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    priority
+                  />
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 text-[0.6875rem] text-muted">
+                  <span className="uppercase tracking-[0.14em]">No verified photograph</span>
+                  <span>Species record continues below</span>
+                </div>
+              )}
+              <div
+                className={`flex flex-wrap items-center justify-between gap-2 bg-paper px-4 py-3 text-[0.75rem] text-muted ${
+                  hasPhoto ? "border-t border-border" : ""
+                }`}
+              >
                 <span>
                   {plant.lightLevel ? `${humanLevel(plant.lightLevel)} light` : "Light not yet verified"} ·{" "}
                   {plant.humidity ? `${humanLevel(plant.humidity)} humidity` : "Humidity not yet verified"}
@@ -97,7 +109,9 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                 <span>{plant.family ? `Family: ${plant.family}` : ""}</span>
               </div>
             </div>
-            <ImageCredit image={plant.mainImage} className="pr-1" align="right" />
+            {hasPhoto ? (
+              <ImageCredit image={plant.mainImage} className="pr-1" align="right" />
+            ) : null}
           </div>
 
           <aside aria-label="Key facts" className="lg:pt-2">

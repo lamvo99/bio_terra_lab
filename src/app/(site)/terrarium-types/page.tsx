@@ -33,8 +33,14 @@ export default async function TerrariumTypesPage() {
           />
         ) : (
           <CardGrid>
-            {ecosystems.map((ecosystem) => (
-              <TerrariumTypeCardItem key={ecosystem._id} ecosystem={ecosystem} />
+            <h2 className="sr-only">Ecosystem types</h2>
+            {ecosystems.map((ecosystem, index) => (
+              <TerrariumTypeCardItem
+                key={ecosystem._id}
+                ecosystem={ecosystem}
+                featured={index === 0}
+                className={index === 0 ? "sm:col-span-2" : undefined}
+              />
             ))}
           </CardGrid>
         )}

@@ -79,7 +79,8 @@ export default async function BlogPage({
         ) : (
           <>
             <div className="mt-8">
-              <ArticleCardItem article={articles[0]!} />
+              <h2 className="sr-only">Essays</h2>
+              <ArticleCardItem article={articles[0]!} featured />
             </div>
             {articles.length > 1 ? (
               <div className="mt-6">

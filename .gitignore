@@ -43,3 +43,6 @@ sanity-backups/
 # Generated artefacts
 schema.json
 screenshots/
+docs/image-import-report.json
+/*.zip
+/bioterralab-ui-screenshots/

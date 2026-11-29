@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/navigation";
+import { LegalLayout } from "@/components/ui/legal-layout";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -20,9 +21,8 @@ export default function PrivacyPage() {
         intro={`Last updated ${UPDATED}. This is a plain-language description of current practice, not legal advice.`}
       />
 
-      <div className="container-page py-12 md:py-16">
-        <div className="rich-text mx-auto max-w-2xl">
-          <h2>The short version</h2>
+      <LegalLayout current="/privacy" updated={UPDATED}>
+        <h2>The short version</h2>
           <ul>
             <li>There are no user accounts.</li>
             <li>There is no analytics or advertising script configured in this deployment.</li>
@@ -93,8 +93,7 @@ export default function PrivacyPage() {
             This policy is written for a general international audience. Jurisdiction-specific review is required before
             commercial launch in some markets. It is not legal advice.
           </p>
-        </div>
-      </div>
+      </LegalLayout>
     </>
   );
 }

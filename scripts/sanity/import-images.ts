@@ -106,6 +106,15 @@ const ECOSYSTEM_QUERIES: Record<string, string> = {
   "terrarium-miniature-forest": "terrarium forest",
 };
 
+const INDOOR_QUERIES: Record<string, string> = {
+  "indoor-desk-green-world": "desk plants",
+  "indoor-shelf-ecosystem": "plants on shelf",
+  "indoor-window-side-scene": "houseplants window",
+  "indoor-living-room-focal-piece": "houseplants living room",
+  "indoor-miniature-forest-display": "miniature forest terrarium",
+  "indoor-low-light-apartment": "houseplants apartment",
+};
+
 interface ImportReportRow {
   id: string;
   type: string;
@@ -334,6 +343,11 @@ async function main() {
         topicWords = ["terrarium", "paludarium", "vivarium", "aquascape", "moss", "bottle garden", "forest"];
         alt = `${doc.title} — representative planted enclosure`;
         caption = "Representative photograph of this ecosystem type from Wikimedia Commons. It is not the exact build shown in any plan.";
+      } else if (doc._type === "indoorGreenSpace") {
+        term = INDOOR_QUERIES[doc._id] ?? doc.title;
+        topicWords = ["plant", "houseplant", "interior", "room", "window", "terrarium", "shelf"];
+        alt = `${doc.title} — representative interior photograph`;
+        caption = "Representative interior photograph from Wikimedia Commons. It illustrates the concept, not a specific BioTerraLab installation.";
       } else if (doc._type === "guide") {
         const haystack = `${doc.title} ${doc.summary ?? ""}`.toLowerCase();
         term = haystack.includes("moss")
@@ -421,7 +435,7 @@ async function main() {
       const asset = await client.assets.upload("image", buffer, {
         filename: `${slug}-${Date.now().toString(36)}.${ext}`,
         title: candidate.title,
-        description: caption,
+        description: caption || `Reference photograph for ${doc.title}`,
         source: { name: "Wikimedia Commons", id: candidate.fileTitle, url: candidate.descriptionUrl },
       });
 
@@ -482,6 +496,8 @@ async function main() {
         reason: error instanceof Error ? error.message.slice(0, 200) : String(error),
       });
       console.error(`  error          ${doc._type} ${doc.title}: ${error instanceof Error ? error.message : error}`);
+      const body = (error as { response?: { body?: unknown } }).response?.body;
+      if (body) console.error(`  detail         ${JSON.stringify(body).slice(0, 1200)}`);
     }
   }
 

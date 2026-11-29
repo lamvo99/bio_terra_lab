@@ -38,6 +38,7 @@ export default async function ScapesPage({
     sanityFetch<ScapeCard[]>(scapesListQuery, params, [tags.scape]),
     sanityFetch<TerrariumTypeCard[]>(terrariumTypesQuery, {}, [tags.terrariumType]),
   ]);
+  const withoutPhotography = scapes.filter((scape) => !scape.mainImage?.image?.asset?._ref).length;
 
   return (
     <>
@@ -84,10 +85,19 @@ export default async function ScapesPage({
           </aside>
 
           <div>
+            <h2 className="sr-only">Builds</h2>
             <p className="border-b border-border pb-4 text-sm text-muted">
               <span className="font-medium text-charcoal">{scapes.length}</span>{" "}
               {scapes.length === 1 ? "build" : "builds"}
             </p>
+
+            {withoutPhotography > 0 ? (
+              <p className="mt-4 border-l-2 border-earth/60 pl-3 text-[0.75rem] leading-relaxed text-muted">
+                {withoutPhotography === 1 ? "This build has" : `${withoutPhotography} builds have`} no verified photograph
+                yet. The plan card shows the ecosystem, dimensions, difficulty and build time instead of unrelated stock
+                imagery.
+              </p>
+            ) : null}
 
             {scapes.length === 0 ? (
               <div className="mt-8">

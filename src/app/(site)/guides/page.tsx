@@ -65,6 +65,7 @@ export default async function GuidesPage({
             </div>
           </aside>
           <div>
+            <h2 className="sr-only">Guides</h2>
             <p className="border-b border-border pb-4 text-sm text-muted">
               <span className="font-medium text-charcoal">{guides.length}</span>{" "}
               {guides.length === 1 ? "guide" : "guides"}

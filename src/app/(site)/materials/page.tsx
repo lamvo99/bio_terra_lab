@@ -78,6 +78,7 @@ export default async function MaterialsPage({
             </div>
           </aside>
           <div>
+            <h2 className="sr-only">Material records</h2>
             <p className="border-b border-border pb-4 text-sm text-muted">
               <span className="font-medium text-charcoal">{materials.length}</span>{" "}
               {materials.length === 1 ? "material" : "materials"}

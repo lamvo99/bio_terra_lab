@@ -1,6 +1,6 @@
 # Acceptance status
 
-Verified against the running production build on 28 November 2026. Anything marked **manual** requires the project owner.
+Verified against the running production build on 29 November 2026. Anything marked **manual** requires the project owner.
 
 ## Project
 
@@ -43,13 +43,14 @@ Verified against the running production build on 28 November 2026. Anything mark
 
 - [x] 62 unit tests pass
 - [x] 28 E2E checks pass (2 project-specific skips by design)
-- [x] 169 discovered internal URLs return 200 (crawl from the homepage and sitemap)
-- [x] Lighthouse on the homepage: Accessibility 100, Best Practices 100, SEO 100
-- [x] No horizontal overflow at 1440 px, 768 px and 390 px on audited pages
-- [x] No console errors on main pages (Studio emits none after CORS configuration)
+- [x] 169 URLs checked: 167 sitemap pages plus search return 200; the intentional missing route returns 404
+- [x] No broken images and no missing `alt` attributes after scrolling all 169 URLs
+- [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on the homepage, plant directory, journal, materials library and scape library
+- [x] No horizontal overflow at 1440, 1024, 768, 390 and 360 px across 21 representative routes (105 checks), including the open mobile filter panel
+- [x] No unexpected console errors across the crawled routes
 - [x] Build output has no client-side secrets
-- [x] Image overhaul: 72 content covers + 12 gallery + 1 hero in use; 0 metadata issues; 58.1% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
-- [x] Visual overhaul report: `docs/VISUAL_REPORT.md`; image audit: `docs/image-audit-report.md`
+- [x] Image overhaul: 74 content covers + 12 gallery + 1 hero in use; 0 metadata issues; 59.7% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
+- [x] UI/UX audit and implemented design system: `docs/ui-ux-audit.md`, `docs/design-system.md`
 
 ## Production
 
@@ -65,7 +66,7 @@ Verified against the running production build on 28 November 2026. Anything mark
 
 ## Known limitations
 
-- Images are generated SVG botanical illustrations until licensed photography is uploaded to Sanity.
+- Images are real, licensed Wikimedia Commons photographs where a verified subject match exists; 50 records remain explicitly unphotographed rather than using generic stock.
 - Search is GROQ match-based, not semantic.
 - Compatibility scoring is heuristic and labelled as such.
 - Newsletter signup is intentionally disabled because no provider is connected.

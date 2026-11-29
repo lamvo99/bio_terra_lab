@@ -37,6 +37,7 @@ export default async function SubstratesPage() {
           />
         ) : (
           <CardGrid>
+            <h2 className="sr-only">Substrate recipes</h2>
             {recipes.map((recipe) => (
               <SubstrateCardItem key={recipe._id} recipe={recipe} />
             ))}

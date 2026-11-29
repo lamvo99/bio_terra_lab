@@ -223,7 +223,7 @@ async function main() {
     "- Species and material identification follows the Commons file title and categories. It is community-maintained, not a herbarium determination. Every imported record keeps the source URL so editors can spot-check it.",
   );
   lines.push(
-    "- Scapes, problems and indoor-space concepts intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. These remain explicitly pending until original or correctly matched photography is supplied.",
+    "- Scapes and problem records intentionally receive no generic stock photograph: a generic scene would misrepresent a specific build or symptom. Indoor-space concepts receive a representative interior photograph only when the Commons file clearly depicts that setting; four concepts remain without photography after false-positive candidates (an industrial power plant, a bottle house and a staff room) were rejected.",
   );
   lines.push(
     "- Images with unknown or permission-required rights must not be published. The schema blocks `unknown` when an asset is present.",

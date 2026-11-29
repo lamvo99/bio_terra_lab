@@ -126,6 +126,7 @@ export interface PlantCard extends BaseCard {
   humidity?: Level | null;
   toxicity?: Toxicity | null;
   growthRate?: GrowthRate | null;
+  growthHabit?: string | null;
   tags?: TagRef[] | null;
 }
 

@@ -24,10 +24,18 @@ export function DirectoryFilters({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [query, setQuery] = useState(values.q ?? "");
+  const activeCount = ["q", "group", "difficulty", "light", "humidity", "toxicity"].filter(
+    (key) => Boolean(values[key]),
+  ).length;
+  const [filtersOpen, setFiltersOpen] = useState(activeCount > 0);
 
   useEffect(() => {
     setQuery(values.q ?? "");
   }, [values.q]);
+
+  useEffect(() => {
+    if (activeCount > 0) setFiltersOpen(true);
+  }, [activeCount]);
 
   function push(next: Record<string, string | undefined>) {
     const params = new URLSearchParams();
@@ -47,74 +55,91 @@ export function DirectoryFilters({
 
   return (
     <div className={cn("transition-opacity", pending && "opacity-60")} aria-busy={pending}>
-      {!hideSearch ? (
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            push({ q: query.trim() || undefined });
-          }}
-          className="mb-5"
-        >
-          <label htmlFor="plant-filter-search" className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">
-            Search plants
-          </label>
-          <div className="mt-1.5 flex gap-1.5">
-            <input
-              id="plant-filter-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Common or scientific name"
-              className="h-10 w-full rounded-md border border-border bg-paper px-3 text-sm outline-none focus:border-forest"
-            />
-            <button
-              type="submit"
-              className="h-10 shrink-0 rounded-md bg-forest px-3 text-sm font-medium text-white hover:bg-deep-forest"
-            >
-              Go
-            </button>
-          </div>
-        </form>
-      ) : null}
+      <button
+        type="button"
+        onClick={() => setFiltersOpen((value) => !value)}
+        aria-expanded={filtersOpen}
+        aria-controls="directory-filters"
+        className="mb-3 flex w-full items-center justify-between border border-border bg-paper px-4 py-3 text-left lg:hidden"
+      >
+        <span className="text-[0.8125rem] font-medium text-forest">
+          Filters{activeCount > 0 ? ` (${activeCount})` : ""}
+        </span>
+        <span aria-hidden="true" className="text-lg leading-none text-muted">
+          {filtersOpen ? "−" : "+"}
+        </span>
+      </button>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
-        {selects.map((select) => (
-          <div key={select.name}>
-            <label
-              htmlFor={`filter-${select.name}`}
-              className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted"
-            >
-              {select.label}
+      <div id="directory-filters" className={cn(filtersOpen ? "block" : "hidden", "lg:block")}>
+        {!hideSearch ? (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              push({ q: query.trim() || undefined });
+            }}
+            className="mb-5"
+          >
+            <label htmlFor="plant-filter-search" className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">
+              Search plants
             </label>
-            <select
-              id={`filter-${select.name}`}
-              value={values[select.name] ?? ""}
-              onChange={(event) => push({ [select.name]: event.target.value || undefined })}
-              className="mt-1.5 h-10 w-full appearance-none rounded-md border border-border bg-paper px-2.5 text-[0.8125rem] text-charcoal outline-none focus:border-forest"
-            >
-              <option value="">All</option>
-              {select.options.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        ))}
-      </div>
+            <div className="mt-1.5 flex gap-1.5">
+              <input
+                id="plant-filter-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Common or scientific name"
+                className="h-10 w-full rounded-md border border-border bg-paper px-3 text-sm outline-none focus:border-forest"
+              />
+              <button
+                type="submit"
+                className="h-10 shrink-0 rounded-md bg-forest px-3 text-sm font-medium text-white hover:bg-deep-forest"
+              >
+                Go
+              </button>
+            </div>
+          </form>
+        ) : null}
 
-      {hasFilters ? (
-        <button
-          type="button"
-          onClick={() => {
-            setQuery("");
-            startTransition(() => router.push(basePath, { scroll: false }));
-          }}
-          className="mt-5 text-[0.75rem] font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-forest"
-        >
-          Clear filters
-        </button>
-      ) : null}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
+          {selects.map((select) => (
+            <div key={select.name}>
+              <label
+                htmlFor={`filter-${select.name}`}
+                className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted"
+              >
+                {select.label}
+              </label>
+              <select
+                id={`filter-${select.name}`}
+                value={values[select.name] ?? ""}
+                onChange={(event) => push({ [select.name]: event.target.value || undefined })}
+                className="mt-1.5 h-10 w-full appearance-none rounded-md border border-border bg-paper px-2.5 text-[0.8125rem] text-charcoal outline-none focus:border-forest"
+              >
+                <option value="">All</option>
+                {select.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+        </div>
+
+        {hasFilters ? (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              startTransition(() => router.push(basePath, { scroll: false }));
+            }}
+            className="mt-5 text-[0.75rem] font-medium text-forest underline decoration-border underline-offset-4 hover:decoration-forest"
+          >
+            Clear filters
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

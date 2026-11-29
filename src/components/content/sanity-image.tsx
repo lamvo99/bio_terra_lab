@@ -10,7 +10,7 @@ interface SanityImageProps {
   priority?: boolean;
   className?: string;
   imageClassName?: string;
-  /** Show "Photograph pending" when no asset exists. Disable for purely decorative slots. */
+  /** Show the "No verified photograph" plate when no asset exists. Disable for purely decorative slots. */
   showPendingLabel?: boolean;
 }
 
@@ -58,18 +58,22 @@ export function SanityImage({
   return (
     <span
       className={cn(
-        "placeholder-surface relative flex h-full w-full items-center justify-center overflow-hidden",
+        "relative flex h-full w-full items-center justify-center overflow-hidden bg-deep-forest",
         className,
       )}
     >
-      <span className="flex flex-col items-center gap-1.5 px-4 text-center">
-        <svg viewBox="0 0 40 24" className="h-5 w-10 text-moss/55" fill="none" aria-hidden="true">
+      <span aria-hidden="true" className="absolute inset-3 border border-cream/15" />
+      <span className="relative flex flex-col items-center gap-3 px-4 text-center">
+        <svg viewBox="0 0 40 24" className="h-7 w-14 text-cream/30" fill="none" aria-hidden="true">
           <path d="M2 20h36M7 20V9m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Zm22 4V6m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Z" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
         </svg>
         {showPendingLabel ? (
-          <span className="text-[0.5rem] font-semibold uppercase tracking-[0.18em] text-muted/70">
-            Photograph pending
-          </span>
+          <>
+            <span aria-hidden="true" className="h-px w-6 bg-cream/20" />
+            <span className="max-w-[11rem] text-[0.5625rem] font-medium uppercase tracking-[0.16em] text-cream/70">
+              No verified photograph
+            </span>
+          </>
         ) : null}
       </span>
     </span>

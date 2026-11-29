@@ -12,7 +12,7 @@ const authorFields = `author->{_id, name, slug, role, bio}`;
 
 export const plantCardProjection = `{
   _id, _type, title, slug, summary, featured, editorialConfidence,
-  scientificName, plantGroup, difficulty, lightLevel, humidity, toxicity, growthRate,
+  scientificName, plantGroup, difficulty, lightLevel, humidity, toxicity, growthRate, growthHabit,
   "mainImage": mainImage${imageFields},
   "tags": ${tagFields}
 }`;

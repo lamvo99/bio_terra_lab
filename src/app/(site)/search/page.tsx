@@ -79,7 +79,7 @@ export default async function SearchPage({
             type="search"
             defaultValue={q}
             placeholder="Plant, material, guide, problem…"
-            className="h-11 w-full bg-transparent px-3 text-[0.9375rem] outline-none placeholder:text-muted/80"
+            className="h-11 w-full bg-transparent px-3 text-[0.9375rem] outline-none placeholder:text-muted"
           />
           <button type="submit" className="h-11 shrink-0 rounded bg-forest px-5 text-sm font-medium text-white">
             Search
@@ -121,14 +121,16 @@ export default async function SearchPage({
                         className="group flex items-baseline justify-between gap-6 py-4"
                       >
                         <span className="flex min-w-0 items-start gap-3">
-                          <span className="relative mt-0.5 h-14 w-14 shrink-0 overflow-hidden border border-border bg-mist">
-                            <SanityImage
-                              image={row.mainImage}
-                              alt={row.mainImage?.alt ?? row.title}
-                              sizes="56px"
-                              showPendingLabel={false}
-                            />
-                          </span>
+                          {row.mainImage?.image?.asset?._ref ? (
+                            <span className="relative mt-0.5 h-14 w-14 shrink-0 overflow-hidden border border-border bg-mist">
+                              <SanityImage
+                                image={row.mainImage}
+                                alt={row.mainImage?.alt ?? row.title}
+                                sizes="56px"
+                                showPendingLabel={false}
+                              />
+                            </span>
+                          ) : null}
                           <span className="min-w-0">
                             <span className="block font-display text-lg text-deep-forest group-hover:text-forest">
                               {row.title}
