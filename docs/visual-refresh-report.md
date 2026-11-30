@@ -75,3 +75,19 @@ Applied across plant, ecosystem, material, scape, guide, article, problem, tool,
 - The accent tile is decorative; it does not replace visible names or metadata.
 - No account, saved-theme or server-side personalisation was added.
 - The parked `bioterralab.com` domain is still not part of the canonical setup.
+
+## 6. Production deployment note
+
+The first Vercel build of commit `8611741` failed before rendering:
+
+```text
+Error: NEXT_PUBLIC_SITE_URL resolves to localhost in a Vercel production build.
+```
+
+The Vercel Production variable had been stored as a secret with a `localhost` value. It was replaced with a readable **Config** variable:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://www.bioterralab.space
+```
+
+A new push to `main` triggers the automatic Git deployment. Manual redeploys from the Vercel dashboard require step-up two-factor verification, so the automatic deployment path is used.
