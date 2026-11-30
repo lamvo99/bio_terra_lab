@@ -80,7 +80,7 @@ export default async function HomePage() {
     heroScape?.mainImage?.image?.asset?._ref &&
     heroImage.image.asset._ref === heroScape.mainImage.image.asset._ref;
   const ecosystems = data.terrariumTypes.slice(0, 6);
-  const plants = data.plants.slice(0, 5);
+  const plants = data.plants.slice(0, 4);
   const scapes = data.scapes.slice(0, 4);
   const guides = data.guides.slice(0, 3);
   const newsletterConfigured = Boolean(process.env.NEWSLETTER_PROVIDER_API_KEY);
@@ -214,7 +214,7 @@ export default async function HomePage() {
             <Link
               key={ecosystem._id}
               href={`/terrarium-types/${ecosystem.slug.current}`}
-              className="group flex flex-col border border-line bg-surface"
+              className="card-lab card-accent-ecosystem group flex flex-col overflow-hidden"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-sunken">
                 {ecosystem.mainImage?.image?.asset?._ref ? (
@@ -232,7 +232,12 @@ export default async function HomePage() {
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-4">
-                <h3 className="font-display text-[1.35rem] leading-tight text-ink group-hover:text-leaf">{ecosystem.title}</h3>
+                <div className="flex items-start gap-2.5">
+                  <span className="card-tile card-tile-sm" aria-hidden="true">
+                    EC
+                  </span>
+                  <h3 className="font-display text-[1.35rem] leading-tight text-ink group-hover:text-leaf">{ecosystem.title}</h3>
+                </div>
                 <p className="mt-1.5 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{ecosystem.summary}</p>
                 <div className="mt-auto pt-4">
                   <SpecimenLabel
@@ -267,7 +272,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {plants.map((plant, index) => (
               <PlantCardItem key={plant._id} plant={plant} priority={index < 2} />
             ))}
@@ -298,7 +303,7 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <LabBench className="p-5 md:p-6">
+          <LabBench className="rounded-xl p-5 shadow-soft md:p-6">
             <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
               <div>
                 <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Live calculation</p>
@@ -314,7 +319,7 @@ export default async function HomePage() {
             </Link>
           </LabBench>
 
-          <div className="border border-line bg-surface p-5">
+          <div className="card-lab card-accent-tool p-5">
             <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Workflow</p>
             <ol className="mt-3 divide-y divide-line">
               {WORKFLOW.map((item) => (

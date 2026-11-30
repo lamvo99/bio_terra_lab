@@ -4,6 +4,8 @@ Date: 29 November 2026
 Build reviewed: production build at `http://localhost:3000`  
 Concept: **Phòng thí nghiệm sống / Living Laboratory**
 
+> **Refresh note (30 November 2026):** the light palette was brightened, listing cards gained family accent rails and tiles, and the canonical host moved to `https://www.bioterralab.space`. See `docs/visual-refresh-report.md`. The structural rationale below still applies.
+
 ## 1. Diagnosis
 
 The previous interface had a coherent warm palette and careful typography, but it still read as a content site with a repeated section rhythm and repeated card patterns. The audit called out six structural problems:
@@ -25,7 +27,7 @@ The redesign responds with a laboratory field-guide system rather than a new ski
 - **The glass is the frame.** Plant and hero imagery sits inside an arched cloche frame. It is the one shape that belongs to this subject and not to a generic dashboard.
 - **Light for reading, dark for looking.** Light mode is the default for long reading and data tables. Dark mode is a first-class theme for evening viewing and photography.
 - **One accent action per view.** Chlorophyll / bioluminescent green is reserved for the primary action and live data. Grow-light violet is a secondary laboratory signal.
-- **Borders, not shadows.** Paper layers are separated with hairlines and slight tone changes.
+- **Paper, with a soft lift.** Paper layers are separated with hairlines and tone changes; listing cards add a restrained shadow and an accent rail so families read apart without becoming a generic card wall.
 
 ### 2.2 Colour tokens
 
@@ -33,20 +35,20 @@ Defined as CSS variables in `src/app/globals.css` and exposed to Tailwind throug
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `page` | `#F3F0E6` | `#0C1611` | Page background |
-| `surface` | `#FBFAF5` | `#13221A` | Cards, panels, inputs |
-| `sunken` | `#E7E2D2` | `#1B2E23` | Recessed bands, field notes |
-| `ink` | `#14231B` | `#E4EDE2` | Primary text |
-| `muted` | `#4E5E53` | `#9FB4A5` | Secondary text |
-| `line` | `#CFC8B4` | `#2C4235` | Hairlines and borders |
-| `brand` | `#173326` | `#173326` | Brand/dark action surface |
-| `leaf` | `#3E7424` | `#8EE4A6` | Links, active states |
-| `chlorophyll` | `#93C952` | `#8EE4A6` | Primary action / live data |
-| `growlight` | `#9B4DCA` | `#D58BFF` | Secondary lab signal |
-| `warm` | `#755B40` | `#C9A77F` | Specimen/earthy metadata |
-| `toxic` | `#A34A26` | `#E38B65` | Toxicity / caution |
-| `data-light` | `#E0A43A` | `#F2C266` | Light gauge |
-| `data-humidity` | `#2F6E84` | `#7CC3D6` | Humidity gauge |
+| `page` | `#F8F5EC` | `#0B1511` | Page background |
+| `surface` | `#FFFDF8` | `#122119` | Cards, panels, inputs |
+| `sunken` | `#E9EFE3` | `#1A2C21` | Recessed bands, field notes |
+| `ink` | `#1F3028` | `#E8F0E5` | Primary text |
+| `muted` | `#59685D` | `#A4B6A7` | Secondary text |
+| `line` | `#D9E1D2` | `#2A4033` | Hairlines and borders |
+| `brand` | `#1F3D2F` | `#1F3D2F` | Brand/dark action surface |
+| `leaf` | `#47702F` | `#9AD7A3` | Links, active states |
+| `chlorophyll` | `#A9D178` | `#B7E08A` | Primary action / live data |
+| `growlight` | `#8A5BB5` | `#C99BEA` | Secondary lab signal |
+| `warm` | `#8F5230` | `#D8AD82` | Specimen/earthy metadata |
+| `toxic` | `#9B3F26` | `#E59470` | Toxicity / caution |
+| `data-light` | `#D99A32` | `#F2C266` | Light gauge |
+| `data-humidity` | `#2D7385` | `#7CC3D6` | Humidity gauge |
 
 The theme is applied with `data-theme="light|dark"` on `<html>`. The theme is initialised before paint by a small inline script, persisted under `bioterralab:theme`, and never blocks rendering when storage is unavailable.
 
@@ -88,7 +90,7 @@ Reduced from roughly ten repeated sections to six distinct blocks:
 
 1. Dark cloche hero with search, “Design a scape”, plant database and a single field-data line. Statistics panel and “Where to start 01–02–03” block removed.
 2. Ecosystem chooser with six visual specimens and specimen labels.
-3. Plant bench with filter chips and five plant cards using the cloche + three gauges.
+3. Plant bench with filter chips and four plant cards using the cloche + three gauges.
 4. Lab bench with one live calculation and a five-step workflow.
 5. Build gallery using strata cross-sections for builds without photography.
 6. Field notes + Blog link + newsletter replacement.

@@ -473,7 +473,7 @@ export function Chip({
   ariaLabel?: string;
 }) {
   const classes = cn(
-    "inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] transition-colors",
+    "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] transition-colors",
     active
       ? "border-brand bg-brand text-inverse"
       : "border-line bg-surface text-ink hover:border-leaf/45 hover:bg-sunken",

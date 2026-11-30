@@ -7,7 +7,7 @@ export const siteSettings: SeedDocument = {
   tagline: "Build your own little world.",
   description:
     "Explore plants, materials, naturalistic designs and practical tools to create thriving miniature ecosystems.",
-  siteUrl: "https://bioterralab.com",
+  siteUrl: "https://www.bioterralab.space",
   contactEmail: "hello@bioterralab.com",
   footerNote:
     "BioTerraLab is an independent educational resource. We do not sell livestock, and we do not guarantee biological outcomes. Every technical claim is labelled with its level of support.",

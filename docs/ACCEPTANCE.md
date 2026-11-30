@@ -15,7 +15,7 @@ Verified against the running production build on 29 November 2026 (final Living 
 - [x] Project `ild69yhn`, dataset `production`, API version `2026-05-25`
 - [x] Schema extracted successfully (`sanity schema extract`)
 - [x] Studio served at `/studio`; Sanity login screen loads
-- [x] CORS origins created for `http://localhost:3000`, `https://bioterralab.com`, `https://www.bioterralab.com`
+- [x] CORS origins created for `http://localhost:3000`, `https://www.bioterralab.space`, `https://bioterralab.space`
 - [x] Seed script is idempotent (second run: 195 updated, 0 created)
 - [x] 197 seed documents; live dataset 149 published, no duplicate slugs, no broken references
 - [x] Write token is server-only; not present in `.next/static`

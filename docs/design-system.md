@@ -18,30 +18,32 @@ Defined as CSS variables and exposed to Tailwind with `@theme inline`.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `page` | `#F3F0E6` | `#0C1611` | Page background |
-| `surface` | `#FBFAF5` | `#13221A` | Cards, panels, inputs |
-| `sunken` | `#E7E2D2` | `#1B2E23` | Recessed bands, field notes |
-| `ink` | `#14231B` | `#E4EDE2` | Primary text |
-| `muted` | `#4E5E53` | `#9FB4A5` | Secondary text |
-| `line` | `#CFC8B4` | `#2C4235` | Borders/hairlines |
-| `brand` | `#173326` | `#173326` | Brand/dark action surface |
-| `leaf` | `#3E7424` | `#8EE4A6` | Links, active states |
-| `chlorophyll` | `#93C952` | `#8EE4A6` | Primary action/live data |
-| `growlight` | `#9B4DCA` | `#D58BFF` | Secondary lab signal |
-| `warm` | `#755B40` | `#C9A77F` | Specimen/earthy metadata |
-| `toxic` | `#A34A26` | `#E38B65` | Toxicity/caution |
-| `warning` | `#7A5220` | `#D9B06A` | Warning text/rules |
-| `danger` | `#8C3627` | `#E38B65` | Destructive/error |
-| `data-light` | `#E0A43A` | `#F2C266` | Light gauge |
-| `data-humidity` | `#2F6E84` | `#7CC3D6` | Humidity gauge |
-| `data-warm` | `#D08A3A` | `#D08A3A` | Temperature gauge |
-| `inverse` | `#F7F5EF` | `#F7F5EF` | Text on deep/brand panels |
+| `page` | `#F8F5EC` | `#0B1511` | Page background |
+| `surface` | `#FFFDF8` | `#122119` | Cards, panels, inputs |
+| `sunken` | `#E9EFE3` | `#1A2C21` | Recessed bands, field notes |
+| `ink` | `#1F3028` | `#E8F0E5` | Primary text |
+| `muted` | `#59685D` | `#A4B6A7` | Secondary text |
+| `line` | `#D9E1D2` | `#2A4033` | Borders/hairlines |
+| `brand` | `#1F3D2F` | `#1F3D2F` | Brand/dark action surface |
+| `leaf` | `#47702F` | `#9AD7A3` | Links, active states |
+| `chlorophyll` | `#A9D178` | `#B7E08A` | Primary action/live data |
+| `growlight` | `#8A5BB5` | `#C99BEA` | Secondary lab signal |
+| `warm` | `#8F5230` | `#D8AD82` | Specimen/earthy metadata |
+| `toxic` | `#9B3F26` | `#E59470` | Toxicity/caution |
+| `warning` | `#7D5A1C` | `#DBB870` | Warning text/rules |
+| `danger` | `#963827` | `#E59470` | Destructive/error |
+| `data-light` | `#D99A32` | `#F2C266` | Light gauge |
+| `data-humidity` | `#2D7385` | `#7CC3D6` | Humidity gauge |
+| `data-warm` | `#C9823E` | `#D08A3A` | Temperature gauge |
+| `inverse` | `#FBF9F2` | `#FBF9F2` | Text on deep/brand panels |
+
+Card accent tokens (`.card-accent-*`) set `--card-accent` and `--card-wash` per content family: plant/sage, ecosystem/clay, material/earth, scape/teal, guide/lilac, article/rose, problem/terracotta, tool/sky, substrate/ochre and indoor/moss. Tiles, top rails and hover borders use the same pair, with dimmed variants in dark mode.
 
 Rules:
 
 - `data-theme="light|dark"` is set on `<html>` before paint and persisted under `bioterralab:theme`.
 - Text always accompanies colour: gauge labels, severity labels, toxicity words.
-- `warm` was darkened from the original audit value to pass 4.5:1 on `sunken`.
+- `warm` is darkened for small text on `sunken`; the brighter `#C47D5A` clay is reserved for large accents and card rails.
 - `leaf` is not used as small text on `deep`; use `chlorophyll` there.
 - Semantic tokens are used instead of scattered hex values; hard-coded values remain only inside SVG illustration definitions.
 
@@ -58,9 +60,10 @@ Rules:
 
 - Page padding: 20 px mobile, 32 px tablet, 40 px desktop.
 - Section rhythm: 64–80 px; cards use 16–24 px internal padding.
-- Radii: 4 px small controls, 10 px inputs/buttons, 14 px panels, cloche arch on plant imagery.
+- Radii: 4 px small controls, 10 px inputs/buttons, 14 px panels, 20 px listing cards, cloche arch on plant imagery.
 - Surfaces: `page` → `surface` cards → `sunken` recessed bands. Borders are 1 px `line`.
-- Shadows are reserved for comboboxes/overlays (`shadow-lift`); no floating card shadows.
+- Listing cards use `card-lab`: rounded surface, soft shadow, a 3 px accent rail, a pastel bottom wash and a labelled accent tile (PL, EC, MT, SC, GD, AR, PR, RM, SB or tool number).
+- `card-lab` lifts by 3 px on hover/focus-within, deepens its shadow and tints its border with the family accent. Overlays and comboboxes use `shadow-lift`.
 
 ## 5. Core components
 
@@ -95,6 +98,8 @@ Rules:
 | Glossary | Dictionary row, no image |
 | Indoor | Image or room-placement diagram |
 | Tool | Numbered typographic index/feature panel |
+
+All listing cards share the `card-lab` surface and a family accent pair. The accent tile is the card’s signature mark; it is decorative (`aria-hidden`) so it never replaces the visible title or metadata. Cards keep their existing link structure and heading order.
 
 ## 7. Page-family treatments
 

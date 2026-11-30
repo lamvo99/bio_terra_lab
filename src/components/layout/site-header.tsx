@@ -61,14 +61,11 @@ export function SiteHeader() {
                   prefetch={false}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative rounded px-2.5 py-2 text-[0.8125rem] font-medium transition-colors",
-                    isActive(item.href) ? "text-ink" : "text-ink/75 hover:text-ink",
+                    "relative rounded-lg px-2.5 py-2 text-[0.8125rem] font-medium transition-colors",
+                    isActive(item.href) ? "bg-sunken text-ink" : "text-ink/75 hover:bg-sunken/60 hover:text-ink",
                   )}
                 >
                   {item.label}
-                  {isActive(item.href) ? (
-                    <span className="absolute inset-x-2.5 -bottom-0.5 h-px bg-brand" aria-hidden="true" />
-                  ) : null}
                 </Link>
               </li>
             ))}

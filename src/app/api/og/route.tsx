@@ -83,7 +83,7 @@ export function GET(request: Request) {
           }}
         >
           <span>botanical records · measured parameters · build notes</span>
-          <span style={{ color: "#d58bff" }}>bioterralab.com</span>
+          <span style={{ color: "#d58bff" }}>bioterralab.space</span>
         </div>
       </div>
     ),

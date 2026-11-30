@@ -30,7 +30,7 @@ export const siteSettings = defineType({
       name: "siteUrl",
       title: "Production site URL",
       type: "url",
-      initialValue: "https://bioterralab.com",
+      initialValue: "https://www.bioterralab.space",
     }),
     defineField({
       name: "contactEmail",

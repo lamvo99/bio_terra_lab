@@ -7,7 +7,7 @@ Target: Vercel. This document describes what is prepared in the repository and w
 - A Vercel account with access to the repository.
 - Authorisation to deploy to the chosen domain.
 - Sanity project access (project `ild69yhn`, dataset `production`).
-- The production domain, if it is not `bioterralab.com`.
+- The production domain, `https://www.bioterralab.space` (apex redirects to `www`).
 
 ## 2. Vercel project
 
@@ -27,7 +27,7 @@ Add these in Vercel → Project → Settings → Environment Variables for Produ
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Public | `ild69yhn` |
 | `NEXT_PUBLIC_SANITY_DATASET` | Public | `production` |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Public | `2026-05-25` |
-| `NEXT_PUBLIC_SITE_URL` | Public | `https://bioterralab.com` (or the real domain) |
+| `NEXT_PUBLIC_SITE_URL` | Public | `https://www.bioterralab.space` |
 | `SANITY_API_TOKEN` | Server only | Write-capable token, only if server writes are needed |
 | `SANITY_REVALIDATE_SECRET` | Server only | New random value for production |
 | `NEWSLETTER_PROVIDER_API_KEY` | Server only | Optional; leave unset to keep signup disabled |
@@ -43,8 +43,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 In Sanity project settings → API → CORS origins, add:
 
-- `https://bioterralab.com`
-- `https://www.bioterralab.com` (if used)
+- `https://www.bioterralab.space`
+- `https://bioterralab.space` (apex redirects to `www`)
 - Vercel preview URLs if Studio should work on previews
 
 Allow credentials only if you use authenticated Studio requests from those origins. The public site only needs read access.

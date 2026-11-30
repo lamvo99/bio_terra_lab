@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 export function CardGrid({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3", className)}>{children}</div>
+    <div className={cn("grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3", className)}>{children}</div>
   );
 }
 
@@ -93,7 +93,7 @@ export function PlantCardItem({
   showCompare?: boolean;
 }) {
   return (
-    <article className="group relative flex h-full flex-col">
+    <article className="card-lab card-accent-plant group relative flex h-full flex-col p-3">
       {showCompare ? (
         <CompareButton
           item={{
@@ -127,9 +127,14 @@ export function PlantCardItem({
         </ClocheFrame>
       </Link>
 
-      <div className="flex flex-1 flex-col border-t border-line pt-3">
-        <p className="font-mono text-[0.625rem] italic leading-snug text-muted">{plant.scientificName}</p>
-        <h3 className="mt-1 font-display text-[1.35rem] leading-[1.12] text-ink">
+      <div className="flex flex-1 flex-col border-t border-line/80 px-1 pt-3">
+        <div className="flex items-center gap-2.5">
+          <span className="card-tile card-tile-sm" aria-hidden="true">
+            PL
+          </span>
+          <p className="font-mono text-[0.625rem] italic leading-snug text-muted">{plant.scientificName}</p>
+        </div>
+        <h3 className="mt-2 font-display text-[1.35rem] leading-[1.12] text-ink">
           <TitleLink href={`/plants/${slugOf(plant)}`}>{plant.title}</TitleLink>
         </h3>
 
@@ -174,7 +179,7 @@ export function PlantCardItem({
 
 export function MaterialCardItem({ material }: { material: MaterialCard }) {
   return (
-    <article className="group flex border border-line bg-surface transition-colors hover:border-warm/45">
+    <article className="card-lab card-accent-material group flex overflow-hidden">
       <Link
         href={`/materials/${slugOf(material)}`}
         className="block w-[38%] min-w-[7.5rem] shrink-0 overflow-hidden bg-sunken sm:w-[34%]"
@@ -191,11 +196,16 @@ export function MaterialCardItem({ material }: { material: MaterialCard }) {
         </div>
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col border-l border-line p-4">
-        <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">
-          {humanLevel(material.materialType)}
-        </p>
-        <h3 className="mt-1.5 font-display text-[1.2rem] leading-tight text-ink">
+      <div className="flex min-w-0 flex-1 flex-col border-l border-line/80 p-4">
+        <div className="flex items-center gap-2.5">
+          <span className="card-tile card-tile-sm" aria-hidden="true">
+            MT
+          </span>
+          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">
+            {humanLevel(material.materialType)}
+          </p>
+        </div>
+        <h3 className="mt-2 font-display text-[1.2rem] leading-tight text-ink">
           <TitleLink href={`/materials/${slugOf(material)}`}>{material.title}</TitleLink>
         </h3>
         <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{material.summary}</p>
@@ -229,8 +239,11 @@ export function TerrariumTypeCardItem({
   className?: string;
 }) {
   return (
-    <article className={cn("group relative overflow-hidden border border-line bg-surface", className)}>
-      <Link href={`/terrarium-types/${slugOf(ecosystem)}`} className={cn("block", featured && "sm:h-full")}>
+    <article className={cn("card-lab card-accent-ecosystem group relative overflow-hidden", className)}>
+      <Link href={`/terrarium-types/${slugOf(ecosystem)}`} className={cn("relative block", featured && "sm:h-full")}>
+        <span className="card-tile card-tile-overlay" aria-hidden="true">
+          EC
+        </span>
         <div
           className={cn(
             "relative bg-sunken",
@@ -286,10 +299,10 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
   const layers = buildScapeLayers(scape.substrateRecipe, height, scape.layers);
 
   return (
-    <article className="group flex h-full flex-col">
+    <article className="card-lab card-accent-scape group flex h-full flex-col p-3">
       <Link href={`/scapes/${slugOf(scape)}`} className="block" tabIndex={-1} aria-hidden="true">
         {hasImage(scape.mainImage) ? (
-          <div className="relative aspect-[16/10] overflow-hidden border border-line bg-sunken">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-sunken">
             <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
               <SanityImage
                 image={scape.mainImage}
@@ -302,9 +315,12 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
             <span className="absolute left-3 top-3 bg-deep/85 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-inverse backdrop-blur-sm">
               {scape.ecosystemType?.title ?? "Scape"}
             </span>
+            <span className="card-tile card-tile-overlay left-auto right-3" aria-hidden="true">
+              SC
+            </span>
           </div>
         ) : (
-          <div className="border border-line bg-surface">
+          <div className="overflow-hidden rounded-lg border border-line bg-surface">
             <StrataSection
               compact
               layers={layers}
@@ -319,7 +335,7 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
         )}
       </Link>
 
-      <div className="mt-3 flex flex-1 flex-col border-t border-line pt-3">
+      <div className="mt-3 flex flex-1 flex-col border-t border-line/80 px-1 pt-3">
         <div className="flex items-start justify-between gap-4">
           <h3 className="font-display text-[1.4rem] leading-tight text-ink">
             <TitleLink href={`/scapes/${slugOf(scape)}`}>{scape.title}</TitleLink>
@@ -350,13 +366,18 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
 
 export function GuideCardItem({ guide }: { guide: GuideSummary }) {
   return (
-    <article className="group border-t border-line pt-4">
+    <article className="card-lab card-accent-guide group p-4">
       <div className="flex gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-ink/75">
-            {guide.category?.title ?? "Guide"}
-          </p>
-          <h3 className="mt-1.5 font-display text-[1.3rem] leading-[1.2] text-ink">
+          <div className="flex items-center gap-2.5">
+            <span className="card-tile card-tile-sm" aria-hidden="true">
+              GD
+            </span>
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-ink/75">
+              {guide.category?.title ?? "Guide"}
+            </p>
+          </div>
+          <h3 className="mt-2 font-display text-[1.3rem] leading-[1.2] text-ink">
             <TitleLink href={`/guides/${slugOf(guide)}`}>{guide.title}</TitleLink>
           </h3>
           <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{guide.summary}</p>
@@ -366,7 +387,7 @@ export function GuideCardItem({ guide }: { guide: GuideSummary }) {
             href={`/guides/${slugOf(guide)}`}
             tabIndex={-1}
             aria-hidden="true"
-            className="relative h-[5.5rem] w-[5.5rem] shrink-0 overflow-hidden bg-sunken"
+            className="relative h-[5.5rem] w-[5.5rem] shrink-0 overflow-hidden rounded-lg bg-sunken"
           >
             <SanityImage
               image={guide.mainImage}
@@ -411,13 +432,16 @@ export function ArticleCardItem({
 
   if (!image && featured) {
     return (
-      <article className="group border border-line bg-deep text-inverse">
+      <article className="card-lab card-lab-inverse card-accent-article group bg-deep text-inverse">
         <Link
           href={`/blog/${slugOf(article)}`}
           className="grid gap-8 p-6 md:p-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end lg:p-10"
         >
           <div>
             <MetaRow inverse>
+              <span className="card-tile card-tile-sm" aria-hidden="true">
+                AR
+              </span>
               <span className="font-semibold uppercase tracking-[0.14em] text-chlorophyll">
                 {article.category?.title ?? "Blog"}
               </span>
@@ -450,9 +474,12 @@ export function ArticleCardItem({
 
   if (!image) {
     return (
-      <article className="group flex flex-col border border-line bg-surface">
+      <article className="card-lab card-accent-article group flex flex-col">
         <div className="flex flex-1 flex-col p-5">
           <MetaRow>
+            <span className="card-tile card-tile-sm" aria-hidden="true">
+              AR
+            </span>
             <span className="font-semibold uppercase tracking-[0.14em] text-leaf">
               {article.category?.title ?? "Blog"}
             </span>
@@ -482,8 +509,8 @@ export function ArticleCardItem({
   }
 
   return (
-    <article className="group flex flex-col border border-line bg-surface">
-      <Link href={`/blog/${slugOf(article)}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
+    <article className="card-lab card-accent-article group flex flex-col overflow-hidden">
+      <Link href={`/blog/${slugOf(article)}`} className="relative block overflow-hidden" tabIndex={-1} aria-hidden="true">
         <div className={cn("relative bg-sunken", featured ? "aspect-[16/9] lg:aspect-[21/9]" : "aspect-[16/9]")}>
           <div className="absolute inset-0 transition-transform duration-[650ms] ease-out group-hover:scale-[1.025]">
             <SanityImage
@@ -494,6 +521,9 @@ export function ArticleCardItem({
             />
           </div>
         </div>
+        <span className="card-tile card-tile-overlay" aria-hidden="true">
+          AR
+        </span>
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <MetaRow>
@@ -544,10 +574,15 @@ export function ProblemCardItem({ problem }: { problem: ProblemSummary }) {
         : "border-l-leaf";
 
   return (
-    <article className={cn("group border border-l-2 border-line bg-surface p-5 transition-colors hover:border-leaf/40", tone)}>
+    <article className={cn("card-lab card-accent-problem group border-l-4 p-5", tone)}>
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">
-          Troubleshooting
+        <span className="flex items-center gap-2.5">
+          <span className="card-tile card-tile-sm" aria-hidden="true">
+            PR
+          </span>
+          <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">
+            Troubleshooting
+          </span>
         </span>
         <span className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">{SEVERITY_COPY[severity]}</span>
       </div>
@@ -569,7 +604,7 @@ export function ProblemCardItem({ problem }: { problem: ProblemSummary }) {
 
 export function GlossaryCardItem({ term }: { term: GlossarySummary }) {
   return (
-    <article className="group flex items-baseline justify-between gap-6 border-b border-line py-4">
+    <article className="group -mx-3 flex items-baseline justify-between gap-6 rounded-xl border-b border-line px-3 py-4 transition-colors hover:bg-surface">
       <div>
         <h3 className="font-display text-[1.35rem] text-ink">
           <TitleLink href={`/glossary/${slugOf(term)}`}>{term.term}</TitleLink>
@@ -588,18 +623,24 @@ export function GlossaryCardItem({ term }: { term: GlossarySummary }) {
 export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
   if (!hasImage(space.mainImage)) {
     return (
-      <article className="group flex h-full flex-col">
+      <article className="card-lab card-accent-indoor group flex h-full flex-col p-3">
         <Link href={`/indoor-green-spaces/${slugOf(space)}`} className="block" tabIndex={-1} aria-hidden="true">
           <RoomPlacementDiagram
             compact
+            className="rounded-lg"
             title={space.title}
             roomContext={space.roomContext}
             lightConditions={space.lightConditions}
           />
         </Link>
-        <div className="flex flex-1 flex-col border-t border-line pt-3">
-          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Indoor green world</p>
-          <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight text-ink">
+        <div className="flex flex-1 flex-col border-t border-line/80 px-1 pt-3">
+          <div className="flex items-center gap-2.5">
+            <span className="card-tile card-tile-sm" aria-hidden="true">
+              RM
+            </span>
+            <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Indoor green world</p>
+          </div>
+          <h3 className="mt-2 font-display text-[1.35rem] leading-tight text-ink">
             <TitleLink href={`/indoor-green-spaces/${slugOf(space)}`}>{space.title}</TitleLink>
           </h3>
           <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{space.summary}</p>
@@ -615,8 +656,13 @@ export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
   }
 
   return (
-    <article className="group flex h-full flex-col">
-      <Link href={`/indoor-green-spaces/${slugOf(space)}`} className="block overflow-hidden border border-line" tabIndex={-1} aria-hidden="true">
+    <article className="card-lab card-accent-indoor group flex h-full flex-col p-3">
+      <Link
+        href={`/indoor-green-spaces/${slugOf(space)}`}
+        className="block overflow-hidden rounded-lg border border-line"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <div className="relative aspect-[4/3] bg-sunken">
           <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.025]">
             <SanityImage
@@ -628,9 +674,14 @@ export function IndoorSpaceCardItem({ space }: { space: IndoorSpaceCard }) {
           </div>
         </div>
       </Link>
-      <div className="flex flex-1 flex-col border-t border-line pt-3">
-        <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Indoor green world</p>
-        <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight text-ink">
+      <div className="flex flex-1 flex-col border-t border-line/80 px-1 pt-3">
+        <div className="flex items-center gap-2.5">
+          <span className="card-tile card-tile-sm" aria-hidden="true">
+            RM
+          </span>
+          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Indoor green world</p>
+        </div>
+        <h3 className="mt-2 font-display text-[1.35rem] leading-tight text-ink">
           <TitleLink href={`/indoor-green-spaces/${slugOf(space)}`}>{space.title}</TitleLink>
         </h3>
         <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-relaxed text-muted">{space.summary}</p>
@@ -658,9 +709,11 @@ export function ToolCardItem({ tool }: { tool: ToolSummary }) {
         : `/tools/${tool.slug.current}`;
 
   return (
-    <article className="group flex flex-col border border-line bg-surface p-5 transition-colors hover:border-leaf/45">
+    <article className="card-lab card-accent-tool group flex flex-col p-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[0.8125rem] text-muted">{displayNumber}</span>
+        <span className="card-tile card-tile-sm" aria-hidden="true">
+          {displayNumber}
+        </span>
         {!isCore ? <Badge tone="earth">Planner</Badge> : null}
       </div>
       <h3 className="mt-4 font-display text-[1.3rem] leading-tight text-ink">
@@ -687,7 +740,7 @@ export function SubstrateCardItem({ recipe }: { recipe: SubstrateCard }) {
     .slice(0, 3);
 
   return (
-    <article className="group flex flex-col border border-line bg-surface transition-colors hover:border-warm/45">
+    <article className="card-lab card-accent-substrate group flex flex-col overflow-hidden">
       {textures.length > 0 ? (
         <Link href={`/substrates/${slugOf(recipe)}`} tabIndex={-1} aria-hidden="true" className="block">
           <div className="grid grid-cols-3 gap-px border-b border-line bg-line">
@@ -706,11 +759,16 @@ export function SubstrateCardItem({ recipe }: { recipe: SubstrateCard }) {
         </Link>
       ) : null}
       <div className="flex items-start justify-between gap-4 border-b border-line p-5">
-        <div>
-          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">Substrate recipe</p>
-          <h3 className="mt-1.5 font-display text-[1.25rem] leading-tight text-ink">
-            <TitleLink href={`/substrates/${slugOf(recipe)}`}>{recipe.title}</TitleLink>
-          </h3>
+        <div className="flex items-start gap-2.5">
+          <span className="card-tile card-tile-sm" aria-hidden="true">
+            SB
+          </span>
+          <div>
+            <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-warm">Substrate recipe</p>
+            <h3 className="mt-1.5 font-display text-[1.25rem] leading-tight text-ink">
+              <TitleLink href={`/substrates/${slugOf(recipe)}`}>{recipe.title}</TitleLink>
+            </h3>
+          </div>
         </div>
         <span className="shrink-0 font-display text-[2rem] leading-none text-leaf">{parts}</span>
       </div>

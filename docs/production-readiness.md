@@ -1,7 +1,7 @@
 # Production readiness
 
 Date: 30 November 2026  
-Decision: **NOT READY FOR PRODUCTION DEPLOYMENT** — code and automated gates pass, but the custom domain/DNS and production environment values are not verified.
+Decision: **NOT READY FOR PRODUCTION DEPLOYMENT** — the `https://www.bioterralab.space` host is live, but production environment values, the legacy `vercel.app` redirect and the dependency-risk decision are not verified.
 
 This is not a deployment. No production release was performed as part of this task.
 
@@ -24,7 +24,7 @@ This is not a deployment. No production release was performed as part of this ta
 | Metadata | Canonicals/OG use configured HTTPS site URL; dynamic OG route | Metadata + `/api/og` |
 | Secrets | No write token in client bundle; `.env.local` ignored | Build inspection / git status |
 | Content migrations | Backups written before patches | `sanity-backups/*.json` |
-| Domain/DNS | **Blocked** | Domain currently serves a parking page |
+| Domain/DNS | **Active** | `https://www.bioterralab.space` serves 200; apex 308 to `www`; `.com` remains parked/unused |
 | Production env values | **Blocked** | Not visible from this workspace |
 
 ## 2. Environment requirements
@@ -35,7 +35,7 @@ Required in Vercel Production:
 NEXT_PUBLIC_SANITY_PROJECT_ID=ild69yhn
 NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2026-05-25
-NEXT_PUBLIC_SITE_URL=https://<verified-custom-domain>
+NEXT_PUBLIC_SITE_URL=https://www.bioterralab.space
 SANITY_REVALIDATE_SECRET=<new production secret>
 # Optional for the public runtime; required only for seed/migration jobs.
 # Do not expose this to the browser or reuse the local token.
@@ -61,24 +61,23 @@ Do not use `--allow-local` for a release.
 
 ## 3. Verified live state
 
-- Local release candidate is committed on `main` but **not pushed** (see `git log -1`), so it has not triggered a Vercel deployment.
-- Latest pushed commit: `55def4a`; the existing Vercel deployment therefore still serves the previous build.
-- Current Vercel production URL: `https://bio-terra-lab.vercel.app`
-- Latest deployed sitemap observed: `2026-11-29T05:56:49Z`, generated after the `55def4a` push.
-- `https://bioterralab.com` and `https://www.bioterralab.com` currently return a 114-byte parking/lander document, not the application.
-- Therefore the custom domain and its 301 redirect are **not active**.
+- Canonical host: `https://www.bioterralab.space` (verified 200, Next.js application).
+- The apex `https://bioterralab.space` returns a 308 permanent redirect to `https://www.bioterralab.space`.
+- `https://bioterralab.com` remains a parked/lander domain and is **not** the canonical host.
+- Local release work is committed on `main` but not pushed, so the live `.space` deployment may serve an older build until an authorised push.
+- The previous Vercel URL `https://bio-terra-lab.vercel.app` still exists; confirm whether it redirects to the `.space` host before release.
 
 ## 4. External blockers and exact actions
 
-1. **Attach the custom domain in Vercel**
-   - Vercel → Project → Settings → Domains → add `bioterralab.com` and `www.bioterralab.com`.
-   - Update the registrar DNS records exactly as Vercel instructs.
-   - Set the apex as primary and redirect `www` to the apex (or the reverse, consistently).
+1. **Keep the custom domain attached**
+   - Vercel → Project → Settings → Domains must keep `bioterralab.space` and `www.bioterralab.space` attached.
+   - Keep the apex → `www` 308 redirect and confirm HTTPS.
+   - The older `bioterralab.com` remains parked; do not use it as the canonical host.
 2. **Set the production site URL**
-   - Add `NEXT_PUBLIC_SITE_URL=https://bioterralab.com` in Vercel Production.
+   - Add `NEXT_PUBLIC_SITE_URL=https://www.bioterralab.space` in Vercel Production.
    - Redeploy and confirm canonical and `og:url` in the live HTML.
-3. **Redirect `vercel.app` to the custom domain**
-   - Add a Vercel redirect from `bio-terra-lab.vercel.app` to `https://bioterralab.com` (301) at the project/domain level.
+3. **Redirect the old `vercel.app` host**
+   - Add a Vercel redirect from `bio-terra-lab.vercel.app` to `https://www.bioterralab.space` (301) at the project/domain level.
    - Verify with `curl -I`.
 4. **Production Sanity values**
    - Confirm project/dataset/API version and a server-only token exist only where seed/migration jobs run.
@@ -86,7 +85,7 @@ Do not use `--allow-local` for a release.
 5. **Preview protection**
    - The app sends `X-Robots-Tag: noindex, nofollow` when `VERCEL_ENV=preview`. Confirm the header on a live preview deployment.
 6. **Search Console / Bing**
-   - Submit `https://bioterralab.com/sitemap.xml` after the domain is live.
+   - Submit `https://www.bioterralab.space/sitemap.xml` after the domain is live.
 7. **Legal review**
    - Privacy, terms and affiliate disclosure remain plain-language drafts for the operating jurisdiction.
 8. **Content/editorial**
@@ -96,7 +95,7 @@ Do not use `--allow-local` for a release.
 
 ## 5. Why the decision is NOT READY
 
-The application build is release-shaped, but the audit’s highest-severity production issue — the custom domain and canonical origin — is still external to the codebase. Shipping now would leave the public brand domain on a parking page and would make the Vercel URL the only working origin. That is a release blocker, not a code defect.
+The canonical host `https://www.bioterralab.space` is live and the apex redirects to it, so the earlier parking-domain blocker is resolved for `.space`. The release is still held because the production environment values and the legacy `bio-terra-lab.vercel.app` redirect are unverified, and the dependency advisory set still needs an owner decision. The parked `bioterralab.com` domain must not be used as canonical.
 
 Additional release concern: after upgrading Next.js from `15.5.22` to the patched `15.5.29`, adding a `sharp@0.35.6` override and upgrading direct `zod` to `4.6.7`, `npm audit --omit=dev` reports **29 transitive advisories**: 18 moderate, 10 high and 1 critical. The full tree including development dependencies reports 32 (19 moderate, 10 high, 3 critical). The single critical advisory is `decompress`, reached through `sanity@3 → @sanity/cli`; it is an archive-extraction utility used by Studio/CLI tooling, not by a public request handler or the public browser bundle. The high `postcss` advisory is inside Next.js’s nested dependency; fixing it requires a Next 16 major upgrade. The remaining high packages are Sanity Studio/CLI tooling (`@architect/*`, `@sanity/cli`, `@sanity/codegen`, `@sanity/runtime-cli`, `adm-zip`, `glob`, `zod`). A Studio major upgrade is required to clear them; `npm audit fix --force` proposes `sanity@6` and must not be applied without a dedicated upgrade branch and Studio validation.
 

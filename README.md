@@ -19,6 +19,7 @@ Design and release documentation:
 - [`docs/production-readiness.md`](docs/production-readiness.md) — release gates and external blockers
 - [`docs/release-blockers.md`](docs/release-blockers.md) — exact domain/env/dependency actions
 - [`docs/feature-development-report.md`](docs/feature-development-report.md) — plant comparison and tool workflow phase
+- [`docs/visual-refresh-report.md`](docs/visual-refresh-report.md) — brighter palette, signature cards and `.space` canonical link
 
 ---
 

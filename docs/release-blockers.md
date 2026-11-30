@@ -6,31 +6,33 @@ Local release candidate: see `git log -1` (not pushed)
 Remote `origin/main`: `55def4a`  
 Deployment: **none performed**
 
-## 1. Custom domain and DNS — BLOCKED (owner action)
+## 1. Custom domain and DNS — ACTIVE ON `.space`, `.com` PARKED
 
 Observed on 30 November 2026:
 
 | Host | DNS | Response |
 |---|---|---|
+| `www.bioterralab.space` | CNAME `ff2cefc7ffcc6f85.vercel-dns-017.com` | 200, Next.js application |
+| `bioterralab.space` | A `216.198.79.1` | 308 permanent redirect to `https://www.bioterralab.space/` |
 | `bioterralab.com` | NS `ns1.afternic.com`, `ns2.afternic.com`; A `13.248.169.48`, `76.223.54.146` | 200, 114-byte parking/lander document |
 | `www.bioterralab.com` | A `13.248.169.48`, `76.223.54.146` | 200, 114-byte parking/lander document |
 | `bio-terra-lab.vercel.app` | Vercel anycast A records | 200, Next.js application |
 
-This is a **domain-control blocker**, not a code blocker. No Vercel CLI, `.vercel/project.json` or dashboard access is available in this workspace. Do not use the parked domain as the production canonical.
+The `.space` domain is the production canonical. The `.com` domain is still a parked/for-sale domain and must not be used. No Vercel CLI, `.vercel/project.json` or dashboard access is available in this workspace.
 
 ### Exact owner actions
 
-1. Regain DNS/registrar control for `bioterralab.com`; the Afternic nameservers indicate a parked/for-sale domain rather than the Vercel project.
-2. In Vercel → Project → Settings → Domains, add `bioterralab.com` and `www.bioterralab.com`.
-3. Copy the **exact** A/AAAA/CNAME records or nameservers Vercel shows for this project into the registrar. Do not use the parked IPs above and do not use guessed Vercel values.
-4. Choose one canonical host (apex or `www`), redirect the other permanently, and redirect `bio-terra-lab.vercel.app` to the custom domain with a single 301 hop.
-5. Wait for DNS propagation and Vercel-issued HTTPS, then verify:
-   - `curl -I https://bioterralab.com` → 200 + `/`
-   - `curl -I https://www.bioterralab.com` → 301/308 to the canonical host
-   - `curl -I https://bio-terra-lab.vercel.app` → 301/308 to the custom domain
+1. Keep `bioterralab.space` and `www.bioterralab.space` attached to the Vercel project.
+2. Keep the apex → `www` 308 redirect; do not reverse it without a redirect update.
+3. Redirect `bio-terra-lab.vercel.app` to `https://www.bioterralab.space` with a single 301 hop.
+4. Wait for DNS propagation and Vercel-issued HTTPS, then verify:
+   - `curl -I https://www.bioterralab.space` → 200 + `/`
+   - `curl -I https://bioterralab.space` → 308 to the `www` host
+   - `curl -I https://bio-terra-lab.vercel.app` → 301/308 to `https://www.bioterralab.space`
    - no redirect loop
    - deep routes such as `/plants/ficus-pumila` and `/terrarium-types/closed-tropical` resolve.
-6. Set `NEXT_PUBLIC_SITE_URL=https://<canonical-domain>` in Vercel Production and redeploy.
+5. Set `NEXT_PUBLIC_SITE_URL=https://www.bioterralab.space` in Vercel Production and redeploy.
+6. Leave `bioterralab.com` parked unless the owner explicitly buys/attaches it; it is not part of this release.
 
 ## 2. Production environment — BLOCKED (owner action)
 
@@ -42,7 +44,7 @@ Required Production values:
 NEXT_PUBLIC_SANITY_PROJECT_ID=ild69yhn
 NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2026-05-25
-NEXT_PUBLIC_SITE_URL=https://<verified-canonical-domain>
+NEXT_PUBLIC_SITE_URL=https://www.bioterralab.space
 SANITY_REVALIDATE_SECRET=<new production-only secret>
 ```
 
@@ -108,7 +110,7 @@ Do not claim 100% photographic coverage; diagrams are not photographs.
 
 | Blocker | Status |
 |---|---|
-| Custom domain/DNS/301 | **Owner-blocked** |
+| Custom domain/DNS/301 | **Active on `.space`** — legacy `vercel.app` redirect still owner-checked; `.com` remains parked and unused |
 | Production env/Vercel scopes | **Owner-blocked** |
 | Dependency critical/high review | **Partial** — Studio/CLI risk acceptance or major upgrade |
 | Image coverage | **Partial** — 73/126, 53 unresolved, diagrams not photos |
@@ -116,4 +118,4 @@ Do not claim 100% photographic coverage; diagrams are not photographs.
 | Code, build, tests, a11y, responsive | **Pass** |
 | Push/deploy | **Not performed** |
 
-Release decision remains **NOT READY** until the domain, production environment and dependency-risk decision are confirmed by the owner.
+Release decision remains **NOT READY** until the production environment, the legacy `vercel.app` redirect and the dependency-risk decision are confirmed by the owner. The `.space` canonical host itself is live.
