@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { calculateVolume, drainageEstimate, validateVolumeInput, type ContainerShape, type LengthUnit } from "@/features/tools/lib/volume";
 import {
@@ -205,6 +206,16 @@ export function VolumeCalculator() {
                 {warning}
               </ResultNote>
             ))}
+
+            <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
+              <Link
+                href={`/tools/substrate-calculator?volume=${encodeURIComponent(result.usableLiters.toFixed(2))}`}
+                className="inline-flex h-10 items-center bg-brand px-4 text-[0.8125rem] font-medium text-inverse hover:bg-deep"
+              >
+                Use this volume in the substrate calculator →
+              </Link>
+              <span className="text-[0.6875rem] text-muted">Carries the usable litres forward.</span>
+            </div>
 
             <ToolMethod>
               <p>

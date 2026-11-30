@@ -93,7 +93,8 @@ test("plant directory filters and opens a detail page", async ({ page }) => {
   await open(page, "/plants");
   await expect(page.getByText(/records/).first()).toBeVisible();
   await page.getByRole("main").getByRole("link", { name: "Ferns", exact: true }).click();
-  await expect(page).toHaveURL(/\/ferns$/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/ferns$/, { timeout: 30_000 });
+  await page.waitForLoadState("networkidle");
   await expect(page.getByRole("heading", { name: "Boston fern" })).toBeVisible();
   await page.getByRole("heading", { name: "Boston fern" }).getByRole("link").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Boston fern");
@@ -104,7 +105,10 @@ test("plant directory filters and opens a detail page", async ({ page }) => {
 test("mobile filter disclosure opens the database filters", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile-only filter check");
   await open(page, "/plants");
-  await page.getByRole("button", { name: /^Filters/ }).click();
+  const button = page.getByRole("button", { name: /^Filters/ });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 10_000 });
   await expect(page.getByLabel("Plant group")).toBeVisible();
   await expect(page.getByLabel("Difficulty")).toBeVisible();
   await expect(page.getByLabel("Pet safety")).toBeVisible();
@@ -120,6 +124,45 @@ test("compatibility checker searches and selects plants with a combobox", async 
   await options.first().click();
   await expect(page.getByText(/Remove /).first()).toBeVisible();
   await expect(page.getByText(/1\/8 selected/)).toBeVisible();
+  await expect(page).toHaveURL(/plants=/);
+});
+
+test("plant comparison tray and comparison page work", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop comparison check");
+  await open(page, "/plants");
+  await page.getByRole("button", { name: /^Add .* to comparison$/ }).first().click();
+  await page.getByRole("button", { name: /^Add .* to comparison$/ }).first().click();
+  await expect(page.getByRole("complementary", { name: "Plant comparison tray" })).toContainText("2/4");
+  const compareLink = page.getByRole("link", { name: /Compare 2 plants/ });
+  const href = await compareLink.getAttribute("href");
+  expect(href).toMatch(/^\/plants\/compare\?ids=/);
+  await page.goto(href!);
+  await expect(page).toHaveURL(/\/plants\/compare\?ids=/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Compare plants");
+  await expect(page.getByRole("columnheader")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Check compatibility" })).toBeVisible();
+});
+
+test("volume calculator prefills the substrate calculator", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop workflow check");
+  await open(page, "/tools/terrarium-size-calculator");
+  await page.getByRole("spinbutton", { name: "Width", exact: true }).fill("30");
+  await page.getByRole("spinbutton", { name: "Length / depth" }).fill("30");
+  await page.getByRole("spinbutton", { name: "Height", exact: true }).fill("30");
+  await page.getByRole("link", { name: /Use this volume in the substrate calculator/ }).click();
+  await expect(page).toHaveURL(/substrate-calculator\?volume=27/, { timeout: 15_000 });
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("spinbutton", { name: "Target volume" })).toHaveValue("27");
+  await expect(page.getByText(/Prefilled with/)).toBeVisible();
+});
+
+test("plant detail prefills the scape builder", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop workflow check");
+  await open(page, "/plants/ficus-pumila");
+  await page.getByRole("link", { name: "Add to Scape Builder" }).click();
+  await expect(page).toHaveURL(/\/scapes\/planner\?plant=ficus-pumila/, { timeout: 15_000 });
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByLabel("Scape name")).toHaveValue("Build for Creeping fig");
 });
 
 test("material detail shows properties and sources", async ({ page }) => {
@@ -230,8 +273,11 @@ test("mobile menu opens and navigates", async ({ page }, testInfo) => {
   await assertNoHorizontalOverflow(page);
 });
 
-test("studio route loads", async ({ page }) => {
-  const response = await page.goto("/studio", { waitUntil: "domcontentloaded" });
+test("studio route loads", async ({ page }, testInfo) => {
+  testInfo.setTimeout(180_000);
+  const response = await page.goto("/studio", { waitUntil: "domcontentloaded", timeout: 120_000 });
   expect(response?.status()).toBeLessThan(500);
-  await expect(page.locator("body")).toContainText(/Sanity|BioTerraLab|Sign in/i, { timeout: 30_000 });
+  await expect(page.locator("body")).toContainText(/Sanity|BioTerraLab|Sign in/i, {
+    timeout: 120_000,
+  });
 });

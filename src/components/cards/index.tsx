@@ -16,7 +16,9 @@ import type {
 import { slugOf } from "@/lib/content/routes";
 import { formatDate, humanLevel } from "@/lib/utils";
 import { SanityImage } from "@/components/content/sanity-image";
+import { imageUrl } from "@/sanity/lib/image";
 import { Badge } from "@/components/ui/primitives";
+import { CompareButton } from "@/features/plants/compare-context";
 import { BotanicalPlate, ClocheFrame, EcosystemDiagram, ParamGauge, RoomPlacementDiagram, StrataSection } from "@/components/ui/lab";
 import {
   buildScapeLayers,
@@ -81,9 +83,28 @@ function TitleLink({
 
 /* ------------------------------- Plant ---------------------------------- */
 
-export function PlantCardItem({ plant, priority }: { plant: PlantCard; priority?: boolean }) {
+export function PlantCardItem({
+  plant,
+  priority,
+  showCompare,
+}: {
+  plant: PlantCard;
+  priority?: boolean;
+  showCompare?: boolean;
+}) {
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group relative flex h-full flex-col">
+      {showCompare ? (
+        <CompareButton
+          item={{
+            id: plant._id,
+            title: plant.title,
+            slug: plant.slug.current,
+            scientificName: plant.scientificName,
+            image: imageUrl(plant.mainImage?.image, 80, 80),
+          }}
+        />
+      ) : null}
       <Link href={`/plants/${slugOf(plant)}`} className="block" tabIndex={-1} aria-hidden="true">
         <ClocheFrame
           label={plantGroupLabel(plant.plantGroup)}

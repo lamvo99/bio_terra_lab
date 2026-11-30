@@ -133,6 +133,21 @@ export interface PlantCard extends BaseCard {
   tags?: TagRef[] | null;
 }
 
+export interface PlantCompare extends PlantCard {
+  family?: string | null;
+  origin?: string | null;
+  growthHabit?: string | null;
+  temperature?: { minC?: number | null; maxC?: number | null; note?: string | null } | null;
+  matureSize?: { heightCm?: number | null; spreadCm?: number | null; note?: string | null } | null;
+  suitability?: {
+    terrarium?: Suitability | null;
+    paludarium?: Suitability | null;
+    bioactiveVivarium?: Suitability | null;
+    notes?: string | null;
+  } | null;
+  petSafety?: string | null;
+}
+
 export interface PlantDetail extends PlantCard {
   commonNames?: string[] | null;
   synonyms?: string[] | null;

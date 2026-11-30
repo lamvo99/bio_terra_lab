@@ -42,7 +42,7 @@ Verified against the running production build on 29 November 2026 (final Living 
 ## Quality
 
 - [x] 68 unit tests pass
-- [x] 33 E2E checks pass; 7 project-specific skips by design
+- [x] 36 E2E checks pass; 10 project-specific skips by design
 - [x] 169 sitemap URLs plus search return 200; the intentional missing route returns 404
 - [x] 133 image elements checked across representative routes: 0 persistent broken images, 0 missing `alt` attributes
 - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on home, plants, plant detail, compatibility, blog and scapes
@@ -51,7 +51,7 @@ Verified against the running production build on 29 November 2026 (final Living 
 - [x] Build output has no client-side secrets
 - [x] Image overhaul: 73 content covers + 10 gallery + 1 hero in use; 0 metadata issues; 57.9% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
 - [x] UI/UX audit, remediation matrix, redesign report and design system: `docs/audit-remediation-matrix.md`, `docs/ui-ux-redesign-report.md`, `docs/design-system.md`
-- [x] Axe WCAG 2.2 AA: 0 violations across 8 routes × light/dark
+- [x] Axe WCAG 2.2 AA: 0 violations across 9 routes × light/dark
 
 ## Production
 

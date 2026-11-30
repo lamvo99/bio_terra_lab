@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { CompareProvider, CompareTray } from "@/features/plants/compare-context";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { siteSettingsQuery } from "@/sanity/lib/queries";
 import { imageUrl } from "@/sanity/lib/image";
@@ -80,7 +81,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const announcement = settings?.announcement;
 
   return (
-    <>
+    <CompareProvider>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:text-inverse"
@@ -106,8 +107,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <SiteFooter settings={settings} />
+      <CompareTray />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-    </>
+    </CompareProvider>
   );
 }

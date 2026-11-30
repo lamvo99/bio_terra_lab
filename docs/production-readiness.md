@@ -1,6 +1,6 @@
 # Production readiness
 
-Date: 29 November 2026  
+Date: 30 November 2026  
 Decision: **NOT READY FOR PRODUCTION DEPLOYMENT** — code and automated gates pass, but the custom domain/DNS and production environment values are not verified.
 
 This is not a deployment. No production release was performed as part of this task.
@@ -13,8 +13,8 @@ This is not a deployment. No production release was performed as part of this ta
 | Lint | Pass | `npm run lint` |
 | TypeScript | Pass | `npm run typecheck` |
 | Unit tests | Pass — 68 | `npm run test` |
-| E2E | Pass — 33 passed, 7 project-design skips | Playwright |
-| Accessibility | Pass — 0 axe violations, 14 route/theme runs | `npm run a11y:audit` |
+| E2E | Pass — 36 passed, 10 project-design skips | Playwright |
+| Accessibility | Pass — 0 axe violations, 18 route/theme runs | `npm run a11y:audit` |
 | Lighthouse | 100/100/100 on 6 representative routes | Home, plants, plant detail, compatibility, blog, scapes |
 | Route crawl | 169 sitemap URLs 200; search 200; intentional missing route 404 | Fetch crawl |
 | Initial HTML | `<main>` before `<footer>`; no “Loading content” copy | HTML order check |

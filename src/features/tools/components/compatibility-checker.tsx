@@ -49,18 +49,33 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [urlReady, setUrlReady] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [env, setEnv] = useState(DEFAULTS);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const raw = params.get("plants");
-    if (!raw) return;
+    if (!raw) {
+      setUrlReady(true);
+      return;
+    }
     const valid = raw
       .split(",")
       .filter((id) => plants.some((plant) => plant.id === id))
       .slice(0, 8);
     if (valid.length > 0) setSelected(valid);
+    setUrlReady(true);
   }, [plants]);
+
+  useEffect(() => {
+    if (!urlReady) return;
+    const params = new URLSearchParams(window.location.search);
+    if (selected.length > 0) params.set("plants", selected.join(","));
+    else params.delete("plants");
+    const queryString = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${queryString ? `?${queryString}` : ""}`);
+  }, [selected, urlReady]);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -99,6 +114,16 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
     setSelected((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : current.length >= 8 ? current : [...current, id],
     );
+  }
+
+  async function copyResultLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
@@ -340,6 +365,19 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
                 {env.enclosure.replace("-", " ")} enclosure.
               </p>
             ) : null}
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={copyResultLink}
+                className="inline-flex h-9 items-center border border-line bg-surface px-3 text-[0.75rem] font-medium text-ink hover:bg-sunken"
+              >
+                {copied ? "Link copied" : "Copy result link"}
+              </button>
+              <span className="text-[0.6875rem] text-muted" aria-live="polite">
+                {copied ? "The selected plants and environment are in the URL." : "Share this comparison by URL."}
+              </span>
+            </div>
 
             <div className="overflow-x-auto border border-line">
               <table className="w-full text-left text-[0.6875rem]">

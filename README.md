@@ -18,6 +18,7 @@ Design and release documentation:
 - [`docs/test-plan.md`](docs/test-plan.md) — test scope and results
 - [`docs/production-readiness.md`](docs/production-readiness.md) — release gates and external blockers
 - [`docs/release-blockers.md`](docs/release-blockers.md) — exact domain/env/dependency actions
+- [`docs/feature-development-report.md`](docs/feature-development-report.md) — plant comparison and tool workflow phase
 
 ---
 

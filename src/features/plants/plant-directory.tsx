@@ -189,7 +189,7 @@ export async function PlantDirectory({
           ) : (
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {plants.map((plant, index) => (
-                <PlantCardItem key={plant._id} plant={plant} priority={index < 3} />
+                <PlantCardItem key={plant._id} plant={plant} priority={index < 3} showCompare />
               ))}
             </div>
           )}

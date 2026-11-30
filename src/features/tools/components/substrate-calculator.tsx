@@ -27,9 +27,15 @@ const DEFAULT_CUSTOM = [
   { id: "custom-3", name: "Pumice", parts: "1" },
 ];
 
-export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
+export function SubstrateCalculator({
+  recipes,
+  initialVolume,
+}: {
+  recipes: RecipeOption[];
+  initialVolume?: string;
+}) {
   const [recipeId, setRecipeId] = useState(recipes[0]?.id ?? CUSTOM);
-  const [target, setTarget] = useState("6");
+  const [target, setTarget] = useState(initialVolume ?? "6");
   const [waste, setWaste] = useState("10");
   const [custom, setCustom] = useState(DEFAULT_CUSTOM);
 
@@ -63,7 +69,7 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
 
   function reset() {
     setRecipeId(recipes[0]?.id ?? CUSTOM);
-    setTarget("6");
+    setTarget(initialVolume ?? "6");
     setWaste("10");
     setCustom(DEFAULT_CUSTOM);
   }
@@ -74,6 +80,12 @@ export function SubstrateCalculator({ recipes }: { recipes: RecipeOption[] }) {
       intro="Enter the volume of substrate you need. The recipe is normalised automatically, so any ratio works."
       form={
         <>
+          {initialVolume ? (
+            <p className="border-l-2 border-leaf/60 pl-3 text-[0.75rem] leading-relaxed text-muted">
+              Prefilled with <strong className="text-ink">{initialVolume} L</strong> from the container volume
+              calculator. You can adjust it.
+            </p>
+          ) : null}
           <Field label="Recipe" htmlFor="recipe">
             <SelectInput id="recipe" value={recipeId} onChange={setRecipeId} options={options} />
           </Field>

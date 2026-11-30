@@ -45,7 +45,7 @@ New regression coverage in this pass:
 
 ## 3. End-to-end tests (`tests/e2e/smoke.spec.ts`)
 
-33 passed, 7 skipped by project design (desktop-only or mobile-only checks).
+36 passed, 10 skipped by project design (desktop-only or mobile-only checks).
 
 | Journey | Coverage |
 |---|---|
@@ -55,7 +55,9 @@ New regression coverage in this pass:
 | Search overlay | Query → result → detail |
 | Plant directory | Quick filter → `/ferns` → detail and field note |
 | Mobile filters | Disclosure opens; plant group selection navigates |
-| Compatibility | Searchable combobox selects a plant; score and heuristic explanation appear |
+| Compatibility | Searchable combobox selects a plant; score and heuristic explanation appear; URL restores selection |
+| Comparison | Add two plants from the directory → tray → comparison table and compatibility link |
+| Workflow | Volume result prefills substrate target; plant detail prefills the Scape Builder |
 | Plant detail | Licensed image credit visible |
 | Material detail | Properties and sources |
 | Blog | Listing → article body and sources |
@@ -77,12 +79,14 @@ Console errors are collected per test and fail the test unless they are known br
 - `/`
 - `/plants`
 - `/plants/ficus-pumila`
+- `/plants/compare?ids=plant-ficus-pumila,plant-asplenium-nidus`
 - `/tools/plant-compatibility`
 - `/blog`
 - `/guides/build-closed-terrarium`
 - `/privacy`
+- `/terrarium-types/paludarium`
 
-Each route is tested in light and dark themes (16 runs). Result: **0 violations**.
+Each route is tested in light and dark themes (18 runs). Result: **0 violations**.
 
 Manual keyboard checks:
 

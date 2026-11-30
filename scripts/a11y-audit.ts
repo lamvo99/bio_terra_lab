@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const routes = ["/", "/plants", "/plants/ficus-pumila", "/tools/plant-compatibility", "/blog", "/guides/build-closed-terrarium", "/privacy", "/terrarium-types/paludarium"];
+const routes = ["/", "/plants", "/plants/ficus-pumila", "/plants/compare?ids=plant-ficus-pumila,plant-asplenium-nidus", "/tools/plant-compatibility", "/blog", "/guides/build-closed-terrarium", "/privacy", "/terrarium-types/paludarium"];
 
 async function main() {
 const browser = await chromium.launch();

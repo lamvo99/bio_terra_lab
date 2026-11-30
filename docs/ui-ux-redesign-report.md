@@ -146,7 +146,7 @@ Strata sections and gauges scale vertically rather than shrinking labels. The mo
 - Focus outline uses the leaf token at 2 px with 3 px offset.
 - Reduced-motion media query retained.
 - Text and data are always accompanied by labels; colour is never the only channel.
-- Automated axe audit: 8 routes × light/dark = 16 runs, 0 WCAG 2.2 AA violations.
+- Automated axe audit: 9 routes × light/dark = 16 runs, 0 WCAG 2.2 AA violations.
 - Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on home, plants, plant detail, compatibility, blog and scapes.
 
 ## 6. Before / after evidence

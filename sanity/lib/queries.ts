@@ -142,6 +142,14 @@ export const plantsForGroupQuery = `*[_type == "plant" && status == "published" 
 
 export const plantsForGroupsQuery = `*[_type == "plant" && status == "published" && plantGroup in $groups] | order(featured desc, title asc) [0...6] ${plantCardProjection}`;
 
+export const plantsByIdsQuery = `*[_type == "plant" && status == "published" && _id in $ids] | order(title asc) {
+  _id, _type, title, slug, summary, featured, editorialConfidence,
+  scientificName, plantGroup, difficulty, lightLevel, humidity, toxicity, growthRate, growthHabit, aquatic,
+  family, origin, temperature, matureSize, suitability, petSafety,
+  "mainImage": mainImage${imageFields},
+  "tags": ${tagFields}
+}`;
+
 export const plantOptionsQuery = `*[_type == "plant" && status == "published"] | order(title asc){
   _id, title, slug, scientificName, plantGroup, difficulty, lightLevel, humidity, temperature,
   moisturePreference, airflow, suitability, toxicity, aquatic,

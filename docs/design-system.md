@@ -114,6 +114,6 @@ Tested at 1440, 1024, 768, 390, 360 and 320 px. One column below 640 px; two col
 - Semantic landmarks, main-before-footer HTML, heading order repaired.
 - Visible `:focus-visible` outline; skip link.
 - Every icon-only control has an accessible name; dialogs/comboboxes manage focus and keyboard.
-- Axe: 0 WCAG 2.2 AA violations across 8 routes × light/dark.
+- Axe: 0 WCAG 2.2 AA violations across 9 routes × light/dark.
 - Lighthouse: 100 accessibility on representative routes.
 - Reduced motion respected; colour never sole carrier of meaning.
