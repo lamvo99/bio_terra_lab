@@ -237,6 +237,41 @@ describe("scape layout plans", () => {
     expect(() => validatePlan(invalid)).toThrow();
   });
 
+  it("enforces the 100-object limit", () => {
+    let plan = createEmptyPlan();
+    for (let index = 0; index < 100; index += 1) {
+      plan = addItem(plan, {
+        id: `limit-${index}`,
+        source: "hardscape",
+        refId: "rock",
+        name: "Rock",
+        widthCm: 2,
+        depthCm: 2,
+        heightCm: 2,
+        xCm: 10 + (index % 10) * 2,
+        zCm: 10 + Math.floor(index / 10) * 2,
+        yCm: plan.settings.substrateCm,
+        rotation: 0,
+      });
+    }
+    expect(plan.items).toHaveLength(100);
+    expect(() =>
+      addItem(plan, {
+        id: "overflow",
+        source: "hardscape",
+        refId: "rock",
+        name: "Rock",
+        widthCm: 2,
+        depthCm: 2,
+        heightCm: 2,
+        xCm: 20,
+        zCm: 20,
+        yCm: plan.settings.substrateCm,
+        rotation: 0,
+      }),
+    ).toThrow(/at most 100 objects/i);
+  });
+
   it("keeps updateItem from changing identity or source", () => {
     const plan = addItem(createEmptyPlan(), createPlantItem(plant, createEmptyPlan(), "a"));
     const updated = updateItem(plan, "a", { name: "Renamed", source: "hardscape", id: "other" });

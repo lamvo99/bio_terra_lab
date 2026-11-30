@@ -41,8 +41,8 @@ Verified against the running production build on 29 November 2026 (final Living 
 
 ## Quality
 
-- [x] 87 unit tests pass
-- [x] 39 E2E checks pass; 13 project-specific skips by design
+- [x] 88 unit tests pass
+- [x] 69 E2E checks pass; 43 project-specific skips by design
 - [x] 169 sitemap URLs plus search return 200; the intentional missing route returns 404
 - [x] 133 image elements checked across representative routes: 0 persistent broken images, 0 missing `alt` attributes
 - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on home, plants, plant detail, compatibility, blog and scapes
