@@ -12,9 +12,9 @@ This is not a deployment. No production release was performed as part of this ta
 | Production build | Pass | `npm run build` |
 | Lint | Pass | `npm run lint` |
 | TypeScript | Pass | `npm run typecheck` |
-| Unit tests | Pass — 68 | `npm run test` |
-| E2E | Pass — 36 passed, 10 project-design skips | Playwright |
-| Accessibility | Pass — 0 axe violations, 18 route/theme runs | `npm run a11y:audit` |
+| Unit tests | Pass — 87 | `npm run test` |
+| E2E | Pass — 39 passed, 13 project-design skips | Playwright |
+| Accessibility | Pass — 0 axe violations, 20 route/theme runs | `npm run a11y:audit` |
 | Lighthouse | 100/100/100 on 6 representative routes | Home, plants, plant detail, compatibility, blog, scapes |
 | Route crawl | 169 sitemap URLs 200; search 200; intentional missing route 404 | Fetch crawl |
 | Initial HTML | `<main>` before `<footer>`; no “Loading content” copy | HTML order check |

@@ -47,7 +47,7 @@ export const tool = defineType({
           { title: "Lighting planner", value: "lighting-planner" },
           { title: "Maintenance planner", value: "maintenance-planner" },
           { title: "Room-to-ecosystem planner", value: "room-planner" },
-          { title: "Scape builder", value: "scape-builder" },
+          { title: "Scape layout planner", value: "scape-builder" },
         ],
       },
       validation: (rule) => rule.required(),

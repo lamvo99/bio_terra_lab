@@ -61,7 +61,7 @@ Files already in the release candidate:
 
 - `src/app/(site)/plants/[slug]/page.tsx`
 - `src/app/(site)/scapes/planner/page.tsx`
-- `src/features/tools/components/scape-builder.tsx`
+- `src/features/scapes/components/scape-layout-planner.tsx`
 
 ## 2. UI review during this phase
 

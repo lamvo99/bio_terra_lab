@@ -21,7 +21,7 @@ The release gate is `npm run release:validate` without `--allow-local`; it requi
 
 ## 2. Unit tests (`tests/unit`)
 
-68 tests across 9 files.
+87 tests across 10 files.
 
 | File | Scope |
 |---|---|
@@ -45,7 +45,7 @@ New regression coverage in this pass:
 
 ## 3. End-to-end tests (`tests/e2e/smoke.spec.ts`)
 
-36 passed, 10 skipped by project design (desktop-only or mobile-only checks).
+39 passed, 13 skipped by project design (desktop-only or mobile-only checks).
 
 | Journey | Coverage |
 |---|---|
@@ -57,7 +57,8 @@ New regression coverage in this pass:
 | Mobile filters | Disclosure opens; plant group selection navigates |
 | Compatibility | Searchable combobox selects a plant; score and heuristic explanation appear; URL restores selection |
 | Comparison | Add two plants from the directory → tray → comparison table and compatibility link |
-| Workflow | Volume result prefills substrate target; plant detail prefills the Scape Builder |
+| Workflow | Volume result prefills substrate target; plant detail prefills the layout planner |
+| Layout planner | Add plant/hardscape, drag, keyboard nudge, section view, local restore, JSON export |
 | Plant detail | Licensed image credit visible |
 | Material detail | Properties and sources |
 | Blog | Listing → article body and sources |
@@ -80,13 +81,14 @@ Console errors are collected per test and fail the test unless they are known br
 - `/plants`
 - `/plants/ficus-pumila`
 - `/plants/compare?ids=plant-ficus-pumila,plant-asplenium-nidus`
+- `/scapes/planner`
 - `/tools/plant-compatibility`
 - `/blog`
 - `/guides/build-closed-terrarium`
 - `/privacy`
 - `/terrarium-types/paludarium`
 
-Each route is tested in light and dark themes (18 runs). Result: **0 violations**.
+Each route is tested in light and dark themes (20 runs). Result: **0 violations**.
 
 Manual keyboard checks:
 
@@ -94,6 +96,7 @@ Manual keyboard checks:
 - Search dialog opens, traps Tab, closes on Escape and returns focus to its trigger.
 - Theme toggle is reachable and has an accessible name/state.
 - Combobox supports ArrowUp/ArrowDown, Enter and Escape.
+- Layout objects are keyboard-focusable; Arrow keys, `R`, `+/-`, Delete and Escape work.
 - Mobile menu opens, closes on navigation/Escape and does not overflow at 320 px.
 
 Lighthouse on the production build:

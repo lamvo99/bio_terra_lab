@@ -92,13 +92,13 @@ const toolInputs: ToolInput[] = [
   },
   {
     id: "scape-builder",
-    title: "Scape Builder",
+    title: "Scape layout planner",
     summary:
-      "Plan a build step by step: container, dimensions, ecosystem, plants, substrate and lighting, with a printable checklist at the end.",
+      "Set the tank in scale, place plants and hardscape, check clearances, plan the substrate recipe and export a measured top or section plan.",
     toolKey: "scape-builder",
     order: 80,
-    inputs: ["Container", "Dimensions", "Ecosystem type", "Plant groups", "Substrate recipe", "Hardscape", "Lighting"],
-    outputs: ["Build summary", "Volume and substrate amounts", "Printable checklist", "Exportable JSON"],
+    inputs: ["Internal dimensions", "Substrate depth", "Ecosystem type", "Plants and hardscape", "Substrate recipe", "Lighting"],
+    outputs: ["Scaled top and section views", "Clearance and compatibility notes", "Substrate quantities", "JSON, SVG and print exports"],
     guides: ["guide-drainage-layer", "guide-build-closed-terrarium"],
   },
 ];

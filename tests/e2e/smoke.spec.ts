@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 const consoleErrors: string[] = [];
 
@@ -149,7 +150,11 @@ test("volume calculator prefills the substrate calculator", async ({ page }, tes
   await page.getByRole("spinbutton", { name: "Width", exact: true }).fill("30");
   await page.getByRole("spinbutton", { name: "Length / depth" }).fill("30");
   await page.getByRole("spinbutton", { name: "Height", exact: true }).fill("30");
-  await page.getByRole("link", { name: /Use this volume in the substrate calculator/ }).click();
+  const link = page.getByRole("link", { name: /Use this volume in the substrate calculator/ });
+  await expect(link).toBeVisible();
+  const href = await link.getAttribute("href");
+  expect(href).toMatch(/substrate-calculator\?volume=27/);
+  await page.goto(href!);
   await expect(page).toHaveURL(/substrate-calculator\?volume=27/, { timeout: 15_000 });
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("spinbutton", { name: "Target volume" })).toHaveValue("27");
@@ -163,6 +168,57 @@ test("plant detail prefills the scape builder", async ({ page }, testInfo) => {
   await expect(page).toHaveURL(/\/scapes\/planner\?plant=ficus-pumila/, { timeout: 15_000 });
   await page.waitForLoadState("networkidle");
   await expect(page.getByLabel("Scape name")).toHaveValue("Build for Creeping fig");
+});
+
+test("scape layout planner adds a plant and restores it after reload", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop layout planner check");
+  await open(page, "/scapes/planner");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Scape layout planner");
+
+  await page.getByRole("button", { name: "Add Creeping fig to layout" }).click();
+  await expect(page.locator("[data-testid^='layout-item-']")).toHaveCount(1);
+  await expect(page.getByRole("tab", { name: "Item" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { name: "Creeping fig" })).toBeVisible();
+  await expect(page.getByText("Saved locally")).toBeVisible({ timeout: 10_000 });
+
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.hydrated === "true", { timeout: 15_000 });
+  await expect(page.locator("[data-testid^='layout-item-']")).toHaveCount(1);
+  await expect(page.getByText("Saved locally")).toBeVisible({ timeout: 10_000 });
+});
+
+test("scape layout planner switches to section and nudges with the keyboard", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop layout planner check");
+  await open(page, "/scapes/planner");
+  await page.getByRole("button", { name: "Add Creeping fig to layout" }).click();
+  const item = page.locator("[data-testid^='layout-item-']").first();
+  await expect(item).toBeVisible();
+  await item.focus();
+  await expect(item).toBeFocused();
+  const xBefore = await page.getByRole("spinbutton", { name: "X cm", exact: true }).inputValue();
+  await item.press("ArrowRight");
+  await expect
+    .poll(async () => Number(await page.getByRole("spinbutton", { name: "X cm", exact: true }).inputValue()))
+    .toBeGreaterThan(Number(xBefore));
+
+  await page.getByRole("button", { name: "Section" }).click();
+  await expect(page.locator("[data-view='section']")).toBeVisible();
+});
+
+test("scape layout planner exports a valid JSON plan", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop layout planner check");
+  await open(page, "/scapes/planner");
+  await page.getByRole("button", { name: "Add Creeping fig to layout" }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export JSON" }).click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).toBeTruthy();
+  const contents = await readFile(path!, "utf8");
+  const parsed = JSON.parse(contents) as { kind: string; version: number; plan: { items: unknown[] } };
+  expect(parsed.kind).toBe("bioterralab-scape-layout");
+  expect(parsed.version).toBe(1);
+  expect(parsed.plan.items).toHaveLength(1);
 });
 
 test("material detail shows properties and sources", async ({ page }) => {

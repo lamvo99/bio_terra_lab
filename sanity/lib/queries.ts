@@ -156,6 +156,12 @@ export const plantOptionsQuery = `*[_type == "plant" && status == "published"] |
   "mainImage": mainImage${imageFields}
 }`;
 
+export const plannerPlantsQuery = `*[_type == "plant" && status == "published"] | order(featured desc, title asc){
+  _id, title, slug, scientificName, plantGroup, difficulty, lightLevel, humidity, temperature,
+  matureSize, toxicity, aquatic, growthHabit, summary,
+  "mainImage": mainImage${imageFields}
+}`;
+
 /* -------------------------------- Materials ------------------------------- */
 
 export const materialsListQuery = `*[_type == "material" && status == "published"

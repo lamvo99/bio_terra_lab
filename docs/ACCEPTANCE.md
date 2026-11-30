@@ -33,7 +33,7 @@ Verified against the running production build on 29 November 2026 (final Living 
 - [x] Troubleshooting entries
 - [x] Glossary
 - [x] Indoor green spaces and room planner
-- [x] Six calculators plus the scape builder
+- [x] Six calculators plus the scape layout planner
 - [x] Legal pages: privacy, terms, editorial policy, affiliate disclosure, contact
 - [x] 404, error boundary, loading skeleton
 - [x] Sitemap (169 URLs) and robots.txt
@@ -41,8 +41,8 @@ Verified against the running production build on 29 November 2026 (final Living 
 
 ## Quality
 
-- [x] 68 unit tests pass
-- [x] 36 E2E checks pass; 10 project-specific skips by design
+- [x] 87 unit tests pass
+- [x] 39 E2E checks pass; 13 project-specific skips by design
 - [x] 169 sitemap URLs plus search return 200; the intentional missing route returns 404
 - [x] 133 image elements checked across representative routes: 0 persistent broken images, 0 missing `alt` attributes
 - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on home, plants, plant detail, compatibility, blog and scapes
@@ -51,7 +51,7 @@ Verified against the running production build on 29 November 2026 (final Living 
 - [x] Build output has no client-side secrets
 - [x] Image overhaul: 73 content covers + 10 gallery + 1 hero in use; 0 metadata issues; 57.9% coverage of image-required records (see `docs/VISUAL_REPORT.md`)
 - [x] UI/UX audit, remediation matrix, redesign report and design system: `docs/audit-remediation-matrix.md`, `docs/ui-ux-redesign-report.md`, `docs/design-system.md`
-- [x] Axe WCAG 2.2 AA: 0 violations across 9 routes × light/dark
+- [x] Axe WCAG 2.2 AA: 0 violations across 10 routes × light/dark
 
 ## Production
 
