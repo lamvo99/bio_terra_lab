@@ -154,7 +154,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
 
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={`/scapes/planner?plant=${encodeURIComponent(slug)}`}>
-                Add to Scape Builder
+                Plan this plant in a scape
               </ButtonLink>
               <ButtonLink
                 href={`/tools/plant-compatibility?plants=${encodeURIComponent(plant._id)}`}

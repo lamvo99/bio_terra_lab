@@ -17,6 +17,7 @@ import { imageUrl } from "@/sanity/lib/image";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { difficultyLabel } from "@/lib/content/labels";
 import { formatDate } from "@/lib/utils";
+import { extractFaqs } from "@/lib/content/portable-text";
 import { siteUrl } from "@/sanity/env";
 import type { GuideDetail } from "@/types/content";
 
@@ -42,6 +43,19 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = await sanityFetch<GuideDetail | null>(guideDetailQuery, { slug }, [tags.guide]);
   if (!guide) notFound();
 
+  const faqs = extractFaqs(guide.body);
+  const faqSchema =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }
+      : null;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -50,8 +64,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt,
     author: { "@type": "Organization", name: guide.author?.name ?? "BioTerraLab Editorial Team" },
-    publisher: { "@type": "Organization", name: "BioTerraLab", url: siteUrl },
+    publisher: {
+      "@type": "Organization",
+      name: "BioTerraLab",
+      url: siteUrl,
+      logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+    },
     mainEntityOfPage: `${siteUrl}/guides/${slug}`,
+    ...(guide.category?.title ? { articleSection: guide.category.title } : {}),
+    ...(guide.tags && guide.tags.length > 0 ? { keywords: guide.tags.map((tag) => tag.title).join(", ") } : {}),
   };
 
   return (
@@ -117,6 +138,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">
         <div>
+          <div className="mb-8 lg:hidden">
+            <div className="hidden lg:block">
+            <TableOfContents blocks={guide.body} />
+          </div>
+          </div>
           {guide.prerequisites && guide.prerequisites.length > 0 ? (
             <div className="mb-8">
               <GuideChecklist items={guide.prerequisites} />
@@ -131,10 +157,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <PortableText value={guide.body} />
           <SourceList sources={guide.sources} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+          {faqSchema ? (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+          ) : null}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <TableOfContents blocks={guide.body} />
+          <div className="hidden lg:block">
+            <TableOfContents blocks={guide.body} />
+          </div>
           {guide.relatedTools && guide.relatedTools.length > 0 ? (
             <div>
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Tools</p>

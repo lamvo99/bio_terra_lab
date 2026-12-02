@@ -102,6 +102,9 @@ export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
             <Link href="/editorial-policy" className="hover:text-inverse">
               How we work
             </Link>
+            <a href="/feed.xml" className="hover:text-inverse">
+              RSS
+            </a>
           </div>
         </div>
       </div>

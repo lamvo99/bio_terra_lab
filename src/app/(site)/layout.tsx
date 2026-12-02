@@ -25,19 +25,19 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       siteName: settings?.title ?? "BioTerraLab",
-      title: "BioTerraLab — Build your own little world",
+      title: "BioTerraLab — Build a Terrarium That Lasts",
       description:
         settings?.description ??
-        "Plants, materials, naturalistic designs and practical tools for miniature ecosystems.",
+        "Terrarium and paludarium guides, a measured plant database, substrate recipes and working planners for building a miniature ecosystem that lasts.",
       url: siteUrl,
       ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: hero?.alt ?? "BioTerraLab" }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      title: "BioTerraLab — Build your own little world",
+      title: "BioTerraLab — Build a Terrarium That Lasts",
       description:
         settings?.description ??
-        "Plants, materials, naturalistic designs and practical tools for miniature ecosystems.",
+        "Terrarium and paludarium guides, a measured plant database, substrate recipes and working planners for building a miniature ecosystem that lasts.",
       ...(ogImage ? { images: [ogImage] } : {}),
     },
   };
@@ -61,13 +61,27 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         "@id": `${siteUrl}/#organization`,
         name: settings?.title ?? "BioTerraLab",
         url: siteUrl,
+        logo: `${siteUrl}/icon.svg`,
         description: settings?.description,
+        ...(settings?.socials && settings.socials.length > 0
+          ? { sameAs: settings.socials.map((social) => social.url) }
+          : {}),
+        ...(settings?.contactEmail
+          ? {
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "editorial",
+                email: settings.contactEmail,
+              },
+            }
+          : {}),
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         name: settings?.title ?? "BioTerraLab",
         url: siteUrl,
+        inLanguage: "en",
         publisher: { "@id": `${siteUrl}/#organization` },
         potentialAction: {
           "@type": "SearchAction",

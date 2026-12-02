@@ -38,7 +38,7 @@ async function assertNoHorizontalOverflow(page: Page) {
 
 test("homepage renders with real content and no console errors", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Build a small world that lasts");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Build a terrarium that lasts");
   await expect(page.getByRole("heading", { name: "A plant list is not a habitat." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Measure before you build." })).toBeVisible();
   const heroImage = page.locator("main img").first();
@@ -164,7 +164,7 @@ test("volume calculator prefills the substrate calculator", async ({ page }, tes
 test("plant detail prefills the scape builder", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "Desktop workflow check");
   await open(page, "/plants/ficus-pumila");
-  await page.getByRole("link", { name: "Add to Scape Builder" }).click();
+  await page.getByRole("link", { name: "Plan this plant in a scape" }).click();
   await expect(page).toHaveURL(/\/scapes\/planner\?plant=ficus-pumila/, { timeout: 15_000 });
   await page.waitForLoadState("networkidle");
   await expect(page.getByLabel("Scape name")).toHaveValue("Build for Creeping fig");

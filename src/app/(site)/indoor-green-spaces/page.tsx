@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { IndoorSpaceCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Indoor green spaces",
+  title: "Indoor Green Spaces & Room Plants",
   description:
     "Concepts for placing terrariums, moss and miniature forests in real rooms: light, humidity, surfaces and maintenance.",
   path: "/indoor-green-spaces",

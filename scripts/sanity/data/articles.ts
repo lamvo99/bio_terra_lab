@@ -56,7 +56,7 @@ export const articles: SeedDocument[] = [
       "What a closed terrarium actually is, why it works, and the build decisions that decide whether it thrives or turns into a jar of mould.",
     category: "build-and-setup",
     tags: ["beginner", "closed-terrarium", "drainage"],
-    reading: 9,
+    reading: 12,
     difficulty: "beginner",
     plants: ["ficus-pumila", "fittonia-albivenis", "hypnum-cupressiforme"],
     guides: ["build-closed-terrarium", "drainage-layer", "choose-plants"],
@@ -105,6 +105,38 @@ export const articles: SeedDocument[] = [
       pt.p(
         "A closed terrarium is not maintenance-free, but it is low-maintenance once balanced. The skill is observation: reading the glass and the substrate rather than following a watering calendar.",
       ),
+      pt.h2("What to buy before you plant"),
+      pt.ul([
+        "A clear container with a lid you can open. Avoid narrow necks that make planting and pruning impossible.",
+        "A drainage layer: washed gravel, pumice or leca, plus a mesh sheet that keeps substrate out of it.",
+        "A free-draining substrate that still holds moisture. A peat-free mix with bark, coir and pumice is easier to manage than garden soil.",
+        "Small, humidity-tolerant plants. Buy for the mature spread, not the pot size.",
+        "Long tweezers, a spray bottle and a paper towel. These are the maintenance tools you will actually use.",
+      ]),
+      pt.h2("How wet should a closed terrarium be?"),
+      pt.p(
+        "The substrate should feel like a wrung-out sponge, not a wet handful. After planting, mist the surface once and let the system settle for a day. If condensation clears from the glass within a few hours, the balance is close. If the glass stays fogged all day, open the lid for longer and stop adding water.",
+      ),
+      pt.p(
+        "Do not judge by a calendar. Judge by the glass, the smell and the substrate. A healthy closed terrarium has a short condensation cycle and a clean, earthy smell. A sour smell or standing water is a sign that the system needs more air, less water or both.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Do I need a drainage layer?"),
+      pt.p(
+        "It is the safest default. The drainage layer gives excess water somewhere to go and keeps roots out of a saturated zone. It is not a substitute for a free-draining mix, and it cannot rescue a container that is watered like a houseplant.",
+      ),
+      pt.h3("How often should I open a closed terrarium?"),
+      pt.p(
+        "Open it when the glass stays wet, when you see fresh mould, or when you need to prune. In a stable, well-planted system that may be once a week for a few minutes. In a new build, daily venting for the first two weeks is a reasonable start.",
+      ),
+      pt.h3("Why is there mould in my terrarium?"),
+      pt.p(
+        "Fresh organic matter, high humidity and still air are ideal for fungi. Remove the visible mould, vent the container, stop misting and let the surface dry back. If it returns within days, the system is still too wet or too still.",
+      ),
+      pt.h3("Can I use succulents in a closed terrarium?"),
+      pt.p(
+        "No. Succulents and carnivorous bog plants need more airflow and a different moisture regime. A sealed tropical jar will usually rot them. Match the plant to the enclosure, not the other way around.",
+      ),
     ],
   }),
   article({
@@ -114,7 +146,7 @@ export const articles: SeedDocument[] = [
       "The lid is the most important design decision in a terrarium. How open and closed systems differ in humidity, airflow, plant choice and maintenance.",
     category: "ecology-and-science",
     tags: ["open-terrarium", "closed-terrarium", "humidity"],
-    reading: 7,
+    reading: 9,
     difficulty: "beginner",
     guides: ["build-closed-terrarium", "choose-plants"],
     articles: ["beginner-closed-terrarium", "preventing-mold"],
@@ -150,6 +182,29 @@ export const articles: SeedDocument[] = [
       pt.h2("A practical rule"),
       pt.p(
         "If the plant's natural habitat is a rainforest floor, use a closed or semi-open container. If it comes from a dry, bright or breezy place, leave the top open. The further you move from that match, the more maintenance the display will demand.",
+      ),
+      pt.h2("How to choose for your room"),
+      pt.p(
+        "The lid is only one variable. A bright windowsill with dry air will push even a closed system toward faster water loss; a dim, still corner makes an open system harder to keep humid. Look at the room before choosing the enclosure.",
+      ),
+      pt.ul([
+        "If the room is dry and bright, a semi-open or closed container holds moisture more reliably.",
+        "If the room is humid and still, an open or vented container reduces mould risk.",
+        "If you travel often, a closed or semi-open system is more forgiving than an open bowl.",
+        "If you want to keep succulents or carnivorous bog plants, plan for an open top and more frequent watering.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("Which is better for beginners?"),
+      pt.p(
+        "A semi-open container is usually the most forgiving starting point. It holds enough humidity for ferns and tropical foliage while still allowing some air exchange. A fully sealed jar leaves no margin for overwatering.",
+      ),
+      pt.h3("Can I convert an open terrarium to closed?"),
+      pt.p(
+        "Only if the plants and substrate suit a humid system. Adding a lid to an open succulent bowl traps moisture and usually leads to rot. Convert the plant list and substrate first, then add the lid.",
+      ),
+      pt.h3("Do closed terrariums need a drainage layer?"),
+      pt.p(
+        "Yes, as a safe default. A drainage layer gives excess water somewhere to go and keeps roots out of standing water. It does not replace a free-draining substrate or careful watering.",
       ),
     ],
   }),
@@ -350,7 +405,7 @@ export const articles: SeedDocument[] = [
       "Mould is a symptom of wet, still, nutrient-rich conditions. How to tell harmless surface bloom from a system that is going anaerobic.",
     category: "troubleshooting",
     tags: ["mould", "humidity", "drainage"],
-    reading: 8,
+    reading: 10,
     difficulty: "beginner",
     guides: ["humidity-without-mould", "troubleshoot-terrarium"],
     articles: ["beginner-closed-terrarium", "drainage-and-substrate"],
@@ -388,6 +443,44 @@ export const articles: SeedDocument[] = [
       pt.h2("Prevention by design"),
       pt.p(
         "Build with a drainage layer, a free-draining mix and a lid that can be opened. Leave space between plants. In a new build, vent daily for the first two weeks and only close the container fully once the condensation cycle is stable.",
+      ),
+      pt.h2("A 14-day recovery plan"),
+      pt.ol([
+        "Day 1: remove visible mould with a paper towel. Do not scrub it into the substrate.",
+        "Day 1: stop misting and open the lid. Wipe condensation from the glass if it is heavy.",
+        "Days 2–4: leave the lid partly open for a few hours a day and let the surface dry back.",
+        "Days 5–7: remove dead leaves and any soft, brown plant material. Check that the drainage layer is not full of water.",
+        "Days 8–14: close the lid for longer periods and watch the condensation cycle. If mould returns, repeat the drying phase.",
+      ]),
+      pt.p(
+        "If the substrate smells sour, black patches appear or the drainage layer is stagnant, the problem is deeper than surface mould. Remove the affected area or rebuild the wet layer rather than masking it with more charcoal.",
+      ),
+      pt.h2("Mould, algae or something else?"),
+      pt.p(
+        "Not every green or white patch is the same problem. A thin white fuzz on fresh soil is usually early fungal colonisation. Green film on glass or standing water is algae and points to light plus moisture. A sour smell and black, slimy substrate point to anaerobic conditions, which need a rebuild rather than a spot treatment.",
+      ),
+      pt.ul([
+        "White fuzz on the surface: remove it, increase airflow and let the surface dry.",
+        "Green film on glass: reduce standing water and clean the glass; algae needs light and moisture.",
+        "Sour smell or black slime: remove the affected substrate and rebuild the drainage zone.",
+        "Mould on dead leaves: remove the leaves; decaying tissue is the food source.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("Is terrarium mould harmful?"),
+      pt.p(
+        "Most early surface mould is not a health emergency, but it is a signal that the balance is off. Do not let it spread into the substrate or onto living tissue. Remove it, correct the moisture and airflow, and watch whether it returns.",
+      ),
+      pt.h3("Will springtails get rid of mould?"),
+      pt.p(
+        "Springtails eat mould and decaying organic matter, but they do not fix standing water or stagnant air. They are part of a bioactive system, not a substitute for ventilation and a free-draining substrate.",
+      ),
+      pt.h3("Should I use hydrogen peroxide or fungicide?"),
+      pt.p(
+        "Avoid spraying fungicide into a planted terrarium. It disrupts the system and is rarely appropriate indoors. A spot treatment may damage moss and beneficial organisms. Mechanical removal plus moisture and airflow correction is the safer first response.",
+      ),
+      pt.h3("How long does mould last in a new terrarium?"),
+      pt.p(
+        "Some surface bloom in the first two weeks is common. It should decline as the system settles and the surface dries between mistings. Mould that keeps returning after a month is a design or watering problem, not a phase.",
       ),
     ],
   }),

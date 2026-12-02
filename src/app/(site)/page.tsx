@@ -29,7 +29,7 @@ import type {
 } from "@/types/content";
 
 export const metadata: Metadata = {
-  title: { absolute: "BioTerraLab — Build a small world that lasts" },
+  title: { absolute: "BioTerraLab — Build a Terrarium That Lasts" },
   description:
     "A living laboratory for terrariums, paludariums and indoor green worlds: species records, materials, substrate recipes and working calculators.",
   alternates: { canonical: "/" },
@@ -94,7 +94,7 @@ export default async function HomePage() {
           <div>
             <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-chlorophyll">Living laboratory · field guide</p>
             <h1 className="mt-5 max-w-2xl font-display text-[3rem] leading-[0.96] tracking-[-0.04em] text-inverse sm:text-[4rem] lg:text-[4.8rem]">
-              Build a small world that lasts.
+              Build a terrarium that lasts.
             </h1>
             <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-inverse/72">
               A working field guide to terrariums, paludariums and indoor green worlds. Start with the climate, measure

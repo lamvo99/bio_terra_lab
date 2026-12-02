@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { SubstrateCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Substrate recipes",
+  title: "Terrarium Substrate Recipes",
   description:
     "Workable substrate recipes for closed terrariums, paludaria, mossariums and bioactive vivariums, with ratios you can scale.",
   path: "/substrates",

@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { MaterialCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Materials library",
+  title: "Terrarium Materials Library",
   description:
     "What each terrarium material actually does: drainage, aeration, water retention, preparation, safety and limitations.",
   path: "/materials",

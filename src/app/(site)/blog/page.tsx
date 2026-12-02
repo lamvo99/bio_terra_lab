@@ -6,11 +6,12 @@ import { EmptyState } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { articleCategoriesQuery, articlesListQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { siteUrl } from "@/sanity/env";
 import type { ArticleSummary, CategoryRef } from "@/types/content";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Blog",
+  title: "Terrarium & Paludarium Blog",
   description:
     "Longer-form writing on miniature ecosystems: terrarium construction, substrate, moss, ferns, mould prevention and paludarium design.",
   path: "/blog",
@@ -28,6 +29,18 @@ export default async function BlogPage({
     sanityFetch<ArticleSummary[]>(articlesListQuery, { category: category ?? null }, [tags.article]),
     sanityFetch<CategoryRef[]>(articleCategoriesQuery, {}, [tags.article]),
   ]);
+
+  const listSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "BioTerraLab blog",
+    itemListElement: articles.slice(0, 20).map((article, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${siteUrl}/blog/${article.slug.current}`,
+      name: article.title,
+    })),
+  };
 
   return (
     <>
@@ -94,6 +107,7 @@ export default async function BlogPage({
           </>
         )}
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
     </>
   );
 }

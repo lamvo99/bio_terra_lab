@@ -32,6 +32,10 @@ Add these in Vercel → Project → Settings → Environment Variables for Produ
 | `SANITY_REVALIDATE_SECRET` | Server only | New random value for production |
 | `NEWSLETTER_PROVIDER_API_KEY` | Server only | Optional; leave unset to keep signup disabled |
 | `NEWSLETTER_LIST_ID` | Server only | Optional |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Public | Optional Search Console meta tag |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Public | Optional Bing meta tag |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Public | Optional; enables cookieless aggregate analytics |
+| `NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL` | Public | Optional self-hosted Plausible script |
 
 Do not reuse the local development token or secret in production. Generate a fresh revalidation secret, for example:
 

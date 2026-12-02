@@ -62,7 +62,7 @@ export const guides: SeedDocument[] = [
       "A practical walk-through of a sealed tropical build: drainage, substrate, hardscape, planting and the first two weeks of settling.",
     difficulty: "easy",
     minutes: 120,
-    reading: 11,
+    reading: 14,
     prerequisites: [
       "A clean glass container with a lid",
       "Rinsed pumice or lava rock",
@@ -125,6 +125,38 @@ export const guides: SeedDocument[] = [
       ),
       pt.p(
         "Some white surface mould in the first fortnight is normal. Remove it, increase airflow and watch whether it returns. Persistent mould across the substrate is a sign that the system is too wet and too still.",
+      ),
+      pt.h2("What good looks like after a month"),
+      pt.ul([
+        "The glass clears for part of the day instead of staying fogged continuously.",
+        "The substrate is visibly damp but not glossy or standing in water.",
+        "Leaves are firm and new growth is appearing without the plants pressing into the glass.",
+        "There is no sour smell when you open the lid.",
+        "Moss is green at the surface and not floating or black at the edges.",
+      ]),
+      pt.p(
+        "Do not expect the terrarium to look untouched. Plants settle, moss shifts and a little die-back is normal. The useful question is whether the system is moving toward balance or repeating the same wet, still conditions.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Filling the container to the rim with substrate and leaving no air space.",
+        "Skipping the mesh, so substrate washes into the drainage layer.",
+        "Watering on a calendar instead of reading the condensation cycle.",
+        "Planting tightly and leaving no room for growth, pruning or airflow.",
+        "Putting succulents or carnivorous bog plants into a sealed tropical jar.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("How often should I water a new closed terrarium?"),
+      pt.p(
+        "Usually not at all in the first week. The substrate should be moist before planting, and the closed lid slows water loss. Add water only when the substrate is clearly drying and the glass no longer clears overnight.",
+      ),
+      pt.h3("When can I close the lid fully?"),
+      pt.p(
+        "When condensation forms overnight and clears during the day, and the substrate is not staying wet. If the glass stays fogged, keep venting. A closed lid is a balance, not a target on its own.",
+      ),
+      pt.h3("Why are leaves touching the glass?"),
+      pt.p(
+        "Plants grow toward light and the glass stays wet where leaves touch it. Prune or move the plant before the leaf sits wet for days. Good spacing at planting time reduces how often you need to intervene.",
       ),
     ],
   }),

@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { GlossarySummary } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Glossary",
+  title: "Terrarium & Plant Glossary",
   description:
     "Plain-language definitions for terrarium and paludarium terms: false bottom, drainage layer, epiphyte, photoperiod, PPFD and more.",
   path: "/glossary",

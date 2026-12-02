@@ -11,7 +11,7 @@ import { DIFFICULTY_OPTIONS } from "@/lib/content/labels";
 import type { ScapeCard, TerrariumTypeCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Scape library",
+  title: "Terrarium & Paludarium Builds",
   description:
     "Naturalistic terrarium, paludarium and vivarium builds with plant lists, materials, substrate recipes and step-by-step notes.",
   path: "/scapes",

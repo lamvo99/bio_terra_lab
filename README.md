@@ -22,6 +22,7 @@ Design and release documentation:
 - [`docs/visual-refresh-report.md`](docs/visual-refresh-report.md) — brighter palette, signature cards and `.space` canonical link
 - [`docs/scape-layout-planner.md`](docs/scape-layout-planner.md) — layout planner specification, geometry, storage and testing
 - [`docs/scape-layout-planner-test-cases.md`](docs/scape-layout-planner-test-cases.md) — full test matrix and execution record
+- [`docs/growth-seo-audit.md`](docs/growth-seo-audit.md) — growth, SEO, content and measurement audit
 
 ---
 

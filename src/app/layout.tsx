@@ -5,35 +5,47 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
+import { Analytics } from "@/components/analytics/plausible";
 import { siteUrl } from "@/sanity/env";
+
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BioTerraLab — Build a small world that lasts",
+    default: "BioTerraLab — Build a Terrarium That Lasts",
     template: "%s | BioTerraLab",
   },
   description:
-    "Explore plants, materials, naturalistic designs and practical tools to create thriving miniature ecosystems.",
+    "Terrarium and paludarium guides, a measured plant database, substrate recipes and working planners for building a miniature ecosystem that lasts.",
   applicationName: "BioTerraLab",
   authors: [{ name: "BioTerraLab Editorial Team" }],
   creator: "BioTerraLab",
   publisher: "BioTerraLab",
   formatDetection: { telephone: false, address: false, email: false },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
   openGraph: {
     type: "website",
     siteName: "BioTerraLab",
     locale: "en_US",
     url: siteUrl,
-    title: "BioTerraLab — Build a small world that lasts",
+    title: "BioTerraLab — Build a Terrarium That Lasts",
     description:
-      "Explore plants, materials, naturalistic designs and practical tools to create thriving miniature ecosystems.",
+      "Terrarium and paludarium guides, a measured plant database, substrate recipes and working planners for building a miniature ecosystem that lasts.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BioTerraLab — Build a small world that lasts",
+    title: "BioTerraLab — Build a Terrarium That Lasts",
     description:
-      "Plants, materials, naturalistic designs and practical tools for miniature ecosystems.",
+      "Terrarium and paludarium guides, a measured plant database, substrate recipes and working planners for building a miniature ecosystem that lasts.",
   },
   robots: {
     index: true,
@@ -55,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="application/rss+xml" title="BioTerraLab RSS" href="/feed.xml" />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -62,7 +75,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -21,7 +21,7 @@ The release gate is `npm run release:validate` without `--allow-local`; it requi
 
 ## 2. Unit tests (`tests/unit`)
 
-88 tests across 10 files.
+90 tests across 10 files.
 
 | File | Scope |
 |---|---|
@@ -45,7 +45,7 @@ New regression coverage in this pass:
 
 ## 3. End-to-end tests (`tests/e2e/smoke.spec.ts`)
 
-69 passed, 43 skipped by project design (desktop-only or mobile-only checks).
+81 passed, 43 skipped by project design (desktop-only or mobile-only checks).
 
 | Journey | Coverage |
 |---|---|

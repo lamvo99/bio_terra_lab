@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArticleCardItem, GuideCardItem } from "@/components/cards";
+import { ArticleCardItem, GuideCardItem, PlantCardItem } from "@/components/cards";
 import { SourceList, TableOfContents } from "@/components/content/article-parts";
+import { ArticleNextSteps } from "@/components/content/next-steps";
 import { PortableText } from "@/components/content/portable-text";
 import { SanityImage } from "@/components/content/sanity-image";
 import { ImageCredit } from "@/components/content/image-credit";
@@ -14,6 +15,7 @@ import { articleDetailQuery } from "@/sanity/lib/queries";
 import { slugsByTypeQuery } from "@/sanity/lib/queries";
 import { imageUrl } from "@/sanity/lib/image";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { extractFaqs } from "@/lib/content/portable-text";
 import { formatDate } from "@/lib/utils";
 import { siteUrl } from "@/sanity/env";
 import type { ArticleDetail } from "@/types/content";
@@ -41,6 +43,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound();
 
   const articleImage = imageUrl(article.mainImage?.image, 1200, 630);
+  const faqs = extractFaqs(article.body);
+  const faqSchema =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }
+      : null;
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -49,8 +64,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: { "@type": "Organization", name: article.author?.name ?? "BioTerraLab Editorial Team" },
-    publisher: { "@type": "Organization", name: "BioTerraLab", url: siteUrl },
+    publisher: {
+      "@type": "Organization",
+      name: "BioTerraLab",
+      url: siteUrl,
+      logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+    },
     mainEntityOfPage: `${siteUrl}/blog/${slug}`,
+    ...(article.category?.title ? { articleSection: article.category.title } : {}),
+    ...(article.tags && article.tags.length > 0 ? { keywords: article.tags.map((tag) => tag.title).join(", ") } : {}),
     ...(articleImage
       ? {
           image: {
@@ -110,6 +132,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">
         <div>
+          <div className="mb-8 lg:hidden">
+            <div className="hidden lg:block">
+            <TableOfContents blocks={article.body} />
+          </div>
+          </div>
           <PortableText value={article.body} />
 
           {article.affiliateProducts && article.affiliateProducts.length > 0 ? (
@@ -143,11 +170,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           <SourceList sources={article.sources} />
+          <ArticleNextSteps category={article.category} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+          {faqSchema ? (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+          ) : null}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <TableOfContents blocks={article.body} />
+          <div className="hidden lg:block">
+            <TableOfContents blocks={article.body} />
+          </div>
           {article.author ? (
             <div className="rounded-md border border-line bg-sunken/40 p-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">About the author</p>
@@ -160,8 +193,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : null}
           {article.lastReviewedAt ? (
             <p className="text-[0.6875rem] text-muted">Last reviewed {formatDate(article.lastReviewedAt)}</p>
-          ) : null}
-        </aside>
+          ) : null}        </aside>
       </div>
 
       {article.relatedArticles && article.relatedArticles.length > 0 ? (
@@ -171,6 +203,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {article.relatedArticles.map((related) => (
                 <ArticleCardItem key={related._id} article={related} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {article.relatedPlants && article.relatedPlants.length > 0 ? (
+        <section className="border-t border-line bg-sunken/40">
+          <div className="container-page py-14">
+            <h2 className="font-display text-2xl text-ink">Plants in this essay</h2>
+            <p className="mt-1 text-sm text-muted">Each record carries its own light, humidity and toxicity notes.</p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {article.relatedPlants.map((plant) => (
+                <PlantCardItem key={plant._id} plant={plant} />
               ))}
             </div>
           </div>

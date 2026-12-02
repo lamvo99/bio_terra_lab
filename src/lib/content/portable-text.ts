@@ -52,3 +52,51 @@ export function readingTime(blocks?: PortableTextBlock[] | null): number {
     .filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
 }
+
+export interface FaqPair {
+  question: string;
+  answer: string;
+}
+
+/**
+ * Reads a visible "Common questions" section into FAQ pairs. The section is
+ * opt-in: only H3 questions followed by paragraph/list text are included.
+ */
+export function extractFaqs(blocks?: PortableTextBlock[] | null): FaqPair[] {
+  if (!blocks) return [];
+  const faqs: FaqPair[] = [];
+  let inSection = false;
+  let question: string | null = null;
+  let answer: string[] = [];
+
+  const flush = () => {
+    if (question && answer.length > 0) {
+      faqs.push({ question, answer: answer.join(" ").replace(/\s+/g, " ").trim() });
+    }
+    question = null;
+    answer = [];
+  };
+
+  for (const block of blocks) {
+    if (block._type !== "block") continue;
+    const text = blockText(block).trim();
+    if (!text) continue;
+    if (block.style === "h2") {
+      flush();
+      inSection = /^common questions$/i.test(text);
+      continue;
+    }
+    if (!inSection) continue;
+    if (block.style === "h3") {
+      flush();
+      question = text;
+      continue;
+    }
+    if (question && (block.style === "normal" || block.style === "blockquote" || block.listItem)) {
+      answer.push(text);
+    }
+  }
+  flush();
+  return faqs.filter((faq) => faq.question.length > 0 && faq.answer.length > 0);
+}
+

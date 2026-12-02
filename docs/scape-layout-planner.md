@@ -45,7 +45,7 @@ It is deliberately **not** a climate simulator, structural calculator, animal-we
 8. **Return later.** My layouts are saved in this browser, and I can restore one after a reload.
 9. **Share/backup.** I can export JSON/SVG and print the plan; I can import the JSON on another device.
 10. **Start from a build.** I can load a published scape preset's dimensions and build details.
-11. **Start from a plant.** “Add to Scape Builder” opens a draft named after the plant and filters the catalog to its group.
+11. **Start from a plant.** "Plan this plant in a scape" opens a draft named after the plant and filters the catalog to its group.
 
 ## 3. Screen structure
 

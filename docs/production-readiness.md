@@ -12,8 +12,8 @@ This is not a deployment. No production release was performed as part of this ta
 | Production build | Pass | `npm run build` |
 | Lint | Pass | `npm run lint` |
 | TypeScript | Pass | `npm run typecheck` |
-| Unit tests | Pass — 88 | `npm run test` |
-| E2E | Pass — 69 passed, 43 project-design skips | Playwright |
+| Unit tests | Pass — 90 | `npm run test` |
+| E2E | Pass — 81 passed, 43 project-design skips | Playwright |
 | Accessibility | Pass — 0 axe violations, 20 route/theme runs | `npm run a11y:audit` |
 | Lighthouse | 100/100/100 on 6 representative routes | Home, plants, plant detail, compatibility, blog, scapes |
 | Route crawl | 169 sitemap URLs 200; search 200; intentional missing route 404 | Fetch crawl |
@@ -47,6 +47,9 @@ Optional:
 ```env
 NEWSLETTER_PROVIDER_API_KEY=<provider key>
 NEWSLETTER_LIST_ID=<list id>
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<search-console-token>
+NEXT_PUBLIC_BING_SITE_VERIFICATION=<bing-token>
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN=<domain>
 ```
 
 If `NEXT_PUBLIC_SITE_URL` is omitted, the app falls back to `VERCEL_PROJECT_PRODUCTION_URL`. It refuses to use localhost when `VERCEL_ENV=production`.
@@ -84,8 +87,10 @@ Do not use `--allow-local` for a release.
    - Create a new `SANITY_REVALIDATE_SECRET`; update the Sanity webhook to the production URL; verify 401 without secret and 200 with it.
 5. **Preview protection**
    - The app sends `X-Robots-Tag: noindex, nofollow` when `VERCEL_ENV=preview`. Confirm the header on a live preview deployment.
-6. **Search Console / Bing**
-   - Submit `https://www.bioterralab.space/sitemap.xml` after the domain is live.
+6. **Search Console / Bing / analytics**
+   - Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` in Vercel Production.
+   - Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` if aggregate analytics is approved.
+   - Submit `https://www.bioterralab.space/sitemap.xml` and `https://www.bioterralab.space/feed.xml`.
 7. **Legal review**
    - Privacy, terms and affiliate disclosure remain plain-language drafts for the operating jurisdiction.
 8. **Content/editorial**

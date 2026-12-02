@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildMetadata, truncateDescription, absoluteUrl } from "@/lib/seo/metadata";
+import { extractFaqs } from "@/lib/content/portable-text";
 import { isValidSlug, slugify } from "@/lib/utils/slug";
 import { searchQuerySchema } from "@/lib/validation";
 import { validateDocuments } from "../../scripts/sanity/validate";
@@ -47,6 +48,35 @@ describe("SEO metadata helper", () => {
   it("creates absolute URLs without double slashes", () => {
     expect(absoluteUrl("/plants")).toMatch(/^https?:\/\/.+\/plants$/);
     expect(absoluteUrl("https://example.com/x")).toBe("https://example.com/x");
+  });
+});
+
+describe("FAQ extraction", () => {
+  it("reads visible common-question pairs and ignores other sections", () => {
+    const block = (key: string, style: string, text: string) => ({
+      _key: key,
+      _type: "block" as const,
+      style,
+      markDefs: [],
+      children: [{ _key: `${key}-span`, _type: "span" as const, text, marks: [] }],
+    });
+    const blocks = [
+      block("a", "h2", "Common questions"),
+      block("b", "h3", "Do I need a drainage layer?"),
+      block("c", "normal", "Yes. It keeps roots out of standing water."),
+      block("d", "h3", "How often should I open it?"),
+      block("e", "normal", "When the glass stays wet or mould appears."),
+      block("f", "h2", "Sources"),
+      block("g", "normal", "Not a question."),
+    ];
+    expect(extractFaqs(blocks)).toEqual([
+      { question: "Do I need a drainage layer?", answer: "Yes. It keeps roots out of standing water." },
+      { question: "How often should I open it?", answer: "When the glass stays wet or mould appears." },
+    ]);
+  });
+
+  it("returns no FAQ pairs when the section is absent", () => {
+    expect(extractFaqs([])).toEqual([]);
   });
 });
 

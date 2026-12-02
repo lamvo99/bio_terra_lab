@@ -25,7 +25,11 @@ export default function PrivacyPage() {
         <h2>The short version</h2>
           <ul>
             <li>There are no user accounts.</li>
-            <li>There is no analytics or advertising script configured in this deployment.</li>
+            <li>No advertising script is configured.</li>
+            <li>
+              A cookieless, aggregate analytics script may be enabled by the operator. It does not set cookies or
+              identify individual visitors; see &ldquo;Analytics&rdquo; below.
+            </li>
             <li>There is no newsletter backend connected; the signup form is disabled.</li>
             <li>Tool calculations run in your browser and are not sent to us.</li>
             <li>Recent searches are stored in your browser&rsquo;s local storage, not on our servers.</li>
@@ -60,6 +64,14 @@ export default function PrivacyPage() {
           <p>
             This deployment does not set marketing or analytics cookies. If a future feature requires cookies, it will be
             disclosed here and, where required, gated behind consent.
+          </p>
+
+          <h2>Analytics</h2>
+          <p>
+            The operator may enable a privacy-friendly, cookieless analytics service to understand aggregate page views,
+            referrers, country and device type. It does not create a user profile, set advertising cookies or track
+            visitors across other sites. When analytics is not configured, no analytics script loads. Server logs from the
+            hosting provider are described above.
           </p>
 
           <h2>Legal bases (where GDPR applies)</h2>

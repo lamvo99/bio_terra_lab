@@ -4,7 +4,7 @@ import { PlantDirectory } from "@/features/plants/plant-directory";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Plant database",
+  title: "Terrarium Plant Database",
   description:
     "A structured database of terrarium, paludarium and bioactive vivarium plants with care requirements, toxicity notes and confidence levels.",
   path: "/plants",

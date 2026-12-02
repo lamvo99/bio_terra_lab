@@ -420,6 +420,11 @@ export const searchQuery = `*[_type in $types && status == "published"
 
 /* --------------------------------- Sitemap ------------------------------- */
 
+export const feedQuery = `*[_type in ["article", "guide"] && status == "published"] | order(publishedAt desc)[0...40]{
+  _type, title, slug, summary, publishedAt, updatedAt,
+  "author": author->name
+}`;
+
 export const sitemapQuery = `{  "plants": *[_type == "plant" && status == "published"]{ "slug": slug.current, _updatedAt },
   "materials": *[_type == "material" && status == "published"]{ "slug": slug.current, _updatedAt },
   "substrates": *[_type == "substrate" && status == "published"]{ "slug": slug.current, _updatedAt },

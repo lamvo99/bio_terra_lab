@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { TerrariumTypeCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Terrarium & ecosystem types",
+  title: "Terrarium & Ecosystem Types",
   description:
     "Closed, semi-open, open, mossarium, paludarium, bioactive vivarium, bottle garden and miniature forest: what each format actually requires.",
   path: "/terrarium-types",

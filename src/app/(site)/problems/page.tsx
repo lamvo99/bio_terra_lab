@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { ProblemSummary } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Troubleshooting",
+  title: "Terrarium Problem Diagnosis",
   description:
     "Diagnose mould, algae, root rot, pests and plant decline in terrariums and paludariums with symptom-led guidance.",
   path: "/problems",
