@@ -1,6 +1,6 @@
 # Growth, SEO and UX audit
 
-Date: 3 December 2026  
+Date: 3 December 2026
 Scope: organic discovery, index health, content depth, internal linking, UI/UX and measurement.
 
 ## 1. Stack and inventory

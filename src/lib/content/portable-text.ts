@@ -99,4 +99,3 @@ export function extractFaqs(blocks?: PortableTextBlock[] | null): FaqPair[] {
   flush();
   return faqs.filter((faq) => faq.question.length > 0 && faq.answer.length > 0);
 }
-
