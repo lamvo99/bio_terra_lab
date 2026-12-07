@@ -1,0 +1,133 @@
+/**
+ * Curated, manually reviewed Wikimedia Commons covers.
+ *
+ * Every entry was selected after looking at the file, not just the search
+ * result. The importer re-checks the Commons licence and dimensions before
+ * uploading, and stores the file page and creator so the credit can be
+ * verified later.
+ *
+ * These records are image-required but had no verified cover. Substrates,
+ * specific scapes and symptom records are deliberately absent: a generic
+ * photograph would misrepresent the thing being described.
+ */
+
+export interface CuratedImage {
+  docId: string;
+  fileTitle: string;
+  alt: string;
+  caption: string;
+  creator?: string;
+  note?: string;
+}
+
+export const curatedImages: CuratedImage[] = [
+  {
+    docId: "plant-vesicularia-montagnei",
+    fileTitle: "File:Christmas moss and riccia (14441185564).jpg",
+    alt: "Christmas moss (Vesicularia montagnei) and Riccia growing emersed on a piece of driftwood",
+    caption:
+      "Christmas moss has the fern-like fronds the common name describes. This aquarium culture is growing emersed; in a terrarium it wants constant humidity and moderate light.",
+    note: "Commons description names both Riccia fluitans and Vesicularia montagnei. The moss is the fern-like growth on the wood.",
+  },
+  {
+    docId: "plant-taxiphyllum-barbieri",
+    fileTitle: "File:Javamoos.jpg",
+    alt: "Java moss (Taxiphyllum barbieri) strands under aquarium lighting",
+    caption:
+      "Java moss grows as loose, branching strands rather than a flat carpet. It tolerates low light but stays denser with moderate light and moving water.",
+    creator: "S.Tanaka (assumed by Wikimedia Commons)",
+    note: "Commons category is Vesicularia dubyana, the synonym used for Taxiphyllum barbieri. The source page has no machine-readable author; Wikimedia Commons assumes S.Tanaka.",
+  },
+  {
+    docId: "plant-fissidens-fontanus",
+    fileTitle: "File:Fissidens fontanus - Turner Brockman - 423230342.jpeg",
+    alt: "Phoenix moss (Fissidens fontanus) attached to rock in an aquarium",
+    caption:
+      "Phoenix moss grows in feathery, upright fronds. It attaches to hardscape rather than rooting in substrate.",
+    note: "Commons description places the specimen in Texas.",
+  },
+  {
+    docId: "terrarium-mossarium",
+    fileTitle: "File:Moss with Container.jpg",
+    alt: "A rounded cushion of moss growing in a shallow dark container",
+    caption:
+      "A mossarium is judged by surface contact and humidity, not by substrate depth. This shallow container keeps the moss close to the water film.",
+  },
+  {
+    docId: "terrarium-paludarium",
+    fileTitle: "File:Saint-Malo - Grand Aquarium - Paludarium 01.jpg",
+    alt: "A large paludarium with a planted land bank above a clear water section",
+    caption:
+      "A public-aquarium paludarium shows the two zones clearly: a planted bank above a water section. A home build uses the same logic at a smaller scale.",
+  },
+  {
+    docId: "terrarium-temperate-open",
+    fileTitle: "File:A terrarium containing a fern and a light source.jpg",
+    alt: "An open glass bowl planted with ferns, lit by a small lamp",
+    caption:
+      "An open bowl with ferns and a small lamp. Without a lid, humidity depends on the room and the substrate dries between waterings.",
+  },
+  {
+    docId: "terrarium-bog",
+    fileTitle: "File:Carnivorous plant terrarium Martha MIller.jpg",
+    alt: "A glass bowl of carnivorous pitcher plants in damp substrate",
+    caption:
+      "A carnivorous bog planting needs distilled water, bright light and a consistently wet root zone. This display was photographed at a public event.",
+  },
+  {
+    docId: "article-beginner-closed-terrarium",
+    fileTitle: "File:Büro-Terrarium 05.jpg",
+    alt: "An established closed terrarium with ferns, bromeliads, orchids and moss on driftwood",
+    caption:
+      "An established closed terrarium, photographed six months after planting. Clear glass, layered planting and a moss cover are the signs of a balanced system.",
+  },
+  {
+    docId: "article-preventing-mold",
+    fileTitle: "File:Sealed terrarium.jpg",
+    alt: "Condensation on the glass of a sealed terrarium with broad-leaved plants",
+    caption:
+      "Condensation is normal overnight. Water running down the glass all day, with wet substrate below, is the condition that lets surface mould persist.",
+  },
+  {
+    docId: "article-how-often-to-water-a-terrarium",
+    fileTitle: "File:OpenTerrarium.jpg",
+    alt: "An open glass terrarium planted with succulents and a cactus",
+    caption:
+      "An open succulent display dries far faster than a sealed jar. The substrate, not the calendar, decides when to water.",
+  },
+  {
+    docId: "indoor-living-room-focal-piece",
+    fileTitle: "File:Green living room corner (Unsplash).jpg",
+    alt: "A living-room corner filled with large houseplants around a chair and television",
+    caption:
+      "A planted corner works as a focal point when the tallest plants sit against the wall and the floor is left open.",
+  },
+  {
+    docId: "indoor-shelf-ecosystem",
+    fileTitle: "File:Shelf at the bottom of a window for growing houseplants.jpg",
+    alt: "A row of small potted succulents and cacti on a shelf below a window",
+    caption:
+      "A bright shelf suits small, light-hungry plants. The shelf depth and the distance from the glass matter as much as the plant list.",
+  },
+  {
+    docId: "indoor-window-side-scene",
+    fileTitle: "File:Plants in an apartment.jpg",
+    alt: "Potted houseplants arranged along a window in an apartment",
+    caption:
+      "A window-side collection in a city apartment. The plants closest to the glass receive far more light than the ones behind them.",
+  },
+  {
+    docId: "indoor-desk-green-world",
+    fileTitle: "File:Büro-Terrarium 02.jpg",
+    alt: "A planted terrarium on a desk in an office, with a window and chair behind it",
+    caption:
+      "A desk terrarium needs a light source and a surface that can take the weight. This one sits beside a window but still uses a dedicated lamp.",
+  },
+  {
+    docId: "indoor-miniature-forest-display",
+    fileTitle: "File:Büro-Terrarium 04.jpg",
+    alt: "A front-opening terrarium planted with ferns, bromeliads and orchids on wood",
+    caption:
+      "A front-opening display makes the miniature forest readable from the room. The planting is layered from moss floor to epiphyte-covered wood.",
+  },
+];

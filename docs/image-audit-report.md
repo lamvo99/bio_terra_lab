@@ -1,12 +1,12 @@
 # Image audit report
 
-Generated: 2026-11-29T17:14:16.044Z
+Generated: 2026-12-07T10:26:13.725Z
 
 ## Summary
 
-- Published documents audited: **149**
-- Image-required records: **126**; with a cover image: **73** (57.9%)
-- Image-required records without a cover image: **53**
+- Published documents audited: **151**
+- Image-required records: **127**; with a cover image: **86** (67.7%)
+- Image-required records without a cover image: **41**
 - All covers with metadata issues: **0**
 - Gallery images: **10** (metadata issues: 0)
 
@@ -16,32 +16,26 @@ Coverage is measured on published records that are expected to carry a cover pho
 
 | Type | Records | With image | Missing | Coverage |
 |---|---:|---:|---:|---:|
-| plant | 36 | 33 | 3 | 92% |
+| plant | 36 | 36 | 0 | 100% |
 | material | 20 | 16 | 4 | 80% |
 | substrate | 10 | 0 | 10 | 0% |
-| terrariumType | 10 | 6 | 4 | 60% |
+| terrariumType | 10 | 10 | 0 | 100% |
 | scape | 12 | 0 | 12 | 0% |
 | guide | 12 | 11 | 1 | 92% |
-| article | 8 | 5 | 3 | 63% |
+| article | 9 | 8 | 1 | 89% |
 | problem | 12 | 0 | 12 | 0% |
-| indoorGreenSpace | 6 | 2 | 4 | 33% |
+| indoorGreenSpace | 6 | 5 | 1 | 83% |
 | glossaryTerm *(optional)* | 15 | 0 | 15 | 0% |
-| tool *(optional)* | 8 | 0 | 8 | 0% |
+| tool *(optional)* | 9 | 0 | 9 | 0% |
 
 ## Rights status distribution
 
-- `cc_by_sa`: 46
-- `cc_by`: 17
+- `cc_by_sa`: 56
+- `cc_by`: 19
 - `cc0`: 6
-- `public_domain`: 4
+- `public_domain`: 5
 
 ## Documents still missing a licensed cover image
-
-### plant
-
-- Christmas moss (`plant-vesicularia-montagnei`)
-- Java moss (`plant-taxiphyllum-barbieri`)
-- Phoenix moss (`plant-fissidens-fontanus`)
 
 ### material
 
@@ -62,13 +56,6 @@ Coverage is measured on published records that are expected to carry a cover pho
 - Fern and understory mix (`substrate-fern-mix`)
 - Moss carpet mix (`substrate-moss-mix`)
 - Paludarium bank mix (`substrate-paludarium-bank-mix`)
-
-### terrariumType
-
-- Bog tray (`terrarium-bog`)
-- Mossarium (`terrarium-mossarium`)
-- Paludarium (`terrarium-paludarium`)
-- Temperate open display (`terrarium-temperate-open`)
 
 ### scape
 
@@ -91,8 +78,6 @@ Coverage is measured on published records that are expected to carry a cover pho
 
 ### article
 
-- A Beginner's Guide to Building a Closed Terrarium (`article-beginner-closed-terrarium`)
-- Preventing Mould in a Terrarium (`article-preventing-mold`)
 - Understanding Drainage Layers and Substrate (`article-drainage-and-substrate`)
 
 ### problem
@@ -112,10 +97,7 @@ Coverage is measured on published records that are expected to carry a cover pho
 
 ### indoorGreenSpace
 
-- Desk green world (`indoor-desk-green-world`)
 - Low-light apartment greenery (`indoor-low-light-apartment`)
-- Miniature forest display (`indoor-miniature-forest-display`)
-- Shelf ecosystem (`indoor-shelf-ecosystem`)
 
 ## Images requiring metadata review
 

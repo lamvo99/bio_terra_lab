@@ -25,6 +25,7 @@ Design and release documentation:
 - [`docs/growth-seo-audit.md`](docs/growth-seo-audit.md) — growth, SEO, content and measurement audit
 - [`docs/competitor-analysis.md`](docs/competitor-analysis.md) — competitor search landscape and execution plan
 - [`docs/search-console-launch.md`](docs/search-console-launch.md) — verification, indexing requests, sitemap and monthly review checklist
+- [`docs/content-plan-30-articles.md`](docs/content-plan-30-articles.md) — proposed 30-article SEO plan, batches, image policy and audit rubric
 
 ---
 

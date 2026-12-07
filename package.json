@@ -24,6 +24,8 @@
     "sanity:validate-content": "tsx scripts/sanity/validate-content.ts",
     "images:import": "tsx scripts/sanity/import-images.ts",
     "images:import:dry": "tsx scripts/sanity/import-images.ts --dry-run",
+    "images:curated": "tsx scripts/sanity/import-curated-images.ts",
+    "images:curated:dry": "tsx scripts/sanity/import-curated-images.ts --dry-run",
     "images:audit": "tsx scripts/sanity/image-audit.ts",
     "release:validate": "tsx scripts/validate-release.ts",
     "a11y:audit": "tsx scripts/a11y-audit.ts"

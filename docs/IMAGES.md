@@ -49,6 +49,21 @@ npm run images:audit               # coverage + metadata report
 
 `--clear` requires an explicit `--id` so documents cannot be wiped in bulk.
 
+### Curated imports
+
+The automatic importer is a discovery tool. A file-title match is not proof that the photograph shows the right subject, so covers that need a closer look are reviewed by hand and recorded in `scripts/sanity/curated-images.ts`.
+
+```bash
+npm run images:curated:dry        # show the reviewed plan
+npm run images:curated            # upload and patch the reviewed covers
+```
+
+Each curated record stores the Commons file page, creator, licence, a note explaining what was checked and `verificationState: editor_verified`. If no truthful no-licence photograph exists, the record keeps its labelled “No verified photograph” plate or uses an original diagram.
+
+### New-article image rule
+
+The 30-article content plan uses a stricter rule than the existing library: new articles use original diagrams or CC0 / public-domain photographs only. CC BY and CC BY-SA photographs are not used as new article covers, because the brief for that pass asks for material with no licence obligation. Existing credited CC BY-SA images remain where they are already published and attributed.
+
 ## Coverage and audit
 
 `scripts/sanity/image-audit.ts` writes `docs/image-audit-report.md`:
