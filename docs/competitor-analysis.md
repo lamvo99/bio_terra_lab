@@ -122,7 +122,8 @@ Every cluster needs a pillar page, supporting articles, a tool, and links in bot
 
 ### P2 — Authority and retention
 
-- Add a symptom checker that routes “why is my terrarium…” queries into the problem records and tools.
+- ~~Add a symptom checker~~ — done: 15 signs route into problem records, guides and tools.
+- ~~Add a saved care journal~~ — done: local-only check-ins in the maintenance planner.
 - Add email capture only when a real provider is configured.
 - Earn links through original data, diagrams and practical tools; do not buy links.
 - Build a small set of shareable assets: terrarium volume chart, substrate calculator results, plant compatibility matrix.
@@ -130,31 +131,29 @@ Every cluster needs a pillar page, supporting articles, a tool, and links in bot
 ### P3 — Content operations
 
 - Publish one substantial article or guide per week, each with a diagram or verified photo.
-- Refresh the four expanded pages every quarter with new observations.
-- Expand the remaining 16 thin pages before adding more surface area.
+- Refresh the expanded pages every quarter with new observations.
+- Add verified photography before adding more surface area.
 
 ## 7. This pass — what was actually changed
 
-- Expanded five pages:
-  - closed terrarium beginner guide: 660 words
-  - preventing mould: 576 words
-  - open vs closed: 422 words
-  - closed terrarium build guide: 716 words
-  - new watering article: 649 words
-- Added four original SVG diagrams: closed layers, mould cycle, open vs closed, drainage layers.
-- Added related plants to articles.
-- Added category-aware “next useful step” blocks.
-- Added mobile table of contents.
-- Added RSS feed.
-- Added FAQ and ItemList schema.
-- Added optional GSC/Bing/Plausible configuration.
-- Added new watering article and internal links from three existing articles.
-- Updated the privacy policy and release docs.
+- Expanded every remaining article and guide. The shortest page is now 564 words; the longest is 758.
+- Expanded the four pages from the first pass to 608–754 words:
+  - closed terrarium beginner guide: 692 words
+  - preventing mould: 608 words
+  - open vs closed: 655 words
+  - closed terrarium build guide: 754 words
+- Added a new watering article: 684 words.
+- Added seven original SVG diagrams: closed layers, mould cycle, open vs closed, drainage layers, moss contact, epiphyte mount and paludarium bank.
+- Added a 15-sign symptom checker at `/tools/symptom-checker`.
+- Added a local-only care journal to the maintenance planner.
+- Added related plants, category-aware next steps, mobile TOC, RSS, FAQ and ItemList schema.
+- Added optional GSC/Bing/Plausible configuration and a launch checklist.
+- Added internal links between the expanded pages and the tools.
 
 ## 8. What remains
 
-- 16 article/guide pages are still under 300 words.
-- Detail pages still need more photographs, not only diagrams.
+- Detail pages still need verified photographs, not only diagrams.
 - GSC/Bing/analytics values are not configured in production.
+- Search Console indexing requests are an owner action; see `docs/search-console-launch.md`.
 - Backlink acquisition is an owner/outreach task, not something a code change can solve.
 - A monthly content and query-review cadence is required to turn indexing into traffic.

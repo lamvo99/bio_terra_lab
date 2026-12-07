@@ -55,7 +55,7 @@ Playwright runs against desktop Chrome and a Pixel 7 viewport. Covered flows:
 
 Console errors are collected per test and fail the test if the app logs an uncaught error (known browser noise such as favicon 404s is filtered). Click-driven tests wait for `networkidle` after navigation so the first click always lands on a hydrated page.
 
-Final run: **83 passed, 43 skipped by design** (desktop-only and mobile-only checks). Playwright is configured with one retry because this test machine occasionally takes several seconds to hydrate; the retry did not trigger in the final run.
+Final run: **87 passed, 43 skipped by design** (desktop-only and mobile-only checks). Playwright is configured with one retry because this test machine occasionally takes several seconds to hydrate; the retry did not trigger in the final run.
 
 New coverage for the visual overhaul: homepage photographic hero and naturalWidth check, ecosystem detail cover/conditions, plant image credit, search thumbnails, and the existing calculator flows.
 

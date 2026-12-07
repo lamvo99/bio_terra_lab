@@ -42,6 +42,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: "/tools/humidity-planner", priority: 0.7, changeFrequency: "monthly" },
   { path: "/tools/lighting-planner", priority: 0.7, changeFrequency: "monthly" },
   { path: "/tools/maintenance-planner", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/tools/symptom-checker", priority: 0.7, changeFrequency: "monthly" },
   { path: "/scapes/planner", priority: 0.5, changeFrequency: "monthly" },
   { path: "/indoor-green-spaces/planner", priority: 0.5, changeFrequency: "monthly" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly" },

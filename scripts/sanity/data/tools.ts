@@ -80,6 +80,17 @@ const toolInputs: ToolInput[] = [
     guides: ["guide-maintain-terrarium", "guide-troubleshoot-terrarium"],
   },
   {
+    id: "symptom-checker",
+    title: "Terrarium Symptom Checker",
+    summary:
+      "Describe what you see — mould, yellow leaves, brown moss, tiny flies or cloudy water — and get the likely cause, the first three moves and the reference page to read next.",
+    toolKey: "symptom-checker",
+    order: 65,
+    inputs: ["Where the problem is", "What it looks like", "Severity"],
+    outputs: ["Likely causes", "First three moves", "Problem record and guide links"],
+    guides: ["guide-troubleshoot-terrarium", "guide-humidity-without-mould"],
+  },
+  {
     id: "room-planner",
     title: "Room-to-Ecosystem Planner",
     summary:

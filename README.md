@@ -24,6 +24,7 @@ Design and release documentation:
 - [`docs/scape-layout-planner-test-cases.md`](docs/scape-layout-planner-test-cases.md) — full test matrix and execution record
 - [`docs/growth-seo-audit.md`](docs/growth-seo-audit.md) — growth, SEO, content and measurement audit
 - [`docs/competitor-analysis.md`](docs/competitor-analysis.md) — competitor search landscape and execution plan
+- [`docs/search-console-launch.md`](docs/search-console-launch.md) — verification, indexing requests, sitemap and monthly review checklist
 
 ---
 

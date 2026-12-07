@@ -45,7 +45,7 @@ New regression coverage in this pass:
 
 ## 3. End-to-end tests (`tests/e2e/smoke.spec.ts`)
 
-83 passed, 43 skipped by project design (desktop-only or mobile-only checks).
+87 passed, 43 skipped by project design (desktop-only or mobile-only checks).
 
 | Journey | Coverage |
 |---|---|
@@ -112,7 +112,7 @@ Lighthouse on the production build:
 
 ## 5. Crawl, images and responsive checks
 
-- Sitemap: **169 URLs**, all return 200 on retry.
+- Sitemap: **171 URLs**, all return 200 on retry.
 - `/search?q=moss`: 200.
 - Intentional missing route: 404.
 - Homepage server HTML: `<main>` appears before `<footer>`; no “Loading content” copy.

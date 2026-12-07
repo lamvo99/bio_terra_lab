@@ -313,6 +313,28 @@ test("compatibility checker produces a score and warnings", async ({ page }) => 
   await expect(page.getByText(/heuristic/i).first()).toBeVisible();
 });
 
+test("symptom checker routes a visible sign to a cause and first moves", async ({ page }) => {
+  await page.goto("/tools/symptom-checker");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Symptom Checker");
+  await page.getByRole("combobox", { name: "Where is the problem?" }).selectOption("leaves");
+  await page.getByText("Leaf tips are brown and crispy", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Leaf tips are brown and crispy" })).toBeVisible();
+  await expect(page.getByText("First three moves", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Read the full problem record" })).toBeVisible();
+});
+
+test("care journal saves a check-in across a reload", async ({ page }) => {
+  await page.goto("/tools/maintenance-planner");
+  const note = page.getByLabel("What changed?");
+  await note.fill("E2E check-in: glass cleared by midday.");
+  await page.getByRole("button", { name: "Save check-in" }).click();
+  await expect(page.getByText("E2E check-in: glass cleared by midday.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("E2E check-in: glass cleared by midday.")).toBeVisible();
+  await page.getByRole("button", { name: /Delete check-in from/ }).first().click();
+  await expect(page.getByText("E2E check-in: glass cleared by midday.")).toHaveCount(0);
+});
+
 test("404 page renders", async ({ page }) => {
   await page.goto("/this-page-does-not-exist");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("grown over");

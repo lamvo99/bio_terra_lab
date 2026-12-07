@@ -6,7 +6,7 @@ Scope: organic discovery, index health, content depth, internal linking, UI/UX a
 ## 1. Stack and inventory
 
 - Next.js 15 App Router, React 19, Tailwind 4, Sanity 3.
-- 170 sitemap URLs, 142 published content records:
+- 171 sitemap URLs, 143 published content records:
   - 36 plants
   - 20 materials
   - 10 substrates
@@ -36,12 +36,12 @@ No Analytics, ranking or backlink export exists in this workspace. Query/CTR ana
 
 ## 2. Technical SEO crawl
 
-A local production crawl checked all 170 sitemap URLs plus 275 unique internal links.
+A local production crawl checked all 171 sitemap URLs plus 277 unique internal links.
 
 | Check | Result |
 |---|---|
-| Sitemap URLs returning 200 | 170 / 170 |
-| Broken internal links | 0 / 274 |
+| Sitemap URLs returning 200 | 171 / 171 |
+| Broken internal links | 0 / 277 |
 | Missing titles | 0 |
 | Missing meta descriptions | 0 |
 | Missing canonicals | 0 |
@@ -77,41 +77,70 @@ Before this pass, the 20 existing articles and guides ranged from **163 to 438 w
 
 ### Content changes made
 
-Expanded four existing high-intent pages and added one new article, with practical sections, visible question blocks and original diagrams:
+Every article and guide is now at least 564 words, and the strongest pages are 600–760 words:
 
 | Page | Before | After |
 |---|---|---|
-| A Beginner's Guide to Building a Closed Terrarium | ~277 words | **660 words** |
-| Preventing Mould in a Terrarium | ~165 words | **576 words** |
-| Open vs Closed Terrariums | ~198 words | **422 words** |
-| How to build a closed terrarium, step by step | ~438 words | **716 words** |
-| How Often Should You Water a Terrarium? (new) | — | **649 words** |
+| A Beginner's Guide to Building a Closed Terrarium | ~277 words | **692 words** |
+| Preventing Mould in a Terrarium | ~165 words | **608 words** |
+| Open vs Closed Terrariums | ~198 words | **655 words** |
+| How to build a closed terrarium, step by step | ~438 words | **754 words** |
+| How Often Should You Water a Terrarium? (new) | — | **684 words** |
+| Understanding Drainage Layers and Substrate | ~273 words | **710 words** |
+| How to Choose Plants for a Miniature Forest | ~213 words | **704 words** |
+| Moss in Terrariums: Growth, Moisture and Care | ~201 words | **676 words** |
+| Ferns for Humid Miniature Ecosystems | ~253 words | **730 words** |
+| How to Plan a Naturalistic Paludarium | ~290 words | **713 words** |
+| A realistic terrarium maintenance routine | ~206 words | **669 words** |
+| Building the land area of a paludarium | ~271 words | **710 words** |
+| Drainage layers and false bottoms explained | ~262 words | **758 words** |
+| Choosing the right container | ~279 words | **667 words** |
+| Springtails and isopods: a realistic cleanup crew | ~174 words | **604 words** |
+| Keeping humidity high without growing mould | ~195 words | **641 words** |
+| Mounting epiphytes on wood and cork | ~222 words | **564 words** |
+| A 10-minute terrarium troubleshooting routine | ~227 words | **624 words** |
+| Planting a terrarium without overcrowding it | ~248 words | **661 words** |
+| How to establish a moss carpet that stays green | ~238 words | **565 words** |
+| How to choose plants that will actually thrive together | ~257 words | **652 words** |
 
 Added sections include:
 
-- what to buy before planting
-- how wet a closed terrarium should be
-- a 14-day mould recovery plan
-- mould vs algae vs anaerobic substrate
-- how to choose open/closed for a room
-- what a healthy build looks like after a month
-- common questions with direct answers
-- original diagrams for layers, mould, open/closed and drainage
+- the squeeze test and how to read a handful of substrate
+- substrate adjustments by enclosure type
+- forced perspective and a planting plan for a 30 cm cube
+- a two-week moss establishment protocol and buying guidance
+- how to read fern distress and plant a crown above the surface
+- water-section sizing and a first-month paludarium check
+- a seven-day mould reset and working humidity ranges
+- a monthly ten-minute inspection and seasonal adjustments
+- a cork-mount method and a mount-failure table
+- symptom-to-first-move troubleshooting table
+- planting budgets, division handling and first-14-day aftercare
+- a four-week moss timeline and the limits of the slurry method
+- enclosure shortlists and the three-plant rule
+- drainage construction steps and reservoir recovery
+- bank angles, drainage behind the wall and planting sequence
+- usable-volume measurement and container matching
+
+### Visual content
+
+Four original diagrams already existed for layers, mould, open/closed and drainage. This pass added three more:
+
+- moss surface contact (loose versus pressed)
+- epiphyte mounting (sphagnum pocket, exposed rhizome)
+- paludarium bank (rock core, cap, waterline, siphon point)
+
+They are rendered through a CMS `diagramBlock` and have text captions, accessible labels and no invented photography. Several species records still lack verified photographs; diagrams are used where a diagram is honest, not as a substitute for species photos.
 
 ### Remaining content backlog
 
-16 of the remaining articles/guides are still under 300 words. They are accurate but short. The best next candidates are:
+No article or guide is under 300 words. The next content work is depth and evidence rather than length:
 
-- `guides/drainage-layer`
-- `guides/choose-plants`
-- `guides/choose-container`
-- `articles/drainage-and-substrate`
-- `articles/ferns-for-humid-spaces`
-- `articles/plants-for-miniature-forest`
-- `guides/troubleshoot-terrarium`
-- `guides/cleanup-crew`
-
-They should be expanded with original observation, diagrams or measured examples rather than filler.
+- add verified photographs to the records that still have none
+- refresh the expanded pages quarterly with new observations
+- add two or three new long-tail articles for queries the site begins to earn
+- build the closed-terrarium, moss/fern and paludarium clusters with stronger cross-links
+- add real author experience and third-party mentions; the site still has no community or comments
 
 ## 4. Index and measurement configuration
 
@@ -165,8 +194,10 @@ This means the owner cannot see impressions, queries, CTR, index coverage or whi
   3. Plant without overcrowding
 - Added “Last reviewed” to article pages.
 - Added RSS discovery in the document head and footer.
+- Added a **terrarium symptom checker** that maps 15 visible signs to likely causes, first moves and the matching problem record or guide.
+- Added a **local care journal** to the maintenance planner. Check-ins are stored in the browser with `localStorage`; nothing is sent to a server, and the journal is capped at 60 entries.
 
-These changes create more contextual paths from editorial content into tools and reference pages, which supports both crawl depth and session depth.
+These changes create more contextual paths from editorial content into tools and reference pages, which supports both crawl depth and session depth. The symptom checker also gives “why is my terrarium…” queries a destination that is more useful than another article.
 
 ## 7. UI/UX observations
 
@@ -178,6 +209,8 @@ The Living Laboratory design system remains coherent:
 - keyboard-accessible planner and filters
 - axe WCAG 2.2 AA: 0 findings across 10 routes × light/dark
 
+The symptom checker and care journal follow the existing lab-bench pattern: labelled inputs, visible results, one method note and no hidden submission. The journal is deliberately local-only, so it adds retention without adding a privacy or account surface.
+
 The previous Lighthouse baseline was 100/100/100 on six representative routes. A fresh PageSpeed Insights run was attempted during this audit but the public API quota was exhausted; no new heavy client dependency was added in this pass. The layout planner was already validated separately.
 
 ## 8. Priority model
@@ -185,10 +218,11 @@ The previous Lighthouse baseline was 100/100/100 on six representative routes. A
 | Priority | Action | Why |
 |---|---|---|
 | P0 | Add GSC/Bing verification and analytics values in Production | Without measurement, query/CTR/index decisions are guesses |
-| P1 | Expand the remaining thin guides/articles | Content depth is the main on-page ranking constraint |
-| P1 | Submit sitemap and RSS; request indexing for changed pages | Speeds discovery of the new content and internal links |
-| P2 | Add original photographs/diagrams to unresolved records | Improves engagement and image search |
+| P0 | Request indexing for the expanded pages and the symptom checker | The repository work is done; discovery now depends on Search Console |
+| P1 | Add verified photographs to records that still have none | Diagrams explain mechanisms but do not replace species photos |
+| P1 | Publish 2–3 new long-tail articles from real query data | Expands non-brand surface area |
 | P2 | Build topic clusters around the expanded pages | Strengthens internal authority |
+| P2 | Earn mentions and links through original tools and data | Domain authority is the largest remaining gap |
 | P3 | Add more FAQ sections only where visible answers are genuinely useful | Avoids thin or repetitive Q&A |
 
 ## 9. Verification
@@ -196,10 +230,10 @@ The previous Lighthouse baseline was 100/100/100 on six representative routes. A
 - `npm run typecheck` — pass
 - `npm run lint` — pass
 - `npm run build` — pass
-- `npm run test` — **90 unit tests pass**
-- Playwright — **83 passed, 43 project-specific skips** (one network-change retry; the affected test then passed 3/3)
+- `npm run test` — **104 unit tests pass**
+- Playwright — **87 passed, 43 project-specific skips** (one network-change retry; the affected test then passed 3/3)
 - `npm run a11y:audit` — **0 findings**, 10 routes × light/dark
-- SEO crawl — 169/169 pages 200, 274 internal links, 0 broken
+- SEO crawl — 171/171 pages 200, 277 internal links, 0 broken
 - RSS — 200, `application/rss+xml`, 20 items
 - FAQ schema — present on the expanded article and guide pages
 - Homepage title/H1 and hub titles verified in the rendered HTML
@@ -216,6 +250,19 @@ The previous Lighthouse baseline was 100/100/100 on six representative routes. A
 - hub metadata in plants, materials, substrates, scapes, problems, indoor spaces, terrarium types and glossary
 - `src/app/(site)/privacy/page.tsx`
 - `src/app/feed.xml/route.ts`
+- `src/app/(site)/tools/symptom-checker/page.tsx`
+- `src/app/sitemap.ts`
+- `src/components/content/diagrams.tsx`
+- `src/features/tools/components/symptom-checker.tsx`
+- `src/features/tools/components/maintenance-planner.tsx`
+- `src/features/tools/lib/symptom-checker.ts`
+- `src/features/tools/lib/care-journal.ts`
+- `sanity/schemaTypes/objects/blockContent.ts`
+- `sanity/schemaTypes/index.ts`
+- `scripts/sanity/data/helpers.ts`
+- `scripts/sanity/data/tools.ts`
+- `tests/unit/symptom-checker.test.ts`
+- `tests/unit/care-journal.test.ts`
 - `src/components/analytics/plausible.tsx`
 - `src/components/content/next-steps.tsx`
 - `src/components/content/article-parts.tsx` (no code change; used by mobile TOC)
@@ -231,4 +278,4 @@ The previous Lighthouse baseline was 100/100/100 on six representative routes. A
 - `.env.example`
 - documentation
 
-Content bodies for the four expanded pages were patched into the live Sanity `production` dataset as well as the seed source.
+All article and guide bodies, the seven diagram blocks and the new symptom-checker tool record were patched into the live Sanity `production` dataset as well as the seed source.

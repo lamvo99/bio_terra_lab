@@ -1,6 +1,13 @@
 import type { ReactNode } from "react";
 
-export type DiagramName = "closed-layers" | "mould-cycle" | "open-vs-closed" | "drainage-layers";
+export type DiagramName =
+  | "closed-layers"
+  | "mould-cycle"
+  | "open-vs-closed"
+  | "drainage-layers"
+  | "moss-contact"
+  | "epiphyte-mount"
+  | "paludarium-bank";
 
 function Frame({
   title,
@@ -197,6 +204,117 @@ function DrainageLayers({ title, caption }: { title?: string | null; caption?: s
   );
 }
 
+function MossContact({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Contact is what keeps moss alive"}
+      caption={caption ?? "Moss takes water through its surface. A loose piece traps air underneath and dries from below, however often you mist the top."}
+      label="Two-panel diagram comparing loose moss with an air gap underneath and moss pressed into full contact with a damp substrate."
+    >
+      <g>
+        <rect x="8" y="50" width="38" height="8" fill="var(--warm)" opacity="0.35" />
+        <path d="M12 46c3-9 21-9 24 0Z" fill="var(--leaf)" opacity="0.8" />
+        <path d="M14 48h20" stroke="var(--danger)" strokeWidth="0.5" strokeDasharray="1 1" />
+        <path d="M24 46v3.5" stroke="var(--danger)" strokeWidth="0.5" markerEnd="url(#gap-arrow)" />
+        <defs>
+          <marker id="gap-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+            <path d="M0 0 4 2 0 4z" fill="var(--danger)" />
+          </marker>
+        </defs>
+        <Label x="27" y="13" anchor="middle">Pressed loosely</Label>
+        <Label x="27" y="66" anchor="middle">Dries from underneath</Label>
+      </g>
+      <g>
+        <rect x="54" y="50" width="38" height="8" fill="var(--warm)" opacity="0.35" />
+        <path d="M58 50c3-3 9-3 12 0s9 3 12 0 6-2 8 0v2H58Z" fill="var(--leaf)" opacity="0.85" />
+        <path d="M62 50v3M70 50v3M78 50v3M86 50v3" stroke="var(--leaf)" strokeWidth="0.5" opacity="0.7" />
+        <path d="M56 52h36" stroke="var(--data-cool)" strokeWidth="0.6" strokeDasharray="1 0.8" />
+        <Label x="73" y="13" anchor="middle">Pressed into contact</Label>
+        <Label x="73" y="66" anchor="middle">Water film stays connected</Label>
+      </g>
+      <Label x="50" y="34" anchor="middle">Same moss · different result</Label>
+    </Frame>
+  );
+}
+
+function EpiphyteMount({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Mount the roots, expose the rhizome"}
+      caption={caption ?? "Sphagnum holds moisture around the roots. The rhizome, crown and shield fronds stay above it, or the mount becomes a rot pocket."}
+      label="Diagram of an epiphyte mounted on cork, with a sphagnum root pocket, an exposed rhizome, a tie and roots growing into the pocket."
+    >
+      <path d="M34 10 56 14 52 60 30 56Z" fill="var(--warm)" opacity="0.45" stroke="var(--ink-muted)" strokeWidth="0.6" />
+      <path d="M34 10 56 14 52 60 30 56Z" fill="none" stroke="var(--line)" strokeWidth="0.3" />
+      <circle cx="45" cy="30" r="6" fill="var(--leaf)" opacity="0.55" />
+      <g fill="var(--leaf)">
+        <circle cx="42" cy="28" r="0.6" />
+        <circle cx="46" cy="26" r="0.5" />
+        <circle cx="48" cy="31" r="0.6" />
+        <circle cx="43" cy="33" r="0.5" />
+      </g>
+      <path d="M45 24c2-6 5-9 8-10M45 24c-1-6 0-10 2-12M45 24c4-3 8-3 10-1" stroke="var(--leaf)" strokeWidth="0.8" fill="none" />
+      <path d="M45 22c3 0 6 0 8 1" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M33 20c10 4 22 3 26-1" stroke="var(--data-cool)" strokeWidth="0.5" strokeDasharray="1 0.8" fill="none" />
+      <Label x="60" y="20">Rhizome exposed</Label>
+      <path d="M39 30h-8" stroke="var(--ink-muted)" strokeWidth="0.3" />
+      <Label x="9" y="31">Sphagnum</Label>
+      <Label x="9" y="35">root pocket</Label>
+      <Label x="30" y="66">Cork or driftwood</Label>
+      <Label x="58" y="50">Tie over roots,</Label>
+      <Label x="58" y="54">not over the crown</Label>
+      <path d="M60 40c-3 0-5 2-6 4" stroke="var(--data-cool)" strokeWidth="0.4" fill="none" markerEnd="url(#mount-arrow)" />
+      <defs>
+        <marker id="mount-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+    </Frame>
+  );
+}
+
+function PaludariumBank({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A bank built from rock, not soil"}
+      caption={caption ?? "Mesh bags of lava rock form a rigid core. A mesh separation and a shallow cap go on top, and the waterline stays below the cap."}
+      label="Cross-section of a paludarium bank showing a rock core in mesh bags, a capped slope, the waterline and a siphon point."
+    >
+      <rect x="8" y="8" width="84" height="54" rx="2" fill="none" stroke="var(--ink)" strokeWidth="0.8" />
+      <rect x="60" y="32" width="28" height="26" fill="var(--data-cool)" opacity="0.28" />
+      <path d="M12 58 12 24 38 18 60 30 60 58Z" fill="var(--warm)" opacity="0.33" />
+      <g fill="var(--ink-muted)" opacity="0.45">
+        <circle cx="20" cy="30" r="2.2" />
+        <circle cx="27" cy="26" r="2" />
+        <circle cx="34" cy="24" r="2.4" />
+        <circle cx="44" cy="27" r="2.2" />
+        <circle cx="52" cy="31" r="2.4" />
+        <circle cx="24" cy="38" r="2.2" />
+        <circle cx="33" cy="36" r="2.4" />
+        <circle cx="43" cy="36" r="2.2" />
+        <circle cx="51" cy="40" r="2.2" />
+        <circle cx="30" cy="46" r="2.4" />
+        <circle cx="42" cy="46" r="2.2" />
+        <circle cx="50" cy="48" r="2.4" />
+      </g>
+      <path d="M12 24 38 18 60 30" stroke="var(--leaf)" strokeWidth="2.4" fill="none" opacity="0.7" />
+      <path d="M12 26 38 20 60 32" stroke="var(--ink-muted)" strokeWidth="0.5" strokeDasharray="1 1" fill="none" />
+      <path d="M60 32h28" stroke="var(--data-cool)" strokeWidth="0.6" strokeDasharray="1.2 1" />
+      <path d="M74 50v-8" stroke="var(--data-cool)" strokeWidth="0.5" markerEnd="url(#bank-arrow)" />
+      <defs>
+        <marker id="bank-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="16" y="16">Bank cap + mesh</Label>
+      <Label x="16" y="52">Rock core</Label>
+      <Label x="16" y="55">in mesh bags</Label>
+      <Label x="62" y="38">Waterline</Label>
+      <Label x="66" y="56">Siphon point</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -215,6 +333,12 @@ export function Diagram({
       return <OpenVsClosed title={title} caption={caption} />;
     case "drainage-layers":
       return <DrainageLayers title={title} caption={caption} />;
+    case "moss-contact":
+      return <MossContact title={title} caption={caption} />;
+    case "epiphyte-mount":
+      return <EpiphyteMount title={title} caption={caption} />;
+    case "paludarium-bank":
+      return <PaludariumBank title={title} caption={caption} />;
     default:
       return null;
   }

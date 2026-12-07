@@ -203,6 +203,20 @@ export const articles: SeedDocument[] = [
         "If you travel often, a closed or semi-open system is more forgiving than an open bowl.",
         "If you want to keep succulents or carnivorous bog plants, plan for an open top and more frequent watering.",
       ]),
+      pt.h2("A week in each system"),
+      pt.p(
+        "It helps to imagine the same week in both containers. In a closed jar, you open the lid for a few minutes, wipe the glass and maybe add a little water once. The plants are growing in still, humid air, so you watch for mould at the base of stems and condensation that never clears.",
+      ),
+      pt.p(
+        "In an open bowl, you check the substrate every two or three days. The surface dries first, then the layer below it. You water at the edge, let it soak in and come back to see whether it drained. The plants are growing in moving air, so you watch for crispy tips and leaves that feel thinner than they should.",
+      ),
+      pt.p(
+        "Neither week is harder. They are different kinds of attention. Closed systems reward patience and restraint; open systems reward regular observation. Choose the kind of attention you will actually give.",
+      ),
+      pt.h2("The mistake that catches people"),
+      pt.p(
+        "The common failure is not choosing the wrong lid. It is changing the lid without changing the plants, the substrate or the watering. A sealed jar with succulent soil will rot. An open bowl with a bog mix will dry into a hard crust. The lid, the mix and the plant list are one decision, not three.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Which is better for beginners?"),
       pt.p(
@@ -264,6 +278,61 @@ export const articles: SeedDocument[] = [
       pt.p(
         "Organic components break down. In a closed container, a mix may last two to three years before it compacts enough to need rebuilding. A sour smell, persistent waterlogging or a sunken substrate line are signs that the structure has gone.",
       ),
+      pt.h2("The squeeze test"),
+      pt.p(
+        "You cannot judge a mix from a photograph. Take a handful from the depth where roots actually sit, squeeze it and open your hand. A good mix holds its shape for a moment, then crumbles when you poke it. A mix that stays in a wet ball is holding too much water. A mix that falls apart immediately is too loose to hold moisture at all.",
+      ),
+      pt.table("What a handful tells you", [
+        ["What happens", "What it means", "What to change"],
+        ["Stays in a tight, wet ball", "Too much fine organic matter or compaction", "Add bark or pumice; water less"],
+        ["Holds shape, then crumbles", "Close to the right structure", "Leave it alone"],
+        ["Falls apart and feels dusty", "Too much coarse material or very dry", "Add a little coir and water slowly"],
+        ["Smells sour or looks grey-black at depth", "Anaerobic, compacted zone", "Rebuild; do not just add drainage stone"],
+      ]),
+      pt.h2("Tuning the mix for the enclosure"),
+      pt.p(
+        "A sealed jar and an open bowl are not asking the same thing of a substrate. In a closed system the mix should drain freely but stay consistently moist, because water is recycled. In an open system it needs to hold more water, because it is lost to the room every day.",
+      ),
+      pt.table("Enclosure adjustments", [
+        ["Enclosure", "Structure", "Organic fraction", "Watch for"],
+        ["Closed tropical", "Open and crumbly", "Moderate", "Compaction after six months"],
+        ["Semi-open", "Balanced", "Moderate to high", "Surface drying between mistings"],
+        ["Open arid", "Very free-draining", "Low", "Mix pulling away from the glass"],
+        ["Moss dish", "Shallow and fine", "Low", "Waterlogged base with no roots to use it"],
+      ]),
+      pt.h2("Depth and layering"),
+      pt.p(
+        "Depth matters less than people expect. Most small terrariums need 5–8 cm of substrate, not a foot of soil. Deeper substrate holds more water at the bottom and gives you less usable height for plants. Build in this order and check the total against the container before you start mixing.",
+      ),
+      pt.ol([
+        "Rinse the drainage aggregate until the water runs clear.",
+        "Add 2–4 cm and level it, keeping the container upright.",
+        "Lay mesh across the whole surface, with a small overlap at the walls.",
+        "Add the substrate in two layers and firm it gently, not hard.",
+        "Leave 2–3 cm of clear space below the rim for planting and watering.",
+      ]),
+      pt.callout(
+        "note",
+        "Charcoal has a small job",
+        "A thin band of activated charcoal can adsorb some odorous compounds, but it saturates and does nothing for drainage or aeration. If you use it, keep it to a few millimetres and do not treat it as a filter.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I use soil from the garden?"),
+      pt.p(
+        "It is possible, but it brings weeds, worms, pests and a structure that compacts in a container. If you want to use it, pasteurise it and mix it heavily with bark and pumice. For a first build, a peat-free houseplant mix is far easier to control.",
+      ),
+      pt.h3("How often should the substrate be replaced?"),
+      pt.p(
+        "In a closed container, expect two to three years before the organic fraction breaks down enough to compact. A sour smell, permanently wet lower layers or a substrate line that has dropped noticeably are signs to rebuild rather than top up.",
+      ),
+      pt.h3("Do I need a drainage layer if I barely water?"),
+      pt.p(
+        "Yes, but for a different reason. The layer is a buffer for the water you do add and a place for excess to collect away from roots. It also gives you a visible warning: if water sits above the stone, the system is already too wet.",
+      ),
+      pt.h2("The next useful step"),
+      pt.p(
+        "If you have a container and a recipe, run the numbers in the substrate calculator before buying materials. It converts parts into litres and adds a sensible waste allowance, which is where most first builds go wrong.",
+      ),
     ],
   }),
   article({
@@ -308,6 +377,65 @@ export const articles: SeedDocument[] = [
       pt.h2("Let it grow in"),
       pt.p(
         "Plant with space between the layers and let the scape mature. The first month will look sparse. By month three the moss will have knitted and the ferns will have produced new fronds, and the proportions will be closer to what you imagined.",
+      ),
+      pt.h2("Choose one dominant tree"),
+      pt.p(
+        "A forest reads as a forest because one vertical element sets the scale. Pick a single plant to be the trunk or the canopy and build everything else around it. If three plants compete for the same height, the eye reads a crowded shelf rather than a landscape.",
+      ),
+      pt.p(
+        "For a 30 cm cube, the dominant plant should top out around 18–22 cm, leaving room for it to grow before it touches the lid. A Ficus pumila trained up a piece of wood works well. A small Philodendron or a compact Schefflera can do the same job in a taller container.",
+      ),
+      pt.h2("Use distance to fake depth"),
+      pt.p(
+        "Forced perspective is the oldest trick in miniature landscaping. Put the smallest leaves at the front, medium leaves in the middle and the largest leaves at the back. The viewer's brain reads the size change as distance, even though everything is within 30 cm.",
+      ),
+      pt.table("A scale cheat sheet", [
+        ["Position", "Leaf size", "Height", "Job"],
+        ["Front", "2–10 mm", "Low", "Floor and path edges"],
+        ["Middle", "1–3 cm", "Medium", "Understory and texture"],
+        ["Back", "3–8 cm", "Tall", "Canopy and silhouette"],
+      ]),
+      pt.h2("A planting plan for a 30 cm cube"),
+      pt.ol([
+        "Place the tallest plant at the back-left, not dead centre.",
+        "Add a piece of vertical wood or stone as the trunk line.",
+        "Group two or three mid-size plants around its base.",
+        "Leave an open path or clearing through the middle.",
+        "Fill the floor with moss, pressing it into contact.",
+        "Add one small accent plant near the front edge.",
+      ]),
+      pt.p(
+        "The clearing matters. A forest floor with no open space looks like a hedge. A gap of bare substrate or moss gives the eye somewhere to rest and makes the planting look deeper than it is.",
+      ),
+      pt.h2("What to leave out"),
+      pt.ul([
+        "Large-leaved houseplants that overwhelm the scale in a month.",
+        "Fast vines that will climb the glass and block the view.",
+        "Plants with radically different moisture needs, however good they look together.",
+        "Too many species. Three or four is usually enough for a small scape.",
+        "Anything you cannot prune without destroying its shape.",
+      ]),
+      pt.callout(
+        "tip",
+        "One colour accent is enough",
+        "A single pink Fittonia or a pale variegated leaf draws the eye through the scape. Two or three accent colours turn a forest into a mixed border.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I use a bonsai tree in a terrarium?"),
+      pt.p(
+        "Usually not. Most bonsai species need strong light, seasonal change and free airflow that a sealed container cannot provide. A small ficus can work in a large, vented setup, but it is no longer a low-maintenance terrarium.",
+      ),
+      pt.h3("How long before the scape looks finished?"),
+      pt.p(
+        "Two to three months. Newly planted moss needs time to knit, ferns need to push new fronds and the substrate needs to settle. Plant for the space you want in three months, not the space you see on day one.",
+      ),
+      pt.h3("Why does my forest look flat?"),
+      pt.p(
+        "Usually because all the plants are the same height and leaf size, or because they are arranged in a straight line. Vary height, overlap the layers and leave a clearing. Depth is made by occlusion, not by adding more plants.",
+      ),
+      pt.h2("The next useful step"),
+      pt.p(
+        "Check your shortlist in the compatibility checker before planting. It will flag the pairings that disagree on light or humidity, which is much easier to fix on a plant list than in a finished scape.",
       ),
     ],
   }),
@@ -358,6 +486,63 @@ export const articles: SeedDocument[] = [
       pt.p(
         "Some mosses simply will not adapt to indoor conditions. Wild-collected cushions often fail, and no amount of misting fixes a species that needs cool, moving air. Start with small quantities and see what establishes before investing in a full carpet.",
       ),
+      pt.h2("Three jobs, three kinds of moss"),
+      pt.p(
+        "Not every moss wants the same position. Think about the job first, then choose a moss that naturally grows that way. A carpet species pressed into a mound will flatten; a mound species used as a carpet will leave gaps.",
+      ),
+      pt.table("Moss by position", [
+        ["Position", "Growth habit", "Examples", "Establishment note"],
+        ["Flat carpet", "Creeping, dense", "Hypnum, Thuidium", "Needs full surface contact"],
+        ["Mound or cushion", "Upright, clumping", "Leucobryum, Dicranum", "Plant as a plug, do not flatten"],
+        ["Vertical surface", "Adhesive or trailing", "Taxiphyllum, Vesicularia", "Tie or glue lightly, keep humid"],
+        ["Bog edge", "Saturated, spongy", "Sphagnum", "Wants constant moisture, not a dry carpet"],
+      ]),
+      pt.h2("A two-week establishment protocol"),
+      pt.ol([
+        "Clean the moss of soil, twigs and dead brown material.",
+        "Rinse it gently in rainwater and squeeze out the excess.",
+        "Press pieces 2–5 cm across onto a damp, firm surface.",
+        "Fill the gaps with smaller fragments rather than overlapping sheets.",
+        "Mist lightly, cover, and keep the container out of direct sun.",
+        "Open the lid for a few minutes every second day.",
+        "After two weeks, begin normal ventilation and watch the new tips.",
+      ]),
+      pt.p(
+        "The first sign of success is not a flush of green. It is a slight brightening at the growing tips and a surface that stays turgid between mistings. If the moss is still loose under your finger after a week, contact was never made.",
+      ),
+      pt.h2("Light and temperature, honestly"),
+      pt.p(
+        "Most temperate mosses want bright, diffuse light and cool conditions. A warm sealed jar under a bright lamp is the wrong combination: the moss browns at the tips while algae takes the glass. If the container sits in a warm room, choose tropical species and keep the light moderate.",
+      ),
+      pt.p(
+        "There is no single lux figure that fits every species. Watch the colour and the growth habit instead. Pale, tight, dry-looking tips suggest too much light. Dark green, leggy, soft growth suggests too little. Bright green with compact new tips is the range you want.",
+      ),
+      pt.h2("Buying and harvesting"),
+      pt.p(
+        "Buy cultivated moss where you can. Wild-collected cushions often carry pests, weed seeds and a species that will not adapt to indoor conditions. If you do collect from a garden, take small fragments from abundant patches, never from protected sites, and rinse them before use.",
+      ),
+      pt.callout(
+        "caution",
+        "Do not bleach moss",
+        "A dilute bleach dip is sometimes recommended for wild moss. It damages the living tissue and is rarely worth the risk. Rinse, inspect and quarantine instead.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Why does moss turn brown in the middle?"),
+      pt.p(
+        "The centre usually stays wet while the edges dry, or the reverse. Check whether water is pooling under the mat. Lift a corner: if the substrate below smells sour, the moss is sitting on an anaerobic layer and needs to be reopened and dried back.",
+      ),
+      pt.h3("Can I grow moss from spores?"),
+      pt.p(
+        "Yes, but it is slow and not a reliable first project. Spores need consistent humidity, low competition and months of patience. Buying a small amount of cultivated moss and dividing it is far more predictable.",
+      ),
+      pt.h3("Does moss need fertiliser?"),
+      pt.p(
+        "No. Moss takes up small amounts of nutrients from water and debris. Added fertiliser mostly feeds algae, mould and faster-growing plants that will outcompete the moss.",
+      ),
+      pt.h2("The next useful step"),
+      pt.p(
+        "If you are planning a full carpet, read the moss carpet guide and then check the lighting planner for your room. Most browning is a light or airflow problem, not a watering problem.",
+      ),
     ],
   }),
   article({
@@ -405,6 +590,66 @@ export const articles: SeedDocument[] = [
       pt.h2("Feeding and repotting"),
       pt.p(
         "Ferns in a terrarium rarely need feeding. If growth is pale and slow after a year, a very dilute liquid feed once in spring is enough. Repot or divide when the root ball fills the container, usually every two years.",
+      ),
+      pt.h2("Reading fern distress"),
+      pt.p(
+        "Ferns collapse in a similar way whether they are too wet, too dry or too bright. The difference is in the pattern and the speed. Look at the oldest fronds first, then the newest, then the crown.",
+      ),
+      pt.table("What the fronds are telling you", [
+        ["Symptom", "Most likely cause", "First move"],
+        ["Crispy tips on older fronds", "Dry air or inconsistent watering", "Raise humidity, check the root ball"],
+        ["Yellowing from the base upward", "Waterlogged roots", "Vent, reduce watering, inspect drainage"],
+        ["New fronds small and pale", "Too little light or exhausted substrate", "Move to brighter diffuse light"],
+        ["Black, soft crown", "Water sitting in the growing point", "Remove affected tissue, water around the crown"],
+        ["Brown papery patches between veins", "Sunburn through glass", "Move away from direct sun"],
+      ]),
+      pt.h2("Planting so the crown stays dry"),
+      pt.p(
+        "The crown is the growing point at the centre of the plant. If it sits below the substrate line or fills with water, rot starts there and the whole fern can collapse in a week. Plant ferns slightly high, with the top of the root ball just above the surface.",
+      ),
+      pt.ol([
+        "Make a hole wide enough for the root ball, not just deep enough.",
+        "Hold the fern so the crown sits 5–10 mm above the substrate.",
+        "Fill around the roots and firm gently.",
+        "Water the substrate at the edge, never over the crown.",
+        "Add a thin layer of moss or grit around the base to keep splash down.",
+      ]),
+      pt.h2("Old fronds are part of the plant"),
+      pt.p(
+        "Do not cut every brown frond the moment it appears. A fern withdraws nutrients from an ageing frond before it dies. Remove it only when it is fully dry and loose, and cut at the base rather than pulling, which can tear the crown.",
+      ),
+      pt.p(
+        "If the whole plant is declining, cut the damaged fronds back hard and keep the container slightly drier for two weeks. Many ferns have dormant buds at the crown and will push new growth once the rot cycle is broken.",
+      ),
+      pt.h2("Ferns that stay small"),
+      pt.ul([
+        "Asplenium trichomanes and small Asplenium species for rock crevices.",
+        "Davallia species for mounted culture, where the rhizome can creep.",
+        "Small Adiantum species for a sheltered, consistently humid corner.",
+        "Nephrolepis cultivars selected for compact growth, not the full-size Boston fern.",
+        "Selaginella, which is not a true fern but fills a similar niche in a scape.",
+      ]),
+      pt.callout(
+        "note",
+        "Match the fern to the container, not the other way around",
+        "A fern that outgrows the container in one season will be pruned constantly and never look natural. Choose a species whose mature spread fits the space you have.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can ferns grow in a sealed terrarium?"),
+      pt.p(
+        "Some can, but most do better with a vent. Sealed containers hold humidity but also hold still air, and wet fronds pressed against glass rot quickly. A vented lid or a daily air exchange makes a real difference.",
+      ),
+      pt.h3("Why are the frond tips turning brown in winter?"),
+      pt.p(
+        "Indoor humidity drops when heating runs. The root ball may be adequately moist while the air is too dry for the fronds. Group ferns together, move them away from radiators and check the hygrometer before adding water.",
+      ),
+      pt.h3("Should I mist ferns directly?"),
+      pt.p(
+        "Light misting helps in dry rooms, but it is not a substitute for correct substrate moisture. Mist in the morning so the fronds dry before the cooler night, and avoid misting a fern whose crown is already wet.",
+      ),
+      pt.h2("The next useful step"),
+      pt.p(
+        "If you are mounting a fern rather than planting it, read the epiphyte guide next. The root pocket, the angle of the mount and the position of the rhizome decide whether it establishes or rots.",
       ),
     ],
   }),
@@ -554,6 +799,52 @@ export const articles: SeedDocument[] = [
       pt.h2("The honest summary"),
       pt.p(
         "A paludarium is the most demanding common format. It rewards planning and punishes improvisation. If this is your first build, start with a closed terrarium, then a semi-open one, and move to water once the basics are second nature.",
+      ),
+      pt.h2("Size the water section honestly"),
+      pt.p(
+        "The water section is not decoration. It is a volume that has to stay stable between water changes, hold a filter if you use one, and leave room for the bank to drain into it. A shallow puddle at the front of a 45 cm tank looks good in photographs and behaves badly in a room.",
+      ),
+      pt.p(
+        "As a rough starting point, give the water at least a third of the footprint and 8–12 cm of depth. That is enough to hide a small pump, keep the surface from evaporating down to the gravel in a week, and let you siphon without disturbing the bank.",
+      ),
+      pt.h2("Hardscape that earns its place"),
+      pt.p(
+        "A naturalistic paludarium usually has one dominant stone or piece of wood, a secondary piece that supports it, and a few small pieces that repeat the angle. Too many focal points read as a pile of rocks rather than a landscape.",
+      ),
+      pt.ul([
+        "Place the dominant piece off-centre, roughly at a third of the width.",
+        "Let wood cross the waterline so the two zones connect.",
+        "Keep the tallest vertical element away from the exact middle.",
+        "Leave one open stretch of water with no hardscape in it.",
+        "Repeat one angle or texture three times to make the composition feel deliberate.",
+      ]),
+      pt.h2("The first month"),
+      pt.table("What to check and when", [
+        ["When", "Check", "Why"],
+        ["Day 1–3", "Cloudiness and floating debris", "New substrate and wood release fines"],
+        ["Week 1", "Water level and bank erosion", "The first fill settles and reveals weak spots"],
+        ["Week 2", "Flow, filter access and smell", "Stagnant water announces itself early"],
+        ["Week 3–4", "Plant establishment and algae", "New growth shows whether light and moisture agree"],
+      ]),
+      pt.p(
+        "Do not add animals in the first month. The tank is still cycling, the plants are still rooting and the bank is still settling. Use the time to adjust the flow, remove debris and learn where the waterline sits after a week of evaporation.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I build a paludarium in a jar?"),
+      pt.p(
+        "You can build a very small one, but the water volume is so low that temperature and chemistry swing quickly. A jar paludarium is a display for plants and springtails, not a reliable home for fish or amphibians.",
+      ),
+      pt.h3("Do I need a filter?"),
+      pt.p(
+        "If there are animals, yes. For plants only, a small pump to move the surface and regular partial water changes can be enough. Still water grows algae and loses oxygen.",
+      ),
+      pt.h3("How do I stop soil washing into the water?"),
+      pt.p(
+        "Build the bank core from rock in mesh bags, cap it with a coarse mix, and keep the cap thinner near the waterline. Add moss or litter to break the impact of splashing, and leave a gravel margin between soil and water.",
+      ),
+      pt.h2("The next useful step"),
+      pt.p(
+        "Read the land-area guide before you mix substrate. It covers the bank core, the cap and the drainage channel in the order you will actually build them.",
       ),
     ],
   }),

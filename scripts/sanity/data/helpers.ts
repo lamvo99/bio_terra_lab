@@ -88,7 +88,18 @@ export const pt = {
     title,
     text,
   }),
-  diagram: (diagram: "closed-layers" | "mould-cycle" | "open-vs-closed" | "drainage-layers", title: string, caption: string) => ({
+  diagram: (
+    diagram:
+      | "closed-layers"
+      | "mould-cycle"
+      | "open-vs-closed"
+      | "drainage-layers"
+      | "moss-contact"
+      | "epiphyte-mount"
+      | "paludarium-bank",
+    title: string,
+    caption: string,
+  ) => ({
     _type: "diagramBlock" as const,
     _key: key("diagram"),
     diagram,
