@@ -385,7 +385,7 @@ Result: Pass.
 - `npm run lint` — pass
 - `npm run build` — pass
 - `npm run test` — **90 unit tests pass** across 10 files
-- `npx playwright test` — **81 passed, 43 project-specific skips**
+- `npx playwright test` — **83 passed, 43 project-specific skips**
   - planner spec: **30 passed, 30 skips** (desktop/mobile split)
   - no flaky tests in the final run
 - `npm run a11y:audit` — **0 findings**, 10 routes × light/dark

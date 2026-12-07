@@ -83,6 +83,34 @@ export const calloutBlock = defineType({
   },
 });
 
+export const diagramBlock = defineType({
+  name: "diagramBlock",
+  title: "Diagram",
+  type: "object",
+  fields: [
+    defineField({
+      name: "diagram",
+      title: "Diagram",
+      type: "string",
+      options: {
+        list: [
+          { title: "Closed terrarium layers", value: "closed-layers" },
+          { title: "Mould cycle", value: "mould-cycle" },
+          { title: "Open vs closed", value: "open-vs-closed" },
+          { title: "Drainage layers", value: "drainage-layers" },
+        ],
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({ name: "title", title: "Caption heading", type: "string" }),
+    defineField({ name: "caption", title: "Caption", type: "text", rows: 2 }),
+  ],
+  preview: {
+    select: { title: "title", subtitle: "diagram" },
+    prepare: ({ title, subtitle }) => ({ title: title || "Diagram", subtitle }),
+  },
+});
+
 export const blockContent = defineType({
   name: "blockContent",
   title: "Body",
@@ -160,5 +188,6 @@ export const blockContent = defineType({
     defineArrayMember({ type: "imageWithAlt" }),
     defineArrayMember({ type: "tableBlock" }),
     defineArrayMember({ type: "calloutBlock" }),
+    defineArrayMember({ type: "diagramBlock" }),
   ],
 });

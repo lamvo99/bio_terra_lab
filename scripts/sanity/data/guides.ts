@@ -93,6 +93,11 @@ export const guides: SeedDocument[] = [
       pt.p(
         "Add 2â€“4 cm of rinsed pumice or lava rock. Cover it with fibreglass mesh so the substrate cannot wash down into the gaps. A thin band of activated charcoal above the mesh is optional; it is not a substitute for drainage.",
       ),
+      pt.diagram(
+        "drainage-layers",
+        "A drainage layer that can be inspected",
+        "Rinse the aggregate, keep the mesh continuous and leave the water line below the substrate. If the gravel is full of water, the system is already too wet.",
+      ),
       pt.h2("3. Mix and place the substrate"),
       pt.p(
         "A reliable starting mix is three parts coco coir, two parts bark and two parts pumice by volume. Moisten it until it holds together when squeezed but no water drips out. Place it in 2 cm layers and firm only enough to remove large air pockets.",

@@ -26,9 +26,18 @@ test("article shows related plants and FAQ structured data", async ({ page }) =>
   await page.goto("/blog/beginner-closed-terrarium", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Plants in this essay" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "The next useful step" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Cross-section diagram of a closed terrarium/i })).toBeVisible();
   const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(jsonLd.some((value) => value.includes('"FAQPage"'))).toBe(true);
   expect(jsonLd.some((value) => value.includes('"Question"'))).toBe(true);
+});
+
+test("the new watering article renders with a diagram and visible answers", async ({ page }) => {
+  await page.goto("/blog/how-often-to-water-a-terrarium", { waitUntil: "load" });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("How Often Should You Water a Terrarium");
+  await expect(page.getByRole("heading", { name: "The short answer" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Cross-section diagram of a closed terrarium/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Common questions" })).toBeVisible();
 });
 
 test("the main build guide exposes FAQ structured data", async ({ page }) => {

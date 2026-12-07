@@ -45,7 +45,7 @@ New regression coverage in this pass:
 
 ## 3. End-to-end tests (`tests/e2e/smoke.spec.ts`)
 
-81 passed, 43 skipped by project design (desktop-only or mobile-only checks).
+83 passed, 43 skipped by project design (desktop-only or mobile-only checks).
 
 | Journey | Coverage |
 |---|---|

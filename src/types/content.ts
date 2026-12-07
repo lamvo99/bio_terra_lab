@@ -519,6 +519,7 @@ export interface PortableTextBlock {
   attributionRequired?: boolean | null;
   image?: SanityImageAsset | null;
   title?: string | null;
+  diagram?: string | null;
   hasHeaderRow?: boolean | null;
   rows?: { _key: string; cells: string[] }[] | null;
   tone?: "note" | "tip" | "caution" | null;

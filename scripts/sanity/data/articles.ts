@@ -60,7 +60,7 @@ export const articles: SeedDocument[] = [
     difficulty: "beginner",
     plants: ["ficus-pumila", "fittonia-albivenis", "hypnum-cupressiforme"],
     guides: ["build-closed-terrarium", "drainage-layer", "choose-plants"],
-    articles: ["open-vs-closed", "drainage-and-substrate"],
+    articles: ["open-vs-closed", "drainage-and-substrate", "how-often-to-water-a-terrarium"],
     featured: true,
     content: [
       pt.p(
@@ -82,6 +82,11 @@ export const articles: SeedDocument[] = [
       ]),
       pt.p(
         "The drainage layer needs a mesh separation, or substrate will wash into it and block the air spaces. This is the single most common construction mistake.",
+      ),
+      pt.diagram(
+        "closed-layers",
+        "The closed system, in section",
+        "Water evaporates from the substrate, condenses on the cooler glass and returns to the root zone. The drainage layer is a buffer, not a watering schedule.",
       ),
       pt.h2("Choosing plants"),
       pt.p(
@@ -149,7 +154,7 @@ export const articles: SeedDocument[] = [
     reading: 9,
     difficulty: "beginner",
     guides: ["build-closed-terrarium", "choose-plants"],
-    articles: ["beginner-closed-terrarium", "preventing-mold"],
+    articles: ["beginner-closed-terrarium", "preventing-mold", "how-often-to-water-a-terrarium"],
     content: [
       pt.p(
         "The difference between an open and a closed terrarium is not a style choice. It changes the humidity, the airflow, the plants that can survive and the amount of work required.",
@@ -162,6 +167,11 @@ export const articles: SeedDocument[] = [
         ["Typical plants", "Ferns, moss, tropical foliage", "Succulents, bromeliads, grasses"],
         ["Main risk", "Mould and rot", "Drying out"],
       ]),
+      pt.diagram(
+        "open-vs-closed",
+        "The lid changes the job",
+        "Closed systems recycle water but trap still air. Open systems exchange air but dry faster. Semi-open is the middle ground.",
+      ),
       pt.h2("Closed systems"),
       pt.p(
         "A closed terrarium is best for plants that evolved in humid understories. The stable moisture makes them easy to keep once established, but it leaves no margin for overwatering. Ventilation must be designed in, even if it is only a daily lid-lift.",
@@ -218,7 +228,7 @@ export const articles: SeedDocument[] = [
     reading: 8,
     difficulty: "beginner",
     guides: ["drainage-layer", "build-closed-terrarium"],
-    articles: ["beginner-closed-terrarium", "preventing-mold"],
+    articles: ["beginner-closed-terrarium", "preventing-mold", "how-often-to-water-a-terrarium"],
     content: [
       pt.p(
         "Terrarium substrate advice is full of confident ratios and very little explanation. The ratios matter, but only because of what each component does. Once you understand the jobs, you can adapt any recipe.",
@@ -435,6 +445,11 @@ export const articles: SeedDocument[] = [
       pt.p(
         "Remove visible mould with a paper towel, vent the container, stop misting and let the surface dry back. Add springtails if the system is bioactive. Do not spray fungicide into a terrarium; it disrupts the system and is rarely appropriate indoors.",
       ),
+      pt.diagram(
+        "mould-cycle",
+        "Mould is a balance problem, not a stain",
+        "Remove the visible patch, then change the conditions that let it return: surface moisture, air exchange and decaying organic matter.",
+      ),
       pt.callout(
         "note",
         "Charcoal will not save a wet jar",
@@ -495,7 +510,7 @@ export const articles: SeedDocument[] = [
     difficulty: "advanced",
     plants: ["anubias-barteri-nana", "taxiphyllum-barbieri", "nephrolepis-exaltata"],
     guides: ["paludarium-land-area", "cleanup-crew"],
-    articles: ["open-vs-closed", "drainage-and-substrate"],
+    articles: ["open-vs-closed", "drainage-and-substrate", "how-often-to-water-a-terrarium"],
     sources: ["abg-vivarium", "grower-observation"],
     content: [
       pt.p(
@@ -539,6 +554,102 @@ export const articles: SeedDocument[] = [
       pt.h2("The honest summary"),
       pt.p(
         "A paludarium is the most demanding common format. It rewards planning and punishes improvisation. If this is your first build, start with a closed terrarium, then a semi-open one, and move to water once the basics are second nature.",
+      ),
+    ],
+  }),
+  article({
+    id: "how-often-to-water-a-terrarium",
+    title: "How Often Should You Water a Terrarium?",
+    summary:
+      "A practical answer for closed, semi-open and open terrariums: read the condensation cycle, check the substrate, and stop watering on a calendar.",
+    category: "plant-care",
+    tags: ["humidity", "closed-terrarium", "beginner"],
+    reading: 9,
+    difficulty: "beginner",
+    plants: ["ficus-pumila", "fittonia-albivenis", "hypnum-cupressiforme"],
+    guides: ["humidity-without-mould", "build-closed-terrarium", "choose-plants"],
+    articles: ["beginner-closed-terrarium", "open-vs-closed", "preventing-mold"],
+    content: [
+      pt.p(
+        "Most terrarium watering advice fails because it starts with a number: mist twice a week, water every ten days, add a cup a month. A sealed jar and an open bowl do not lose water at the same rate. The substrate, the room and the plant mass all change the answer.",
+      ),
+      pt.p(
+        "The useful question is not “how often?” but “how wet is it right now?” Read the container before you pick up the spray bottle.",
+      ),
+      pt.h2("The short answer"),
+      pt.table("Watering by enclosure type", [
+        ["Enclosure", "Typical interval", "What to check first"],
+        ["Closed with a lid", "Weeks, often not at all after settling", "Condensation cycle and substrate feel"],
+        ["Semi-open / vented", "Every 1–3 weeks", "Surface dryness and leaf firmness"],
+        ["Open bowl", "Every few days to a week", "Substrate at 2 cm depth and pot weight"],
+        ["Moss-only closed", "Rarely; avoid saturation", "Moss colour and standing water"],
+      ]),
+      pt.p(
+        "Those intervals are starting points, not schedules. A closed terrarium in a cool room may hold water for a month. The same build under a warm lamp can dry faster. Always confirm with the substrate and the glass.",
+      ),
+      pt.diagram(
+        "closed-layers",
+        "Where the water actually goes",
+        "In a closed system, water evaporates from the substrate, condenses on the glass and returns. The drainage layer stores excess; it does not create a watering schedule.",
+      ),
+      pt.h2("Read the condensation cycle"),
+      pt.p(
+        "Condensation should form overnight and clear from the glass during the day. If the glass stays fogged all day, the system is holding too much water or too little air. Open the lid for longer and stop misting. If the glass never fogs and the substrate pulls away from the sides, the system is drying.",
+      ),
+      pt.ul([
+        "Fog clears within a few hours: the balance is close.",
+        "Fog stays all day: vent more, water less, check airflow.",
+        "No fog and dry substrate: add a small amount of water and close the lid for a day.",
+        "Water pooling in the drainage layer: the substrate is saturated; stop watering and inspect drainage.",
+      ]),
+      pt.h2("Use the substrate, not the calendar"),
+      pt.p(
+        "Push a finger into the substrate about 2 cm deep. It should feel like a wrung-out sponge: cool and moist, not dripping. If it is soggy, wait. If it is dusty and pulls away from the glass, water slowly around the edges rather than dumping water into the centre.",
+      ),
+      pt.p(
+        "For a closed terrarium, a spray bottle is usually enough. For an open bowl, water the substrate at the edge and let it soak in; do not fill the container like an aquarium. A small watering can with a narrow spout gives more control than a mist bottle for open systems.",
+      ),
+      pt.h2("When the answer changes"),
+      pt.ul([
+        "A new build holds more water than an established one. Do not water on the first day just because the glass looks dry.",
+        "A hot, bright room dries faster; a cool, dim room stays wet longer.",
+        "A densely planted tank transpires more water but also blocks airflow.",
+        "A moss-only build has no roots to store water; it needs humidity, not a flooded substrate.",
+        "A paludarium has a water section and a land section; water the land zone, not the whole tank.",
+      ]),
+      pt.callout(
+        "caution",
+        "More plants die from overwatering than underwatering",
+        "A closed terrarium can recover from a short dry spell. A saturated substrate can go anaerobic, smell sour and rot roots before the glass looks different. When in doubt, wait a day.",
+      ),
+      pt.h2("A simple weekly check"),
+      pt.ol([
+        "Look at the glass: is there condensation, and does it clear?",
+        "Smell the air when you open the lid: earthy is fine, sour is not.",
+        "Touch the substrate 2 cm down: moist, not dripping.",
+        "Remove dead leaves before they become mould food.",
+        "Only water if the substrate is dry and the glass no longer clears.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("Should I mist a closed terrarium every day?"),
+      pt.p(
+        "No. A closed terrarium recycles water. Daily misting is the fastest way to turn a balanced jar into a wet, stagnant one. Mist only when the substrate is genuinely dry.",
+      ),
+      pt.h3("How do I know if I overwatered?"),
+      pt.p(
+        "Standing water in the drainage layer, constant fog, a sour smell, yellowing lower leaves or mould that returns within days are all signs. Stop watering, vent the container and let the surface dry back.",
+      ),
+      pt.h3("Can I use tap water?"),
+      pt.p(
+        "It depends on your water. Hard tap water leaves mineral deposits on glass and can stress sensitive moss. Rainwater, distilled water or filtered water is safer for misting. If you use tap water, let it stand overnight and watch for white residue.",
+      ),
+      pt.h3("Do I need to water a terrarium with a lid?"),
+      pt.p(
+        "Usually very little, and often not at all once the cycle is stable. The lid limits evaporation, so the substrate stays moist for longer. Check the glass and substrate rather than adding water by habit.",
+      ),
+      pt.h2("The next useful step"),
+      pt.p(
+        "If humidity keeps swinging, use the humidity planner to match the enclosure and plant group. If you are still choosing plants, check their light and moisture records before planting.",
       ),
     ],
   }),

@@ -13,7 +13,7 @@ This is not a deployment. No production release was performed as part of this ta
 | Lint | Pass | `npm run lint` |
 | TypeScript | Pass | `npm run typecheck` |
 | Unit tests | Pass — 90 | `npm run test` |
-| E2E | Pass — 81 passed, 43 project-design skips | Playwright |
+| E2E | Pass — 83 passed, 43 project-design skips | Playwright |
 | Accessibility | Pass — 0 axe violations, 20 route/theme runs | `npm run a11y:audit` |
 | Lighthouse | 100/100/100 on 6 representative routes | Home, plants, plant detail, compatibility, blog, scapes |
 | Route crawl | 169 sitemap URLs 200; search 200; intentional missing route 404 | Fetch crawl |

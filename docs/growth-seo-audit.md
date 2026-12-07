@@ -6,27 +6,41 @@ Scope: organic discovery, index health, content depth, internal linking, UI/UX a
 ## 1. Stack and inventory
 
 - Next.js 15 App Router, React 19, Tailwind 4, Sanity 3.
-- 169 sitemap URLs, 141 published content records:
+- 170 sitemap URLs, 142 published content records:
   - 36 plants
   - 20 materials
   - 10 substrates
   - 10 terrarium types
   - 12 scapes
   - 12 guides
-  - 8 articles
+  - 9 articles
   - 12 problems
   - 15 glossary terms
   - 6 indoor green spaces
 
-No Google Search Console export, Analytics export, ranking file or traffic report exists in this workspace. Query/CTR/index-coverage analysis against real traffic is therefore **not possible from repository data alone**. The audit below is based on the live crawl, index configuration, content inventory, structured data, UI and test results.
+The supplied Search Console export (3–4 December 2026) is small but useful:
+
+| Metric | Value |
+|---|---|
+| Clicks | 0 |
+| Impressions | 2 |
+| Queries | 1 (`bioterralab`) |
+| Average position | 5.5 |
+| Indexed pages | 4 |
+| Crawled, currently not indexed | 9 |
+| Redirect pages | 1 |
+
+A public `site:bioterralab.space` search returns eight hub pages (home, guides, scapes, moss, plants, substrates, glossary, blog) but not the article/guide detail pages. This is the central growth problem: the detail pages are not yet indexed, so there is almost no non-brand surface area.
+
+No Analytics, ranking or backlink export exists in this workspace. Query/CTR analysis beyond the GSC summary is therefore limited; the audit uses the live crawl, index configuration, content inventory, structured data, UI and test results. The competitor analysis is in `docs/competitor-analysis.md`.
 
 ## 2. Technical SEO crawl
 
-A local production crawl checked all 169 sitemap URLs plus 274 unique internal links.
+A local production crawl checked all 170 sitemap URLs plus 275 unique internal links.
 
 | Check | Result |
 |---|---|
-| Sitemap URLs returning 200 | 169 / 169 |
+| Sitemap URLs returning 200 | 170 / 170 |
 | Broken internal links | 0 / 274 |
 | Missing titles | 0 |
 | Missing meta descriptions | 0 |
@@ -51,7 +65,7 @@ A local production crawl checked all 169 sitemap URLs plus 274 unique internal l
 
 ## 3. Content audit
 
-Before this pass, the 20 articles and guides ranged from **163 to 438 words**. Several were structurally sound but too thin to compete for non-brand queries. The strongest intent clusters were:
+Before this pass, the 20 existing articles and guides ranged from **163 to 438 words**. Several were structurally sound but too thin to compete for non-brand queries. The strongest intent clusters were:
 
 - closed terrarium build
 - open vs closed terrarium
@@ -63,7 +77,7 @@ Before this pass, the 20 articles and guides ranged from **163 to 438 words**. S
 
 ### Content changes made
 
-Expanded four high-intent pages with practical sections and visible question blocks:
+Expanded four existing high-intent pages and added one new article, with practical sections, visible question blocks and original diagrams:
 
 | Page | Before | After |
 |---|---|---|
@@ -71,6 +85,7 @@ Expanded four high-intent pages with practical sections and visible question blo
 | Preventing Mould in a Terrarium | ~165 words | **576 words** |
 | Open vs Closed Terrariums | ~198 words | **422 words** |
 | How to build a closed terrarium, step by step | ~438 words | **716 words** |
+| How Often Should You Water a Terrarium? (new) | — | **649 words** |
 
 Added sections include:
 
@@ -81,10 +96,11 @@ Added sections include:
 - how to choose open/closed for a room
 - what a healthy build looks like after a month
 - common questions with direct answers
+- original diagrams for layers, mould, open/closed and drainage
 
 ### Remaining content backlog
 
-16 articles/guides are still under 300 words. They are accurate but short. The best next candidates are:
+16 of the remaining articles/guides are still under 300 words. They are accurate but short. The best next candidates are:
 
 - `guides/drainage-layer`
 - `guides/choose-plants`
@@ -181,7 +197,7 @@ The previous Lighthouse baseline was 100/100/100 on six representative routes. A
 - `npm run lint` — pass
 - `npm run build` — pass
 - `npm run test` — **90 unit tests pass**
-- Playwright — **81 passed, 43 project-specific skips** (one network-change retry; the affected test then passed 3/3)
+- Playwright — **83 passed, 43 project-specific skips** (one network-change retry; the affected test then passed 3/3)
 - `npm run a11y:audit` — **0 findings**, 10 routes × light/dark
 - SEO crawl — 169/169 pages 200, 274 internal links, 0 broken
 - RSS — 200, `application/rss+xml`, 20 items

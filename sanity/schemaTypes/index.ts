@@ -3,7 +3,7 @@ import type { SchemaTypeDefinition } from "sanity";
 // Objects
 import { seo } from "./objects/seo";
 import { imageWithAlt } from "./objects/imageWithAlt";
-import { blockContent, calloutBlock, tableBlock } from "./objects/blockContent";
+import { blockContent, calloutBlock, diagramBlock, tableBlock } from "./objects/blockContent";
 import {
   affiliateProduct,
   buildStep,
@@ -55,6 +55,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   blockContent,
   tableBlock,
   calloutBlock,
+  diagramBlock,
   dimensions,
   ratioItem,
   buildStep,

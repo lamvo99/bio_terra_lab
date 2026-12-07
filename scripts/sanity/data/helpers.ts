@@ -88,6 +88,13 @@ export const pt = {
     title,
     text,
   }),
+  diagram: (diagram: "closed-layers" | "mould-cycle" | "open-vs-closed" | "drainage-layers", title: string, caption: string) => ({
+    _type: "diagramBlock" as const,
+    _key: key("diagram"),
+    diagram,
+    title,
+    caption,
+  }),
   table: (title: string, rows: string[][]) => ({
     _type: "tableBlock" as const,
     _key: key("table"),

@@ -4,6 +4,7 @@ import type { PortableTextBlock, PortableTextSpan } from "@/types/content";
 import type { ImageWithAlt } from "@/types/content";
 import { SanityImage } from "@/components/content/sanity-image";
 import { ImageCredit } from "@/components/content/image-credit";
+import { Diagram } from "@/components/content/diagrams";
 import { hrefForType } from "@/lib/content/routes";
 import { blockText, headingIdMap } from "@/lib/content/portable-text";
 
@@ -94,6 +95,13 @@ export function PortableText({ value, prose = true }: { value?: PortableTextBloc
           {block.title ? <p className="mb-1 text-sm font-semibold text-ink">{block.title}</p> : null}
           <p className="text-[0.9375rem] leading-relaxed text-ink/85">{block.text}</p>
         </aside>,
+      );
+      continue;
+    }
+
+    if (block._type === "diagramBlock" && block.diagram) {
+      rendered.push(
+        <Diagram key={block._key} name={block.diagram} title={block.title} caption={block.caption} />,
       );
       continue;
     }
