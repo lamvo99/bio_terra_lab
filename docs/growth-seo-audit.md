@@ -158,7 +158,7 @@ This means the owner cannot see impressions, queries, CTR, index coverage or whi
 - Added optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` support. No fake token is committed.
 - Added optional cookieless Plausible analytics via `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` and `NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL`. No script loads when the domain is unset.
 - Updated the privacy policy to explain the optional aggregate analytics.
-- Added `/feed.xml` with the latest 20 articles/guides, an RSS link in the document head and a footer link.
+- Added `/feed.xml` with the latest published articles and guides (up to 40), an RSS link in the document head and a footer link.
 
 **Owner action still required:** set the verification and analytics values in Vercel Production, then submit the sitemap and RSS feed in Search Console/Bing.
 
