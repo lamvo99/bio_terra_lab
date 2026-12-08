@@ -6,14 +6,14 @@ Scope: organic discovery, index health, content depth, internal linking, UI/UX a
 ## 1. Stack and inventory
 
 - Next.js 15 App Router, React 19, Tailwind 4, Sanity 3.
-- 171 sitemap URLs (published content only), 143 published content records:
+- 201 sitemap URLs, 173 published content records:
   - 36 plants
   - 20 materials
   - 10 substrates
   - 10 terrarium types
   - 12 scapes
   - 12 guides
-  - 9 published articles + 30 drafts in Sanity
+  - 39 articles
   - 12 problems
   - 15 glossary terms
   - 6 indoor green spaces
@@ -38,12 +38,12 @@ No Analytics, ranking or backlink export exists in this workspace. Query/CTR ana
 
 ## 2. Technical SEO crawl
 
-A local production crawl checked all 171 sitemap URLs plus 277 unique internal links.
+A local production crawl checked all 201 sitemap URLs plus 307 unique internal links.
 
 | Check | Result |
 |---|---|
-| Sitemap URLs returning 200 | 171 / 171 |
-| Broken internal links | 0 / 277 |
+| Sitemap URLs returning 200 | 201 / 201 |
+| Broken internal links | 0 / 307 |
 | Missing titles | 0 |
 | Missing meta descriptions | 0 |
 | Missing canonicals | 0 |
@@ -83,7 +83,7 @@ Every article and guide is now at least 564 words, and the strongest pages are 6
 
 | Page | Before | After |
 |---|---|---|
-| A Beginner's Guide to Building a Closed Terrarium | ~277 words | **692 words** |
+| A Beginner's Guide to Building a Closed Terrarium | ~307 words | **692 words** |
 | Preventing Mould in a Terrarium | ~165 words | **608 words** |
 | Open vs Closed Terrariums | ~198 words | **655 words** |
 | How to build a closed terrarium, step by step | ~438 words | **754 words** |
@@ -232,11 +232,11 @@ The previous Lighthouse baseline was 100/100/100 on six representative routes. A
 - `npm run typecheck` — pass
 - `npm run lint` — pass
 - `npm run build` — pass
-- `npm run test` — **104 unit tests pass**
+- `npm run test` — **113 unit tests pass**
 - Playwright — **87 passed, 43 project-specific skips** (one network-change retry; the affected test then passed 3/3)
 - `npm run a11y:audit` — **0 findings**, 10 routes × light/dark
-- SEO crawl — 171/171 pages 200, 277 internal links, 0 broken
-- RSS — 200, `application/rss+xml`, 20 items
+- SEO crawl — 201/201 pages 200, 307 internal links, 0 broken
+- RSS — 200, `application/rss+xml`, 40 items
 - FAQ schema — present on the expanded article and guide pages
 - Homepage title/H1 and hub titles verified in the rendered HTML
 

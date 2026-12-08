@@ -69,7 +69,7 @@ Guides are procedural, so the audit floor is 700 words rather than 1,000.
 
 ## Remaining issues
 
-- The 30 new articles are still `status: draft` in Sanity. They are not public and not in the sitemap until reviewed and published.
+- The 30 new articles were published on 8 December 2026 after internal QA. The sitemap contains 201 URLs and the RSS feed returns the latest 40 items.
 - The pet-safe article is intentionally marked `needs-review`; toxicity data is incomplete and the article says so.
 - Some existing CC BY-SA images remain in the library because they are already published and credited. New article images follow the same credit rules; the brief allowed free sources with attribution.
 - Backlinks, Search Console verification and analytics values remain owner tasks.
@@ -82,3 +82,37 @@ Guides are procedural, so the audit floor is 700 words rather than 1,000.
 - `npm run sanity:seed:dry` — validation passed
 - Live Sanity QA: 21/21 published pages pass the audit rubric
 - Vercel deployment: success
+
+
+## Final post-publication audit
+
+The second audit ran against all 51 published articles and guides, not only the 30 new pages.
+
+| Check | Result |
+|---|---|
+| Published articles | 39 |
+| Published guides | 12 |
+| Articles at 1,000–2,000 words | 39 / 39 |
+| Guides at 700+ words | 12 / 12 |
+| Meta descriptions at 140–160 characters | 51 / 51 |
+| Cover image present | 51 / 51 |
+| At least one inline photograph | 51 / 51 |
+| Image alt, creator, source, licence and rights status | 0 missing |
+| Duplicate covers | 0 |
+| Duplicate titles | 0 |
+| Duplicate meta descriptions | 0 |
+| Repeated sentences across pages | 0 |
+| Reading time above 7 minutes | 0 |
+| Sitemap URLs returning 200 | 201 / 201 |
+| Unique internal links | 307 |
+| Broken internal links | 0 |
+| RSS feed | 200, latest 40 items |
+
+### Fixes made during the final audit
+
+- Replaced four duplicate covers between articles and guides.
+- Replaced the miniature-forest cover that lacked a creator credit.
+- Rewrote repeated sentences shared between articles and their companion guides.
+- Reduced repeated phrasing such as "The useful question is" and "The goal is".
+- Normalised reading times to 4–6 minutes based on the live word count.
+- Confirmed every new article is `status: published` in both Sanity and the seed layer.

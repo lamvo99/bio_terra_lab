@@ -106,6 +106,12 @@ const specs = [
     alt: "Lava rock with a rough, open surface",
     caption: "A drainage layer needs connected pores. Lava rock and pumice provide them; fine sand fills them.",
   },
+  {
+    docId: "guide-cleanup-crew",
+    sourceId: "material-leaf-litter",
+    alt: "Fallen leaves forming a leaf litter layer",
+    caption: "A cleanup crew processes leaf litter and detritus. It still needs a damp substrate and a functioning base.",
+  },
 ];
 
 interface ImageObject {

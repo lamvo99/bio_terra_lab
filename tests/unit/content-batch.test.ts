@@ -79,7 +79,7 @@ function wordCount(body: Block[]): number {
     .filter(Boolean).length;
 }
 
-describe("draft batches", () => {
+describe("published batches", () => {
   const drafts = (allDocuments as unknown as Draft[]).filter((doc) => batchIds.includes(doc._id));
 
   it("contains all thirty drafted articles", () => {
@@ -101,9 +101,9 @@ describe("draft batches", () => {
     }
   });
 
-  it("leaves every draft unpublished", () => {
+  it("publishes every batch article", () => {
     for (const draft of drafts) {
-      expect(draft.status, draft._id).toBe("draft");
+      expect(draft.status, draft._id).toBe("published");
     }
   });
 

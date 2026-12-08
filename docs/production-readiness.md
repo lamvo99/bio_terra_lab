@@ -16,7 +16,7 @@ This is not a deployment. No production release was performed as part of this ta
 | E2E | Pass — 87 passed, 43 project-design skips | Playwright |
 | Accessibility | Pass — 0 axe violations, 20 route/theme runs | `npm run a11y:audit` |
 | Lighthouse | 100/100/100 on 6 representative routes | Home, plants, plant detail, compatibility, blog, scapes |
-| Route crawl | 171 sitemap URLs 200; search 200; intentional missing route 404 | Fetch crawl |
+| Route crawl | 201 sitemap URLs 200; search 200; intentional missing route 404 | Fetch crawl |
 | Initial HTML | `<main>` before `<footer>`; no “Loading content” copy | HTML order check |
 | Broken images | 0 persistent failures after retry across 133 image elements | Image crawl |
 | Alt attributes | 0 images without `alt` | Image crawl |

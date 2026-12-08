@@ -384,7 +384,7 @@ Result: Pass.
 - `npm run typecheck` — pass
 - `npm run lint` — pass
 - `npm run build` — pass
-- `npm run test` — **104 unit tests pass** across 10 files
+- `npm run test` — **113 unit tests pass** across 10 files
 - `npx playwright test` — **87 passed, 43 project-specific skips**
   - planner spec: **30 passed, 30 skips** (desktop/mobile split)
   - no flaky tests in the final run

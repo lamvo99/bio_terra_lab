@@ -112,7 +112,7 @@ Lighthouse on the production build:
 
 ## 5. Crawl, images and responsive checks
 
-- Sitemap: **171 URLs**, all return 200 on retry.
+- Sitemap: **201 URLs**, all return 200 on retry.
 - `/search?q=moss`: 200.
 - Intentional missing route: 404.
 - Homepage server HTML: `<main>` appears before `<footer>`; no “Loading content” copy.

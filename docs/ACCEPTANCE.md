@@ -36,14 +36,14 @@ Verified against the running production build on 29 November 2026 (final Living 
 - [x] Six calculators plus the scape layout planner
 - [x] Legal pages: privacy, terms, editorial policy, affiliate disclosure, contact
 - [x] 404, error boundary, loading skeleton
-- [x] Sitemap (171 URLs) and robots.txt
+- [x] Sitemap (201 URLs) and robots.txt
 - [x] JSON-LD for organization, website, breadcrumbs and articles
 
 ## Quality
 
-- [x] 104 unit tests pass
+- [x] 113 unit tests pass
 - [x] 87 E2E checks pass; 43 project-specific skips by design
-- [x] 171 sitemap URLs plus search return 200; the intentional missing route returns 404
+- [x] 201 sitemap URLs plus search return 200; the intentional missing route returns 404
 - [x] 133 image elements checked across representative routes: 0 persistent broken images, 0 missing `alt` attributes
 - [x] Lighthouse: Accessibility 100, Best Practices 100, SEO 100 on home, plants, plant detail, compatibility, blog and scapes
 - [x] No horizontal overflow at 320, 360, 390, 768, 1024 and 1440 px across audited page families

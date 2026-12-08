@@ -89,13 +89,6 @@ export const curatedImages: CuratedImage[] = [
       "Condensation is normal overnight. Water running down the glass all day, with wet substrate below, is the condition that lets surface mould persist.",
   },
   {
-    docId: "article-how-often-to-water-a-terrarium",
-    fileTitle: "File:OpenTerrarium.jpg",
-    alt: "An open glass terrarium planted with succulents and a cactus",
-    caption:
-      "An open succulent display dries far faster than a sealed jar. The substrate, not the calendar, decides when to water.",
-  },
-  {
     docId: "indoor-living-room-focal-piece",
     fileTitle: "File:Green living room corner (Unsplash).jpg",
     alt: "A living-room corner filled with large houseplants around a chair and television",
@@ -231,5 +224,47 @@ export const curatedImages: CuratedImage[] = [
     fileTitle: "File:Glass terrarium and succulent (Unsplash).jpg",
     alt: "A clear glass terrarium planted with a succulent",
     caption: "Glass stays clear and resists scratching, but it is heavy. Acrylic is lighter and scratches more easily.",
+  },
+  {
+    docId: "article-rebuild-vs-rescue-terrarium",
+    fileTitle: "File:Root ball.jpg",
+    alt: "A root ball lifted from its pot",
+    caption: "A rebuild is a chance to inspect the roots, replace the failed substrate and reset the structure.",
+  },
+  {
+    docId: "article-moving-terrarium",
+    fileTitle: "File:Terrarium on a table.jpg",
+    alt: "A planted glass terrarium on a side table",
+    caption: "A terrarium is heavy and top-heavy when full. Drain, brace and keep it upright when moving.",
+  },
+  {
+    docId: "article-how-often-to-water-a-terrarium",
+    fileTitle: "File:Terrarium on a table with a light.jpg",
+    alt: "A planted terrarium on a table under a lamp",
+    caption: "Watering is a check, not a calendar event. Read the substrate and the condensation before adding water.",
+  },
+  {
+    docId: "guide-choose-container",
+    fileTitle: "File:Mason Jar with Screw Top.JPG",
+    alt: "A clear glass mason jar with a screw-top lid",
+    caption: "A wide glass jar is a practical first container. Check the opening, the base and the lid before planting.",
+  },
+  {
+    docId: "guide-paludarium-land-area",
+    fileTitle: "File:Saint-Malo - Grand Aquarium - Paludarium 02.jpg",
+    alt: "A paludarium with a planted bank and a water section",
+    caption: "The land area has to drain into the water without collapsing. Build the core from rock, then cap it with a coarse mix.",
+  },
+  {
+    docId: "guide-planting-terrarium",
+    fileTitle: "File:Terrarium on a table (2).jpg",
+    alt: "A planted glass terrarium on a wooden table",
+    caption: "Plant from the back forward and leave space between the foliage and the glass.",
+  },
+  {
+    docId: "article-plan-naturalistic-paludarium",
+    fileTitle: "File:Paludarium at oceanarium \"Aquatica\" (52082209398).jpg",
+    alt: "A large paludarium with a planted bank and a water section",
+    caption: "A naturalistic paludarium is a landscape and a water system. Plan the bank, flow and sight lines before planting.",
   },
 ];

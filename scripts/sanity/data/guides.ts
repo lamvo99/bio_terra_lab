@@ -62,7 +62,7 @@ export const guides: SeedDocument[] = [
       "A practical walk-through of a sealed tropical build: drainage, substrate, hardscape, planting and the first two weeks of settling. A step-by-step guide.",
     difficulty: "easy",
     minutes: 120,
-    reading: 14,
+    reading: 4,
     prerequisites: [
       "A clean glass container with a lid",
       "Rinsed pumice or lava rock",
@@ -191,7 +191,7 @@ export const guides: SeedDocument[] = [
       "Shape, opening size, drainage and light all change what you can grow. A practical guide to picking a container that suits the build you actually want.",
     difficulty: "easy",
     minutes: 30,
-    reading: 7,
+    reading: 4,
     prerequisites: ["A rough idea of the plants you want to grow", "A tape measure"],
     category: "build-and-setup",
     tags: ["beginner", "closed-terrarium", "open-terrarium"],
@@ -309,7 +309,7 @@ export const guides: SeedDocument[] = [
       "What a drainage layer actually does, how deep it should be, and why a false bottom is not a fix for a waterlogged substrate. A practical build guide.",
     difficulty: "easy",
     minutes: 45,
-    reading: 8,
+    reading: 4,
     prerequisites: ["Coarse pumice or lava rock", "Fibreglass mesh", "A container"],
     category: "build-and-setup",
     tags: ["drainage", "substrate", "beginner"],
@@ -364,7 +364,7 @@ export const guides: SeedDocument[] = [
         "Rinse the aggregate until the runoff is clear.",
         "Add 2–4 cm and level it without compacting.",
         "Cut mesh slightly wider than the container.",
-        "Lay the mesh across the whole surface and up the walls.",
+        "Run the mesh across the base and a little way up each side.",
         "Add substrate in two passes and firm it gently.",
         "Check that the mesh is still covered before planting.",
       ]),
@@ -392,7 +392,7 @@ export const guides: SeedDocument[] = [
       ]),
       pt.h2("False bottoms, in more detail"),
       pt.p(
-        "A false bottom raises the substrate above a larger reservoir, usually with egg crate, stacked rock or a purpose-made grid. It is worth the complexity in a paludarium or a bioactive tank where you need to siphon water and support a deep bank. In a small decorative jar it usually takes more space than it gives back.",
+        "A false bottom raises the substrate above a larger reservoir, usually with egg crate, stacked rock or a purpose-made grid. It is worth the complexity in a paludarium or a bioactive tank where you need to siphon water and support a deep bank. A small decorative jar rarely has the depth to justify one.",
       ),
       pt.p(
         "If you build one, plan the access first. A false bottom with no siphon point becomes a stagnant sump. Cover the grid with mesh, support it so it does not flex under the substrate weight, and keep the water level below the substrate.",
@@ -435,7 +435,7 @@ export const guides: SeedDocument[] = [
       "How to place plants so they have room to grow, keep the glass clear and still look full on day one. Includes a planting order that works and aftercare.",
     difficulty: "easy",
     minutes: 60,
-    reading: 7,
+    reading: 4,
     prerequisites: ["A built container with substrate", "Tweezers", "Plants in small divisions"],
     category: "build-and-setup",
     tags: ["beginner", "closed-terrarium", "aroids"],
@@ -565,7 +565,7 @@ export const guides: SeedDocument[] = [
       "Moss has no roots. Getting a carpet to establish is about surface contact, humidity and light, not fertiliser. A practical method and the mistakes to avoid.",
     difficulty: "moderate",
     minutes: 45,
-    reading: 8,
+    reading: 4,
     prerequisites: ["Fresh moss", "Rainwater or distilled water", "A shallow container or prepared scape"],
     category: "moss-and-ferns",
     tags: ["moss", "high-humidity", "closed-terrarium"],
@@ -592,7 +592,7 @@ export const guides: SeedDocument[] = [
       ]),
       pt.h2("Water quality matters"),
       pt.p(
-        "Hard water leaves mineral deposits on moss and can burn fine tips. Rainwater, distilled water or reverse-osmosis water is safer. If you must use tap water, let it stand overnight and watch for white crusting.",
+        "Hard water leaves a mineral film that can scorch the finest tips. Rain, distilled or reverse-osmosis water avoids the problem. If tap water is the only option, let it stand and watch for crust.",
       ),
       pt.h2("Light: bright but not harsh"),
       pt.p(
@@ -656,11 +656,11 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("A note on light and temperature"),
       pt.p(
-        "Most mosses want bright, diffuse light and cool conditions. A warm sealed jar under a bright lamp browns the tips while algae takes the glass. Watch the colour: pale, tight tips mean too much light; dark, leggy growth means too little.",
+        "Bright, indirect light and a cool room suit most mosses. A warm sealed jar under a bright lamp browns the tips while algae takes the glass. Watch the colour: pale, tight tips mean too much light; dark, leggy growth means too little.",
       ),
       pt.h2("A note on water quality"),
       pt.p(
-        "Hard water leaves mineral deposits on moss and can burn fine tips. Rainwater, distilled water or reverse-osmosis water is safer. If you must use tap water, let it stand overnight and watch for white crusting.",
+        "Hard water leaves a mineral film that can scorch the finest tips. Rain, distilled or reverse-osmosis water avoids the problem. If tap water is the only option, let it stand and watch for crust.",
       ),
       pt.h2("A note on mould"),
       pt.p(
@@ -696,7 +696,7 @@ export const guides: SeedDocument[] = [
       "How to create a stable bank that stays moist, drains into the water and does not collapse or cloud the tank. A step-by-step guide to the land area.",
     difficulty: "advanced",
     minutes: 180,
-    reading: 9,
+    reading: 4,
     prerequisites: [
       "A watertight tank",
       "Lava rock and mesh bags",
@@ -751,10 +751,10 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("Choose the bank angle"),
       pt.p(
-        "A bank that rises too steeply sheds its cap into the water. A bank that is too shallow leaves no room for planting. Aim for roughly 30–45 degrees, with a small shelf near the waterline for marginal plants and a steeper section above it for ferns.",
+        "A steep bank loses its cap into the water. A shallow bank leaves no root room. Build at roughly 30–45 degrees, with a shelf at the waterline and a steeper section above.",
       ),
       pt.p(
-        "Build the shelf first. It gives you a stable place to plant, a break for the eye and a natural transition between water and land. Without a shelf, the bank becomes a single slope that looks like a pile of soil.",
+        "Build the shelf first. It gives you a stable place to plant, a break for the eye and a natural transition between water and land. No shelf means a single slope that reads as a pile of soil.",
       ),
       pt.h2("Drainage behind the wall"),
       pt.p(
@@ -836,7 +836,7 @@ export const guides: SeedDocument[] = [
       "A reliable method for attaching ferns, bromeliads and moss to hardscape without burying rhizomes or rotting the mount. Includes mount and watering notes.",
     difficulty: "moderate",
     minutes: 60,
-    reading: 7,
+    reading: 4,
     prerequisites: ["Cork or driftwood", "Sphagnum moss", "Aquarium-safe gel glue or dark tie", "Small epiphytes"],
     category: "build-and-setup",
     tags: ["epiphytes", "hardscape", "ferns"],
@@ -852,7 +852,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("Choose the right mount"),
       pt.p(
-        "Cork bark is forgiving: light, rot-resistant and easy to pin. Driftwood gives more structure but needs curing. Avoid resinous softwoods and anything treated with preservative.",
+        "Cork is light, rot-resistant and takes a pin without splitting. Driftwood gives more structure but needs curing. Avoid resinous softwoods and anything treated with preservative.",
       ),
       pt.h2("Prepare a small root pocket"),
       pt.p(
@@ -966,7 +966,7 @@ export const guides: SeedDocument[] = [
       "Humidity and airflow are not opposites. How to hold moisture in a terrarium while keeping the air moving enough to prevent mould and rot. A practical guide.",
     difficulty: "moderate",
     minutes: 40,
-    reading: 8,
+    reading: 4,
     prerequisites: ["A hygrometer", "A container with adjustable ventilation"],
     category: "ecology-and-science",
     tags: ["humidity", "mould", "closed-terrarium"],
@@ -1032,17 +1032,17 @@ export const guides: SeedDocument[] = [
       ]),
       pt.h2("Where mould actually starts"),
       pt.p(
-        "Mould rarely starts in the middle of a clean substrate. It starts on dead leaves, exposed wood, spilled food, a buried stem or a spot where condensation drips. Walk the container with that list in mind and you will find the source faster than by treating the whole surface.",
+        "Mould usually begins at an edge, a dead leaf or a wet pocket. Dead leaves, exposed wood, spilled food, buried stems and drip points are the usual starting places. Check those places first; treating the whole surface is slower and less effective.",
       ),
       pt.h2("A seven-day reset"),
       pt.ol([
-        "Day 1: remove visible mould and all dead organic matter.",
-        "Day 2: vent for an hour and wipe condensation from the glass.",
-        "Day 3: do not water; check whether the surface has dried back.",
-        "Day 4: open the lid for ten minutes and inspect the same spots.",
+        "Day 1: remove the mould and any dead organic matter.",
+        "Day 2: vent for an hour and wipe the glass.",
+        "Day 3: skip watering; check whether the surface has dried.",
+        "Day 4: open the lid for ten minutes and recheck the same spots.",
         "Day 5: water only if the substrate at depth is dry.",
         "Day 6: check airflow around the base of each plant.",
-        "Day 7: if the bloom has not returned, resume a normal routine.",
+        "Day 7: if the bloom has not returned, return to the normal routine.",
       ]),
       pt.h2("A note on hygrometer placement"),
       pt.p(
@@ -1054,7 +1054,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("A note on airflow"),
       pt.p(
-        "Airflow is not a draught. A small vent, a lid propped open for ten minutes or a fan on the other side of the room is enough. Do not blow air directly into the container; you will dry the moss and stress the leaves.",
+        "Airflow is not a draught. A small vent, a lid propped open for ten minutes or a fan on the other side of the room is enough. Avoid blowing air straight into the container; it dries the moss and stresses the leaves.",
       ),
       pt.h2("A note on the first month"),
       pt.p(
@@ -1062,7 +1062,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("A note on the lid"),
       pt.p(
-        "A lid that seals too tightly holds condensation and still air. A lid with a small vent or a gap is easier to balance. If the glass stays fogged all day, prop the lid open for an hour and check the substrate before closing it.",
+        "A tightly sealed lid traps condensation and still air. A lid with a small vent or a gap is easier to balance. If the glass stays fogged all day, prop the lid open for an hour and check the substrate before closing it.",
       ),
       pt.h2("Common questions"),
       pt.h3("Is 90% humidity too high?"),
@@ -1090,7 +1090,7 @@ export const guides: SeedDocument[] = [
       "What a cleanup crew can and cannot do, how to introduce it, and why a bioactive system still needs maintenance. A realistic guide to springtails and isopods.",
     difficulty: "moderate",
     minutes: 50,
-    reading: 8,
+    reading: 4,
     prerequisites: ["A bioactive substrate", "Leaf litter", "A starter culture"],
     category: "ecology-and-science",
     tags: ["bioactive", "pests", "substrate"],
@@ -1112,7 +1112,7 @@ export const guides: SeedDocument[] = [
       ]),
       pt.h2("Introduce slowly"),
       pt.p(
-        "Add springtails first and give them two weeks to establish. They are small and easy to lose in a large tank, so start with a visible culture and place it near the dampest part of the substrate. Add isopods once leaf litter is breaking down.",
+        "Introduce springtails first and allow two weeks for them to settle. They are small and easy to lose in a large tank, so start with a visible culture and place it near the dampest part of the substrate. Add isopods once leaf litter is breaking down.",
       ),
       pt.h2("Feed the system, not the animals"),
       pt.p(
@@ -1179,7 +1179,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("A note on isopod species"),
       pt.p(
-        "Dwarf species are safer for a planted terrarium. Larger species can browse soft stems when leaf litter runs out. Avoid mixing species without knowing their moisture and space requirements.",
+        "Dwarf species are safer for a planted terrarium. Bigger isopods may nibble soft stems once the litter is gone. Avoid mixing species without knowing their moisture and space requirements.",
       ),
       pt.h2("A note on feeding"),
       pt.p(
@@ -1223,7 +1223,7 @@ export const guides: SeedDocument[] = [
       "A repeatable check that catches most problems early: smell, condensation, substrate depth, leaf undersides, growth pattern and water level. A weekly routine.",
     difficulty: "easy",
     minutes: 10,
-    reading: 7,
+    reading: 4,
     prerequisites: ["A terrarium that has been running for at least two weeks"],
     category: "troubleshooting",
     tags: ["mould", "pests", "lighting", "drainage"],
@@ -1350,7 +1350,7 @@ export const guides: SeedDocument[] = [
       "Light, humidity, airflow and growth rate decide whether a plant list works. A framework for building a compatible planting instead of a collection.",
     difficulty: "easy",
     minutes: 40,
-    reading: 8,
+    reading: 4,
     prerequisites: ["A container and its location", "A rough plant list"],
     category: "plant-care",
     tags: ["beginner", "lighting", "humidity", "closed-terrarium"],
@@ -1481,7 +1481,7 @@ export const guides: SeedDocument[] = [
       "What to do weekly, monthly and seasonally â€” and what to leave alone. Maintenance is mostly observation, not intervention. A practical routine.",
     difficulty: "easy",
     minutes: 30,
-    reading: 7,
+    reading: 4,
     prerequisites: ["An established terrarium", "Clean scissors", "A spray bottle"],
     category: "plant-care",
     tags: ["beginner", "mould", "lighting"],

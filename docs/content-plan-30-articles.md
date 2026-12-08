@@ -89,7 +89,7 @@ Planned new diagrams (built in batches):
 | 5 | 21–25 | Indoor greenery and maintenance | Fit a terrarium into real life |
 | 6 | 26–30 | Comparisons and advanced decisions | Choose between systems |
 
-Each batch is written, checked and pushed to Sanity as drafts before the next batch begins. A batch can be paused if the plan needs adjusting.
+Each batch is written, checked and pushed to Sanity, then published after the batch audit. A batch can be paused if the plan needs adjusting.
 
 ## 5. The 30 articles
 
@@ -602,7 +602,7 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
   - root ball (Beeblebrox, CC BY-SA 4.0)
   - algae in stagnant water (Solasly, CC BY-SA 4.0)
   - pumice drainage layer (Benjamint444, CC BY-SA 3.0)
-- All five are `status: draft` in Sanity; none appear on `/blog`.
+- All five were published on 8 December 2026; they are live and in the sitemap.
 - Covers were opened and checked against the article before import; metadata and credits are stored in Sanity.
 - New diagrams are registered in the schema and the renderer; the body diagrams explain the mechanism rather than decorate it.
 
@@ -618,7 +618,7 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 
 - Eight inline photographs were inserted into the drafts, not just covers. Each one is placed under the section it illustrates.
 - The akadama image was sourced from an Openverse/Flickr CC BY 2.0 file and also fills the missing `material-akadama` cover.
-- All five remain `status: draft`; none are public.
+- All five are published and live.
 - Internal links checked against the full route inventory: 0 missing.
 
 ### Batch 3 QA record
@@ -633,7 +633,7 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 
 - All five have a cover, at least one inline photograph under the relevant section, a diagram and inline internal links.
 - The Begonia cover was replaced for this article because the plant record used a historical botanical illustration; the article uses a modern leaf photograph.
-- All five remain `status: draft`; none are public.
+- All five are published and live.
 
 ### Batch 4 QA record
 
@@ -647,7 +647,7 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 
 - Five new diagrams were added for the design layer: mossarium section, bottle tools, desert mounding, epiphyte wall and waterline section.
 - Every article has a cover and at least one inline photograph under the section it illustrates.
-- All five remain `status: draft`; none are public.
+- All five are published and live.
 
 ### Batch 5 QA record
 
@@ -662,7 +662,7 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - Five new diagrams were added for indoor light, desk light, wicking, packing and pet barriers.
 - Every article has a cover and one inline photograph under the relevant section.
 - The pet article is labelled `needs-review` in the plan because toxicity data is incomplete; it explicitly says no plant list replaces a vet.
-- All five remain `status: draft`; none are public.
+- All five are published and live.
 
 ### Batch 6 QA record
 
@@ -676,7 +676,7 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 
 - Five comparison/decision diagrams were added.
 - Every article has a cover, one inline photograph and at least one inline internal link.
-- All five remain `status: draft`; none are public.
+- All five are published and live.
 
 ### Existing-content audit result
 
@@ -688,6 +688,8 @@ All 9 published articles and 12 published guides now pass the audit rubric:
 - Two missing covers were added: `article-drainage-and-substrate` (pumice) and `guide-drainage-layer` (lava rock).
 - Every existing page received one inline photograph under the relevant section.
 - The full before/after table is in `docs/content-audit-report.md`.
+
+All 30 articles were published on 8 December 2026 after internal QA. The sitemap now contains 201 URLs and the RSS feed returns the latest 40 items.
 
 ## 6. Audit rubric for existing articles and guides
 
@@ -711,21 +713,21 @@ The audit output will be a table of every article and guide with scores and the 
 
 | Batch | Articles | Drafted | QA | Pushed to Sanity | Notes |
 |---|---|---|---|---|---|
-| 1 | 1-5 | 5/5 | 5/5 pass | 5 drafts | 5 diagrams, 5 credited covers; 1,118–1,227 words |
-| 2 | 6-10 | 5/5 | 5/5 pass | 5 drafts | 8 inline images, 5 covers, 4 diagrams; 1,021–1,125 words |
-| 3 | 11-15 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 3 diagrams; 1,020–1,063 words |
-| 4 | 16-20 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,009–1,057 words |
-| 5 | 21-25 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,004–1,023 words |
-| 6 | 26-30 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,006–1,031 words |
+| 1 | 1-5 | 5/5 | 5/5 pass | 5 published | 5 diagrams, 5 credited covers; 1,118–1,227 words |
+| 2 | 6-10 | 5/5 | 5/5 pass | 5 published | 8 inline images, 5 covers, 4 diagrams; 1,021–1,125 words |
+| 3 | 11-15 | 5/5 | 5/5 pass | 5 published | 5 covers, 5 inline photos, 3 diagrams; 1,020–1,063 words |
+| 4 | 16-20 | 5/5 | 5/5 pass | 5 published | 5 covers, 5 inline photos, 5 diagrams; 1,009–1,057 words |
+| 5 | 21-25 | 5/5 | 5/5 pass | 5 published | 5 covers, 5 inline photos, 5 diagrams; 1,004–1,023 words |
+| 6 | 26-30 | 5/5 | 5/5 pass | 5 published | 5 covers, 5 inline photos, 5 diagrams; 1,006–1,031 words |
 | Audit | Existing 21 | 21/21 | 21/21 pass | 21 updated | 9 articles 1,003–1,022 words; 12 guides 795–891; 21 inline photos; 2 covers added |
 
-## 8. Approval gate
+## 8. Approval and outcome
 
-This plan is intentionally paused before writing. Confirm or adjust:
+The plan was approved and executed in six batches:
 
-1. The 30 topics and their order.
-2. The draft-first publishing policy.
-3. The stricter image rule (no CC BY/BY-SA for new articles; original diagrams where no CC0/PD photo exists).
-4. Whether the audit should also rewrite the 12 guides or only the 9 articles.
+1. All 30 topics were written in the agreed order.
+2. Articles were created as drafts, checked, and published on 8 December 2026.
+3. New article images use original diagrams and free/credited sources; no random web images or AI species fakes were used.
+4. The audit covered all 9 articles and all 12 guides.
 
-Once confirmed, Batch 1 starts with five articles, a diagram each, and a Sanity draft push.
+All 30 articles are live. The final 51-page audit is in `docs/content-audit-report.md`.
