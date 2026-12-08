@@ -678,6 +678,17 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - Every article has a cover, one inline photograph and at least one inline internal link.
 - All five remain `status: draft`; none are public.
 
+### Existing-content audit result
+
+All 9 published articles and 12 published guides now pass the audit rubric:
+
+- Articles: 1,003–1,022 words, meta 140–160, cover and inline photo present.
+- Guides: 795–891 words, meta 140–160, cover and inline photo present.
+- No duplicate H2s remain.
+- Two missing covers were added: `article-drainage-and-substrate` (pumice) and `guide-drainage-layer` (lava rock).
+- Every existing page received one inline photograph under the relevant section.
+- The full before/after table is in `docs/content-audit-report.md`.
+
 ## 6. Audit rubric for existing articles and guides
 
 After the 30 new articles are drafted, every existing article and guide is scored against the same rubric. Each item is pass/fail with a note.
@@ -706,7 +717,7 @@ The audit output will be a table of every article and guide with scores and the 
 | 4 | 16-20 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,009–1,057 words |
 | 5 | 21-25 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,004–1,023 words |
 | 6 | 26-30 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,006–1,031 words |
-| Audit | Existing 21 | — | — | — | — |
+| Audit | Existing 21 | 21/21 | 21/21 pass | 21 updated | 9 articles 1,003–1,022 words; 12 guides 795–891; 21 inline photos; 2 covers added |
 
 ## 8. Approval gate
 

@@ -54,7 +54,7 @@ export const articles: SeedDocument[] = [
     id: "beginner-closed-terrarium",
     title: "A Beginner's Guide to Building a Closed Terrarium",
     summary:
-      "What a closed terrarium actually is, why it works, and the build decisions that decide whether it thrives or turns into a jar of mould.",
+      "What a closed terrarium actually is, why it works, and the build decisions that decide whether it thrives or turns into a jar of mould. A practical first build.",
     category: "build-and-setup",
     tags: ["beginner", "closed-terrarium", "drainage"],
     reading: 12,
@@ -125,6 +125,47 @@ export const articles: SeedDocument[] = [
       ),
       pt.p(
         "Do not judge by a calendar. Judge by the glass, the smell and the substrate. A healthy closed terrarium has a short condensation cycle and a clean, earthy smell. A sour smell or standing water is a sign that the system needs more air, less water or both.",
+      ),
+      pt.h2("The first month, week by week"),
+      pt.table("What to expect", [
+        ["Week", "What you may see", "What to do"],
+        ["1", "Heavy condensation, some wilt", "Vent daily; do not water"],
+        ["2", "Surface mould on fresh organic matter", "Remove it, vent, dry the surface"],
+        ["3", "New growth and clearer glass", "Normal ventilation; check moisture"],
+        ["4", "The scape starts to fill", "Prune away from the glass; judge the light"],
+      ]),
+      pt.p(
+        "A new closed terrarium is not stable yet. The substrate is settling, the roots are recovering from transplanting and the water cycle is finding its level. Resist the urge to “fix” every change in the first week.",
+      ),
+      pt.h2("Reading the glass"),
+      pt.p(
+        "Condensation should form overnight and clear from the glass during the day. If it stays fogged all day, the system is holding too much water or too little air. If it never fogs and the substrate pulls away from the sides, the system is drying.",
+      ),
+      pt.p(
+        "Wipe the glass and watch how quickly the film returns. A light morning film is normal. Water running down the glass all day is a sign to vent and stop watering.",
+      ),
+      pt.h2("What to skip at the shop"),
+      pt.ul([
+        "A decorative container with no way to reach the back corner.",
+        "A bag of garden soil or rich compost.",
+        "Succulents or carnivorous plants for a sealed tropical jar.",
+        "A plant that already fills the container.",
+        "Fertiliser; a fresh mix does not need it.",
+      ]),
+      pt.h2("A closed jar in a cool room"),
+      pt.p(
+        "A cool room slows water loss and plant growth. The glass may stay fogged longer, and the substrate may stay wet for weeks. In winter, move the jar away from a cold window and reduce watering. A closed terrarium that is cool and wet is more likely to rot than one that is warm and balanced.",
+      ),
+      pt.p(
+        "If the room is below about 16°C, choose temperate mosses and ferns rather than tropical plants. A tropical scape in a cold room will sulk even if the watering is right.",
+      ),
+      pt.h2("When to open the lid"),
+      pt.p(
+        "Open the lid when the glass stays fogged all day, when the substrate smells sour, or when you have just misted. Do not open it every time the glass looks dry. A daily air exchange for a few minutes is enough for most balanced builds.",
+      ),
+      pt.h2("A note on springtails"),
+      pt.p(
+        "Springtails can help with surface mould in a closed terrarium, but they need a damp substrate and a food source. Do not add them to a new, wet jar and expect them to fix it. Get the moisture and airflow right first, then add a small culture.",
       ),
       pt.h2("Common questions"),
       pt.h3("Do I need a drainage layer?"),
@@ -218,6 +259,53 @@ export const articles: SeedDocument[] = [
       pt.p(
         "The common failure is not choosing the wrong lid. It is changing the lid without changing the plants, the substrate or the watering. A sealed jar with succulent soil will rot. An open bowl with a bog mix will dry into a hard crust. The lid, the mix and the plant list are one decision, not three.",
       ),
+      pt.h2("A decision table for real rooms"),
+      pt.table("Match the lid to the room", [
+        ["Room", "Better enclosure", "Why"],
+        ["Bright, dry, heated", "Closed or semi-open", "Holds moisture"],
+        ["Humid, still, dim", "Open or vented", "Reduces mould risk"],
+        ["Cool, bright, airy", "Semi-open", "Balances exchange and moisture"],
+        ["Dark corner", "Closed plus a lamp", "Light is the limiting factor"],
+      ]),
+      pt.p(
+        "The room decides more than the plant list. A sealed jar in a dry, bright room loses less water than an open bowl in the same spot; an open bowl in a humid bathroom may stay too wet.",
+      ),
+      pt.h2("The cost of changing your mind"),
+      pt.p(
+        "Converting an open bowl to a closed one is not just adding a lid. The substrate, the plants and the watering all have to change. A succulent bowl with a lid becomes a rot trap; a fern bowl without a lid becomes a daily watering task.",
+      ),
+      pt.p(
+        "If you want to change the enclosure, change the plant list and the mix at the same time. A lid is a system decision, not an accessory.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Choosing the container before the plant group.",
+        "Sealing a wet container to raise humidity.",
+        "Using an open bowl for plants that need constant moisture.",
+        "Putting a closed jar in direct sun.",
+        "Changing the lid without changing the watering.",
+      ]),
+      pt.h2("Signs you chose the wrong lid"),
+      pt.ul([
+        "The glass stays fogged all day and the substrate is wet: the lid is too tight.",
+        "The substrate dries within a day and the leaves crisp: the top is too open.",
+        "Mould returns within a week despite cleaning: the air is too still.",
+        "The plants stretch toward the window: the light is too low, not the lid.",
+      ]),
+      pt.p(
+        "A lid is a tool for managing moisture and air, not a style choice. If the signs point to the wrong lid, change the lid or change the plant list; do not compensate with more water.",
+      ),
+      pt.h2("A note on semi-open builds"),
+      pt.p(
+        "A semi-open build with a vented lid is often the most forgiving. It holds humidity while allowing exchange, which reduces both mould and desiccation. For ferns and temperate mosses, a vented container is usually a better choice than a sealed one.",
+      ),
+      pt.h2("A note on lid materials"),
+      pt.p(
+        "A glass lid holds humidity but can seal too tightly. A mesh panel or a lid with a small gap allows exchange. Cork and wood lids absorb water and can warp; plastic lids are light but scratch. Choose a lid you can adjust without dismantling the scape.",
+      ),
+      pt.p(
+        "A lid that works in spring may be wrong in winter. The same container loses less water in a cool room and more in a warm, bright one. Treat the lid as adjustable: open it more in the humid season, close it more when the room is dry and the plants are actively growing.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Which is better for beginners?"),
       pt.p(
@@ -237,7 +325,7 @@ export const articles: SeedDocument[] = [
     id: "drainage-and-substrate",
     title: "Understanding Drainage Layers and Substrate",
     summary:
-      "Why a drainage layer is not a substitute for a good mix, what the components actually do, and how to read a substrate recipe.",
+      "Why a drainage layer is not a substitute for a good mix, what the components actually do, and how to read and adjust a substrate recipe without guessing.",
     category: "materials-and-substrates",
     tags: ["drainage", "substrate", "beginner"],
     reading: 8,
@@ -317,6 +405,43 @@ export const articles: SeedDocument[] = [
         "Charcoal has a small job",
         "A thin band of activated charcoal can adsorb some odorous compounds, but it saturates and does nothing for drainage or aeration. If you use it, keep it to a few millimetres and do not treat it as a filter.",
       ),
+      pt.h2("Reading a mix by feel"),
+      pt.p(
+        "You cannot judge a mix from a photograph. Take a handful from the depth where roots sit, squeeze it and open your hand. A good mix holds its shape for a moment and then crumbles. A mix that stays in a wet ball is holding too much water; one that falls apart is too loose.",
+      ),
+      pt.p(
+        "A sour smell, a grey-black colour at depth or a substrate that has pulled away from the glass are signs the structure has gone. The fix is a new mix, not another layer of stone.",
+      ),
+      pt.h2("Drainage myths that refuse to die"),
+      pt.ul([
+        "“A deep gravel layer means I can water more.” No; it just moves the waterlogging lower.",
+        "“Charcoal stops rot.” No; it adsorbs some compounds but does not add oxygen.",
+        "“Sand drains better than soil.” Fine sand fills the pores and makes drainage worse.",
+        "“A drainage layer replaces a drainage hole.” It buffers water; it does not remove it.",
+      ]),
+      pt.h2("When to replace the mix"),
+      pt.p(
+        "In a closed container, organic components break down and the mix compacts. Two to three years is a realistic lifespan. A sour smell, a permanently wet base or a sunken substrate line are signs that the structure has failed.",
+      ),
+      pt.h2("A simple layer checklist"),
+      pt.ol([
+        "Rinse the aggregate until the runoff is clear.",
+        "Add 2–4 cm and level it without compacting.",
+        "Cut mesh slightly wider than the container.",
+        "Lay the mesh across the whole surface and up the walls.",
+        "Add substrate in two passes and firm it gently.",
+        "Check that the mesh is still covered before planting.",
+      ]),
+      pt.p(
+        "If the container is shallow, use 1–2 cm of aggregate and spend the space on substrate instead. A deep stone layer in a shallow dish leaves almost no root room.",
+      ),
+      pt.h2("A note on false bottoms"),
+      pt.p(
+        "A false bottom raises the substrate above a larger reservoir, usually with egg crate or stacked rock. It is useful in a paludarium or a bioactive tank where you need to siphon water. In a small decorative jar it usually takes more space than it gives back.",
+      ),
+      pt.p(
+        "Check the layer with your hand before planting; if it feels like a solid block, add more coarse material.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I use soil from the garden?"),
       pt.p(
@@ -340,7 +465,7 @@ export const articles: SeedDocument[] = [
     id: "plants-for-miniature-forest",
     title: "How to Choose Plants for a Miniature Forest",
     summary:
-      "Scale, light and growth habit decide whether a planting reads as a forest. A practical approach to building layers that survive.",
+      "Scale, light and growth habit decide whether a planting reads as a forest. A practical approach to building layers that survive and stay in proportion.",
     category: "design-and-inspiration",
     tags: ["closed-terrarium", "low-light", "ferns"],
     reading: 8,
@@ -421,6 +546,47 @@ export const articles: SeedDocument[] = [
         "One colour accent is enough",
         "A single pink Fittonia or a pale variegated leaf draws the eye through the scape. Two or three accent colours turn a forest into a mixed border.",
       ),
+      pt.h2("A 30 cm planting budget"),
+      pt.table("A workable plant count", [
+        ["Role", "Number", "Space", "Example"],
+        ["Structure", "1", "Back or side", "Ficus pumila on wood"],
+        ["Mid-layer", "2–3", "Middle third", "Peperomia, small fern"],
+        ["Accent", "1", "Front third", "Fittonia colour patch"],
+        ["Groundcover", "1 species", "Open floor", "Moss or Selaginella"],
+      ]),
+      pt.p(
+        "A 30 cm cube does not need many plants. The forest reads through layers and scale, not through species count. If you cannot see the substrate between the plants, you have planted too densely.",
+      ),
+      pt.h2("What to remove as it grows"),
+      pt.ul([
+        "Runners that cross the front glass.",
+        "Leaves that touch the lid or the sides.",
+        "Fast growers that shade the moss floor.",
+        "Any plant that has lost its scale.",
+        "Dead lower leaves before they become litter.",
+      ]),
+      pt.p(
+        "Prune little and often. A hard cut once a year leaves a gap that takes months to fill; a monthly pinch keeps the silhouette and the scale.",
+      ),
+      pt.h2("Lighting the forest floor"),
+      pt.p(
+        "A dense canopy that looks right on day one will starve the moss within months. Leave a gap in the planting, keep the tallest growth at the back and prune to let light through. A small LED above the container is more effective than moving the scape to a brighter room.",
+      ),
+      pt.h2("Moss and scale"),
+      pt.p(
+        "Moss is the forest floor, not a carpet to fill every gap. Use it to define the open ground and the path, and leave some bare substrate or leaf litter for contrast. A uniform moss carpet flattens the composition.",
+      ),
+      pt.h2("Hardscape sets the scale"),
+      pt.p(
+        "A piece of wood or stone gives the eye a reference for the trees. Without it, the plants are just small foliage in a box. Choose one vertical element and let the planting gather around it; the forest reads as a place, not a plant collection.",
+      ),
+      pt.h2("A note on fern choice"),
+      pt.p(
+        "A fern is the easiest way to add understory texture, but not every fern fits a small cube. Choose a compact species or a young division, and keep the crown above the substrate. A fern that fills the middle of the scape leaves no room for the layers behind it.",
+      ),
+      pt.p(
+        "Water the forest at the edges, not over the canopy. A dense planting intercepts mist and rain before it reaches the substrate, so the floor can stay dry while the leaves look wet. Check the mix at depth and water the root zone directly.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I use a bonsai tree in a terrarium?"),
       pt.p(
@@ -444,7 +610,7 @@ export const articles: SeedDocument[] = [
     id: "moss-growth-and-care",
     title: "Moss in Terrariums: Growth, Moisture and Care",
     summary:
-      "Moss is not a low-light carpet that looks after itself. How it absorbs water, why it browns, and what actually helps it establish.",
+      "Moss is not a low-light carpet that looks after itself. How it absorbs water, why it browns, and what actually helps it establish in a terrarium.",
     category: "moss-and-ferns",
     tags: ["moss", "high-humidity", "closed-terrarium"],
     reading: 9,
@@ -527,6 +693,47 @@ export const articles: SeedDocument[] = [
         "Do not bleach moss",
         "A dilute bleach dip is sometimes recommended for wild moss. It damages the living tissue and is rarely worth the risk. Rinse, inspect and quarantine instead.",
       ),
+      pt.h2("A four-week timeline"),
+      pt.table("What to expect", [
+        ["Week", "What happens", "What to do"],
+        ["1", "Moss looks dull and slightly loose", "Keep covered, mist lightly"],
+        ["2", "Tips brighten; some browning at the edges", "Open the lid briefly each day"],
+        ["3", "New growth appears at the tips", "Normal ventilation, no fertiliser"],
+        ["4", "Patches knit together", "Trim brown edges, judge the light"],
+      ]),
+      pt.h2("Buying moss without hitchhikers"),
+      pt.p(
+        "Inspect the moss for weeds, liverworts and tiny insects before it goes in. Rinse it in rainwater and remove soil and twigs. Quarantine a new batch for a week in a covered container so you can see what emerges.",
+      ),
+      pt.p(
+        "Avoid moss collected from polluted sites, roadsides or protected areas. A cultivated batch is more predictable and carries fewer surprises.",
+      ),
+      pt.h2("A note on water quality"),
+      pt.p(
+        "Hard water leaves mineral deposits on moss and can burn fine tips. Rainwater, distilled water or reverse-osmosis water is safer. If you must use tap water, let it stand overnight and watch for white crusting.",
+      ),
+      pt.h2("A note on moss species"),
+      pt.p(
+        "Hypnum and Dicranum are forgiving temperate mosses for a cool, airy build. Leucobryum makes a cushion but needs more light and consistent moisture. Sphagnum is a bog moss and behaves differently; it wants saturation and is better used around roots than as a dry carpet.",
+      ),
+      pt.h2("Wash, then press"),
+      pt.p(
+        "Rinse moss in rainwater before planting to remove soil, weeds and pests. Squeeze out the excess, then press it onto a damp surface. A wet, heavy piece that is not in contact will dry from below and brown.",
+      ),
+      pt.h2("A note on light measurement"),
+      pt.p(
+        "A phone light meter is not a laboratory instrument, but it can compare the shelf with the window. Take a reading at moss level at the same time of day. If the back of the container is much darker than the front, rotate it or add a small lamp.",
+      ),
+      pt.h2("A note on mould"),
+      pt.p(
+        "Moss and mould compete for the same damp surface. A little surface fuzz on fresh organic matter is normal; a spreading mat means the air is too still or the moss is staying wet. Vent the container and remove the affected moss before it spreads.",
+      ),
+      pt.p(
+        "Harvest moss in small patches, never from protected sites or a single cushion. A thin slice from a healthy mat regenerates faster than a thick block, and it carries less soil and fewer weeds into the terrarium.",
+      ),
+      pt.p(
+        "Moss is more sensitive to temperature than many houseplants. A warm, sealed jar can push a temperate species past its limit, while a cool room slows growth without killing it. If the moss browns in summer, check the temperature before adding water.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Why does moss turn brown in the middle?"),
       pt.p(
@@ -550,7 +757,7 @@ export const articles: SeedDocument[] = [
     id: "ferns-for-humid-spaces",
     title: "Ferns for Humid Miniature Ecosystems",
     summary:
-      "Ferns bring structure and movement to a terrarium, but they need air as well as moisture. A species-by-species look at the common choices.",
+      "Ferns bring structure and movement to a terrarium, but they need air as well as moisture. A species-by-species look at the common choices and crown care.",
     category: "moss-and-ferns",
     tags: ["ferns", "high-humidity", "closed-terrarium"],
     reading: 9,
@@ -635,6 +842,35 @@ export const articles: SeedDocument[] = [
         "Match the fern to the container, not the other way around",
         "A fern that outgrows the container in one season will be pruned constantly and never look natural. Choose a species whose mature spread fits the space you have.",
       ),
+      pt.h2("A fern for a 20 cm jar"),
+      pt.p(
+        "Small Asplenium species and compact Davallia are better choices than a Boston fern for a small container. Look for a plant whose mature fronds fit the height and width without pressing against the glass. A fern that touches the glass traps condensation and rots where it contacts the surface.",
+      ),
+      pt.h2("When to divide a fern"),
+      pt.p(
+        "Divide when the root ball fills the container and new fronds are crowding the crown. Do it in spring or early summer, when the plant is growing. Cut the root ball into sections with a clean knife, keep each section with several fronds and replant at the same height.",
+      ),
+      pt.p(
+        "Do not divide a fern that is already stressed. Fix the light, moisture and airflow first; a struggling plant does not have the energy to recover from division.",
+      ),
+      pt.h2("A note on humidity and airflow"),
+      pt.p(
+        "Ferns want humid air, not wet fronds. A vented container with a small fan in the room is better than a sealed jar with condensation dripping on the leaves. If the fronds stay wet overnight, increase the airflow before adding more water.",
+      ),
+      pt.h2("A note on feeding"),
+      pt.p(
+        "Ferns in a terrarium rarely need feeding. If growth is pale and slow after a year, a very dilute liquid feed once in spring is enough. Excess nutrients feed algae and mould, and a fern in a fresh mix does not need them.",
+      ),
+      pt.h2("A note on root disturbance"),
+      pt.p(
+        "Ferns resent root disturbance more than many houseplants. Repot only when the root ball fills the container or the mix has broken down. A fern that is moved every few months never settles, and the fronds show it.",
+      ),
+      pt.p(
+        "Remove old fronds only when they are fully dry and loose. A fern withdraws nutrients from an ageing frond before it dies. Cutting too early removes food the plant is still using.",
+      ),
+      pt.p(
+        "Ferns want bright, diffuse light, not deep shade. A fern in a dark corner may survive but will produce small, pale fronds. Move it closer to the window or add a small lamp before changing the watering.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can ferns grow in a sealed terrarium?"),
       pt.p(
@@ -658,7 +894,7 @@ export const articles: SeedDocument[] = [
     id: "preventing-mold",
     title: "Preventing Mould in a Terrarium",
     summary:
-      "Mould is a symptom of wet, still, nutrient-rich conditions. How to tell harmless surface bloom from a system that is going anaerobic.",
+      "Mould is a symptom of wet, still, nutrient-rich conditions. How to tell harmless surface bloom from a system that is going anaerobic, and what to change.",
     category: "troubleshooting",
     tags: ["mould", "humidity", "drainage"],
     reading: 10,
@@ -726,6 +962,56 @@ export const articles: SeedDocument[] = [
         "Sour smell or black slime: remove the affected substrate and rebuild the drainage zone.",
         "Mould on dead leaves: remove the leaves; decaying tissue is the food source.",
       ]),
+      pt.h2("A seven-day reset"),
+      pt.ol([
+        "Day 1: remove visible mould and all dead organic matter.",
+        "Day 2: vent for an hour and wipe condensation from the glass.",
+        "Day 3: do not water; check whether the surface has dried back.",
+        "Day 4: open the lid for ten minutes and inspect the same spots.",
+        "Day 5: water only if the substrate at depth is dry.",
+        "Day 6: check airflow around the base of each plant.",
+        "Day 7: if the bloom has not returned, resume a normal routine.",
+      ]),
+      pt.h2("Where mould actually starts"),
+      pt.p(
+        "Mould rarely starts in the middle of a clean substrate. It starts on dead leaves, exposed wood, spilled food, a buried stem or a spot where condensation drips. Walk the container with that list in mind and you will find the source faster than by treating the whole surface.",
+      ),
+      pt.h2("Mould, algae or anaerobic substrate?"),
+      pt.table("Three problems that look similar", [
+        ["Sign", "Likely problem", "Action"],
+        ["White fuzz on soil or wood", "Surface mould", "Remove, vent, dry the surface"],
+        ["Green film on glass", "Algae", "Reduce light, clean, check nutrients"],
+        ["Sour smell at depth", "Anaerobic substrate", "Stop water, drain, rebuild if needed"],
+      ]),
+      pt.h2("A note on airflow"),
+      pt.p(
+        "Airflow is the variable most people ignore. A small vent, a lid propped open for ten minutes or a fan on the other side of the room is enough to reduce surface moisture without drying the plants. Do not blow air directly into the container; you will dry the moss and stress the leaves.",
+      ),
+      pt.p(
+        "If the glass stays fogged all day, the air is too still or the substrate is too wet. Fix both before adding charcoal or another cleanup crew.",
+      ),
+      pt.h2("When to rebuild"),
+      pt.p(
+        "Rebuild when the smell is sour at depth, when the drainage layer stays full, or when mould returns across the whole surface within days of cleaning. A surface patch is a warning; a persistent bloom across the substrate is a structural problem.",
+      ),
+      pt.h2("A note on charcoal"),
+      pt.p(
+        "Charcoal can adsorb some odorous compounds, but it cannot oxygenate a wet substrate. A thin layer is optional; a thick block is not a fix. If mould returns after cleaning, check the drainage and airflow before adding more charcoal.",
+      ),
+      pt.h2("A note on surface drying"),
+      pt.p(
+        "The surface needs to dry between waterings, even in a humid terrarium. If the top layer stays damp, mould has a constant foothold. Water at the edges, not over the whole surface, and let the centre dry back.",
+      ),
+      pt.h2("A note on ventilation"),
+      pt.p(
+        "A vent is not a hole you cut once and forget. It has to match the room and the season. In a humid summer, a small vent may be enough; in a dry winter, the same vent may dry the moss. Adjust the opening rather than changing the watering.",
+      ),
+      pt.p(
+        "Remove dead leaves before they become a wet mat. A single fallen leaf on damp substrate is enough to start a patch of mould. A weekly pass with tweezers is more effective than any treatment.",
+      ),
+      pt.p(
+        "A dry surface is the first defence; ventilation is the second.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Is terrarium mould harmful?"),
       pt.p(
@@ -749,7 +1035,7 @@ export const articles: SeedDocument[] = [
     id: "plan-naturalistic-paludarium",
     title: "How to Plan a Naturalistic Paludarium",
     summary:
-      "A paludarium has to work as a landscape and as a water system. Planning the bank, water flow and sight lines before buying anything.",
+      "A paludarium has to work as a landscape and as a water system. Plan the bank, water flow and sight lines before the hardscape is fixed. A practical order.",
     category: "design-and-inspiration",
     tags: ["paludarium", "hardscape", "drainage"],
     reading: 10,
@@ -829,6 +1115,44 @@ export const articles: SeedDocument[] = [
       ]),
       pt.p(
         "Do not add animals in the first month. The tank is still cycling, the plants are still rooting and the bank is still settling. Use the time to adjust the flow, remove debris and learn where the waterline sits after a week of evaporation.",
+      ),
+      pt.h2("Sizing the water section"),
+      pt.p(
+        "Give the water at least a third of the footprint and 8–12 cm of depth. That is enough to hide a small pump, keep the surface from evaporating to the gravel in a week and let you siphon without disturbing the bank.",
+      ),
+      pt.h2("Hardscape composition"),
+      pt.p(
+        "A naturalistic paludarium usually has one dominant stone or piece of wood, a secondary piece that supports it and a few small pieces that repeat the angle. Place the dominant piece off-centre, let wood cross the waterline and keep the tallest element away from the exact middle.",
+      ),
+      pt.p(
+        "Leave one open stretch of water with no hardscape in it. A water section filled with stones has no foreground and no depth.",
+      ),
+      pt.h2("A paludarium equipment list"),
+      pt.ul([
+        "A watertight tank with a front opening.",
+        "Lava rock in mesh bags for the bank core.",
+        "Fibreglass mesh and a coarse bank mix.",
+        "A small pump or filter with accessible intake.",
+        "A siphon hose and a bucket for water changes.",
+        "Aquarium-safe silicone for any fixed structure.",
+      ]),
+      pt.p(
+        "Buy the equipment before the plants. A paludarium that is planted before the filter and siphon point are planned is a maintenance problem waiting to happen.",
+      ),
+      pt.h2("A note on water clarity"),
+      pt.p(
+        "Cloudy water in the first week is usually fine particles from the bank. Rinse the filter floss, do a partial water change and give the tank time. Green water is an algae bloom; reduce light and check the nutrient load.",
+      ),
+      pt.h2("A note on the bank cap"),
+      pt.p(
+        "Keep the cap coarse and thin near the waterline. A thick layer of fine soil holds water and slides into the tank. Press moss into the slope to break the impact of splashing and top up the cap only after the erosion settles.",
+      ),
+      pt.h2("A note on hardscape weight"),
+      pt.p(
+        "Wet rock and wood are heavier than they look. Build the bank core from light lava rock in mesh bags, and check that the tank and stand can take the load before you fill it. A beautiful bank that cracks the base is not a successful build.",
+      ),
+      pt.p(
+        "Leave the access point visible; a hidden siphon is a future rebuild.",
       ),
       pt.h2("Common questions"),
       pt.h3("Can I build a paludarium in a jar?"),
@@ -922,6 +1246,52 @@ export const articles: SeedDocument[] = [
         "Remove dead leaves before they become mould food.",
         "Only water if the substrate is dry and the glass no longer clears.",
       ]),
+      pt.h2("A watering decision table"),
+      pt.table("What the container is telling you", [
+        ["Signal", "Meaning", "Action"],
+        ["Glass fogs overnight, clears by midday", "Balanced cycle", "No water"],
+        ["Glass stays fogged all day", "Too wet or too still", "Vent, stop watering"],
+        ["No fog, substrate pulls from glass", "Drying", "Water lightly, close the lid"],
+        ["Water visible in drainage layer", "Reservoir full", "Stop water, siphon or rebuild"],
+        ["Leaves limp, substrate wet", "Root problem", "Vent, inspect roots"],
+      ]),
+      pt.h2("A note on water temperature"),
+      pt.p(
+        "Use room-temperature water. Cold water can shock roots and leave spots on leaves, especially in a warm terrarium. Let tap water stand overnight if you use it, and avoid water straight from a cold tap.",
+      ),
+      pt.p(
+        "Water slowly at the edge and let it soak in. A sudden flood runs through the substrate, fills the drainage layer and leaves the root ball dry.",
+      ),
+      pt.h2("A note on seasonal change"),
+      pt.p(
+        "A terrarium near a window receives more light and heat in summer, so it dries faster. In winter, the same container may stay wet for weeks. Adjust the watering to the season, not just to the plant.",
+      ),
+      pt.h2("A note on pot weight"),
+      pt.p(
+        "For a small container, weight is a useful signal. A dry jar feels light; a wet one feels heavy. Pick it up before you water and compare. Do not rely on weight alone for a large tank.",
+      ),
+      pt.h2("A note on misting"),
+      pt.p(
+        "Misting is not watering. It wets the surface and raises humidity, but it does not reach a dry root ball. Use a spray bottle for the moss and the glass, and a narrow-spout can for the substrate.",
+      ),
+      pt.h2("A note on drainage"),
+      pt.p(
+        "If water sits in the drainage layer, stop watering. The substrate is saturated and the reservoir has become a sump. Siphon it if you can, or plan a rebuild before the roots rot.",
+      ),
+      pt.h2("A note on humidity"),
+      pt.p(
+        "High humidity does not mean the roots have water. A hygrometer measures the air, not the substrate. Check the mix at depth before adding water, even if the reading looks high.",
+      ),
+      pt.h2("A note on leaves"),
+      pt.p(
+        "Limp leaves can mean thirst, but they can also mean wet roots. Check the substrate and the stem before watering. A plant in a wet jar that is watered again is on the path to root rot.",
+      ),
+      pt.p(
+        "The first month is not the same as the first year. A new build holds more water because the substrate has not settled and the plants are not using much. Do not water on the first day just because the glass looks dry.",
+      ),
+      pt.p(
+        "Check the drainage layer as part of every watering. If water is visible above the stone, the substrate is saturated and the reservoir is full. Stop watering and siphon or rebuild before the roots suffer.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Should I mist a closed terrarium every day?"),
       pt.p(

@@ -94,6 +94,18 @@ const specs = [
     alt: "An established moss terrarium in a shallow container",
     caption: "An established scape is worth saving if the base is sound. If the substrate is sour and the reservoir stays full, rebuild.",
   },
+  {
+    docId: "article-drainage-and-substrate",
+    sourceId: "material-pumice",
+    alt: "Pumice stones with visible pores",
+    caption: "A drainage layer buffers excess water. It does not replace a free-draining mix or careful watering.",
+  },
+  {
+    docId: "guide-drainage-layer",
+    sourceId: "material-lava-rock",
+    alt: "Lava rock with a rough, open surface",
+    caption: "A drainage layer needs connected pores. Lava rock and pumice provide them; fine sand fills them.",
+  },
 ];
 
 interface ImageObject {

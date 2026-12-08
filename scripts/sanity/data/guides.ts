@@ -59,7 +59,7 @@ export const guides: SeedDocument[] = [
     id: "build-closed-terrarium",
     title: "How to build a closed terrarium, step by step",
     summary:
-      "A practical walk-through of a sealed tropical build: drainage, substrate, hardscape, planting and the first two weeks of settling.",
+      "A practical walk-through of a sealed tropical build: drainage, substrate, hardscape, planting and the first two weeks of settling. A step-by-step guide.",
     difficulty: "easy",
     minutes: 120,
     reading: 14,
@@ -150,6 +150,25 @@ export const guides: SeedDocument[] = [
         "Planting tightly and leaving no room for growth, pruning or airflow.",
         "Putting succulents or carnivorous bog plants into a sealed tropical jar.",
       ]),
+      pt.h2("A materials list before you start"),
+      pt.ul([
+        "A clear container with a lid you can vent.",
+        "Rinsed pumice or lava rock for drainage.",
+        "Fibreglass mesh cut slightly wider than the container.",
+        "A free-draining mix with bark, coir and pumice.",
+        "Long tweezers, a spray bottle and a soft cloth.",
+      ]),
+      pt.p(
+        "Lay the materials out before you open the plants. Planting is the shortest part of the build; the preparation is what decides whether the layers stay level and the roots sit at the right height.",
+      ),
+      pt.h2("A note on the first watering"),
+      pt.p(
+        "Water lightly after planting and let the substrate settle. Do not flood the container to “settle” the mix; a wet base is harder to correct than a dry surface. If the substrate sinks, add a thin layer rather than pushing the plants deeper.",
+      ),
+      pt.h2("A note on the lid"),
+      pt.p(
+        "A lid that seals too tightly holds condensation and still air. A lid with a small vent or a gap is easier to balance. If the glass stays fogged all day in the first week, prop the lid open for an hour and check the substrate before closing it again.",
+      ),
       pt.h2("Common questions"),
       pt.h3("How often should I water a new closed terrarium?"),
       pt.p(
@@ -245,6 +264,25 @@ export const guides: SeedDocument[] = [
       pt.p(
         "A filled 30 cm glass cube can weigh more than 15 kg. Check the shelf, the bracket and the surface before you fill it. Glass also focuses heat: a bowl on a sunny sill can reach temperatures that cook moss within an hour. Decide the location first, then choose a container that suits the light there.",
       ),
+      pt.h2("A container you can actually maintain"),
+      pt.p(
+        "The best container is the one you can reach into. A wide opening lets you plant, wipe the glass, remove dead leaves and prune. A narrow neck turns every task into a tool problem. If you cannot reach the back corner, you will not maintain it.",
+      ),
+      pt.p(
+        "Check the lid, too. A lid that needs two hands to remove makes daily venting a chore. A lid that sits loosely is easier to adjust but may not hold humidity. Choose a lid you can open with one hand while holding the container.",
+      ),
+      pt.h2("A note on weight and lids"),
+      pt.p(
+        "A filled glass container is heavy. A lid adds weight at the top and makes the container more top-heavy. If the shelf is thin or the base is small, choose a lighter container or a lighter lid.",
+      ),
+      pt.h2("A note on the base"),
+      pt.p(
+        "A stable base matters more than a decorative shape. A round bottle needs a stand; a tall jar can tip when full. Check that the base is flat and wide enough for the weight, and put a tray underneath to protect the furniture.",
+      ),
+      pt.h2("A note on display position"),
+      pt.p(
+        "Decide where the container will live before you buy it. A bright shelf, a dim corner and a windowsill are different habitats. If the position is dim, plan for a lamp; if it is bright and hot, plan for a vented lid or a lighter plant list.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Is a fish tank suitable for a terrarium?"),
       pt.p(
@@ -268,7 +306,7 @@ export const guides: SeedDocument[] = [
     id: "drainage-layer",
     title: "Drainage layers and false bottoms explained",
     summary:
-      "What a drainage layer actually does, how deep it should be, and why a false bottom is not a fix for a waterlogged substrate.",
+      "What a drainage layer actually does, how deep it should be, and why a false bottom is not a fix for a waterlogged substrate. A practical build guide.",
     difficulty: "easy",
     minutes: 45,
     reading: 8,
@@ -359,6 +397,18 @@ export const guides: SeedDocument[] = [
       pt.p(
         "If you build one, plan the access first. A false bottom with no siphon point becomes a stagnant sump. Cover the grid with mesh, support it so it does not flex under the substrate weight, and keep the water level below the substrate.",
       ),
+      pt.h2("A note on aggregate size"),
+      pt.p(
+        "Aim for pieces roughly 3–8 mm across. Dust and fines wash down and block the mesh; very large pieces leave so much air space that the substrate above drains too quickly. Rinse the aggregate until the runoff is clear and discard the muddy water.",
+      ),
+      pt.h2("A money-saving alternative"),
+      pt.p(
+        "Coarse aquarium gravel or rinsed landscape grit can replace pumice at a lower cost. Avoid limestone or shell grit in a soft-water paludarium; it can raise hardness. For a small decorative terrarium, the cheapest inert aggregate is usually enough.",
+      ),
+      pt.h2("A note on the first water"),
+      pt.p(
+        "Water slowly after planting and watch the drainage layer. If water appears above the stone and stays there, the substrate is saturated or the layer is blocked. Stop watering and let the surface dry before adding more.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I use gravel from the garden?"),
       pt.p(
@@ -382,7 +432,7 @@ export const guides: SeedDocument[] = [
     id: "planting-terrarium",
     title: "Planting a terrarium without overcrowding it",
     summary:
-      "How to place plants so they have room to grow, keep the glass clear and still look full on day one. Includes a planting order that works.",
+      "How to place plants so they have room to grow, keep the glass clear and still look full on day one. Includes a planting order that works and aftercare.",
     difficulty: "easy",
     minutes: 60,
     reading: 7,
@@ -465,6 +515,29 @@ export const guides: SeedDocument[] = [
       ]),
       pt.p(
         "Do not fertilise a new planting. The substrate has enough nutrients, and excess feeds algae and mould. Wait until the plants have been growing for several months before considering a very dilute feed.",
+      ),
+      pt.h2("A note on plant order and light"),
+      pt.p(
+        "Plant the tallest plant first, at the back or side, then the mid-layer, then the groundcover. This order keeps the tallest foliage from blocking the light while you work and prevents you from reaching over a finished carpet.",
+      ),
+      pt.p(
+        "After planting, turn the container and look at it from the room, not just from your working angle. A scape that looks balanced from above can look flat from the front. Adjust the tallest plant before the roots settle.",
+      ),
+      pt.h2("What to do with leftovers"),
+      pt.p(
+        "Keep divisions of the plants you trimmed in small pots or a propagation tray. A spare Fittonia or fern is useful if a planting fails, and it avoids buying a whole new plant for one gap.",
+      ),
+      pt.h2("A note on root position"),
+      pt.p(
+        "Spread the roots in the planting hole rather than cramming them into a ball. Roots that circle the hole keep circling. Firm the substrate around the roots, not over the crown, and keep the plant at the same height it was in the pot.",
+      ),
+      pt.h2("A note on watering in"),
+      pt.p(
+        "Mist lightly after planting to settle the mix, then wait. A flooded new build compacts before the roots establish. If the substrate sinks around a plant, add a thin layer rather than pushing the plant deeper.",
+      ),
+      pt.h2("A note on overcrowding"),
+      pt.p(
+        "A newly planted terrarium should look slightly empty. Everything you plant will grow, and the space between plants is what allows light, air and maintenance access later. If the scape looks full on day one, it will be a solid mass by month three.",
       ),
       pt.h2("Common questions"),
       pt.h3("Can I plant through a narrow neck?"),
@@ -569,6 +642,34 @@ export const guides: SeedDocument[] = [
       pt.p(
         "A carpet that looks unchanged after four weeks is usually too dry or too dark. A carpet that turns brown in the centre is usually sitting on a wet, airless layer. Lift a corner and smell the substrate before adding more water.",
       ),
+      pt.h2("A note on moss selection"),
+      pt.p(
+        "Match the moss to the position. Hypnum and Thuidium make flat carpets; Leucobryum and Dicranum make cushions; Taxiphyllum and Vesicularia suit vertical surfaces. A cushion species pressed flat will leave gaps, and a carpet species mounded will flatten over time.",
+      ),
+      pt.h2("A note on humidity and airflow"),
+      pt.p(
+        "A new carpet needs high humidity and some air exchange. Cover the container for two weeks, opening the lid briefly every second day. A permanently sealed jar holds humidity but also still air, which invites mould and algae.",
+      ),
+      pt.h2("After a failed carpet"),
+      pt.p(
+        "If the carpet browns, check contact, light and water before replacing it. Replacing moss without changing the condition repeats the result. If the base smells sour, rebuild the base rather than adding more moss on top.",
+      ),
+      pt.h2("A note on light and temperature"),
+      pt.p(
+        "Most mosses want bright, diffuse light and cool conditions. A warm sealed jar under a bright lamp browns the tips while algae takes the glass. Watch the colour: pale, tight tips mean too much light; dark, leggy growth means too little.",
+      ),
+      pt.h2("A note on water quality"),
+      pt.p(
+        "Hard water leaves mineral deposits on moss and can burn fine tips. Rainwater, distilled water or reverse-osmosis water is safer. If you must use tap water, let it stand overnight and watch for white crusting.",
+      ),
+      pt.h2("A note on mould"),
+      pt.p(
+        "A new carpet on fresh organic matter often grows a little surface mould. Remove it, vent the container and let the surface dry back. A spreading mat means the air is too still or the base is too wet.",
+      ),
+      pt.h2("A note on patching"),
+      pt.p(
+        "Patch a thin carpet with small fragments rather than large sheets. Fragments settle into the surface and knit faster. A large sheet laid over a gap traps air underneath and dries from below.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I use moss from the garden?"),
       pt.p(
@@ -592,7 +693,7 @@ export const guides: SeedDocument[] = [
     id: "paludarium-land-area",
     title: "Building the land area of a paludarium",
     summary:
-      "How to create a stable bank that stays moist, drains into the water and does not collapse or cloud the tank.",
+      "How to create a stable bank that stays moist, drains into the water and does not collapse or cloud the tank. A step-by-step guide to the land area.",
     difficulty: "advanced",
     minutes: 180,
     reading: 9,
@@ -689,6 +790,26 @@ export const guides: SeedDocument[] = [
         "Do not top up with soil at the waterline",
         "Adding more soil where the bank meets the water usually makes the erosion worse. Fix the slope, add moss or rock, and keep the cap thin at the edge.",
       ),
+      pt.h2("A note on the filter and siphon"),
+      pt.p(
+        "The filter and siphon point are part of the bank design, not an afterthought. Leave a removable stone or a gap in the hardscape so you can reach the intake. If the filter is buried, cleaning it means dismantling the bank.",
+      ),
+      pt.h2("A note on the first planting"),
+      pt.p(
+        "Plant the shelf first, then the mid-bank, then the upper hardscape. Keep the crowns above the waterline and the roots in damp, not saturated, mix. A plant pressed into the waterline will rot before it establishes.",
+      ),
+      pt.h2("A note on water level"),
+      pt.p(
+        "Mark the intended water level before you build the bank. The bank cap should sit above the line and the filter intake below it. A line that swings widely is harder to keep looking natural and can expose the pump.",
+      ),
+      pt.h2("A note on erosion"),
+      pt.p(
+        "New banks shed soil into the water. Keep the cap coarse and thin near the waterline, press moss into the slope and rinse the filter floss when the water clouds. Do not add more soil at the waterline; fix the slope.",
+      ),
+      pt.h2("A note on the bank mix"),
+      pt.p(
+        "Use a coarse bank mix over the rock core, not fine compost. A fine mix washes into the water and compacts around the roots. Press it into the mesh and keep the cap thinner near the waterline.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I use potting soil for the bank?"),
       pt.p(
@@ -712,7 +833,7 @@ export const guides: SeedDocument[] = [
     id: "mount-epiphytes",
     title: "Mounting epiphytes on wood and cork",
     summary:
-      "A reliable method for attaching ferns, bromeliads and moss to hardscape without burying rhizomes or rotting the mount.",
+      "A reliable method for attaching ferns, bromeliads and moss to hardscape without burying rhizomes or rotting the mount. Includes mount and watering notes.",
     difficulty: "moderate",
     minutes: 60,
     reading: 7,
@@ -795,6 +916,30 @@ export const guides: SeedDocument[] = [
         ["Plant loose after a month", "Roots never gripped", "Re-tie with fresh sphagnum"],
         ["Mould on the cork", "Organic matter and still air", "Brush it off, increase airflow, remove debris"],
       ]),
+      pt.h2("A note on mount orientation"),
+      pt.p(
+        "Mount the plant in the orientation it will grow. A fern mounted vertically grows outward, not upward. Hold the plant against the mount and look at it from the viewing side before you tie it. A small change in angle makes a large difference later.",
+      ),
+      pt.h2("A note on moss and humidity"),
+      pt.p(
+        "A thin sphagnum pocket holds moisture around the roots without burying the rhizome. Keep the moss damp, not dripping, and leave the crown exposed. In a closed container, the mount may stay wet for too long; in an open room, it may dry too fast.",
+      ),
+      pt.h2("Removing a failed mount"),
+      pt.p(
+        "If the roots have rotted, cut away the soft tissue, remount the healthy section with fresh sphagnum and reduce the misting. Do not reuse the old moss pocket; it holds the conditions that caused the failure.",
+      ),
+      pt.h2("A note on watering"),
+      pt.p(
+        "A mount dries faster than a pot. Mist the root pocket daily for the first two weeks, then reduce to two or three times a week. Soak the whole mount when it is dry, then let it drain face-down before returning it.",
+      ),
+      pt.h2("A note on the first month"),
+      pt.p(
+        "Do not judge the mount in the first week. The plant is recovering from being tied and the roots have not gripped. Look for new growth after a month; if the rhizome is still firm and the leaves are not crisping, the mount is working.",
+      ),
+      pt.h2("A note on the mount material"),
+      pt.p(
+        "Cork is forgiving and rot-resistant; driftwood gives more structure but needs curing. Avoid resinous softwoods and treated timber. If the mount is absorbent, it may stay wet against the roots; if it is smooth, the roots may not grip.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I use hot glue?"),
       pt.p(
@@ -818,7 +963,7 @@ export const guides: SeedDocument[] = [
     id: "humidity-without-mould",
     title: "Keeping humidity high without growing mould",
     summary:
-      "Humidity and airflow are not opposites. How to hold moisture in a terrarium while keeping the air moving enough to prevent mould and rot.",
+      "Humidity and airflow are not opposites. How to hold moisture in a terrarium while keeping the air moving enough to prevent mould and rot. A practical guide.",
     difficulty: "moderate",
     minutes: 40,
     reading: 8,
@@ -899,6 +1044,26 @@ export const guides: SeedDocument[] = [
         "Day 6: check airflow around the base of each plant.",
         "Day 7: if the bloom has not returned, resume a normal routine.",
       ]),
+      pt.h2("A note on hygrometer placement"),
+      pt.p(
+        "Place the hygrometer at plant level, away from the glass and the lid. A reading taken against the glass can be wetter or drier than the air around the leaves. Read it at the same time each day and compare trends, not single numbers.",
+      ),
+      pt.h2("A note on seasonal humidity"),
+      pt.p(
+        "A room that is humid in summer can be dry in winter. The same terrarium may need more ventilation in the wet season and a smaller vent in the dry season. Adjust the lid and the watering rather than chasing a fixed percentage.",
+      ),
+      pt.h2("A note on airflow"),
+      pt.p(
+        "Airflow is not a draught. A small vent, a lid propped open for ten minutes or a fan on the other side of the room is enough. Do not blow air directly into the container; you will dry the moss and stress the leaves.",
+      ),
+      pt.h2("A note on the first month"),
+      pt.p(
+        "A new container often runs wetter than an established one. The substrate has not settled and the plants are not using much water. Vent more in the first month and reduce misting; the system will find its level.",
+      ),
+      pt.h2("A note on the lid"),
+      pt.p(
+        "A lid that seals too tightly holds condensation and still air. A lid with a small vent or a gap is easier to balance. If the glass stays fogged all day, prop the lid open for an hour and check the substrate before closing it.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Is 90% humidity too high?"),
       pt.p(
@@ -922,7 +1087,7 @@ export const guides: SeedDocument[] = [
     id: "cleanup-crew",
     title: "Springtails and isopods: a realistic cleanup crew",
     summary:
-      "What a cleanup crew can and cannot do, how to introduce it, and why a bioactive system still needs maintenance.",
+      "What a cleanup crew can and cannot do, how to introduce it, and why a bioactive system still needs maintenance. A realistic guide to springtails and isopods.",
     difficulty: "moderate",
     minutes: 50,
     reading: 8,
@@ -1008,6 +1173,30 @@ export const guides: SeedDocument[] = [
         "If it does, correct airflow and moisture before adding springtails.",
         "Introduce a small culture and avoid feeding extra organic matter.",
       ]),
+      pt.h2("A note on springtail cultures"),
+      pt.p(
+        "A starter culture should be visible and active, not a bag of dry substrate. Add it near the dampest part of the substrate and give it two weeks before judging. A culture that disappears may have been too small for the container or added to a dry surface.",
+      ),
+      pt.h2("A note on isopod species"),
+      pt.p(
+        "Dwarf species are safer for a planted terrarium. Larger species can browse soft stems when leaf litter runs out. Avoid mixing species without knowing their moisture and space requirements.",
+      ),
+      pt.h2("A note on feeding"),
+      pt.p(
+        "Leaf litter is the diet. A small piece of vegetable matter once a week is plenty in a new colony, and anything uneaten should be removed before it moulds.",
+      ),
+      pt.h2("A note on population balance"),
+      pt.p(
+        "A healthy crew is visible but not overwhelming. Isopods swarming the surface in daylight are hungry, overcrowded or sitting in a wet substrate. A sudden disappearance usually means dryness, heat or a sour base.",
+      ),
+      pt.h2("A note on a failed culture"),
+      pt.p(
+        "If the culture disappears, check the moisture and smell before restocking. Adding more animals to a wet, airless substrate repeats the failure. Fix the base, then introduce a small group.",
+      ),
+      pt.h2("A note on the first week"),
+      pt.p(
+        "Do not expect the crew to be visible immediately. Springtails hide in the substrate; isopods hide under litter. Look for activity after misting or when you lift a leaf. A culture that is still absent after two weeks may have been too small or added to a dry surface.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Will springtails eat all the mould?"),
       pt.p(
@@ -1031,7 +1220,7 @@ export const guides: SeedDocument[] = [
     id: "troubleshoot-terrarium",
     title: "A 10-minute terrarium troubleshooting routine",
     summary:
-      "A repeatable check that catches most problems early: smell, condensation, substrate depth, leaf undersides, growth pattern and water level.",
+      "A repeatable check that catches most problems early: smell, condensation, substrate depth, leaf undersides, growth pattern and water level. A weekly routine.",
     difficulty: "easy",
     minutes: 10,
     reading: 7,
@@ -1114,6 +1303,26 @@ export const guides: SeedDocument[] = [
       ]),
       pt.p(
         "Rebuilding is not a failure. Save the healthy plants, discard the old mix, clean the container and fix the structural cause. A rebuild usually takes an afternoon and saves months of patching.",
+      ),
+      pt.h2("A note on recording changes"),
+      pt.p(
+        "Write down the date, the change you made and what you saw. A two-line note is enough. When a problem develops slowly, the record shows whether the change helped or whether the season changed under you.",
+      ),
+      pt.h2("A note on light and pests"),
+      pt.p(
+        "Pests and light problems can look similar: pale leaves, weak growth, sticky residue. Check the leaf undersides before moving the container to a brighter spot. A pest treatment and a light change at the same time makes it impossible to know which worked.",
+      ),
+      pt.h2("A note on the first check"),
+      pt.p(
+        "Do the check when the lid has been closed for a few hours, not immediately after watering. The smell, condensation and surface moisture are more informative after the system has had time to settle.",
+      ),
+      pt.h2("A note on seasonal problems"),
+      pt.p(
+        "The same container can be too wet in winter and too dry in summer. Check the room temperature and light before changing the watering. A problem that appears with the season is usually an environment problem, not a plant disease.",
+      ),
+      pt.h2("A note on the ten-minute habit"),
+      pt.p(
+        "The value of the routine is consistency, not the ten minutes. Check the same things in the same order each week. A pattern of change is easier to spot than a single dramatic symptom.",
       ),
       pt.h2("Common questions"),
       pt.h3("How often should I inspect?"),
@@ -1226,6 +1435,26 @@ export const guides: SeedDocument[] = [
         "Carnivorous plants unless you can provide distilled water and strong light.",
         "Expensive rare species before you have kept a common one alive for six months.",
       ]),
+      pt.h2("A note on mature size"),
+      pt.p(
+        "Buy for the mature spread, not the pot size. A small fern can double in width in a season; a fast vine can cover the glass in a month. Check the mature size and the growth rate before you fall for the plant in the shop.",
+      ),
+      pt.h2("A note on toxicity data"),
+      pt.p(
+        "Toxicity data is often incomplete. A plant that is not listed as toxic is not automatically safe. If pets or children have access, verify each species with a reliable source and keep unknowns out of reach.",
+      ),
+      pt.h2("A note on growth rate"),
+      pt.p(
+        "A fast grower and a slow rosette will not stay in proportion. One will shade the other within a season. Choose plants with similar vigour, or plan to prune the fast one from the start.",
+      ),
+      pt.h2("A note on the plant record"),
+      pt.p(
+        "Use the plant record for light, humidity and mature size, not just the label in the shop. If a field is marked as estimated, treat it as a starting point and verify before planting.",
+      ),
+      pt.h2("A note on plant lists"),
+      pt.p(
+        "A plant list is not a planting plan. The plants have to agree on light, moisture, temperature and airflow, and they have to grow at compatible speeds. Otherwise one species wins and the rest decline.",
+      ),
       pt.h2("Common questions"),
       pt.h3("Can I mix ferns and succulents?"),
       pt.p(
@@ -1249,7 +1478,7 @@ export const guides: SeedDocument[] = [
     id: "maintain-terrarium",
     title: "A realistic terrarium maintenance routine",
     summary:
-      "What to do weekly, monthly and seasonally â€” and what to leave alone. Maintenance is mostly observation, not intervention.",
+      "What to do weekly, monthly and seasonally â€” and what to leave alone. Maintenance is mostly observation, not intervention. A practical routine.",
     difficulty: "easy",
     minutes: 30,
     reading: 7,
@@ -1340,6 +1569,26 @@ export const guides: SeedDocument[] = [
       pt.h2("Keeping a useful log"),
       pt.p(
         "A log does not need to be elaborate. Record the date, the humidity reading if you have one, and one sentence about what changed. After a month, the pattern tells you more than any single observation: whether the glass clears, whether the moss is brightening and whether the substrate is slowly drying.",
+      ),
+      pt.h2("A note on tools"),
+      pt.p(
+        "Keep long tweezers, small scissors, a soft cloth and a fine mister near the container. The easier the tools are to reach, the more likely you are to remove a dead leaf before it becomes mould food.",
+      ),
+      pt.h2("A note on seasonal light"),
+      pt.p(
+        "A window that is bright in June may be dim in December. If the plants stretch or the moss pales in winter, add a small LED rather than moving the container into direct sun. A timer keeps the photoperiod consistent.",
+      ),
+      pt.h2("A note on the first month"),
+      pt.p(
+        "A new build needs more observation than an established one. Check condensation and surface moisture daily for the first month, then reduce to weekly. Do not water on a schedule while the system is settling.",
+      ),
+      pt.h2("A note on rebuilding"),
+      pt.p(
+        "If the substrate is sour, the drainage layer is permanently full or the hardscape has collapsed, rebuild rather than patch. A rebuild is a reset with the structure fixed, not a failure.",
+      ),
+      pt.h2("A note on the log"),
+      pt.p(
+        "A two-line note after each check is enough: date, humidity and what changed. After a month, the pattern tells you more than any single observation. The log is also useful when you rebuild, because it shows what failed.",
       ),
       pt.h2("Common questions"),
       pt.h3("How often should I open a closed terrarium?"),

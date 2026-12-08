@@ -6,17 +6,19 @@ Scope: organic discovery, index health, content depth, internal linking, UI/UX a
 ## 1. Stack and inventory
 
 - Next.js 15 App Router, React 19, Tailwind 4, Sanity 3.
-- 171 sitemap URLs, 143 published content records:
+- 171 sitemap URLs (published content only), 143 published content records:
   - 36 plants
   - 20 materials
   - 10 substrates
   - 10 terrarium types
   - 12 scapes
   - 12 guides
-  - 9 articles
+  - 9 published articles + 30 drafts in Sanity
   - 12 problems
   - 15 glossary terms
   - 6 indoor green spaces
+
+The 30-article programme and its batch status are tracked in `docs/content-plan-30-articles.md`. The before/after audit of the original 21 pages is in `docs/content-audit-report.md`.
 
 The supplied Search Console export (3–4 December 2026) is small but useful:
 

@@ -26,6 +26,7 @@ Design and release documentation:
 - [`docs/competitor-analysis.md`](docs/competitor-analysis.md) — competitor search landscape and execution plan
 - [`docs/search-console-launch.md`](docs/search-console-launch.md) — verification, indexing requests, sitemap and monthly review checklist
 - [`docs/content-plan-30-articles.md`](docs/content-plan-30-articles.md) — proposed 30-article SEO plan, batches, image policy and audit rubric
+- [`docs/content-audit-report.md`](docs/content-audit-report.md) — before/after audit of the 9 existing articles and 12 guides
 
 ---
 
