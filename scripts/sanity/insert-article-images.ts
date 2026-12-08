@@ -120,6 +120,41 @@ const specs: InlineSpec[] = [
     alt: "Cape sundew with sticky tentacles",
     caption: "Drosera capensis is more forgiving than a Venus flytrap, but it still needs distilled water and strong light.",
   },
+  {
+    docId: "article-mossarium-build",
+    afterHeading: "Choosing moss",
+    sourceId: "plant-hypnum-cupressiforme",
+    alt: "Sheet moss with fine, creeping growth",
+    caption: "Sheet moss is a flat carpet species. Press it into full contact; it will not mound on its own.",
+  },
+  {
+    docId: "article-bottle-garden-design",
+    afterHeading: "Suitable plants",
+    sourceId: "plant-ficus-pumila",
+    alt: "Ficus pumila leaves",
+    caption: "Ficus pumila is a common bottle-garden vine, but it needs pruning to stay below the neck.",
+  },
+  {
+    docId: "article-desert-terrarium-design",
+    afterHeading: "Plant scale",
+    sourceId: "plant-haworthia-cooperi",
+    alt: "A compact Haworthia rosette",
+    caption: "A compact rosette gives the desert display a clear silhouette without taking over the bowl.",
+  },
+  {
+    docId: "article-epiphyte-wall-design",
+    afterHeading: "Mount angle",
+    sourceId: "plant-davallia-tyermannii",
+    alt: "White rabbit's foot fern with a creeping rhizome",
+    caption: "The rhizome stays on top of the mount. Bury it in the moss pocket and the fern rots.",
+  },
+  {
+    docId: "article-paludarium-waterline-design",
+    afterHeading: "Marginal planting",
+    sourceId: "plant-anubias-barteri-nana",
+    alt: "Anubias nana with broad green leaves",
+    caption: "Anubias suits the shelf just above the waterline, with the rhizome clear of the wet substrate.",
+  },
 ];
 
 interface ImageObject {

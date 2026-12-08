@@ -124,7 +124,12 @@ export const pt = {
       | "coir-vs-peat"
       | "pruning-cut"
       | "begonia-crown"
-      | "bog-water-level",
+      | "bog-water-level"
+      | "mossarium-section"
+      | "bottle-tools"
+      | "desert-mounding"
+      | "epiphyte-wall"
+      | "waterline-section",
     title: string,
     caption: string,
   ) => ({

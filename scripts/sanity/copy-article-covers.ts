@@ -40,6 +40,36 @@ const specs = [
     alt: "A Venus flytrap with closed traps",
     caption: "Venus flytraps need strong light, mineral-free water and a winter rest. A warm sealed jar is usually the wrong home.",
   },
+  {
+    docId: "article-mossarium-build",
+    sourceId: "terrarium-mossarium",
+    alt: "A rounded cushion of moss in a shallow container",
+    caption: "A mossarium is read from above. A wide, shallow container keeps the moss in contact and easy to inspect.",
+  },
+  {
+    docId: "article-bottle-garden-design",
+    sourceId: "terrarium-bottle-garden",
+    alt: "A planted terrarium in a glass vessel",
+    caption: "A bottle garden is an access problem before it is a plant problem. Tools and planting order decide the result.",
+  },
+  {
+    docId: "article-desert-terrarium-design",
+    sourceId: "terrarium-open-desert",
+    alt: "An open terrarium planted with succulents and a cactus",
+    caption: "An open arid display needs a mound, a dominant stone and an open foreground, not a row of pots.",
+  },
+  {
+    docId: "article-epiphyte-wall-design",
+    sourceId: "plant-platycerium-bifurcatum",
+    alt: "A staghorn fern with broad shield fronds",
+    caption: "Staghorn ferns are natural wall plants. A vertical build has to keep the shield fronds clear of the wet pocket.",
+  },
+  {
+    docId: "article-paludarium-waterline-design",
+    sourceId: "terrarium-paludarium",
+    alt: "A large paludarium with a planted bank above a water section",
+    caption: "The waterline is the composition line. Decide it before the bank, filter and marginal plants are fixed.",
+  },
 ];
 
 interface ImageObject {

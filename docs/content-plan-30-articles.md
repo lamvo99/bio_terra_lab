@@ -635,6 +635,20 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - The Begonia cover was replaced for this article because the plant record used a historical botanical illustration; the article uses a modern leaf photograph.
 - All five remain `status: draft`; none are public.
 
+### Batch 4 QA record
+
+| Article | Body words | Meta | Cover | Inline image | Diagram |
+|---|---:|---:|---|---:|---|
+| Mossarium build | 1,057 | 141 | Mossarium, CC BY-SA 4.0 | 1 | `mossarium-section` |
+| Bottle garden design | 1,019 | 148 | Bottle garden, CC BY-SA 2.0 | 1 | `bottle-tools` |
+| Desert terrarium design | 1,009 | 153 | Open desert, CC BY 2.0 | 1 | `desert-mounding` |
+| Epiphyte wall design | 1,016 | 141 | Staghorn fern, CC BY-SA 4.0 | 1 | `epiphyte-wall` |
+| Paludarium waterline | 1,044 | 154 | Paludarium, CC BY-SA 4.0 | 1 | `waterline-section` |
+
+- Five new diagrams were added for the design layer: mossarium section, bottle tools, desert mounding, epiphyte wall and waterline section.
+- Every article has a cover and at least one inline photograph under the section it illustrates.
+- All five remain `status: draft`; none are public.
+
 ## 6. Audit rubric for existing articles and guides
 
 After the 30 new articles are drafted, every existing article and guide is scored against the same rubric. Each item is pass/fail with a note.
@@ -660,7 +674,7 @@ The audit output will be a table of every article and guide with scores and the 
 | 1 | 1-5 | 5/5 | 5/5 pass | 5 drafts | 5 diagrams, 5 credited covers; 1,118–1,227 words |
 | 2 | 6-10 | 5/5 | 5/5 pass | 5 drafts | 8 inline images, 5 covers, 4 diagrams; 1,021–1,125 words |
 | 3 | 11-15 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 3 diagrams; 1,020–1,063 words |
-| 4 | 16–20 | — | — | — | — |
+| 4 | 16-20 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,009–1,057 words |
 | 5 | 21–25 | — | — | — | — |
 | 6 | 26–30 | — | — | — | — |
 | Audit | Existing 21 | — | — | — | — |

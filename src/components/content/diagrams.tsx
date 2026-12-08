@@ -19,7 +19,12 @@ export type DiagramName =
   | "coir-vs-peat"
   | "pruning-cut"
   | "begonia-crown"
-  | "bog-water-level";
+  | "bog-water-level"
+  | "mossarium-section"
+  | "bottle-tools"
+  | "desert-mounding"
+  | "epiphyte-wall"
+  | "waterline-section";
 
 function Frame({
   title,
@@ -751,6 +756,139 @@ function BogWaterLevel({ title, caption }: { title?: string | null; caption?: st
   );
 }
 
+
+function MossariumSection({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A mossarium is shallow by design"}
+      caption={caption ?? "Moss takes water through its surface, so contact and air exchange matter more than a deep reservoir. A shallow base keeps the moss close to the water film and easy to inspect."}
+      label="Cross-section of a shallow mossarium showing a thin substrate, a moss layer in full contact and ventilation above the lid."
+    >
+      <rect x="14" y="22" width="72" height="38" rx="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="17" y="44" width="66" height="13" fill="var(--warm)" opacity="0.3" />
+      <path d="M20 44c3-4 9-4 12 0s9 4 12 0 9-4 12 0 9 4 12 0 7-3 12 0v2H20Z" fill="var(--leaf)" opacity="0.8" />
+      <path d="M24 48c3-2 6-2 9 0M38 48c3-2 6-2 9 0M52 48c3-2 6-2 9 0" stroke="var(--leaf)" strokeWidth="0.5" fill="none" />
+      <path d="M18 22h64" stroke="var(--ink-muted)" strokeWidth="0.5" strokeDasharray="1 1" />
+      <path d="M30 17v-3M46 17v-3M62 17v-3M78 17v-3" stroke="var(--data-cool)" strokeWidth="0.5" markerEnd="url(#moss-air)" />
+      <defs>
+        <marker id="moss-air" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="24" y="39">Moss in contact</Label>
+      <Label x="24" y="55">Thin base</Label>
+      <Label x="50" y="12" anchor="middle">Vent, do not seal wet</Label>
+      <Label x="50" y="68" anchor="middle">No deep reservoir needed</Label>
+    </Frame>
+  );
+}
+
+function BottleTools({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A narrow neck is an access problem"}
+      caption={caption ?? "Long tweezers, a paper funnel, a wire hook and a fine mister do most of the work. Plant the back first and keep the glass clear as you go."}
+      label="Diagram of a narrow-neck bottle terrarium with long tweezers, a paper funnel, a wire hook and a spray bottle."
+    >
+      <path d="M42 10h16v6c0 6 8 8 8 16v26H34V32c0-8 8-10 8-16Z" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="40" y="10" width="20" height="4" rx="2" fill="var(--brand)" />
+      <path d="M36 48h28v8H36Z" fill="var(--warm)" opacity="0.35" />
+      <path d="M36 44h28v4H36Z" fill="var(--leaf)" opacity="0.4" />
+      <path d="M22 18 34 44M22 26l10 2M78 18 66 44M78 26l-10 2" stroke="var(--ink-muted)" strokeWidth="0.5" />
+      <path d="M16 20c4-2 8-2 12 2M84 20c-4-2-8-2-12 2" stroke="var(--data-cool)" strokeWidth="0.5" fill="none" />
+      <Label x="50" y="64" anchor="middle">Plant back to front</Label>
+      <Label x="16" y="14">Tweezers</Label>
+      <Label x="74" y="14">Hook</Label>
+      <Label x="50" y="70" anchor="middle">Paper funnel for substrate</Label>
+      <path d="M58 34h12v8H58Z" fill="var(--data-cool)" opacity="0.25" />
+      <path d="M70 36h4v4h-4Z" fill="var(--data-cool)" opacity="0.5" />
+      <Label x="64" y="49">Mister</Label>
+    </Frame>
+  );
+}
+
+function DesertMounding({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Mound the substrate, leave the front open"}
+      caption={caption ?? "A desert display reads as a landscape when the substrate rises toward the back and falls away at the front. The open foreground gives the eye a resting place."}
+      label="Cross-section of an open desert terrarium with a mounded substrate, drainage layer and an open foreground."
+    >
+      <path d="M10 20v40h80V20" fill="none" stroke="var(--ink)" strokeWidth="0.6" />
+      <path d="M12 58h76" stroke="var(--ink)" strokeWidth="0.6" />
+      <path d="M14 58V34c10-8 22-10 34-6s22 6 36 2v28Z" fill="var(--warm)" opacity="0.35" />
+      <path d="M14 52c12-8 24-10 36-6s22 4 36 0v6H14Z" fill="var(--data-cool)" opacity="0.2" />
+      <path d="M14 48c12-8 24-10 36-6s22 4 36 0" stroke="var(--leaf)" strokeWidth="0.6" strokeDasharray="1 1" fill="none" />
+      <path d="M30 40c-4-5-1-9 2-11 2 4 2 8-2 11ZM50 36c-3-5 0-9 3-11 1 4 1 8-3 11ZM66 38c2-5 6-7 9-7-1 5-4 8-9 7Z" fill="var(--leaf)" />
+      <Label x="26" y="30">Mound rises to the back</Label>
+      <Label x="20" y="56">Open foreground</Label>
+      <Label x="56" y="56">Drainage</Label>
+      <Label x="50" y="68" anchor="middle">Top dressing follows the slope</Label>
+    </Frame>
+  );
+}
+
+function EpiphyteWall({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A wall needs pockets, air and a drain path"}
+      caption={caption ?? "Mount plants at an angle, keep moss around the roots and leave an air gap behind the backing. Water should move down the wall, not sit behind it."}
+      label="Cross-section of an epiphyte wall with a backing panel, moss pockets, mounted plants, an air gap and a drain path."
+    >
+      <rect x="20" y="10" width="60" height="52" fill="none" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="24" y="14" width="10" height="44" fill="var(--warm)" opacity="0.45" />
+      <rect x="34" y="14" width="3" height="44" fill="var(--line)" opacity="0.7" />
+      <g fill="var(--leaf)">
+        <circle cx="40" cy="24" r="4" opacity="0.6" />
+        <circle cx="40" cy="40" r="5" opacity="0.5" />
+        <circle cx="40" cy="52" r="3.5" opacity="0.6" />
+      </g>
+      <path d="M44 22c5-4 8-4 11-2M45 38c5-3 8-3 11 0M43 50c4-2 7-2 9 0" stroke="var(--brand)" strokeWidth="0.7" fill="none" />
+      <path d="M66 66V20" stroke="var(--data-cool)" strokeWidth="0.5" strokeDasharray="1 1" markerEnd="url(#wall-flow)" />
+      <defs>
+        <marker id="wall-flow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="50" y="21">Moss pocket</Label>
+      <Label x="50" y="38">Mount angle</Label>
+      <Label x="50" y="56">Air gap</Label>
+      <Label x="50" y="68" anchor="middle">Water flows down, not behind</Label>
+    </Frame>
+  );
+}
+
+function WaterlineSection({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "The waterline is a design and engineering line"}
+      caption={caption ?? "Set the water level first, slope the bank back from it and hide the filter without sealing it in. Marginal plants soften the transition; the foreground stays open."}
+      label="Cross-section of a paludarium waterline with a sloped bank, marginal plants, a hidden filter intake and a siphon point."
+    >
+      <rect x="10" y="10" width="80" height="52" rx="2" fill="none" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="58" y="32" width="30" height="26" fill="var(--data-cool)" opacity="0.3" />
+      <path d="M14 58 14 24 36 18 58 30 58 58Z" fill="var(--warm)" opacity="0.35" />
+      <path d="M14 24 36 18 58 30" stroke="var(--leaf)" strokeWidth="2" fill="none" opacity="0.7" />
+      <path d="M58 32h30" stroke="var(--data-cool)" strokeWidth="0.6" strokeDasharray="1.2 1" />
+      <g fill="var(--leaf)">
+        <path d="M30 22c-3-5 0-8 3-9 1 4 0 7-3 9ZM42 26c-2-5 1-8 4-9 0 4-1 7-4 9Z" />
+      </g>
+      <rect x="66" y="44" width="8" height="8" rx="1" fill="var(--ink-muted)" opacity="0.5" />
+      <path d="M70 44v-6" stroke="var(--ink-muted)" strokeWidth="0.5" />
+      <path d="M82 52v-9" stroke="var(--data-cool)" strokeWidth="0.5" markerEnd="url(#siphon-arrow)" />
+      <defs>
+        <marker id="siphon-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="18" y="16">Bank slopes back</Label>
+      <Label x="60" y="40">Waterline</Label>
+      <Label x="66" y="56">Filter</Label>
+      <Label x="50" y="68" anchor="middle">Siphon point stays accessible</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -799,6 +937,16 @@ export function Diagram({
       return <BegoniaCrown title={title} caption={caption} />;
     case "bog-water-level":
       return <BogWaterLevel title={title} caption={caption} />;
+    case "mossarium-section":
+      return <MossariumSection title={title} caption={caption} />;
+    case "bottle-tools":
+      return <BottleTools title={title} caption={caption} />;
+    case "desert-mounding":
+      return <DesertMounding title={title} caption={caption} />;
+    case "epiphyte-wall":
+      return <EpiphyteWall title={title} caption={caption} />;
+    case "waterline-section":
+      return <WaterlineSection title={title} caption={caption} />;
     default:
       return null;
   }

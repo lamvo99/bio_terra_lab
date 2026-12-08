@@ -3006,4 +3006,714 @@ export const articles: SeedDocument[] = [
       ]),
     ],
   }),
+
+  article({
+    id: "mossarium-build",
+    title: "How to Build a Mossarium That Lasts More Than a Season",
+    summary:
+      "A mossarium lives or dies by surface contact, light and air exchange. Build a shallow moss container that stays green beyond the first month.",
+    category: "design-and-inspiration",
+    tags: ["moss", "closed-terrarium", "high-humidity"],
+    reading: 8,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["hypnum-cupressiforme", "leucobryum-glaucum", "dicranum-scoparium"],
+    guides: ["moss-carpet", "choose-container", "humidity-without-mould"],
+    articles: ["moss-growth-and-care", "beginner-closed-terrarium", "preventing-mold"],
+    sources: ["abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "Most mossarium guides are mood boards: a glass jar, a layer of stones, a bag of moss and a promise that it will look like a forest floor. The first month usually does. The second month is where the brown patches start.",
+      ),
+      pt.p(
+        "A mossarium is not a miniature terrarium with the plants left out. Moss has no roots and no vascular system. It takes water and nutrients through its surface, so contact with the substrate, humidity and light matter more than the depth of the base.",
+      ),
+      pt.p(
+        "Build for those three things and a mossarium can last for years. Build for the photograph and it becomes a weekly cleaning project.",
+      ),
+      pt.h2("What makes a mossarium different"),
+      pt.p(
+        "A mossarium is a shallow, moss-first container. It may include a few small ferns or a cutting, but the moss is the main surface. The design is read from above as much as from the side, so the container should be wide and open rather than tall and narrow.",
+      ),
+      pt.p(
+        "Because moss has no roots, a deep substrate is not doing the job you think it is. A thin base that stays in contact with the moss is more useful than 10 cm of soil with a dry cushion sitting on top.",
+      ),
+      pt.diagram(
+        "mossarium-section",
+        "A mossarium is shallow by design",
+        "Moss takes water through its surface, so contact and air exchange matter more than a deep reservoir. A shallow base keeps the moss close to the water film and easy to inspect.",
+      ),
+      pt.h2("Choosing the container"),
+      pt.p(
+        "A wide glass bowl, a shallow jar or a low terrarium with a lid all work. The opening should be wide enough to press moss down with your fingers or a flat tool. A narrow neck makes it almost impossible to maintain contact, which is the one thing the moss needs.",
+      ),
+      pt.p(
+        "A lid is useful for the first two weeks, when the moss is establishing. After that, a vented lid or a daily air exchange is better than a permanent seal. Moss needs humidity, but it also needs air.",
+      ),
+      pt.h2("Substrate or no substrate"),
+      pt.p(
+        "A thin layer of free-draining mix, fine bark or a shallow grit base is enough. If the container has no drainage, keep the base shallow and water carefully. A deep reservoir under a thin moss layer is a recipe for a sour, anaerobic base.",
+      ),
+      pt.p(
+        "For a moss-only display, a 1–2 cm base of fine bark and pumice, topped with a thin layer of coir or sphagnum, holds moisture without drowning the moss. For a mossarium with small ferns, give the ferns a deeper pocket and keep the moss on the surrounding surface.",
+      ),
+      pt.h2("Choosing moss"),
+      pt.p(
+        "Use moss that matches the position. Creeping species such as Hypnum make a flat carpet. Cushion species such as Leucobryum make mounds. Sphagnum is a bog moss and wants constant moisture; it is better used around the base of a fern than as a dry carpet.",
+      ),
+      pt.p(
+        "Buy cultivated moss where possible. Wild moss often carries pests, weeds and a species that will not adapt to indoor warmth. If you collect from a garden, take small fragments from abundant patches and rinse them before use.",
+      ),
+      pt.h2("Planting for contact"),
+      pt.ol([
+        "Dampen the base until it is moist but not dripping.",
+        "Break the moss into pieces 2–5 cm across.",
+        "Press each piece down so it sits flush with the surface.",
+        "Fill the gaps with smaller fragments rather than overlapping sheets.",
+        "Mist lightly and cover the container for the first two weeks.",
+      ]),
+      pt.p(
+        "The first sign of success is not a flush of green. It is a surface that stays turgid between mistings and tips that brighten at the edges. If the moss is still loose under your finger after a week, contact was never made.",
+      ),
+      pt.h2("Light and temperature"),
+      pt.p(
+        "Most mosses want bright, diffuse light and cool conditions. A warm sealed jar under a bright lamp is the wrong combination: the moss browns at the tips while algae takes the glass. If the room is warm, choose tropical mosses and keep the light moderate.",
+      ),
+      pt.p(
+        "A small LED for 6–8 hours is enough for many temperate species. Watch the colour rather than a lux number: pale, tight tips suggest too much light; dark, leggy growth suggests too little.",
+      ),
+      pt.h2("Ventilation and watering"),
+      pt.p(
+        "Open the lid for a few minutes a day in the first month. After that, a vented lid or a short daily opening keeps the air moving without drying the moss. Mist the surface lightly when it loses its sheen; do not flood the container.",
+      ),
+      pt.p(
+        "If water pools at the base, tilt the container and drain it. A mossarium that stays saturated smells sour and the moss base turns black. If the surface dries too quickly, add a thin layer of sphagnum or reduce the ventilation.",
+      ),
+      pt.h2("Browning and recovery"),
+      pt.p(
+        "Trim brown patches away with scissors. Check whether the surface dried, the light was too strong or the base stayed wet. Replacing the moss without changing the condition repeats the result.",
+      ),
+      pt.p(
+        "A mossarium can recover from a dry spell faster than from a waterlogged base. If the base smells sour, rebuild it; the moss on top may still be green while the bottom is dead.",
+      ),
+      pt.h2("Maintenance that takes five minutes"),
+      pt.ul([
+        "Remove fallen leaves and debris from the surface.",
+        "Trim moss away from the glass if it is blocking the view.",
+        "Check the base for standing water.",
+        "Wipe condensation from the lid.",
+        "Rotate the container for even light.",
+      ]),
+      pt.h2("A simple two-week start"),
+      pt.p(
+        "Cover the container for the first two weeks and mist lightly every few days. Open the lid for a few minutes every second day so the air does not go stale. Keep the container out of direct sun and away from a radiator.",
+      ),
+      pt.p(
+        "At the end of two weeks, judge the moss by its tips and its contact. If the pieces are still loose, press them down again. If the edges are browning, check the light and the water. Do not add fertiliser to fix a colour problem.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Do I need a drainage layer in a mossarium?"),
+      pt.p(
+        "Not always. A shallow mossarium with a thin base and careful watering can work without one. If the container is deep or you tend to overwater, a thin drainage layer and mesh are safer.",
+      ),
+      pt.h3("Why does the moss turn brown in the middle?"),
+      pt.p(
+        "The centre usually stays wet while the edges dry, or the moss is sitting on an airless layer. Lift a corner and smell the base before adding more water.",
+      ),
+      pt.h3("Can I keep a mossarium sealed?"),
+      pt.p(
+        "You can, but it is harder. A sealed container holds humidity and still air; moss needs both moisture and exchange. A vented lid is more forgiving.",
+      ),
+      pt.h3("Does moss need fertiliser?"),
+      pt.p(
+        "No. Added nutrients feed algae and mould more than moss. Fix light, contact and humidity first.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "moss carpet guide", href: "/guides/moss-carpet" },
+        " for the establishment method, then use the ",
+        { text: "lighting planner", href: "/tools/lighting-planner" },
+        " to choose a photoperiod for the room.",
+      ]),
+    ],
+  }),
+  article({
+    id: "bottle-garden-design",
+    title: "Bottle Garden Design: Planning a Terrarium in a Narrow Neck",
+    summary:
+      "A narrow-neck bottle garden is an access problem before it is a plant problem. Plan the tools, planting order and cleaning routine before you start.",
+    category: "design-and-inspiration",
+    tags: ["closed-terrarium", "beginner", "hardscape"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["ficus-pumila", "fittonia-albivenis", "peperomia-caperata"],
+    guides: ["choose-container", "planting-terrarium", "build-closed-terrarium"],
+    articles: ["beginner-closed-terrarium", "drainage-and-substrate", "plants-for-miniature-forest"],
+    sources: ["abg-vivarium", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "A bottle garden looks effortless in photographs. In practice, the narrow neck turns every task into a small engineering problem: delivering substrate, placing plants, pressing moss, wiping glass and removing a dead leaf.",
+      ),
+      pt.p(
+        "The volume is not the hard part. A tall bottle can hold more substrate and plants than a wide jar. The difficulty is access, and that constraint should shape the design before you buy anything.",
+      ),
+      pt.h2("Why bottle gardens fail"),
+      pt.p(
+        "The common failures are not mysterious. Substrate gets dumped into a pile, plants are crammed through the neck, the glass is scratched by tools, water is poured in too fast and the base stays wet. Each is an access problem, not a plant problem.",
+      ),
+      pt.p(
+        "A bottle garden that is planned around tools and order is surprisingly stable. One that is improvised usually becomes a green column you cannot reach into.",
+      ),
+      pt.diagram(
+        "bottle-tools",
+        "A narrow neck is an access problem",
+        "Long tweezers, a paper funnel, a wire hook and a fine mister do most of the work. Plant the back first and keep the glass clear as you go.",
+      ),
+      pt.h2("Choosing the bottle"),
+      pt.p(
+        "Look for a wide body and a neck you can still reach through with long tweezers. A demijohn or a large glass jar with a 6–8 cm opening is far easier than a decorative bottle with a 3 cm neck. The glass should be clear, not tinted, and free of chips.",
+      ),
+      pt.p(
+        "Check the base: a round bottle needs a stand, and a tall bottle needs a stable surface. A full bottle garden is heavy. Decide where it will live before you fill it.",
+      ),
+      pt.h2("Tools you can make"),
+      pt.ul([
+        "Long tweezers, or skewers with tape-wrapped tips.",
+        "A paper funnel or a rolled plastic sheet for substrate.",
+        "A wire hook for pulling out leaves and repositioning moss.",
+        "A fine mister with a long nozzle.",
+        "A soft cloth wrapped around a stick for cleaning the glass.",
+      ]),
+      pt.p(
+        "Do not use sharp metal tools against the glass. A scratched bottle is permanent, and a chipped neck can crack under pressure.",
+      ),
+      pt.h2("Delivering substrate"),
+      pt.p(
+        "Add the drainage layer through the funnel in small batches. Tilt the bottle and tap it to spread the aggregate. Add the mesh with tweezers, then deliver the substrate in the same way, keeping the layers level.",
+      ),
+      pt.p(
+        "A paper funnel is easier to control than a spoon and cheaper than a dedicated tool. Make a new one for each batch; wet paper collapses.",
+      ),
+      pt.h2("Planting order"),
+      pt.ol([
+        "Plant the tallest structural plant at the back first.",
+        "Add mid-size plants around it.",
+        "Place the front groundcover last.",
+        "Press moss into the remaining surface.",
+        "Clean the glass before the plants settle.",
+      ]),
+      pt.p(
+        "Working back to front means you never reach over a finished carpet. It also keeps the tallest foliage from blocking the neck while you work.",
+      ),
+      pt.h2("Watering without a flood"),
+      pt.p(
+        "Use a mister or a long-nozzle bottle to deliver water slowly at the glass, not over the plants. Let it run down the side and soak in. A funnel can also direct water to the substrate if the bottle is deep.",
+      ),
+      pt.p(
+        "Do not fill the bottle like an aquarium. A bottle garden needs a moist substrate, not standing water. If water pools at the base, tilt the bottle and drain it through the neck with a paper wick.",
+      ),
+      pt.h2("Condensation control"),
+      pt.p(
+        "A closed bottle should fog overnight and clear during the day. If it stays fogged all day, the substrate is too wet or the air is too still. Open the stopper for a few hours and stop watering.",
+      ),
+      pt.p(
+        "If the glass never fogs and the substrate pulls away, the bottle is drying. Add a small amount of water and close it for a day.",
+      ),
+      pt.h2("Cleaning the glass"),
+      pt.p(
+        "Wrap a soft cloth around a bendable wire or a wooden stick. Work from the top down and rinse the cloth in clean water. Avoid abrasive pads and household cleaner. A little algae is easier to manage than a scratched bottle.",
+      ),
+      pt.h2("Suitable plants"),
+      pt.p(
+        "Choose small, humidity-tolerant plants that tolerate pruning: Ficus pumila, Fittonia, Peperomia, small ferns and moss. Avoid succulents, large ferns and fast vines that will block the neck.",
+      ),
+      pt.p(
+        "Plant fewer than you think. A bottle garden looks sparse for a month and full by month three. The neck limits how much you can remove later.",
+      ),
+      pt.h2("A planting plan for a five-litre bottle"),
+      pt.p(
+        "A five-litre bottle can hold one small structural plant, two mid-size plants and a moss carpet. Plant the structural plant at the back, the mid-size plants at the sides and the moss at the front. Leave the centre open so the neck stays usable.",
+      ),
+      pt.p(
+        "Choose plants that tolerate pruning and low airflow: Ficus pumila, Fittonia, Peperomia and small ferns. Avoid plants that need a dry surface or strong light. A bottle garden is a humid, dim environment, not a windowsill.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Pouring substrate through the neck without a funnel.",
+        "Planting the front before the back.",
+        "Using a bottle with a neck too narrow for tweezers.",
+        "Filling the base with water and sealing it.",
+        "Putting the bottle in direct sun to improve growth.",
+      ]),
+      pt.h2("Cleaning and leaf removal"),
+      pt.p(
+        "A bottle garden collects condensation marks, algae and dead leaves. Wipe the glass with a soft cloth wrapped around a bendable wire, working from the top down. Remove leaves with tweezers before they rot against the substrate.",
+      ),
+      pt.p(
+        "If algae appears on the glass, reduce the light and clean the surface rather than adding a cleaner. Household products leave residue in a closed bottle and are difficult to rinse out.",
+      ),
+      pt.h2("Working with height"),
+      pt.p(
+        "A tall bottle gives vertical room but not much floor. Plant the tallest species low and let it grow upward rather than placing it on a mound. If the plant already touches the shoulder of the bottle on day one, it will be pressed against the glass within a month.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I plant a bottle garden without tools?"),
+      pt.p(
+        "Small plants can be dropped through the neck, but you cannot press moss or clean the glass. Long tweezers are the minimum.",
+      ),
+      pt.h3("How do I get a dead leaf out?"),
+      pt.p(
+        "Use a wire hook or long tweezers. If the leaf is stuck, gently roll it against the glass and lift it toward the neck. Do not shake the bottle; you will disturb the substrate.",
+      ),
+      pt.h3("Does a bottle garden need a lid?"),
+      pt.p(
+        "A stopper or lid helps hold humidity, but it must be removable for air exchange. A permanently sealed bottle is harder to manage.",
+      ),
+      pt.h3("Can I use a plastic bottle?"),
+      pt.p(
+        "For a temporary propagation project, yes. For a display, glass is clearer and does not cloud. Plastic also scratches easily.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Use the ",
+        { text: "size calculator", href: "/tools/terrarium-size-calculator" },
+        " to work out usable volume, then read the ",
+        { text: "container guide", href: "/guides/choose-container" },
+        " before choosing a bottle.",
+      ]),
+    ],
+  }),
+  article({
+    id: "desert-terrarium-design",
+    title: "Desert Terrarium Design: Beyond a Shelf of Succulents",
+    summary:
+      "A desert terrarium needs composition, not more succulents. Use mounding, hardscape and negative space to build an arid display that reads as a landscape.",
+    category: "design-and-inspiration",
+    tags: ["open-terrarium", "hardscape", "beginner"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["haworthia-cooperi"],
+    guides: ["choose-container", "planting-terrarium", "maintain-terrarium"],
+    articles: ["open-vs-closed", "plants-for-miniature-forest", "drainage-and-substrate"],
+    sources: ["wsu-houseplants", "rhs-plant-selector", "grower-observation"],
+    content: [
+      pt.p(
+        "Most desert terrariums look like a shelf of succulents in a bowl. The plants are healthy, the gravel is white and the composition is flat. It reads as a collection, not a landscape.",
+      ),
+      pt.p(
+        "The difference is not more species or more decoration. It is mounding, one dominant hardscape, a clear foreground and a top dressing that follows the slope. Those four decisions do most of the work.",
+      ),
+      pt.h2("Why most succulent bowls look flat"),
+      pt.p(
+        "A flat layer of substrate with plants spaced evenly gives the eye no depth. Every plant sits at the same height and the same distance from the viewer. The result is a display, not a place.",
+      ),
+      pt.p(
+        "A desert landscape has a foreground, a slope and a skyline. In a small container, you create those with substrate height, rock placement and negative space.",
+      ),
+      pt.diagram(
+        "desert-mounding",
+        "Mound the substrate, leave the front open",
+        "A desert display reads as a landscape when the substrate rises toward the back and falls away at the front. The open foreground gives the eye a resting place.",
+      ),
+      pt.h2("One dominant hardscape"),
+      pt.p(
+        "Choose one stone or piece of wood as the anchor. Place it off-centre, roughly at a third of the width, and let the substrate rise toward it. Smaller stones can repeat the angle, but they should not compete with the main piece.",
+      ),
+      pt.p(
+        "Avoid a row of similar stones. A single strong shape with two supporting pieces looks deliberate; five equal stones look like a pile.",
+      ),
+      pt.h2("Mounding and drainage"),
+      pt.p(
+        "Build the drainage layer first, then shape the substrate into a slope. Keep the front edge low so the viewer can see into the display, and raise the back to give the plants a skyline. A slope of 10–15 degrees is enough in a shallow bowl.",
+      ),
+      pt.p(
+        "The mound should be stable. If the substrate slides, add a little more coarse material or a small rock to hold it. Do not compact it into a brick.",
+      ),
+      pt.h2("Top dressing"),
+      pt.p(
+        "Use a coarse grit or sand that matches the hardscape. Apply it in a thin layer that follows the slope, not a thick blanket that hides the substrate. A contrast between the planting pockets and the open ground makes the composition readable.",
+      ),
+      pt.p(
+        "Avoid bright white aquarium gravel unless the stone is also pale. It flattens the image and makes every plant look like it is sitting on plastic.",
+      ),
+      pt.h2("Plant scale"),
+      pt.p(
+        "Use small plants with distinct silhouettes: a rosette, a low clump and one trailing or upright accent. Keep the tallest plant at the back or beside the main stone. A single large succulent in the centre will dominate everything else.",
+      ),
+      pt.p(
+        "Haworthia, small Echeveria and compact Crassula work well. Avoid fast-growing succulents that lose their shape in a few months.",
+      ),
+      pt.h2("Negative space"),
+      pt.p(
+        "Leave an open area of grit at the front. It gives the eye somewhere to rest and makes the planted areas look intentional. A bowl that is full to the edges has no foreground and no depth.",
+      ),
+      pt.h2("Open top and airflow"),
+      pt.p(
+        "A desert terrarium should be open or have a very large vent. Succulents need moving air and a dry surface. A sealed container holds humidity and rots the plants, even if the substrate is gritty.",
+      ),
+      pt.p(
+        "Place the display in bright light, but avoid direct sun through glass in summer. A hot bowl can overheat the roots and bleach the leaves.",
+      ),
+      pt.h2("Watering an arid display"),
+      pt.p(
+        "Water the substrate at the edge, let it soak in and allow the mix to dry before watering again. In a shallow open bowl, that may mean every one to two weeks in summer and much less in winter.",
+      ),
+      pt.p(
+        "Do not mist succulents. Surface moisture encourages rot and does not reach the roots. If the leaves look wrinkled, check the substrate at depth before adding water.",
+      ),
+      pt.h2("Maintenance"),
+      pt.ul([
+        "Remove fallen leaves before they trap moisture.",
+        "Check that the mound has not slumped.",
+        "Refresh the top dressing if it has mixed into the substrate.",
+        "Rotate the bowl for even light.",
+        "Prune or replace plants that outgrow their silhouette.",
+      ]),
+      pt.h2("A planting plan for a 30 cm bowl"),
+      pt.p(
+        "Place the main stone at the back-left, build the mound toward it and keep the front-right open. Put the tallest plant beside the stone, a low rosette in the middle and a trailing accent at the edge. Three plants are enough.",
+      ),
+      pt.p(
+        "Use a top dressing that matches the stone. If the stone is dark, use a grey or brown grit; if it is pale, use a warmer sand. The planting pockets should be visible, not buried under a uniform layer.",
+      ),
+      pt.h2("Choosing stones"),
+      pt.p(
+        "Look for one stone with a strong angle or a natural hole. A piece with a flat base is easier to place; a piece with a sharp point gives the skyline. Avoid stones that look like they were chosen from a pile of identical pieces.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Filling the bowl with succulents of the same size.",
+        "Using white gravel with dark stone and no planting pockets.",
+        "Watering on a schedule instead of checking the substrate.",
+        "Sealing the container to keep humidity in.",
+        "Letting the mound collapse into the front edge.",
+      ]),
+      pt.h2("Light and heat"),
+      pt.p(
+        "An open glass bowl on a sunny sill can overheat within an hour. Succulents like bright light, but the roots and the glass can get much hotter than the room. Use a sheer curtain or move the bowl back from the window in summer.",
+      ),
+      pt.p(
+        "If the plants stretch toward the light, add a small LED rather than moving the bowl into direct sun. If the leaves bleach or the surface feels hot, reduce the light and increase airflow.",
+      ),
+      pt.h2("Watering pockets, not the whole bowl"),
+      pt.p(
+        "In a mounded display, water the planting pockets rather than the open grit. The pockets hold the roots and the grit is a surface. Watering the whole bowl wets the top dressing and keeps the front edge damp, which is where rot starts.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I use a closed jar for succulents?"),
+      pt.p(
+        "No. Succulents need airflow and a dry surface. A closed jar holds humidity and usually leads to rot.",
+      ),
+      pt.h3("Do I need a drainage layer?"),
+      pt.p(
+        "Yes, especially in a bowl without holes. A coarse layer and a free-draining mix give excess water somewhere to go.",
+      ),
+      pt.h3("How often should I water?"),
+      pt.p(
+        "Water when the substrate is dry at depth, not on a fixed schedule. In a shallow open bowl, that is usually less often than people expect.",
+      ),
+      pt.h3("Why are the leaves turning yellow?"),
+      pt.p(
+        "Usually too much water or too little light. Check the substrate and the position before changing anything else.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Plan the layout in the ",
+        { text: "scape planner", href: "/scapes/planner" },
+        " and read the ",
+        { text: "open vs closed guide", href: "/blog/open-vs-closed" },
+        " before choosing a container.",
+      ]),
+    ],
+  }),
+  article({
+    id: "epiphyte-wall-design",
+    title: "Epiphyte Wall Design: Building a Vertical Terrarium That Breathes",
+    summary:
+      "A vertical terrarium fails at the wall, not the plants. Plan the backing, mount angle, moss pockets and airflow so the epiphytes can breathe.",
+    category: "design-and-inspiration",
+    tags: ["epiphytes", "hardscape", "high-humidity"],
+    reading: 8,
+    difficulty: "advanced",
+    status: "draft",
+    plants: ["davallia-tyermannii", "platycerium-bifurcatum", "neoregelia-fireball"],
+    guides: ["mount-epiphytes", "humidity-without-mould", "planting-terrarium"],
+    articles: ["ferns-for-humid-spaces", "moss-growth-and-care", "open-vs-closed"],
+    sources: ["abg-vivarium", "rhs-plant-selector", "grower-observation"],
+    content: [
+      pt.p(
+        "An epiphyte wall looks like the most natural way to grow ferns and bromeliads. It is also the fastest way to rot them. The plants are mounted on a vertical surface, water runs down instead of draining away, and the back of the wall is the hardest place to inspect.",
+      ),
+      pt.p(
+        "A wall that works is built around three things: a backing that does not stay soaked, pockets that hold moisture around the roots, and air moving across the plants. The planting is the last step, not the first.",
+      ),
+      pt.h2("Why vertical builds rot"),
+      pt.p(
+        "Gravity pulls water down the wall and into the base. If the backing is absorbent and the drainage is poor, the lower section stays wet while the top dries. The plants near the bottom rot first, and the cause is easy to miss because the leaves still look green.",
+      ),
+      pt.p(
+        "The second problem is airflow. A dense wall blocks the air behind it. Without a gap or a vent, the back becomes a still, humid pocket where mould and algae thrive.",
+      ),
+      pt.diagram(
+        "epiphyte-wall",
+        "A wall needs pockets, air and a drain path",
+        "Mount plants at an angle, keep moss around the roots and leave an air gap behind the backing. Water should move down the wall, not sit behind it.",
+      ),
+      pt.h2("Backing options"),
+      pt.p(
+        "Cork bark is forgiving: light, rot-resistant and easy to pin. Tree fern fibre is traditional but expensive and not always sustainably sourced. A rigid plastic or glass panel with coco fibre or moss tied to it is cheaper, but it needs more frequent inspection.",
+      ),
+      pt.p(
+        "Avoid MDF, plywood and untreated timber. They swell, grow mould and can release adhesives into the terrarium. If you use wood, choose a rot-resistant species and keep it off the wet base.",
+      ),
+      pt.h2("Weight and fixing"),
+      pt.p(
+        "A planted wall is heavy when wet. Fix the backing to the container, not just to the glass with suction cups. Use aquarium-safe silicone or mechanical brackets, and check the load before adding saturated moss.",
+      ),
+      pt.p(
+        "Leave a gap behind the wall for air and water. A fully sealed backing traps moisture and makes the lower section impossible to dry.",
+      ),
+      pt.h2("Mount angle"),
+      pt.p(
+        "Mount ferns and bromeliads at a slight upward angle so water runs away from the crown. A plant pressed flat against the wall holds water in the leaf axils and the growing point.",
+      ),
+      pt.p(
+        "For Davallia, keep the creeping rhizome on top of the mount, not buried. For Platycerium, keep the shield fronds clear of the wet pocket. For Neoregelia, keep the cup upright so it can drain.",
+      ),
+      pt.h2("Moss pockets"),
+      pt.p(
+        "Use a small pinch of sphagnum around the roots, not around the whole plant. The moss should stay damp but not dripping, and the crown should remain exposed. Tie or pin the pocket until the roots grip.",
+      ),
+      pt.p(
+        "Do not pack moss behind the backing. It holds water against the panel and creates a rot pocket. Moss belongs around the roots, not in the wall cavity.",
+      ),
+      pt.h2("Planting order"),
+      pt.ol([
+        "Fix the backing and check the drain path.",
+        "Place the largest epiphyte first, near the top or middle.",
+        "Add smaller ferns and bromeliads around it.",
+        "Fill the gaps with moss pockets, not loose moss.",
+        "Water the wall and watch where the water collects.",
+        "Adjust the angle or add a drain channel before it settles.",
+      ]),
+      pt.h2("Irrigation"),
+      pt.p(
+        "Hand misting is enough for a small wall, but it is easy to wet the top and miss the bottom. A simple drip line or a spray bar can deliver water evenly, but it adds plumbing and failure points. If you use one, make it accessible and test it before planting.",
+      ),
+      pt.p(
+        "The wall should dry slightly between waterings. A permanently wet wall grows algae and mould; a wall that dries too fast kills the moss pockets.",
+      ),
+      pt.h2("Airflow"),
+      pt.p(
+        "A small fan on the other side of the room, or a vented lid, keeps air moving across the wall. Do not blow directly on the plants; you will dry the moss pockets and stress the leaves. The goal is exchange, not wind.",
+      ),
+      pt.h2("Inspection and pruning"),
+      pt.p(
+        "Check the lower third of the wall first. That is where water collects and rot starts. Remove dead leaves, trim runners away from the glass and look behind the backing if you can reach it.",
+      ),
+      pt.p(
+        "If a plant is declining, remove it rather than treating the whole wall. A single rotten pocket can spread to the moss and the neighbouring roots.",
+      ),
+      pt.h2("Suitable species"),
+      pt.ul([
+        "Davallia and small ferns for shaded pockets.",
+        "Platycerium for a large, architectural mount.",
+        "Neoregelia and small bromeliads for the upper section.",
+        "Mosses that tolerate vertical surfaces and constant humidity.",
+        "Avoid heavy soil-rooted plants that need a deep root run.",
+      ]),
+      pt.h2("A planting plan for a 45 cm wall"),
+      pt.p(
+        "Put the largest fern or staghorn at the top-left, a bromeliad at the middle-right and moss pockets in the gaps. Leave the lower third for a trailing fern or bare cork so water can be seen moving down the wall.",
+      ),
+      pt.p(
+        "Do not fill every pocket on day one. Leave space for growth and for the plants you will add after the first month. A wall that is full immediately has no room for the roots to establish.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Packing moss behind the backing and sealing it in.",
+        "Mounting every plant flat against the wall.",
+        "Using an absorbent backing that never dries.",
+        "Burying the rhizome or crown in the moss pocket.",
+        "Adding a pump without an accessible filter.",
+      ]),
+      pt.h2("A note on bromeliad cups"),
+      pt.p(
+        "Bromeliads hold water in their central cup, and that is normal. The cup should be flushed occasionally so it does not stagnate, but the plant should not sit in a wet pocket at the base. Mount the bromeliad upright, keep the cup above the moss and let it drain after watering.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I build an epiphyte wall in a jar?"),
+      pt.p(
+        "A small wall can work in a wide jar, but access and airflow are limited. A front-opening tank is easier to plant, inspect and ventilate.",
+      ),
+      pt.h3("How often should I mist a wall?"),
+      pt.p(
+        "More often than a pot, less often than a mossarium. Check the moss pockets and the weight of the wall; dry pockets need water, a wet base needs air.",
+      ),
+      pt.h3("Why is the moss turning black?"),
+      pt.p(
+        "It is staying wet against the backing or under the plants. Improve the drain path and airflow, and remove the affected moss before it spreads.",
+      ),
+      pt.h3("Do I need a pump?"),
+      pt.p(
+        "Not for a small wall. A pump helps in a large tank, but it adds plumbing and a failure point. Hand misting is simpler if you can reach the whole wall.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "epiphyte mounting guide", href: "/guides/mount-epiphytes" },
+        " for the knot and pocket method, then check the ",
+        { text: "humidity guide", href: "/guides/humidity-without-mould" },
+        " before sealing the container.",
+      ]),
+    ],
+  }),
+  article({
+    id: "paludarium-waterline-design",
+    title: "How to Design a Paludarium Waterline That Looks Natural",
+    summary:
+      "The waterline is where a paludarium succeeds or fails. Plan the bank slope, sight line, filter access and marginal planting before the hardscape is fixed.",
+    category: "design-and-inspiration",
+    tags: ["paludarium", "hardscape", "drainage"],
+    reading: 8,
+    difficulty: "advanced",
+    status: "draft",
+    plants: ["anubias-barteri-nana", "taxiphyllum-barbieri", "nephrolepis-exaltata"],
+    guides: ["paludarium-land-area", "choose-plants", "drainage-layer"],
+    articles: ["plan-naturalistic-paludarium", "drainage-and-substrate", "how-often-to-water-a-terrarium"],
+    sources: ["abg-vivarium", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "The waterline is the most photographed line in a paludarium and the easiest one to get wrong. Set it too high and the bank looks like a flooded pot. Set it too low and the water disappears into a gap. Hide the filter badly and the whole composition reads as plumbing.",
+      ),
+      pt.p(
+        "A natural waterline is a design decision and an engineering decision at the same time. It has to look intentional, leave room for marginal plants and give you access to the water.",
+      ),
+      pt.h2("The waterline as a design line"),
+      pt.p(
+        "Decide where the water meets the bank before you place a single stone. The line should cross the container at an angle, not run parallel to the front. A diagonal waterline gives the eye a foreground, a middle ground and a background.",
+      ),
+      pt.p(
+        "Leave one open stretch of water with no hardscape in it. That negative space makes the bank look taller and the water look deeper. A waterline filled with stones has no rhythm.",
+      ),
+      pt.diagram(
+        "waterline-section",
+        "The waterline is a design and engineering line",
+        "Set the water level first, slope the bank back from it and hide the filter without sealing it in. Marginal plants soften the transition; the foreground stays open.",
+      ),
+      pt.h2("Bank angle"),
+      pt.p(
+        "A bank that rises too steeply sheds its cap into the water. A bank that is too shallow leaves no room for planting. Aim for roughly 30–45 degrees, with a small shelf near the waterline for marginal plants and a steeper section above it for ferns.",
+      ),
+      pt.p(
+        "Build the shelf first. It gives you a stable place to plant and a natural break between water and land. Without a shelf, the bank becomes a single slope that looks like a pile of soil.",
+      ),
+      pt.h2("Sight line and foreground"),
+      pt.p(
+        "The viewer should see water, then bank, then canopy. If the bank fills the front glass, the water becomes a strip at the bottom. Keep the foreground low and put the tallest hardscape at the back or side.",
+      ),
+      pt.p(
+        "A piece of wood that crosses the waterline can connect the two zones, but it should not block the view of the water. Place it at an angle, not flat across the front.",
+      ),
+      pt.h2("Hiding the filter"),
+      pt.p(
+        "A filter intake can be hidden behind the bank, but it still needs access for cleaning and flow. Leave a removable stone or a gap in the hardscape. Do not bury the intake in soil or mesh bags.",
+      ),
+      pt.p(
+        "If the filter is visible, make it part of the composition: a dark box behind a stone is less distracting than a bright plastic intake in the foreground.",
+      ),
+      pt.h2("Marginal planting"),
+      pt.p(
+        "Plant marginal species at the shelf, with the crown above the waterline. Anubias, Java moss and small ferns work well. Keep the crowns clear and the roots damp, not submerged unless the species tolerates it.",
+      ),
+      pt.p(
+        "A few emergent leaves crossing the waterline make the transition look natural. A solid row of plants along the line looks planted, not grown.",
+      ),
+      pt.h2("Erosion control"),
+      pt.p(
+        "New banks shed soil into the water. Cap the bank with a coarse mix, press moss into the slope and keep the cap thin near the waterline. Add a gravel margin between soil and water to break the impact of splashing.",
+      ),
+      pt.p(
+        "If the water clouds after filling, rinse the filter floss and top up the cap rather than adding more soil. A bank that keeps eroding needs a steeper fix, not more material.",
+      ),
+      pt.h2("Water level and evaporation"),
+      pt.p(
+        "Mark the intended level on the glass. A paludarium loses water to evaporation, especially in a warm room. The waterline should sit below the bank cap and above the filter intake, with enough volume that a week of evaporation does not expose the pump.",
+      ),
+      pt.p(
+        "Top up with dechlorinated water at a similar temperature. A sudden cold top-up can stress fish and plants; a large change in water chemistry can undo the cycle.",
+      ),
+      pt.h2("Algae at the line"),
+      pt.p(
+        "The waterline receives the most light and the most nutrients, so it is where algae appears first. Keep the line clear of dead leaves, control the photoperiod and maintain flow. A cleanup crew can help, but it does not replace water changes.",
+      ),
+      pt.h2("First-month checks"),
+      pt.table("What to watch", [
+        ["Week", "Check", "Action"],
+        ["1", "Bank erosion and cloudiness", "Top up cap, rinse filter floss"],
+        ["2", "Water level and flow", "Adjust top-up, clear the intake"],
+        ["3", "Marginal plant establishment", "Replace failures, adjust light"],
+        ["4", "Algae at the line", "Reduce light, increase flow"],
+      ]),
+      pt.h2("A waterline checklist"),
+      pt.ol([
+        "Mark the water level on the glass before building the bank.",
+        "Leave a shelf for marginal plants just above the line.",
+        "Keep the bank cap above the water and the filter intake below it.",
+        "Leave one open stretch of water with no hardscape.",
+        "Check that the filter can be removed without dismantling the bank.",
+        "Plan a siphon point at the lowest part of the water section.",
+      ]),
+      pt.p(
+        "If any of those items cannot be answered, the hardscape is not ready. Moving a stone after the bank is planted is much harder than deciding the waterline first.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Building the bank before deciding the water level.",
+        "Burying the filter intake in soil or mesh.",
+        "Making the bank so steep that the cap slides into the water.",
+        "Planting a solid row of marginals along the line.",
+        "Filling the water section without a siphon point.",
+      ]),
+      pt.h2("Water clarity"),
+      pt.p(
+        "Cloudy water in the first week is usually fine particles from the bank. Rinse the filter floss, do a partial water change and give the tank time. Green water is an algae bloom; reduce light and check the nutrient load. Do not fix clarity by adding more charcoal to the bank.",
+      ),
+      pt.h2("Top-up water"),
+      pt.p(
+        "Keep a jug of dechlorinated water at room temperature for top-ups. Add it slowly at the waterline, not over the bank. A sudden cold or chlorinated top-up stresses plants and animals, and pouring over the bank washes soil into the water.",
+      ),
+      pt.p(
+        "The waterline will move. Evaporation, top-ups and the filter flow all change the level by a few millimetres a week. Mark a minimum level on the glass and top up before the pump starts to draw air. A line that is allowed to swing widely is harder to keep looking natural.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("How high should the waterline be?"),
+      pt.p(
+        "High enough to cover the filter intake and give the water volume stability, low enough to leave the bank cap above water. Mark it before the hardscape is fixed.",
+      ),
+      pt.h3("Can I hide the filter completely?"),
+      pt.p(
+        "You can hide it visually, but not functionally. Leave access for cleaning and make sure flow is not blocked by the bank.",
+      ),
+      pt.h3("Why does the bank keep collapsing?"),
+      pt.p(
+        "Usually because it is built from soil alone or the slope is too steep. Use a rock core in mesh bags, a coarse cap and a gentler angle.",
+      ),
+      pt.h3("Do I need a lid?"),
+      pt.p(
+        "A partial lid reduces evaporation and helps humidity, but it also reduces airflow. Use a vented lid and watch the condensation, not just the water level.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "paludarium land-area guide", href: "/guides/paludarium-land-area" },
+        " for the bank core, then plan the layout in the ",
+        { text: "scape planner", href: "/scapes/planner" },
+        " before you fix the hardscape.",
+      ]),
+    ],
+  }),
 ];
