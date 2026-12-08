@@ -129,7 +129,12 @@ export const pt = {
       | "bottle-tools"
       | "desert-mounding"
       | "epiphyte-wall"
-      | "waterline-section",
+      | "waterline-section"
+      | "light-falloff"
+      | "desk-light"
+      | "wicking"
+      | "packing"
+      | "pet-barrier",
     title: string,
     caption: string,
   ) => ({

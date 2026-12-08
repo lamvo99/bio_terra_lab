@@ -649,6 +649,21 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - Every article has a cover and at least one inline photograph under the section it illustrates.
 - All five remain `status: draft`; none are public.
 
+### Batch 5 QA record
+
+| Article | Body words | Meta | Cover | Inline image | Diagram |
+|---|---:|---:|---|---:|---|
+| Low-light terrarium plants | 1,017 | 151 | Apartment plants, CC BY-SA 4.0 | 1 | `light-falloff` |
+| Desk terrarium setup | 1,009 | 145 | Desk terrarium, CC BY-SA 4.0 | 1 | `desk-light` |
+| Leaving a terrarium for two weeks | 1,004 | 152 | Closed terrarium, CC BY-SA 4.0 | 1 | `wicking` |
+| Moving house with a terrarium | 1,006 | 151 | Bottle garden, CC BY-SA 2.0 | 1 | `packing` |
+| Pet-safe terrarium plants | 1,023 | 155 | Cat in plant pot, CC BY-SA 4.0 | 1 | `pet-barrier` |
+
+- Five new diagrams were added for indoor light, desk light, wicking, packing and pet barriers.
+- Every article has a cover and one inline photograph under the relevant section.
+- The pet article is labelled `needs-review` in the plan because toxicity data is incomplete; it explicitly says no plant list replaces a vet.
+- All five remain `status: draft`; none are public.
+
 ## 6. Audit rubric for existing articles and guides
 
 After the 30 new articles are drafted, every existing article and guide is scored against the same rubric. Each item is pass/fail with a note.
@@ -675,7 +690,7 @@ The audit output will be a table of every article and guide with scores and the 
 | 2 | 6-10 | 5/5 | 5/5 pass | 5 drafts | 8 inline images, 5 covers, 4 diagrams; 1,021–1,125 words |
 | 3 | 11-15 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 3 diagrams; 1,020–1,063 words |
 | 4 | 16-20 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,009–1,057 words |
-| 5 | 21–25 | — | — | — | — |
+| 5 | 21-25 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,004–1,023 words |
 | 6 | 26–30 | — | — | — | — |
 | Audit | Existing 21 | — | — | — | — |
 

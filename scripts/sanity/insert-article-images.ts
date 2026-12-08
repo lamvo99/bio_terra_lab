@@ -155,6 +155,41 @@ const specs: InlineSpec[] = [
     alt: "Anubias nana with broad green leaves",
     caption: "Anubias suits the shelf just above the waterline, with the rhizome clear of the wet substrate.",
   },
+  {
+    docId: "article-low-light-terrarium-plants",
+    afterHeading: "Plants that actually tolerate shade",
+    sourceId: "plant-asplenium-nidus",
+    alt: "A bird's nest fern with broad, arching fronds",
+    caption: "Bird's nest fern tolerates medium indirect light, but the crown must stay above the substrate and free of water.",
+  },
+  {
+    docId: "article-desk-terrarium-setup",
+    afterHeading: "Suitable plants",
+    sourceId: "plant-fittonia-albivenis",
+    alt: "Fittonia albivenis with contrasting vein colours",
+    caption: "Fittonia is a reliable office terrarium plant if the light is diffuse and the crown stays dry.",
+  },
+  {
+    docId: "article-terrarium-vacation-care",
+    afterHeading: "Closed vs open",
+    sourceId: "plant-hypnum-cupressiforme",
+    alt: "Sheet moss with fine, creeping growth",
+    caption: "Moss is one of the better plants to leave for two weeks in a balanced closed container.",
+  },
+  {
+    docId: "article-moving-terrarium",
+    afterHeading: "Before the move",
+    sourceId: "plant-ficus-pumila",
+    alt: "Ficus pumila leaves",
+    caption: "A vine like Ficus pumila should be tied back before the move so it does not drag the scape sideways.",
+  },
+  {
+    docId: "article-pet-safe-terrarium-plants",
+    afterHeading: "A shortlist with sources",
+    sourceId: "plant-nephrolepis-exaltata",
+    alt: "Boston fern with arching fronds",
+    caption: "Boston fern is often listed as non-toxic, but verify the exact species and keep the display out of reach.",
+  },
 ];
 
 interface ImageObject {

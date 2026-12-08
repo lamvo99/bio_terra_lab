@@ -3716,4 +3716,687 @@ export const articles: SeedDocument[] = [
       ]),
     ],
   }),
+
+  article({
+    id: "low-light-terrarium-plants",
+    title: "Low-Light Terrariums: What Grows Without a Grow Light",
+    summary:
+      "Low-light terrariums have limits. Measure the light you actually have, choose plants that tolerate it, and know when a small lamp is the honest answer.",
+    category: "indoor-greenery",
+    tags: ["low-light", "houseplants", "indoor-greenery"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["asplenium-nidus", "hypnum-cupressiforme", "nephrolepis-exaltata"],
+    guides: ["choose-plants", "maintain-terrarium", "humidity-without-mould"],
+    articles: ["ferns-for-humid-spaces", "moss-growth-and-care", "how-often-to-water-a-terrarium"],
+    sources: ["wsu-houseplants", "rhs-plant-selector", "grower-observation"],
+    content: [
+      pt.p(
+        "Low light is the most abused phrase in houseplant retail. A label that says low light often means “tolerates a few weeks in a dim shop”, not “will grow in a dark apartment”. A terrarium adds glass, a lid and a shelf, which can make the real light even lower than it looks.",
+      ),
+      pt.p(
+        "The honest approach is to measure the light you have, choose plants that can live with it and accept that some designs need a small lamp. A terrarium that is set up for the light it actually receives is easier than one that is constantly moved around looking for a brighter spot.",
+      ),
+      pt.h2("What low light really means"),
+      pt.p(
+        "Light is not a yes-or-no condition. A north-facing window, a shelf two metres from a window and a bright bathroom are different habitats. A plant that survives in one may stall in another, even though both are called low light.",
+      ),
+      pt.p(
+        "The useful distinction is between bright indirect light, medium indirect light and deep shade. Most terrarium plants want the first or second. Very few grow well in the third, and moss is not a magic exception.",
+      ),
+      pt.diagram(
+        "light-falloff",
+        "Light falls away fast with distance",
+        "A plant one metre from a window receives a fraction of the light at the glass. The back of a shelf is a different habitat from the front.",
+      ),
+      pt.h2("Measuring with a phone"),
+      pt.p(
+        "A phone light-meter app is not a laboratory instrument, but it is better than guessing. Use a diffuser or a piece of white paper over the sensor and compare the same spot at the same time of day. What matters is the relative difference between the window, the shelf and the back of the room.",
+      ),
+      pt.p(
+        "Take a reading at plant height, not at the ceiling. Glass, blinds and the container itself reduce light. A terrarium on a shelf may receive half the light of the spot next to it.",
+      ),
+      pt.h2("Window direction and distance"),
+      pt.p(
+        "In the northern hemisphere, a south-facing window gives the most light, north the least, and east/west somewhere in between. The difference between a windowsill and two metres into the room can be larger than the difference between one window and another.",
+      ),
+      pt.p(
+        "A white wall or a mirror can bounce light into a dim corner, but it will not turn deep shade into a rainforest. If the corner is genuinely dark, a lamp is the reliable answer.",
+      ),
+      pt.h2("Plants that actually tolerate shade"),
+      pt.p(
+        "Bird's nest fern, small Asplenium species, many mosses and some hardy ferns are the safest low-light group. They grow slowly, which suits a small container, but they still need enough light to photosynthesise. Slow growth is not the same as no growth.",
+      ),
+      pt.p(
+        "Fittonia, Peperomia and Ficus pumila can survive lower light, but they often become leggy or pale. Use them as accents rather than the main plant in a dark room.",
+      ),
+      pt.h2("Plants that will not"),
+      pt.ul([
+        "Succulents and most cacti: they need strong light and dry air.",
+        "Carnivorous bog plants: they need strong light and mineral-free water.",
+        "Fast tropical vines: they stretch and shade the scape.",
+        "Highly variegated plants: white tissue has little chlorophyll and burns out in shade.",
+        "Moss that needs cool, moving air: a warm dark jar is not a substitute.",
+      ]),
+      pt.h2("Photoperiod and lamp choice"),
+      pt.p(
+        "If you add a lamp, a small full-spectrum LED for 8–10 hours is enough for most low-light terrariums. A lamp that is too weak forces the plant to stretch; a lamp that is too close can scorch the leaves. Start at a moderate distance and watch the new growth.",
+      ),
+      pt.p(
+        "Do not leave the light on all day to compensate for a dark room. Plants need a dark period, and algae use the extra light too. A consistent photoperiod is more useful than a bright burst.",
+      ),
+      pt.h2("A realistic plant list"),
+      pt.table("Low-light starting points", [
+        ["Plant", "Light", "Watch for"],
+        ["Bird's nest fern", "Medium indirect", "Water in the crown"],
+        ["Small Asplenium", "Medium indirect", "Dry air, scale"],
+        ["Sheet moss", "Medium indirect", "Browning, loose contact"],
+        ["Peperomia", "Medium indirect", "Leggy growth, stem rot"],
+        ["Fittonia", "Medium indirect", "Pale leaves, stretching"],
+      ]),
+      pt.h2("Maintenance in low light"),
+      pt.p(
+        "Plants grow more slowly in low light, so they use less water. Do not water on the same schedule as a bright terrarium. Check the substrate at depth and look at the glass; a dim container can stay wet for weeks.",
+      ),
+      pt.p(
+        "Prune more conservatively. A plant that grows slowly takes longer to recover from a hard cut. Remove only what is blocking the view or crossing another plant.",
+      ),
+      pt.h2("A room-by-room check"),
+      pt.p(
+        "A north-facing room is not uniformly dark. A spot near the window can still be medium light, while the back of the same room is deep shade. Walk the room at midday and at dusk, and compare the spot where the terrarium will sit with the brightest corner.",
+      ),
+      pt.p(
+        "Bathrooms and kitchens are often brighter than they look because of pale surfaces and reflective tiles. Hallways and alcoves are usually darker. Do not assume a room label; check the actual spot.",
+      ),
+      pt.h2("What to do in winter"),
+      pt.p(
+        "Winter light is weaker and the day is shorter. A terrarium that grew well in summer may stall in December. Reduce watering, keep the container clean and consider a small lamp rather than moving it into direct sun.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Trusting a “low light” label without measuring the spot.",
+        "Putting a shade-tolerant plant in deep shade and expecting growth.",
+        "Leaving a lamp on all day to compensate for a dark room.",
+        "Watering on the same schedule as a bright tank.",
+        "Moving the container every week to find better light.",
+      ]),
+      pt.h2("Reflective surfaces help, but they are not a lamp"),
+      pt.p(
+        "A white wall, a pale desk or a mirror can bounce some light into a dim corner. That can lift a medium spot, but it will not turn deep shade into a growing space. Use reflection as a small improvement, not as a substitute for a window or a lamp.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I grow a terrarium in a windowless room?"),
+      pt.p(
+        "Only with a lamp. A windowless room has no daylight, and even shade-tolerant plants need some light. A small LED on a timer is the minimum.",
+      ),
+      pt.h3("Is moss a low-light plant?"),
+      pt.p(
+        "Many mosses tolerate shade, but they still need light to grow. In deep shade they slowly thin out or turn brown. Bright, diffuse light is better than a dark shelf.",
+      ),
+      pt.h3("Why is my plant stretching?"),
+      pt.p(
+        "It is reaching for light. Move it closer to the window or add a lamp, then prune the stretched growth once the new growth is compact.",
+      ),
+      pt.h3("Can I use a normal desk lamp?"),
+      pt.p(
+        "A warm white LED can work if it is bright enough and close enough, but a full-spectrum grow light is more efficient. Avoid halogen or incandescent lamps; they produce too much heat.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Use the ",
+        { text: "lighting planner", href: "/tools/lighting-planner" },
+        " to match a photoperiod to the plant group, then read the ",
+        { text: "fern guide", href: "/blog/ferns-for-humid-spaces" },
+        " for the species that tolerate shade best.",
+      ]),
+    ],
+  }),
+  article({
+    id: "desk-terrarium-setup",
+    title: "Desk Terrarium Setup: Light, Weight and Humidity in an Office",
+    summary:
+      "An office terrarium has to survive dry air, steady warmth and weekends. Choose the container, light and maintenance routine that fit a real desk.",
+    category: "indoor-greenery",
+    tags: ["indoor-greenery", "beginner", "closed-terrarium"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["fittonia-albivenis", "peperomia-caperata", "ficus-pumila"],
+    guides: ["choose-container", "maintain-terrarium", "choose-plants"],
+    articles: ["beginner-closed-terrarium", "how-often-to-water-a-terrarium", "plants-for-miniature-forest"],
+    sources: ["wsu-houseplants", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "A desk terrarium looks like a small object until you fill it with wet substrate and glass. Then it becomes a weight, a humidity source and a maintenance task in a room that was not designed for plants.",
+      ),
+      pt.p(
+        "Offices have their own climate: dry air from heating or air conditioning, steady warmth, fluorescent light, screen glow and long weekends with nobody around. A setup that works at home may fail on a desk.",
+      ),
+      pt.h2("The office microclimate"),
+      pt.p(
+        "Air conditioning removes moisture. Heating does the same in winter. The result is a room that feels comfortable to people but dry to plants. A closed or semi-open terrarium holds humidity better than an open bowl, but it also traps heat if it sits near a window.",
+      ),
+      pt.p(
+        "Check the temperature where the terrarium will sit, not the thermostat on the wall. A spot beside a monitor, a printer or a window can be several degrees warmer than the rest of the room.",
+      ),
+      pt.h2("Container size and weight"),
+      pt.p(
+        "A 20–25 cm cube is a practical desk size. It is heavy enough to be stable but not so heavy that the desk or shelf complains. A larger tank can weigh more than 15 kg when filled; check the furniture before you commit.",
+      ),
+      pt.p(
+        "Choose a container with a flat base and a lid you can open easily. A round bottle looks elegant but rolls, and a narrow neck makes maintenance impossible during a lunch break.",
+      ),
+      pt.h2("Closed or open"),
+      pt.p(
+        "A closed or semi-open container is easier in an office because it holds humidity and needs less watering. An open bowl dries out under air conditioning and needs attention every few days. If you travel between sites or forget weekends, a closed build is more forgiving.",
+      ),
+      pt.diagram(
+        "desk-light",
+        "A monitor is not a grow light",
+        "Office light is a mix of window light, ceiling light and screen glow. Only the first two contribute useful plant light, and both fall off quickly.",
+      ),
+      pt.h2("Light from a window, lamp or monitor"),
+      pt.p(
+        "A monitor contributes almost nothing to plant growth. Ceiling light is usually too weak at desk height. A window is the best source, but the desk may be too far from it. If the spot is more than two metres from a window, add a small LED.",
+      ),
+      pt.p(
+        "A clip-on LED or a small desk lamp with a full-spectrum bulb is enough for a 20 cm cube. Put it on a timer so the plants get a consistent photoperiod and the light is off at night.",
+      ),
+      pt.h2("Suitable plants"),
+      pt.p(
+        "Fittonia, Peperomia, small ferns, moss and Ficus pumila are the reliable office group. They tolerate indoor humidity and moderate light. Avoid succulents, carnivorous plants and anything that needs strong direct sun.",
+      ),
+      pt.p(
+        "Choose plants that stay small. A fern that outgrows the cube in a month will be pruned constantly and never look natural. Ask for compact cultivars or use young divisions.",
+      ),
+      pt.h2("Watering on a work schedule"),
+      pt.p(
+        "Water on a day you are in the office, not on a rigid calendar. Check the substrate at depth and the condensation on the glass. A closed desk terrarium may need water every two to four weeks; an open one may need it twice a week.",
+      ),
+      pt.p(
+        "Keep a small spray bottle and a paper towel in a drawer. A quick wipe of the glass and a check for dead leaves is enough for most weeks.",
+      ),
+      pt.h2("Weekends and holidays"),
+      pt.p(
+        "A closed terrarium can usually survive a normal weekend without attention. Longer holidays are riskier: the office may be warm, the air dry and the lights off. Move the terrarium away from a window that gets hot, water lightly before you leave and ask a colleague to check it once.",
+      ),
+      pt.p(
+        "Do not leave an open bowl under an air-conditioning vent. It will dry out faster than you expect.",
+      ),
+      pt.h2("Cleaning"),
+      pt.p(
+        "Wipe the glass with a soft cloth and water. Avoid household cleaners, especially near the lid and the substrate. Dust on the outside is harmless; dust on the inside is a sign that the lid is open too often.",
+      ),
+      pt.h2("A desk setup checklist"),
+      pt.ol([
+        "Measure the desk depth and the weight the surface can take.",
+        "Check the distance to the nearest window.",
+        "Decide whether a small lamp is needed.",
+        "Choose a container with a lid and a stable base.",
+        "Keep a tray underneath to protect the desk.",
+        "Put the light on a timer.",
+      ]),
+      pt.p(
+        "If the desk is shared or cleaned regularly, label the terrarium and ask cleaners not to move it. A container that is moved every week never settles.",
+      ),
+      pt.h2("Before a holiday"),
+      pt.p(
+        "Water lightly, drain any standing water and move the container away from a hot window. Leave the lamp on its normal timer. A closed desk terrarium usually handles a week without attention; a longer trip needs a colleague or a wick.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Relying on monitor light for plant growth.",
+        "Using a heavy tank on a thin desk shelf.",
+        "Leaving an open bowl under an air-conditioning vent.",
+        "Overwatering before a weekend.",
+        "Putting the terrarium next to a printer or a radiator.",
+      ]),
+      pt.h2("Shared desks and cleaning staff"),
+      pt.p(
+        "An office terrarium is often moved by someone else. Label the container with a small note asking cleaners not to move it, and keep the light timer where it cannot be switched off by accident. If the desk is shared, choose a container that can be moved without dismantling the scape.",
+      ),
+      pt.h2("A note on timers"),
+      pt.p(
+        "Use a timer rather than remembering to switch the lamp on. A consistent 8–10 hour photoperiod is more useful than a bright burst when someone happens to be at the desk. Set the timer once, check it after a power cut and leave it alone.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I keep a terrarium on a desk with no window?"),
+      pt.p(
+        "Yes, if you add a small LED. Without a lamp, the plants will stretch and decline, even if the ceiling light looks bright to you.",
+      ),
+      pt.h3("Will the office air conditioning kill it?"),
+      pt.p(
+        "Not if the container holds humidity and the plant is suited to the light. An open bowl is more vulnerable; a closed or semi-open build is safer.",
+      ),
+      pt.h3("How do I move it between desks?"),
+      pt.p(
+        "Drain any standing water, brace the hardscape, carry it upright and keep it out of direct sun during the move. A tray underneath protects the desk.",
+      ),
+      pt.h3("Can I use tap water?"),
+      pt.p(
+        "If your tap water is soft, yes. If it leaves white marks, switch to filtered or rainwater for misting. Hard water deposits are difficult to remove from glass.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Use the ",
+        { text: "room planner", href: "/indoor-green-spaces/planner" },
+        " to check the desk light and surface, then read the ",
+        { text: "container guide", href: "/guides/choose-container" },
+        " before buying a tank.",
+      ]),
+    ],
+  }),
+  article({
+    id: "terrarium-vacation-care",
+    title: "Going on Holiday: How to Leave a Terrarium for Two Weeks",
+    summary:
+      "Before a trip, the safest terrarium is usually a slightly drier one. Prepare closed and open builds differently and avoid the holiday overwatering trap.",
+    category: "plant-care",
+    tags: ["closed-terrarium", "humidity", "beginner"],
+    reading: 6,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["hypnum-cupressiforme", "fittonia-albivenis", "ficus-pumila"],
+    guides: ["maintain-terrarium", "humidity-without-mould", "troubleshoot-terrarium"],
+    articles: ["how-often-to-water-a-terrarium", "preventing-mold", "beginner-closed-terrarium"],
+    sources: ["wsu-houseplants", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "The instinct before a holiday is to water everything generously. For a terrarium, that is usually the wrong move. A closed container that is slightly dry will recover; one that is saturated for two weeks may come back sour, mouldy or full of fungus gnats.",
+      ),
+      pt.p(
+        "The right preparation depends on the enclosure. A sealed jar, a vented tank and an open bowl lose water at different rates, and each needs a different plan.",
+      ),
+      pt.h2("Closed vs open"),
+      pt.p(
+        "A closed terrarium recycles water. If it is balanced before you leave, it can often go two weeks without attention. An open bowl loses water to the room every day and may need a wick or a slower-drying setup.",
+      ),
+      pt.p(
+        "Do not seal an open bowl to “keep the humidity in” unless the plants are suited to a closed system. Adding a lid to a succulent bowl traps moisture and rots the plants.",
+      ),
+      pt.h2("Water before you leave?"),
+      pt.p(
+        "Check the substrate at depth. If it is moist, do not water. If it is dry, water lightly at the edges and let it soak in. The goal is a substrate that is moist but not dripping, not a flooded reservoir.",
+      ),
+      pt.p(
+        "For a closed terrarium, a small amount of water can last for weeks. For an open one, water thoroughly a day before you leave, then let the surface drain. Do not leave standing water in the saucer.",
+      ),
+      pt.diagram(
+        "wicking",
+        "A wick moves water slowly, not a flood",
+        "A cotton wick can lift water from a reservoir into the substrate over days. It is a buffer for a short trip, not a permanent watering system.",
+      ),
+      pt.h2("Wicking setups"),
+      pt.p(
+        "A cotton wick can connect a small water reservoir to the substrate. It works best in an open or semi-open container, where the substrate is losing water to the room. In a closed jar, a wick can overwater the mix because there is nowhere for the excess to go.",
+      ),
+      pt.p(
+        "Test the wick for a few days before the trip. If the substrate becomes soggy, shorten the wick or remove it. A wick is a buffer, not a automatic watering system.",
+      ),
+      pt.h2("Temperature and light"),
+      pt.p(
+        "Move the terrarium away from a window that gets hot in the afternoon. A closed glass container in direct sun can overheat within an hour, even in winter. Keep it in bright, diffuse light and away from radiators.",
+      ),
+      pt.p(
+        "If you use a lamp, put it on a timer. Leaving it on continuously for two weeks wastes energy and encourages algae; leaving it off for two weeks starves the plants.",
+      ),
+      pt.h2("Pests while away"),
+      pt.p(
+        "Fungus gnats and spider mites can build up while nobody is checking. Inspect the leaf undersides and the substrate surface before you leave. A sticky trap is a useful early warning, but it is not a treatment.",
+      ),
+      pt.p(
+        "Remove dead leaves and any fruit flies or food waste near the container. A clean surface gives pests less to work with.",
+      ),
+      pt.h2("What not to do"),
+      pt.ul([
+        "Do not flood the container to “last longer”.",
+        "Do not seal an open succulent bowl.",
+        "Do not put the terrarium in direct sun for extra light.",
+        "Do not leave a lamp on 24 hours a day.",
+        "Do not add fertiliser before a trip.",
+        "Do not leave standing water in a saucer.",
+      ]),
+      pt.h2("A pre-trip checklist"),
+      pt.ol([
+        "Check the substrate at depth and water only if dry.",
+        "Drain any standing water from the reservoir or saucer.",
+        "Remove dead leaves and visible mould.",
+        "Move the container away from direct sun and heat.",
+        "Set the lamp timer to the normal photoperiod.",
+        "Ask someone to check it once if the trip is longer than two weeks.",
+      ]),
+      pt.h2("Returning home"),
+      pt.p(
+        "Open the lid and smell the air before watering. A sour smell means the base went anaerobic; a musty smell may be surface mould. Check the glass and the substrate, then water only if the mix is dry.",
+      ),
+      pt.p(
+        "Remove any dead leaves and trim browned growth. Do not fertilise a stressed plant; wait until it shows new growth.",
+      ),
+      pt.h2("A two-week plan for a closed jar"),
+      pt.p(
+        "Check the substrate a week before you leave. If it is moist, do nothing. If it is dry, water lightly at the edges and let it settle. Move the jar away from direct sun, set the lamp timer and leave the lid as it is. A balanced closed jar usually needs no intervention.",
+      ),
+      pt.h2("A two-week plan for an open bowl"),
+      pt.p(
+        "Water thoroughly the day before you leave and let the surface drain. Add a wick from a small reservoir if the room is dry, and test it for a few days first. Move the bowl away from heating and air conditioning. An open bowl is more vulnerable, so a shorter trip is safer.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Flooding the container so it “lasts longer”.",
+        "Sealing an open succulent bowl.",
+        "Leaving the lamp on continuously.",
+        "Placing the container in direct sun for extra light.",
+        "Forgetting to drain the saucer.",
+      ]),
+      pt.h2("A note on humidity"),
+      pt.p(
+        "A closed terrarium can hold too much humidity as well as too little. If the glass is running with water before you leave, vent it and reduce the substrate moisture. A container that is already saturated will not improve while you are away.",
+      ),
+      pt.h2("A note on plant choice"),
+      pt.p(
+        "Some plants travel better than others. Moss, ferns and Ficus pumila tolerate a closed container for two weeks; Fittonia and Peperomia are less forgiving if the substrate swings. If you are planning a trip, choose the plants before the holiday, not after the first collapse.",
+      ),
+      pt.h2("Returning to a dry jar"),
+      pt.p(
+        "If the substrate is dry and the moss is crisp, water slowly at the edges and close the lid for a day. Do not flood the container to catch up. A dry terrarium recovers gradually; a flooded one may not recover at all.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can a terrarium survive two weeks without water?"),
+      pt.p(
+        "A closed, balanced terrarium often can. An open bowl may not, depending on the room. Check the enclosure and the plant group before assuming.",
+      ),
+      pt.h3("Should I move it to a darker room?"),
+      pt.p(
+        "A darker room slows water loss but also slows growth. Move it away from direct sun and heat, but keep the normal light if possible.",
+      ),
+      pt.h3("Can I use a house-sitter?"),
+      pt.p(
+        "Yes, but leave written instructions. Overwatering by a helpful friend is a common cause of post-holiday rot.",
+      ),
+      pt.h3("Why does it smell when I come back?"),
+      pt.p(
+        "The substrate may have stayed wet with no air exchange. Open the lid, drain the reservoir and inspect the lower layer before watering again.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If the container is wet when you return, read the ",
+        { text: "sour smell guide", href: "/blog/sour-smell-terrarium" },
+        ". For a normal routine, use the ",
+        { text: "maintenance planner", href: "/tools/maintenance-planner" },
+        ".",
+      ]),
+    ],
+  }),
+  article({
+    id: "moving-terrarium",
+    title: "Moving House With a Terrarium: Packing and Recovery",
+    summary:
+      "Moving a terrarium is a weight and water problem. Drain, brace, transport upright and give the plants two weeks to recover before you judge the damage.",
+    category: "plant-care",
+    tags: ["closed-terrarium", "drainage", "beginner"],
+    reading: 6,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["ficus-pumila", "fittonia-albivenis", "peperomia-caperata"],
+    guides: ["maintain-terrarium", "drainage-layer", "troubleshoot-terrarium"],
+    articles: ["drainage-and-substrate", "how-often-to-water-a-terrarium", "beginner-closed-terrarium"],
+    sources: ["abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "A terrarium is one of the worst things to move. It is heavy, fragile, full of water and full of loose parts. A scape that looks stable on a shelf can collapse in the car before the first corner.",
+      ),
+      pt.p(
+        "The good news is that most moves fail for predictable reasons: too much water, no bracing, the wrong orientation and a rushed unpacking. Fix those and the plants have a good chance.",
+      ),
+      pt.h2("Before the move"),
+      pt.p(
+        "Stop watering a week before the move. Let the substrate dry slightly so the mix is less likely to slosh. Remove dead leaves and any loose moss; they will end up in the wrong place otherwise.",
+      ),
+      pt.p(
+        "Take a photograph of the scape before you touch it. You will want the reference when you unpack, and it helps you see whether a plant or stone has shifted.",
+      ),
+      pt.diagram(
+        "packing",
+        "Drain, brace, keep upright",
+        "A full terrarium is heavy and top-heavy. Drain the reservoir, brace the hardscape, pack the gaps and keep the box upright in the car.",
+      ),
+      pt.h2("Draining and bagging"),
+      pt.p(
+        "Drain the reservoir if there is an access point. If not, tilt the container carefully and use a paper towel wick to pull water out. Bag the container in a clean plastic bag or wrap the top with cling film to keep the substrate from spilling.",
+      ),
+      pt.p(
+        "Do not seal a wet container completely for days. A short move is fine; a long trip in a sealed bag can encourage mould. Leave a small vent or open the bag at the other end.",
+      ),
+      pt.h2("Bracing hardscape"),
+      pt.p(
+        "Wedges of foam, cardboard or bubble wrap can hold stones and wood in place. Pack them against the glass, not against the plants. The goal is to stop movement, not to compress the scape.",
+      ),
+      pt.p(
+        "For a tall piece of wood, tie it to the container or brace it from two sides. A single wedge can rotate and push the plant into the glass.",
+      ),
+      pt.h2("Boxing and orientation"),
+      pt.p(
+        "Use a sturdy box with 5 cm of padding on every side. Put the container upright in the box and fill the gaps with paper or foam. Mark the top with arrows and write “this side up” on two sides.",
+      ),
+      pt.p(
+        "Do not lay the terrarium on its side, even for a short trip. Water moves into the substrate, the scape shifts and the glass gets scratched.",
+      ),
+      pt.h2("Car transport"),
+      pt.p(
+        "Put the box on the floor behind a seat or in the boot, wedged so it cannot slide. Avoid the passenger seat, where a sudden stop can throw it forward. Keep the car cool and out of direct sun.",
+      ),
+      pt.p(
+        "If the trip is long, check the box at stops. A container that has shifted can be re-centred before it tips.",
+      ),
+      pt.h2("Unpacking"),
+      pt.p(
+        "Unpack at the destination before you unpack anything else. Put the terrarium in its final position, remove the bracing and check the glass for cracks. Look at the photograph and compare the scape.",
+      ),
+      pt.p(
+        "Do not water immediately. The substrate may still be wet from the move. Check it at depth and wait a day before deciding.",
+      ),
+      pt.h2("Two-week recovery"),
+      pt.p(
+        "Expect some leaf loss and a little wilting. The plants have been shaken, moved and exposed to different light. Keep the container in bright, diffuse light, vent it and avoid fertiliser.",
+      ),
+      pt.p(
+        "New growth is the sign that the roots are working. If the plants continue to decline after two weeks, check the substrate and the drainage layer. A move can expose a problem that was already there.",
+      ),
+      pt.h2("When to rebuild"),
+      pt.p(
+        "Rebuild if the hardscape has collapsed, the substrate is sour or the glass is cracked. A move is a good time to replace an old mix, but only after the plants have settled. Do not rebuild a healthy scape just because one stone moved.",
+      ),
+      pt.h2("A packing list"),
+      pt.ul([
+        "A sturdy box with 5 cm of padding.",
+        "Bubble wrap or foam wedges for the hardscape.",
+        "Cling film or a clean bag for the top.",
+        "Tape and a marker for “this side up”.",
+        "A tray or towel for the car seat or boot.",
+        "A photograph of the scape before you start.",
+      ]),
+      pt.h2("What to do with a large tank"),
+      pt.p(
+        "A large tank may need two people and a furniture dolly. Drain as much water as possible, remove loose hardscape, and brace the remaining structure. Do not lift a full tank by the rim; support the base.",
+      ),
+      pt.p(
+        "If the tank is too heavy to move safely, consider rebuilding it at the destination. The plants and hardscape can travel in damp bags, and the glass can be moved separately.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Moving a full reservoir.",
+        "Laying the terrarium on its side.",
+        "Skipping the hardscape bracing.",
+        "Putting the box on a passenger seat.",
+        "Unpacking the plants before the container is stable.",
+      ]),
+      pt.h2("A note on glass"),
+      pt.p(
+        "Inspect the glass before and after the move. A chip at the rim can turn into a crack under the weight of wet substrate. If the container is chipped, move the plants and hardscape separately and replace the glass rather than risking a break in the car.",
+      ),
+      pt.h2("A note on timing"),
+      pt.p(
+        "Move the terrarium early in the day, not at the end of a long packing session. You will be tired, the car will be full and the container will be the last thing you want to handle. Put it in the car before the furniture, and unpack it before the boxes.",
+      ),
+      pt.h2("Label the box"),
+      pt.p(
+        "Write “living plants — keep upright” on two sides of the box, not just the top. Removal companies and helpers stack boxes by the label they can see. A clear label is more useful than a fragile sticker.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I move a terrarium full of water?"),
+      pt.p(
+        "It is possible for a short trip, but it is risky. Drain what you can, wrap the top and keep it upright. A full reservoir is heavy and can slosh into the substrate.",
+      ),
+      pt.h3("How do I stop the substrate from spilling?"),
+      pt.p(
+        "Wrap the top with cling film or a clean bag and secure it with tape. Leave a small vent if the trip is long.",
+      ),
+      pt.h3("Will the plants die from the move?"),
+      pt.p(
+        "Most survive if the root ball stays intact and the container stays upright. Leaf loss is common; new growth usually appears within a month.",
+      ),
+      pt.h3("Should I repot after moving?"),
+      pt.p(
+        "Not unless the substrate is sour or the pot is broken. Repotting adds stress on top of the move. Wait until the plants have settled.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If the scape collapses, read the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " before rebuilding. For a normal maintenance routine after the move, use the ",
+        { text: "maintenance planner", href: "/tools/maintenance-planner" },
+        ".",
+      ]),
+    ],
+  }),
+  article({
+    id: "pet-safe-terrarium-plants",
+    title: "Pet-Safe Terrariums: Choosing Plants When Cats and Dogs Live Indoors",
+    summary:
+      "No plant list replaces a vet. Build a pet-safe terrarium by checking species, controlling access and choosing enclosed or raised displays that cats ignore.",
+    category: "indoor-greenery",
+    tags: ["houseplants", "indoor-greenery", "beginner"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["fittonia-albivenis", "peperomia-caperata", "nephrolepis-exaltata"],
+    guides: ["choose-plants", "humidity-without-mould", "troubleshoot-terrarium"],
+    articles: ["preventing-mold", "root-rot-vs-underwatering", "ferns-for-humid-spaces"],
+    sources: ["aspca-toxic-plants", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "“Pet-safe” is a promise no plant list can fully keep. Toxicity depends on the species, the cultivar, the part eaten, the amount and the animal. A plant that is safe for a rabbit may not be safe for a cat, and a plant that is not on a toxic list is not automatically proven safe.",
+      ),
+      pt.p(
+        "The practical goal is risk reduction, not a guarantee. Choose species with better evidence, control access and design the display so a pet cannot treat it as a salad bar.",
+      ),
+      pt.h2("What pet-safe can and cannot mean"),
+      pt.p(
+        "A plant can be mechanically safe (no sharp edges, no spines) and chemically safe (not known to be toxic) at the same time. A terrarium adds glass, a lid and a substrate, which changes the risk: a cat can knock it over, a dog can eat the plants, and a pet can drink the water.",
+      ),
+      pt.p(
+        "Use a reliable source such as the ASPCA toxic and non-toxic plant database for the exact species. Absence from the list is not proof of safety; it may mean the plant has not been evaluated.",
+      ),
+      pt.h2("Risk by access, not just species"),
+      pt.p(
+        "A toxic plant on a high shelf is lower risk than a safe plant in a bowl on the floor. The first question is not “is this plant safe?” but “can the pet reach it?”.",
+      ),
+      pt.p(
+        "Cats can jump to surprising heights and squeeze through gaps. Dogs can knock over a table. A closed, heavy container on a stable surface is safer than an open bowl at nose height.",
+      ),
+      pt.h2("Closed vs open"),
+      pt.p(
+        "A closed terrarium with a secure lid keeps pets out of the plants and the substrate. An open bowl invites investigation, digging and drinking. If you have a persistent cat, a closed display is the practical choice.",
+      ),
+      pt.p(
+        "A lid also reduces the chance of a pet eating fallen leaves or drinking water from the drainage layer. It does not make the plants safe if the pet can open the lid, so choose a container with a latch or a heavy cover.",
+      ),
+      pt.diagram(
+        "pet-barrier",
+        "Access is the real safety feature",
+        "A high shelf, a secure lid and no trailing leaves do more than a list of “safe” plants. Cats can reach more than the label suggests.",
+      ),
+      pt.h2("Barrier and placement"),
+      pt.p(
+        "Put the terrarium on a shelf that is stable and high enough to be out of reach, but not so high that it is difficult to maintain. Keep trailing plants trimmed so they do not dangle within paw reach. Avoid placing it next to a chair or a counter that a cat can use as a step.",
+      ),
+      pt.p(
+        "For dogs, a closed cabinet or a raised shelf is safer than a floor display. For cats, a lid and a stable base matter more than height alone.",
+      ),
+      pt.h2("A shortlist with sources"),
+      pt.p(
+        "The following plants are commonly grown in terrariums and are often listed as non-toxic, but verify each species and cultivar against a current source before relying on it:",
+      ),
+      pt.ul([
+        "Fittonia albivenis: often listed as non-toxic; check the current ASPCA entry.",
+        "Peperomia caperata: some Peperomia are listed as non-toxic; verify the species.",
+        "Nephrolepis exaltata: Boston fern is often listed as non-toxic to cats and dogs.",
+        "Most true ferns: species varies; check before using.",
+        "Moss: mechanically safe, but not a food; keep it out of reach.",
+      ]),
+      pt.p(
+        "Avoid plants with known toxicity for the household pet, such as many Begonia, Ficus and Philodendron species, unless the display is completely inaccessible. A closed lid is not a guarantee if the pet can knock the container over.",
+      ),
+      pt.h2("What to do if chewed"),
+      pt.p(
+        "Remove the plant from reach, rinse the mouth if safe to do so and note what was eaten. Call a vet or a pet poison helpline if the animal shows vomiting, drooling, tremors, lethargy or breathing difficulty. Do not wait for symptoms if a known toxic plant was eaten.",
+      ),
+      pt.p(
+        "Keep the plant label or a photo of the plant. Identification helps the vet decide what to do.",
+      ),
+      pt.h2("A vet-first policy"),
+      pt.p(
+        "This article is not veterinary advice. Toxicity data changes, cultivars vary and individual animals react differently. If you are unsure, ask a vet before bringing a plant into a home with pets.",
+      ),
+      pt.h2("A room-by-room risk check"),
+      pt.p(
+        "Walk the room from the pet's point of view. Can a cat reach the shelf from a chair? Can a dog knock the table? Is there a trailing leaf within paw reach? Is the lid heavy enough to stay on if the container is nudged?",
+      ),
+      pt.p(
+        "A high shelf is not automatically safe if there is a route to it. A closed cabinet is safer than an open shelf, but it still needs ventilation for the plants. Balance access control with the light and airflow the terrarium needs.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Assuming a plant is safe because it is not on a toxic list.",
+        "Putting an open bowl at floor level.",
+        "Leaving trailing plants within reach.",
+        "Using a loose lid that a cat can lift.",
+        "Keeping fertiliser or charcoal in an open bag.",
+      ]),
+      pt.h2("A note on substrate and water"),
+      pt.p(
+        "Pets are often more interested in the substrate and the water than the leaves. A cat may dig in the mix, and a dog may drink from the drainage layer. A closed lid and a stable container reduce both risks; an open bowl does not.",
+      ),
+      pt.h2("Closed vs open for dogs"),
+      pt.p(
+        "A closed lid protects the plants from a curious dog, but a large dog can still knock the container off a table. Put the terrarium on a stable surface that is too high to reach and too heavy to tip. For a dog that chews, a closed cabinet is safer than an open shelf.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Are closed terrariums safe around cats?"),
+      pt.p(
+        "Safer than open bowls, but not risk-free. A cat can knock a container over or open a loose lid. Use a stable, heavy container and keep it out of reach.",
+      ),
+      pt.h3("Is moss safe for pets?"),
+      pt.p(
+        "Moss is not known to be toxic, but it is not food. A pet that eats a large amount may vomit or have digestive upset. Keep the display closed.",
+      ),
+      pt.h3("What about fertilizer or charcoal?"),
+      pt.p(
+        "Both can be harmful if eaten. Keep the substrate and any amendments out of reach, and do not leave open bags where a pet can get into them.",
+      ),
+      pt.h3("Can I use a pet-safe plant list from social media?"),
+      pt.p(
+        "Treat it as a starting point, not a source. Verify each species with a veterinary or botanical reference, and remember that a list cannot cover every animal.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Check the ",
+        { text: "editorial policy", href: "/editorial-policy" },
+        " for how plant records are sourced, then use the ",
+        { text: "plant compatibility checker", href: "/tools/plant-compatibility" },
+        " to build a list before you buy.",
+      ]),
+    ],
+  }),
 ];

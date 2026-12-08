@@ -70,6 +70,18 @@ const specs = [
     alt: "A large paludarium with a planted bank above a water section",
     caption: "The waterline is the composition line. Decide it before the bank, filter and marginal plants are fixed.",
   },
+  {
+    docId: "article-desk-terrarium-setup",
+    sourceId: "indoor-desk-green-world",
+    alt: "A planted terrarium on a desk in an office",
+    caption: "A desk terrarium needs a stable surface, a lid and a light source. A monitor is not a grow light.",
+  },
+  {
+    docId: "article-moving-terrarium",
+    sourceId: "terrarium-bottle-garden",
+    alt: "A planted glass terrarium",
+    caption: "A full terrarium is heavy and top-heavy. Drain, brace and keep it upright when moving.",
+  },
 ];
 
 interface ImageObject {

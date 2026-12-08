@@ -33,7 +33,15 @@ const batchFour = [
   "article-paludarium-waterline-design",
 ];
 
-const batchIds = [...batchOne, ...batchTwo, ...batchThree, ...batchFour];
+const batchFive = [
+  "article-low-light-terrarium-plants",
+  "article-desk-terrarium-setup",
+  "article-terrarium-vacation-care",
+  "article-moving-terrarium",
+  "article-pet-safe-terrarium-plants",
+];
+
+const batchIds = [...batchOne, ...batchTwo, ...batchThree, ...batchFour, ...batchFive];
 
 interface BlockChild {
   text?: string;
@@ -66,7 +74,7 @@ function wordCount(body: Block[]): number {
 describe("draft batches", () => {
   const drafts = (allDocuments as unknown as Draft[]).filter((doc) => batchIds.includes(doc._id));
 
-  it("contains all twenty drafted articles", () => {
+  it("contains all twenty-five drafted articles", () => {
     expect(drafts).toHaveLength(batchIds.length);
   });
 

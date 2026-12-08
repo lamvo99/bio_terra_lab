@@ -196,4 +196,22 @@ export const curatedImages: CuratedImage[] = [
     alt: "A Begonia rex leaf with pink, silver and green patterning",
     caption: "Rex begonia colour is strongest in bright, diffuse light. Wet foliage and still air are the usual causes of collapse.",
   },
+  {
+    docId: "article-low-light-terrarium-plants",
+    fileTitle: "File:Plants in an apartment.jpg",
+    alt: "Houseplants arranged along a window in an apartment",
+    caption: "A window-side collection shows how fast light falls away. The plants at the back receive a fraction of the light at the glass.",
+  },
+  {
+    docId: "article-terrarium-vacation-care",
+    fileTitle: "File:Terrarium by plantlover93.jpg",
+    alt: "A closed terrarium with moss and small plants",
+    caption: "A balanced closed terrarium can go two weeks without water. The risk is a wet base, not a dry surface.",
+  },
+  {
+    docId: "article-pet-safe-terrarium-plants",
+    fileTitle: "File:Cat in Plant Pot.jpg",
+    alt: "A cat sitting in a plant pot",
+    caption: "Access is the real safety feature. A secure lid and a shelf out of reach matter more than a list of “safe” plants.",
+  },
 ];

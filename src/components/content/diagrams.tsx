@@ -24,7 +24,12 @@ export type DiagramName =
   | "bottle-tools"
   | "desert-mounding"
   | "epiphyte-wall"
-  | "waterline-section";
+  | "waterline-section"
+  | "light-falloff"
+  | "desk-light"
+  | "wicking"
+  | "packing"
+  | "pet-barrier";
 
 function Frame({
   title,
@@ -889,6 +894,128 @@ function WaterlineSection({ title, caption }: { title?: string | null; caption?:
   );
 }
 
+
+function LightFalloff({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Light falls away fast with distance"}
+      caption={caption ?? "A plant one metre from a window receives a fraction of the light at the glass. The back of a shelf is a different habitat from the front."}
+      label="Diagram of light falling away with distance from a window, with bright, medium and dim zones."
+    >
+      <rect x="8" y="12" width="6" height="44" fill="var(--data-cool)" opacity="0.5" />
+      <Label x="11" y="9" anchor="middle">Window</Label>
+      <path d="M14 20h72M14 30h72M14 40h72M14 50h72" stroke="var(--warm)" strokeWidth="0.4" strokeDasharray="2 2" opacity="0.5" />
+      <g fill="var(--leaf)">
+        <path d="M26 50c-3-8 1-12 4-14 2 6 1 11-4 14Z" />
+        <path d="M50 50c-2-6 1-9 3-11 1 5 1 8-3 11Z" opacity="0.75" />
+        <path d="M72 50c-2-4 1-7 2-8 1 4 1 6-2 8Z" opacity="0.55" />
+      </g>
+      <rect x="22" y="50" width="10" height="3" fill="var(--warm)" opacity="0.5" />
+      <rect x="47" y="50" width="10" height="3" fill="var(--warm)" opacity="0.4" />
+      <rect x="69" y="50" width="10" height="3" fill="var(--warm)" opacity="0.3" />
+      <Label x="27" y="60" anchor="middle">Bright</Label>
+      <Label x="52" y="60" anchor="middle">Medium</Label>
+      <Label x="74" y="60" anchor="middle">Dim</Label>
+      <Label x="50" y="69" anchor="middle">Distance and shelf depth change the plant list</Label>
+    </Frame>
+  );
+}
+
+function DeskLight({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A monitor is not a grow light"}
+      caption={caption ?? "Office light is a mix of window light, ceiling light and screen glow. Only the first two contribute useful plant light, and both fall off quickly."}
+      label="Diagram of a desk terrarium with light from a window, ceiling and monitor, showing which sources matter."
+    >
+      <rect x="8" y="12" width="6" height="30" fill="var(--data-cool)" opacity="0.45" />
+      <Label x="11" y="9" anchor="middle">Window</Label>
+      <path d="M14 22h20" stroke="var(--warm)" strokeWidth="0.5" strokeDasharray="1 1" />
+      <rect x="34" y="44" width="52" height="4" fill="var(--warm)" opacity="0.4" />
+      <rect x="56" y="28" width="20" height="16" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.5" />
+      <path d="M58 30h28v6H58Z" fill="var(--ink-muted)" opacity="0.35" />
+      <path d="M66 18v-6M72 18v-6" stroke="var(--data-humidity)" strokeWidth="0.5" markerEnd="url(#desk-light-arrow)" />
+      <defs>
+        <marker id="desk-light-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-humidity)" />
+        </marker>
+      </defs>
+      <Label x="50" y="24">Lamp</Label>
+      <Label x="70" y="40">Monitor</Label>
+      <Label x="30" y="58">Terrarium at the desk edge</Label>
+      <Label x="50" y="69" anchor="middle">Move it closer to the window or add a lamp</Label>
+    </Frame>
+  );
+}
+
+function Wicking({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A wick moves water slowly, not a flood"}
+      caption={caption ?? "A cotton wick can lift water from a reservoir into the substrate over days. It is a buffer for a short trip, not a permanent watering system."}
+      label="Cross-section of a terrarium with a water reservoir below, a cotton wick and moist substrate above."
+    >
+      <rect x="18" y="12" width="64" height="50" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="21" y="18" width="58" height="24" fill="var(--warm)" opacity="0.35" />
+      <rect x="21" y="44" width="58" height="14" fill="var(--data-cool)" opacity="0.35" />
+      <path d="M50 56V26" stroke="var(--brand)" strokeWidth="1.2" />
+      <path d="M50 56c-3-5-3-9 0-13s3-8 0-12" stroke="var(--brand)" strokeWidth="0.6" fill="none" />
+      <path d="M21 42h58" stroke="var(--ink-muted)" strokeWidth="0.4" strokeDasharray="1 1" />
+      <Label x="24" y="30">Moist substrate</Label>
+      <Label x="24" y="52">Reservoir</Label>
+      <Label x="54" y="40">Wick</Label>
+      <Label x="50" y="69" anchor="middle">Water moves up; it does not fill the base</Label>
+    </Frame>
+  );
+}
+
+function Packing({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Drain, brace, keep upright"}
+      caption={caption ?? "A full terrarium is heavy and top-heavy. Drain the reservoir, brace the hardscape, pack the gaps and keep the box upright in the car."}
+      label="Diagram of a terrarium packed in a box with padding, an upright arrow and a drained reservoir."
+    >
+      <rect x="10" y="16" width="80" height="46" rx="2" fill="none" stroke="var(--ink)" strokeWidth="0.7" />
+      <rect x="30" y="24" width="40" height="30" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.5" />
+      <path d="M30 44h40" stroke="var(--data-cool)" strokeWidth="0.4" strokeDasharray="1 1" />
+      <rect x="14" y="20" width="12" height="38" fill="var(--warm)" opacity="0.25" />
+      <rect x="74" y="20" width="12" height="38" fill="var(--warm)" opacity="0.25" />
+      <rect x="30" y="57" width="40" height="3" fill="var(--warm)" opacity="0.3" />
+      <path d="M50 12V4" stroke="var(--brand)" strokeWidth="1" markerEnd="url(#up-arrow)" />
+      <defs>
+        <marker id="up-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--brand)" />
+        </marker>
+      </defs>
+      <Label x="50" y="10" anchor="middle">Keep upright</Label>
+      <Label x="24" y="63">Padding</Label>
+      <Label x="62" y="63">Drained base</Label>
+    </Frame>
+  );
+}
+
+function PetBarrier({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Access is the real safety feature"}
+      caption={caption ?? "A high shelf, a secure lid and no trailing leaves do more than a list of “safe” plants. Cats can reach more than the label suggests."}
+      label="Diagram of a terrarium on a high shelf with a cat below, showing the height barrier and a secure lid."
+    >
+      <rect x="12" y="14" width="76" height="4" fill="var(--warm)" opacity="0.5" />
+      <rect x="24" y="18" width="30" height="22" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.5" />
+      <rect x="23" y="16" width="32" height="3" fill="var(--brand)" />
+      <path d="M58 44c-4 0-7-4-7-9s3-9 7-9 7 4 7 9-3 9-7 9Z" fill="var(--ink-muted)" opacity="0.4" />
+      <path d="M53 28 51 22M63 28l2-6" stroke="var(--ink-muted)" strokeWidth="0.6" />
+      <path d="M60 44v6M56 50h10" stroke="var(--ink-muted)" strokeWidth="0.6" />
+      <path d="M24 14V8M54 14V8" stroke="var(--brand)" strokeWidth="0.5" />
+      <Label x="39" y="52">High shelf</Label>
+      <Label x="64" y="22">Lid stays on</Label>
+      <Label x="50" y="69" anchor="middle">No trailing leaves within reach</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -947,6 +1074,16 @@ export function Diagram({
       return <EpiphyteWall title={title} caption={caption} />;
     case "waterline-section":
       return <WaterlineSection title={title} caption={caption} />;
+    case "light-falloff":
+      return <LightFalloff title={title} caption={caption} />;
+    case "desk-light":
+      return <DeskLight title={title} caption={caption} />;
+    case "wicking":
+      return <Wicking title={title} caption={caption} />;
+    case "packing":
+      return <Packing title={title} caption={caption} />;
+    case "pet-barrier":
+      return <PetBarrier title={title} caption={caption} />;
     default:
       return null;
   }
