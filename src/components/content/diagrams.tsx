@@ -7,7 +7,12 @@ export type DiagramName =
   | "drainage-layers"
   | "moss-contact"
   | "epiphyte-mount"
-  | "paludarium-bank";
+  | "paludarium-bank"
+  | "gnat-life-cycle"
+  | "mite-damage"
+  | "root-health"
+  | "algae-vs-cyano"
+  | "anaerobic-zones";
 
 function Frame({
   title,
@@ -315,6 +320,179 @@ function PaludariumBank({ title, caption }: { title?: string | null; caption?: s
   );
 }
 
+
+function GnatLifeCycle({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "The fungus gnat cycle runs through the top layer"}
+      caption={caption ?? "Adults lay eggs in wet organic matter. Larvae feed in the top few centimetres, pupate, and emerge as adults in roughly three to four weeks in a warm room."}
+      label="Life-cycle diagram of fungus gnats showing adults, eggs, larvae and pupae around a wet organic substrate."
+    >
+      <circle cx="50" cy="34" r="16" fill="none" stroke="var(--line)" strokeWidth="0.5" strokeDasharray="1.5 1.5" />
+      <Label x="50" y="32" anchor="middle">3–4 weeks</Label>
+      <Label x="50" y="37" anchor="middle">warm + wet</Label>
+
+      <rect x="32" y="2" width="36" height="12" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <ellipse cx="44" cy="8" rx="3" ry="1.6" fill="var(--ink-muted)" />
+      <path d="M44 6.4 47 4M44 9.6 47 12" stroke="var(--ink-muted)" strokeWidth="0.4" />
+      <Label x="49" y="9">Adult</Label>
+
+      <rect x="72" y="26" width="24" height="12" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <g fill="var(--warm)">
+        <circle cx="78" cy="30" r="0.8" />
+        <circle cx="81" cy="32" r="0.8" />
+        <circle cx="78" cy="34" r="0.8" />
+      </g>
+      <Label x="83" y="33">Eggs</Label>
+
+      <rect x="32" y="54" width="36" height="12" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <path d="M39 60c2-2 4 2 6 0s4 2 6 0" stroke="var(--brand)" strokeWidth="0.6" fill="none" />
+      <Label x="52" y="61">Larvae</Label>
+
+      <rect x="4" y="26" width="24" height="12" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <rect x="10" y="29.5" width="7" height="5" rx="2.5" fill="var(--warm)" opacity="0.7" />
+      <Label x="19" y="33">Pupae</Label>
+
+      <path d="M68 10c9 4 12 10 12 16" stroke="var(--data-cool)" strokeWidth="0.6" fill="none" markerEnd="url(#gnat-arrow)" />
+      <path d="M82 40c-2 8-8 12-14 14" stroke="var(--data-cool)" strokeWidth="0.6" fill="none" markerEnd="url(#gnat-arrow)" />
+      <path d="M32 58c-9-4-12-10-12-16" stroke="var(--data-cool)" strokeWidth="0.6" fill="none" markerEnd="url(#gnat-arrow)" />
+      <path d="M20 26c2-8 8-12 14-14" stroke="var(--data-cool)" strokeWidth="0.6" fill="none" markerEnd="url(#gnat-arrow)" />
+      <defs>
+        <marker id="gnat-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="50" y="70" anchor="middle">Breeding site: wet organic matter in the top layer</Label>
+    </Frame>
+  );
+}
+
+function MiteDamage({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Stippling is damage, not dust"}
+      caption={caption ?? "Spider mites remove cell contents from the underside, leaving pale speckles that do not wipe off. Webbing appears in leaf axils and along the edges."}
+      label="Two-panel leaf comparison: spider-mite stippling and webbing on the left, removable dust or algae on the right."
+    >
+      <Label x="50" y="8" anchor="middle">Same leaf, different cause</Label>
+      <path d="M10 48C18 20 38 20 44 48 36 60 18 60 10 48Z" fill="var(--leaf)" opacity="0.45" stroke="var(--leaf)" strokeWidth="0.5" />
+      <g fill="var(--warm)">
+        {Array.from({ length: 26 }).map((_, index) => (
+          <circle key={index} cx={17 + (index % 7) * 3.4} cy={30 + Math.floor(index / 7) * 4.2} r="0.65" />
+        ))}
+      </g>
+      <path d="M14 44c7-6 15-6 22 0M16 37c6-4 12-4 17 0M19 51c5-3 10-3 14 0" stroke="var(--surface)" strokeWidth="0.35" fill="none" opacity="0.9" />
+      <circle cx="31" cy="38" r="2.2" fill="var(--danger)" opacity="0.25" />
+      <ellipse cx="31" cy="38" rx="1.6" ry="1" fill="var(--danger)" opacity="0.8" />
+      <path d="M30 37 28 36M32 37 34 36M30 39 28 40M32 39 34 40" stroke="var(--danger)" strokeWidth="0.35" />
+      <Label x="27" y="66" anchor="middle">Stippling + webbing</Label>
+
+      <path d="M56 48C64 20 84 20 90 48 82 60 64 60 56 48Z" fill="var(--leaf)" opacity="0.45" stroke="var(--leaf)" strokeWidth="0.5" />
+      <g fill="var(--ink-muted)" opacity="0.35">
+        {Array.from({ length: 30 }).map((_, index) => (
+          <circle key={index} cx={62 + (index % 8) * 3.4} cy={29 + Math.floor(index / 8) * 5} r="0.55" />
+        ))}
+      </g>
+      <path d="M60 54c8-3 16-3 24 0" stroke="var(--data-cool)" strokeWidth="0.5" fill="none" markerEnd="url(#wipe-arrow)" />
+      <defs>
+        <marker id="wipe-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="73" y="66" anchor="middle">Dust or algae: wipes off</Label>
+    </Frame>
+  );
+}
+
+function RootHealth({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Roots tell you which problem you have"}
+      caption={caption ?? "Healthy roots are firm and pale in a crumbly mix. Rotted roots are brown, soft and sitting in a dark, wet layer with little air."}
+      label="Cross-section comparing healthy pale roots in moist substrate with brown rotted roots in waterlogged substrate."
+    >
+      <Label x="26" y="10" anchor="middle">Healthy</Label>
+      <rect x="8" y="14" width="36" height="46" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="11" y="32" width="30" height="25" fill="var(--warm)" opacity="0.35" />
+      <path d="M26 32v-8M26 32c-4 4-7 6-10 10M26 32c4 4 7 6 10 10M26 32c-1 8-2 12-3 16M26 32c1 8 2 12 3 16" stroke="var(--surface)" strokeWidth="0.9" fill="none" />
+      <path d="M17 42c2 0 4 2 5 4M35 42c-2 0-4 2-5 4" stroke="var(--surface)" strokeWidth="0.7" fill="none" />
+      <Label x="26" y="66" anchor="middle">Firm, pale roots</Label>
+
+      <Label x="74" y="10" anchor="middle">Waterlogged</Label>
+      <rect x="56" y="14" width="36" height="46" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="59" y="30" width="30" height="27" fill="var(--ink-muted)" opacity="0.35" />
+      <rect x="59" y="46" width="30" height="11" fill="var(--data-cool)" opacity="0.35" />
+      <path d="M74 30v-6M74 30c-4 4-7 6-10 10M74 30c4 4 7 6 10 10M74 30c-1 8-2 12-3 16M74 30c1 8 2 12 3 16" stroke="var(--danger)" strokeWidth="0.9" fill="none" opacity="0.8" />
+      <path d="M74 46c-3 2-5 4-6 7M74 46c3 2 5 4 6 7" stroke="var(--danger)" strokeWidth="0.7" fill="none" opacity="0.8" />
+      <path d="M59 46h30" stroke="var(--data-cool)" strokeWidth="0.4" strokeDasharray="1 1" />
+      <Label x="74" y="66" anchor="middle">Brown, soft roots + sour smell</Label>
+    </Frame>
+  );
+}
+
+function AlgaeVsCyano({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Algae and cyanobacteria are different problems"}
+      caption={caption ?? "Algae need light and grow as a green film on glass. Cyanobacteria form a dark mat on the substrate or waterline and often smell unpleasant."}
+      label="Two-panel comparison of green algae film on terrarium glass and a dark cyanobacteria mat on substrate."
+    >
+      <Label x="50" y="9" anchor="middle">Not the same problem</Label>
+
+      <rect x="8" y="16" width="38" height="42" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="11" y="50" width="32" height="6" fill="var(--warm)" opacity="0.4" />
+      <path d="M11 20c0 10 0 20 0 30M45 20c0 10 0 20 0 30" stroke="var(--leaf)" strokeWidth="2" opacity="0.5" />
+      <path d="M15 24c4-2 6 2 10 0M31 28c4-2 6 2 10 0M15 38c4-2 6 2 10 0M31 42c4-2 6 2 10 0" stroke="var(--leaf)" strokeWidth="0.6" fill="none" />
+      <Label x="27" y="65" anchor="middle">Algae: green film on glass</Label>
+
+      <rect x="54" y="16" width="38" height="42" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="57" y="34" width="32" height="20" fill="var(--ink-muted)" opacity="0.3" />
+      <path d="M57 36c5-3 10 2 15-1s10 2 17-1v6c-7 3-12-2-17 1s-10-2-15 1Z" fill="var(--data-cool)" opacity="0.55" />
+      <g fill="var(--surface)" opacity="0.8">
+        <circle cx="64" cy="45" r="0.7" />
+        <circle cx="72" cy="47" r="0.6" />
+        <circle cx="80" cy="44" r="0.7" />
+      </g>
+      <Label x="73" y="65" anchor="middle">Cyanobacteria: mat + smell</Label>
+    </Frame>
+  );
+}
+
+function AnaerobicZones({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "A sour smell means the lower layer has no oxygen"}
+      caption={caption ?? "Water fills the air spaces, oxygen drops with depth, and anaerobic bacteria produce hydrogen sulphide. Venting the top does not fix the bottom."}
+      label="Cross-section of terrarium substrate showing an aerobic top layer, a low-oxygen middle and an anaerobic bottom layer with gas bubbles."
+    >
+      <rect x="18" y="10" width="64" height="54" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="21" y="16" width="58" height="14" fill="var(--warm)" opacity="0.28" />
+      <rect x="21" y="30" width="58" height="16" fill="var(--warm)" opacity="0.45" />
+      <rect x="21" y="46" width="58" height="15" fill="var(--ink-muted)" opacity="0.5" />
+      <path d="M21 30h58M21 46h58" stroke="var(--line)" strokeWidth="0.4" />
+      <Label x="24" y="23">Aerobic</Label>
+      <Label x="24" y="38">Low oxygen</Label>
+      <Label x="24" y="53">Anaerobic</Label>
+      <Label x="24" y="58">H₂S + sour smell</Label>
+      <g fill="var(--surface)" opacity="0.7">
+        <circle cx="60" cy="52" r="0.8" />
+        <circle cx="66" cy="50" r="0.6" />
+        <circle cx="71" cy="54" r="0.7" />
+        <circle cx="64" cy="56" r="0.6" />
+      </g>
+      <path d="M12 18v40" stroke="var(--data-cool)" strokeWidth="0.5" markerEnd="url(#o2-arrow)" />
+      <defs>
+        <marker id="o2-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="8" y="16">O₂</Label>
+      <Label x="8" y="62">low</Label>
+      <Label x="50" y="70" anchor="middle">Water + compaction close the air spaces</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -339,6 +517,16 @@ export function Diagram({
       return <EpiphyteMount title={title} caption={caption} />;
     case "paludarium-bank":
       return <PaludariumBank title={title} caption={caption} />;
+    case "gnat-life-cycle":
+      return <GnatLifeCycle title={title} caption={caption} />;
+    case "mite-damage":
+      return <MiteDamage title={title} caption={caption} />;
+    case "root-health":
+      return <RootHealth title={title} caption={caption} />;
+    case "algae-vs-cyano":
+      return <AlgaeVsCyano title={title} caption={caption} />;
+    case "anaerobic-zones":
+      return <AnaerobicZones title={title} caption={caption} />;
     default:
       return null;
   }

@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { allDocuments } from "../../scripts/sanity/content";
+
+const batchOne = [
+  "article-fungus-gnats-terrarium",
+  "article-spider-mites-terrarium",
+  "article-root-rot-vs-underwatering",
+  "article-algae-terrarium-glass",
+  "article-sour-smell-terrarium",
+];
+
+interface BlockChild {
+  text?: string;
+}
+
+interface Block {
+  _type: string;
+  children?: BlockChild[];
+  markDefs?: Array<{ _type?: string; href?: string }>;
+}
+
+interface Draft {
+  _id: string;
+  body?: Block[];
+  summary: string;
+  status?: string;
+}
+
+function wordCount(body: Block[]): number {
+  return body
+    .map((block) => {
+      if (block._type !== "block") return "";
+      return (block.children ?? []).map((child) => child.text ?? "").join(" ");
+    })
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+describe("batch 1 drafts", () => {
+  const drafts = (allDocuments as unknown as Draft[]).filter((doc) => batchOne.includes(doc._id));
+
+  it("contains all five batch-one articles", () => {
+    expect(drafts).toHaveLength(batchOne.length);
+  });
+
+  it("keeps every draft between 1,000 and 2,000 words", () => {
+    for (const draft of drafts) {
+      const words = wordCount(draft.body ?? []);
+      expect(words, draft._id).toBeGreaterThanOrEqual(1000);
+      expect(words, draft._id).toBeLessThanOrEqual(2000);
+    }
+  });
+
+  it("keeps meta descriptions within the SERP range", () => {
+    for (const draft of drafts) {
+      expect(draft.summary.length, draft._id).toBeGreaterThanOrEqual(140);
+      expect(draft.summary.length, draft._id).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it("leaves every draft unpublished", () => {
+    for (const draft of drafts) {
+      expect(draft.status, draft._id).toBe("draft");
+    }
+  });
+
+  it("gives every draft a diagram and at least one internal link", () => {
+    for (const draft of drafts) {
+      const blocks = draft.body ?? [];
+      expect(blocks.some((block) => block._type === "diagramBlock"), draft._id).toBe(true);
+      const links = blocks
+        .flatMap((block) => block.markDefs ?? [])
+        .filter((definition) => definition._type === "link" && definition.href);
+      expect(links.length, draft._id).toBeGreaterThan(0);
+      for (const link of links) expect(link.href?.startsWith("/"), draft._id).toBe(true);
+    }
+  });
+});

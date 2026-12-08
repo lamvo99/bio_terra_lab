@@ -54,6 +54,22 @@ export const pt = {
     markDefs: [] as unknown[],
     children: [span(text)],
   }),
+  pLinks: (parts: Array<string | { text: string; href: string }>) => {
+    const markDefs: Array<{ _key: string; _type: "link"; href: string; openInNewTab: boolean }> = [];
+    const children = parts.map((part) => {
+      if (typeof part === "string") return span(part);
+      const linkKey = key("link");
+      markDefs.push({ _key: linkKey, _type: "link", href: part.href, openInNewTab: false });
+      return { ...span(part.text), marks: [linkKey] };
+    });
+    return {
+      _type: "block" as const,
+      _key: key("block"),
+      style: "normal",
+      markDefs,
+      children,
+    };
+  },
   quote: (text: string) => ({
     _type: "block" as const,
     _key: key("block"),
@@ -96,7 +112,12 @@ export const pt = {
       | "drainage-layers"
       | "moss-contact"
       | "epiphyte-mount"
-      | "paludarium-bank",
+      | "paludarium-bank"
+      | "gnat-life-cycle"
+      | "mite-damage"
+      | "root-health"
+      | "algae-vs-cyano"
+      | "anaerobic-zones",
     title: string,
     caption: string,
   ) => ({

@@ -585,6 +585,21 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - Confidence: well-supported.
 - Status: planned
 
+### Batch 1 QA record
+
+| Article | Body words | Meta | Diagram | Cover | Status |
+|---|---:|---:|---|---|---|
+| Fungus gnats | 1,215 | 155 | `gnat-life-cycle` | Katja Schulz, CC BY 2.0 | Draft |
+| Spider mites | 1,220 | 149 | `mite-damage` | Murielle Desrois, CC0 | Draft |
+| Root rot vs underwatering | 1,118 | 157 | `root-health` | Keith Williamson, CC BY 2.0 | Draft |
+| Algae on glass | 1,227 | 145 | `algae-vs-cyano` | Coughdrop12, CC BY-SA 4.0 | Draft |
+| Sour smell | 1,210 | 140 | `anaerobic-zones` | Burkhard Mücke, CC BY-SA 4.0 | Draft |
+
+- Inline internal links: 4 / 2 / 2 / 2 / 2, plus related plants, guides and articles.
+- All five are `status: draft` in Sanity; none appear on `/blog`.
+- Covers were opened and checked against the article before import; metadata and credits are stored in Sanity.
+- New diagrams are registered in the schema and the renderer; the body diagrams explain the mechanism rather than decorate it.
+
 ## 6. Audit rubric for existing articles and guides
 
 After the 30 new articles are drafted, every existing article and guide is scored against the same rubric. Each item is pass/fail with a note.
@@ -607,7 +622,7 @@ The audit output will be a table of every article and guide with scores and the 
 
 | Batch | Articles | Drafted | QA | Pushed to Sanity | Notes |
 |---|---|---|---|---|---|
-| 1 | 1–5 | — | — | — | — |
+| 1 | 1-5 | 5/5 | 5/5 pass | 5 drafts | 5 diagrams, 5 credited covers; 1,118–1,227 words |
 | 2 | 6–10 | — | — | — | — |
 | 3 | 11–15 | — | — | — | — |
 | 4 | 16–20 | — | — | — | — |

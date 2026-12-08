@@ -130,4 +130,39 @@ export const curatedImages: CuratedImage[] = [
     caption:
       "A front-opening display makes the miniature forest readable from the room. The planting is layered from moss floor to epiphyte-covered wood.",
   },
+  {
+    docId: "article-fungus-gnats-terrarium",
+    fileTitle: "File:Dark Fungus Gnat ovipositing - Flickr - treegrow.jpg",
+    alt: "A dark-winged fungus gnat standing on wet organic matter",
+    caption:
+      "Adults are weak fliers and often walk on the substrate. The larvae live in the top layer, where the moisture is.",
+  },
+  {
+    docId: "article-spider-mites-terrarium",
+    fileTitle: "File:Tetranychus urticae 45631339.jpg",
+    alt: "Fine spider-mite webbing covering a plant stem",
+    caption:
+      "Webbing appears after the mites have been feeding for a while. Check the leaf undersides before it reaches this stage.",
+  },
+  {
+    docId: "article-root-rot-vs-underwatering",
+    fileTitle: "File:Root-bound Chlorophytum comosum.jpg",
+    alt: "A dense root ball with pale, circling roots",
+    caption:
+      "Roots tell the story before the leaves do. Pale, firm roots are healthy; brown, soft roots are rot.",
+  },
+  {
+    docId: "article-algae-terrarium-glass",
+    fileTitle: "File:Green Algae Down Below.jpg",
+    alt: "Bright green algae growing underwater",
+    caption:
+      "Green algae in a water section. The same light and nutrient balance drives the film on terrarium glass.",
+  },
+  {
+    docId: "article-sour-smell-terrarium",
+    fileTitle: "File:Büro-Terrarium 03.jpg",
+    alt: "A front-opening terrarium with ferns, bromeliads and orchids on a mossy back wall",
+    caption:
+      "A closed terrarium holds moisture. The drainage layer is what keeps the lower substrate from going anaerobic.",
+  },
 ];

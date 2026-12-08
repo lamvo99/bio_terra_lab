@@ -12,6 +12,7 @@ interface ArticleInput {
   tags: string[];
   reading: number;
   difficulty: "beginner" | "intermediate" | "advanced";
+  status?: "draft" | "review" | "published" | "needs-update";
   plants?: string[];
   guides?: string[];
   articles?: string[];
@@ -38,7 +39,7 @@ function article(i: ArticleInput): SeedDocument {
     relatedArticles: (i.articles ?? []).map((a) => ref(`article-${a}`)),
     body: body(i.content),
     editorialConfidence: i.confidence ?? "well-supported",
-    status: "published",
+    status: i.status ?? "published",
     publishedAt: isoDate(50),
     updatedAt: isoDate(9),
     lastReviewedAt: REVIEW_DATE,
@@ -942,6 +943,682 @@ export const articles: SeedDocument[] = [
       pt.p(
         "If humidity keeps swinging, use the humidity planner to match the enclosure and plant group. If you are still choosing plants, check their light and moisture records before planting.",
       ),
+    ],
+  }),
+
+  article({
+    id: "fungus-gnats-terrarium",
+    title: "Fungus Gnats in a Terrarium: Why They Return and How to Stop Them",
+    summary:
+      "Fungus gnats are a moisture problem, not just a fly problem. How the cycle works, why traps fail alone, and how to break it without wrecking the terrarium.",
+    category: "troubleshooting",
+    tags: ["pests", "humidity", "substrate"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["fittonia-albivenis", "peperomia-caperata"],
+    guides: ["cleanup-crew", "troubleshoot-terrarium", "humidity-without-mould"],
+    articles: ["preventing-mold", "how-often-to-water-a-terrarium"],
+    sources: ["clemson-hgic", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "Fungus gnats rarely arrive as a swarm. You notice one dark fly walking on the glass, then another, and by the time a sticky trap is up there are larvae working in the top layer of the substrate. The adults are the visible part of a cycle that is mostly happening below the surface.",
+      ),
+      pt.p(
+        "Calling them fruit flies sends people down the wrong path. Fruit flies are drawn to ripe fruit and fermenting sugar; fungus gnats are drawn to wet, organic substrate and the fungi that grow in it. A terrarium is an excellent nursery.",
+      ),
+      pt.p(
+        "The useful question is not how to kill the flies. It is why the top layer is staying wet long enough for them to breed. Answer that and the population collapses. Skip it and you will be buying traps every month.",
+      ),
+      pt.h2("What you are actually seeing"),
+      pt.p(
+        "Fungus gnats are small, dark, mosquito-like flies in the family Sciaridae. They are weak fliers. In a terrarium they tend to walk on the glass, run across the substrate or gather near the lid rather than fly in a straight line. The adults live for roughly a week and do not bite. The damage comes from the larvae: small, clear-headed, legless worms in the top few centimetres of wet substrate. They feed on fungi, algae, decaying organic matter and, when those run short, fine root hairs.",
+      ),
+      pt.p(
+        "A few larvae in a rich new build are not a crisis. A population that keeps producing adults for a month is a moisture and organic-matter problem, and it usually points to a substrate that is staying wet below the surface.",
+      ),
+      pt.h2("The life cycle in a closed container"),
+      pt.p(
+        "Eggs are laid in damp organic matter, usually within the top centimetre. Larvae feed for roughly two to three weeks depending on temperature, then pupate near the surface. Adults emerge, mate and start again. In a warm room the whole cycle can run in about three to four weeks; in a cool room it stretches out.",
+      ),
+      pt.p(
+        "A sealed terrarium does not exclude them. Eggs and larvae arrive on nursery plants, in bagged substrate, on cork or wood, or through a vent. The lid keeps humidity in, which is exactly what the larvae need. The first generation often appears two weeks after a new plant goes in.",
+      ),
+      pt.diagram(
+        "gnat-life-cycle",
+        "The cycle runs through the top layer",
+        "Adults lay eggs in wet organic matter. Larvae feed in the top few centimetres, pupate, and emerge as adults in roughly three to four weeks in a warm room.",
+      ),
+      pt.h2("Why sticky traps alone fail"),
+      pt.p(
+        "Yellow sticky traps catch adults. They are useful for monitoring and for reducing the number of egg-laying females, but they do not touch the larvae that are already feeding. If the substrate stays wet, the next generation is already in progress. Traps also catch other small insects, so a full trap is not proof that the gnats are winning.",
+      ),
+      pt.p(
+        "Place traps close to the substrate, not high near the lid. Replace them when they are covered in dust and catch nothing. Use the count as a trend, not a score.",
+      ),
+      pt.h2("Dry the surface without killing the plants"),
+      pt.p(
+        "The single most effective change is to let the top one to two centimetres of substrate dry between waterings. That is harder in a sealed jar than in an open bowl, but it is still possible. Water at the edges, not over the whole surface. Stop misting for two weeks. Open the lid for longer each day. If the container has a drainage layer, check that water is not sitting in it.",
+      ),
+      pt.p(
+        "Do not bake the terrarium or put it in direct sun to dry it. You will cook the plants and the moss before the substrate dries. Aim for a surface that is dry to the touch while the layer below remains cool and moist. A bamboo skewer or a finger tells you more than the glass does.",
+      ),
+      pt.table("Where the moisture is coming from", [
+        ["Source", "What it does", "What to change"],
+        ["Watering on a calendar", "Keeps the lower layer saturated", "Check the substrate before watering"],
+        ["Rich compost or fresh leaf litter", "Feeds larvae and holds water", "Use a leaner mix; remove wet litter"],
+        ["Blocked drainage layer", "Bottom stays waterlogged", "Siphon or rebuild"],
+        ["Condensation dripping from the lid", "Surface never dries", "Vent more; wipe the lid"],
+        ["Daily misting", "Surface stays damp", "Mist less; water the substrate instead"],
+      ]),
+      pt.h2("What to do with the larvae"),
+      pt.p(
+        "If the population is small, drying the surface plus traps may be enough. If it persists, there are a few options, each with a trade-off.",
+      ),
+      pt.p(
+        "Bt israelensis, often sold as mosquito dunks or granules, is a biological control that kills fungus gnat larvae. In a terrarium, soak a small piece in water and apply that water to the substrate rather than burying the dunk. It is specific to fly larvae and does not harm plants or springtails, but it also does not fix a wet substrate. Treat it as a bridge, not a routine.",
+      ),
+      pt.p(
+        "Beneficial nematodes are another option for houseplants, but they need a consistently moist soil environment and are difficult to manage in a small sealed container. Hydrogen peroxide drenches are widely repeated online; they can damage fine roots and microfauna and are not a reliable cure. Insecticides are a poor fit indoors, especially in a closed system where residues persist.",
+      ),
+      pt.p(
+        "Repotting is the decisive option. If the substrate is old, compacted or sour, replace it, rinse the roots and start with a leaner mix. That removes the breeding site instead of chasing adults.",
+      ),
+      pt.h2("Springtails and the cleanup crew"),
+      pt.pLinks([
+        "Springtails eat fungi and fine detritus. They do not eat gnat larvae, but a healthy springtail population makes the substrate less fungal and less attractive to gnats. The catch is that springtails need moisture; adding them to a wet, airless substrate just moves the problem around. Read the ",
+        { text: "cleanup crew guide", href: "/guides/cleanup-crew" },
+        " before adding animals.",
+      ]),
+      pt.h2("Prevention that fits a terrarium"),
+      pt.ul([
+        "Quarantine new plants for two weeks and inspect the top of the root ball and the drainage holes.",
+        "Use a lean, free-draining mix rather than rich compost.",
+        "Keep the drainage layer working and siphon standing water.",
+        "Remove dead leaves before they become a wet mat.",
+        "Water by substrate feel, not by calendar.",
+        "Vent the container, especially after misting.",
+        "Do not overfeed a bioactive system; uneaten food feeds gnats and mould.",
+      ]),
+      pt.h2("When to rebuild"),
+      pt.p(
+        "Rebuild when the population survives two rounds of drying and trapping, when the substrate smells sour, or when you can see larvae in the drainage layer. At that point the substrate is the habitat, and replacing it is faster than treating it. The rebuild sequence in the drainage guide is the same one you would use for a waterlogged jar.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Are fungus gnats harmful to plants?"),
+      pt.p(
+        "The adults are harmless. Larvae can damage fine roots in large numbers, and the wet conditions that suit them also suit root rot. Treat a persistent population as a signal, not just a nuisance.",
+      ),
+      pt.h3("Do potato slices or vinegar traps work?"),
+      pt.p(
+        "Potato slices can attract larvae and make them easier to inspect, but they are not a control. Vinegar traps are for fruit flies and catch very little in a terrarium. Sticky traps are the more useful monitoring tool.",
+      ),
+      pt.h3("Will they go away if I stop watering?"),
+      pt.p(
+        "Often, yes, if the substrate can dry. In a sealed jar you may need to vent more, water at the edges and accept a slower dry-down. If the base stays wet, the cycle continues.",
+      ),
+      pt.h3("Can I use mosquito dunks in a terrarium?"),
+      pt.p(
+        "Bt israelensis is the active ingredient to look for. Use a small amount, applied as water, and do not rely on it to fix the moisture problem. It is a helpful bridge while the substrate dries.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If you are not sure whether the flies are fungus gnats or fruit flies, use the ",
+        { text: "symptom checker", href: "/tools/symptom-checker" },
+        ". If the substrate is staying wet, read the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " and the ",
+        { text: "humidity guide", href: "/guides/humidity-without-mould" },
+        " before adding anything else.",
+      ]),
+    ],
+  }),
+  article({
+    id: "spider-mites-terrarium",
+    title: "Spider Mites on Terrarium Plants: Early Signs and Treatment",
+    summary:
+      "Spider mites look like dust until the webbing appears. How to spot the damage, why humidity is not a cure, and a repeatable three-week treatment plan.",
+    category: "troubleshooting",
+    tags: ["pests", "ferns", "houseplants"],
+    reading: 7,
+    difficulty: "intermediate",
+    status: "draft",
+    plants: ["ficus-pumila", "fittonia-albivenis", "nephrolepis-exaltata"],
+    guides: ["troubleshoot-terrarium", "choose-plants"],
+    articles: ["ferns-for-humid-spaces", "preventing-mold"],
+    sources: ["clemson-hgic", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "The leaf looked dusty. It was not. A week later there was fine webbing between the leaf and the stem, and the underside was covered in pale speckles. By then the mites had been feeding for a while.",
+      ),
+      pt.p(
+        "Spider mites are small enough to look like a smudge or a bit of grit. They feed by piercing cells and removing the contents, which leaves the stippled, washed-out look that people mistake for dust, hard water or poor light. The mites themselves are usually on the underside, along the midrib or in the angle where the leaf meets the stem.",
+      ),
+      pt.p(
+        "A humid terrarium is not automatically safe. Mites can arrive on a new plant, survive in a greenhouse, and build a population in a warm room before the container is even closed. The goal is to catch them while the damage is still cosmetic.",
+      ),
+      pt.h2("Mite damage vs dust"),
+      pt.p(
+        "Dust sits on the leaf and wipes off. Stippling does not. Hold the leaf up to the light: mite damage looks like tiny pale dots clustered between the veins, often with a bronzed or grey cast. Fine silk appears in the leaf axils, along the edge or between the leaf and the glass. A hand lens makes the difference obvious.",
+      ),
+      pt.diagram(
+        "mite-damage",
+        "Stippling is damage, not dust",
+        "Spider mites remove cell contents from the underside, leaving pale speckles that do not wipe off. Webbing appears in leaf axils and along the edges.",
+      ),
+      pt.h2("Why a humid terrarium still gets mites"),
+      pt.p(
+        "The old advice that spider mites only thrive in dry air is too simple. Many species do better in warm, dry conditions, but they also persist in humid greenhouses and sealed containers. What matters is the leaf boundary layer, the plant's stress level and whether new plants were quarantined. A closed jar can be humid overall and still have warm, still air around a leaf.",
+      ),
+      pt.p(
+        "Mites also exploit overcrowding. When leaves touch each other and the glass, they have protected runways and a microclimate that stays stable. A scape that looks full on day one can become a mite nursery by month three.",
+      ),
+      pt.h2("Where to look"),
+      pt.p(
+        "Check the undersides of the oldest leaves first, then the newest growth. Look at ferns, Ficus, Fittonia and anything with soft leaves. On ferns, damage often shows as brown, papery patches before webbing is visible. On Ficus, look along the midrib and where the leaf meets the stem.",
+      ),
+      pt.p(
+        "Also check the glass. Mites can walk across the inside surface and use the film of condensation as a bridge. If you find them on one plant, inspect everything within reach before treating.",
+      ),
+      pt.h2("Isolate first"),
+      pt.p(
+        "Remove the affected plant from the display if you can do it without tearing the scape. Put it in a clear bag or a separate container, label the date and keep it away from the rest of the collection. Do not move it around the room while you decide what to do; that is how mites travel.",
+      ),
+      pt.p(
+        "If the plant is rooted into the scape, isolate the whole container instead. Treat it last, after you have inspected the others, and change your clothes or wash your hands before working on a clean build.",
+      ),
+      pt.h2("Physical treatment that works"),
+      pt.p(
+        "For a light infestation, physical removal is often enough. Take the plant to the sink, support the root ball and rinse the undersides of the leaves with a gentle stream of room-temperature water. Repeat every three days for two to three weeks, because the eggs hatch in cycles. Wipe the leaves with a damp cloth between rinses and clean the glass.",
+      ),
+      pt.p(
+        "Insecticidal soap can work on houseplants, but it is easy to burn tender leaves and it is a poor fit for a sealed terrarium. If you use it, test one leaf first, keep it away from moss and ferns, and follow the label. Do not spray a closed container and close it again; the residue and humidity stay in the air.",
+      ),
+      pt.p(
+        "Predatory mites are a biological option for a persistent infestation in a larger collection. They need humidity and a food source, and they are not a good match for a small sealed jar. For a single terrarium, repeated rinsing and isolation are usually more practical.",
+      ),
+      pt.h2("Humidity and airflow"),
+      pt.p(
+        "Raising humidity helps the plant cope, but it does not reliably kill mites. Keep the container humid enough for the species, increase airflow for an hour a day and avoid wetting the foliage in the evening. Dry the leaves before the cooler night if you mist.",
+      ),
+      pt.p(
+        "Do not seal a wet container to smother the mites. You are more likely to rot the plant than to end the infestation. The same airflow that helps the plant also makes the leaf surface less stable for mites.",
+      ),
+      pt.h2("When to discard"),
+      pt.p(
+        "Discard when the plant is already collapsing, when the growing point is covered in webbing, or when the infestation returns after two full treatment cycles. A severely damaged plant is a reservoir, and a replacement is cheaper than months of chasing.",
+      ),
+      pt.p(
+        "Take cuttings only from clean growth, and inspect them under a lens before rooting. If the parent plant had mites, assume the cuttings can too.",
+      ),
+      pt.h2("Prevention"),
+      pt.ul([
+        "Quarantine every new plant for at least two weeks.",
+        "Inspect leaf undersides before the plant goes into the scape.",
+        "Leave space between leaves and the glass.",
+        "Keep plants unstressed: correct light, moisture and airflow.",
+        "Clean tools and pots between plants.",
+        "Check the oldest leaves monthly, not just the new growth.",
+      ]),
+      pt.h2("A treatment calendar"),
+      pt.table("Three weeks of checking", [
+        ["When", "Action", "What to record"],
+        ["Day 1", "Isolate, rinse undersides, clean the glass", "Number of plants affected"],
+        ["Day 4", "Rinse again, inspect new growth", "New webbing or live mites"],
+        ["Day 7", "Rinse, check the leaf axils", "Whether stippling is spreading"],
+        ["Day 10", "Rinse, inspect the clean plants", "Any sign on neighbouring plants"],
+        ["Day 14", "Rinse, decide whether to continue", "Two clear checks in a row"],
+        ["Day 21", "Final inspection before returning", "No live mites, no new damage"],
+      ]),
+      pt.p(
+        "The calendar matters because eggs hatch in waves. A single rinse kills the active mites but leaves the next generation. Three weeks of repeated checks is tedious; it is also the difference between ending the infestation and starting it again.",
+      ),
+      pt.h2("Springtails, predatory mites and other helpers"),
+      pt.p(
+        "Springtails do not eat spider mites. They process fungi and fine detritus, and they may compete with mites for surface space, but they are not a treatment. Predatory mites are a different animal: they hunt spider mites and can be useful in a larger collection, but they need humidity and a steady food supply, and they are a poor fit for a small sealed jar.",
+      ),
+      pt.p(
+        "Do not release ladybirds or lacewing larvae into a terrarium. They need space, food and a way out. A contained jar is not a suitable habitat, and the population will die after the mites are gone.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can spider mites live in a closed terrarium?"),
+      pt.p(
+        "Yes. They arrive on plants and can survive in humid conditions, especially in warm, still air. A sealed lid is not a barrier.",
+      ),
+      pt.h3("Are the tiny moving specks definitely mites?"),
+      pt.p(
+        "Not always. Springtails, soil mites and booklice are also small. Spider mites move slowly on the leaf, leave webbing and cause stippling. Use a lens and look at the damage pattern, not just the movement.",
+      ),
+      pt.h3("Does neem oil work?"),
+      pt.p(
+        "Neem can suppress mites, but it is not a clean fix in a terrarium. It can damage tender foliage, affect beneficial microfauna and leave a residue. Physical removal and quarantine are safer first steps.",
+      ),
+      pt.h3("Should I throw out the substrate?"),
+      pt.p(
+        "Usually not for spider mites alone. They live on the plant, not deep in the substrate. If the plant is heavily infested and the scape is small, replacing the plant is more decisive than replacing the mix.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If you are unsure whether the damage is mites, dust or algae, use the ",
+        { text: "symptom checker", href: "/tools/symptom-checker" },
+        ". If the plant is a fern, read the ",
+        { text: "fern guide", href: "/blog/ferns-for-humid-spaces" },
+        " before treating, because ferns are easy to burn.",
+      ]),
+    ],
+  }),
+  article({
+    id: "root-rot-vs-underwatering",
+    title: "Root Rot in a Terrarium: How to Tell It Apart from Underwatering",
+    summary:
+      "Limp leaves can mean root rot or drought. Use smell, stem firmness, substrate texture and a root check to tell them apart, then follow the right rescue plan.",
+    category: "troubleshooting",
+    tags: ["drainage", "substrate", "closed-terrarium"],
+    reading: 8,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["peperomia-caperata", "fittonia-albivenis", "begonia-rex"],
+    guides: ["drainage-layer", "troubleshoot-terrarium"],
+    articles: ["how-often-to-water-a-terrarium", "drainage-and-substrate", "preventing-mold"],
+    sources: ["clemson-hgic", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "A limp plant is not a diagnosis. Both root rot and underwatering make leaves droop, fade and curl, and both can make a plant drop its oldest leaves. If you water a rotted plant because it looks thirsty, you speed up the decline. If you wait on a genuinely dry plant, it may not recover.",
+      ),
+      pt.p(
+        "The difference is in the details: the smell, the firmness of the stem, the texture of the substrate and what the roots look like when you lift the plant. A ten-minute check is usually enough to decide which way to go.",
+      ),
+      pt.h2("Two failures that look alike"),
+      pt.table("Reading the same symptom", [
+        ["Signal", "Root rot", "Underwatering"],
+        ["Leaves", "Limp, yellow, may drop green leaves", "Crisp, curling, dry edges"],
+        ["Stem base", "Soft, dark, may smell", "Firm, maybe wrinkled"],
+        ["Substrate", "Wet at depth, compacted", "Dry, pulling away from the glass"],
+        ["Smell", "Sour or sewage-like", "Earthy, or no smell"],
+        ["Roots", "Brown, mushy, sheath slips", "Pale, dry, brittle"],
+      ]),
+      pt.h2("The smell test"),
+      pt.p(
+        "Open the lid and smell the air just above the substrate. Fresh, earthy and slightly mossy is normal. A sour, sewage or strongly fungal smell is not. Do not cover it with charcoal or fragrance; the smell is information.",
+      ),
+      pt.p(
+        "If the smell is only at the surface and the substrate below is crumbly, you may be dealing with a surface mould or a wet leaf, not root rot. If the smell is strong at the drainage layer, the lower substrate is anaerobic.",
+      ),
+      pt.h2("Stem and crown checks"),
+      pt.p(
+        "Hold the plant at the base and rock it gently. A healthy plant feels anchored. A rotted plant may lift out of the substrate with almost no resistance. Look at the stem where it meets the soil: black, soft tissue is rot. A firm stem with dry, crispy leaves points the other way.",
+      ),
+      pt.p(
+        "For rosette plants, check the crown. Water sitting in the growing point can rot the centre while the outer leaves still look fine. If the crown is black and soft, the plant is in trouble even if the pot is not wet.",
+      ),
+      pt.h2("Reading the substrate"),
+      pt.p(
+        "Push a finger or a bamboo skewer two to three centimetres into the mix. It should feel cool and moist, not dripping. Squeeze a handful: it should hold its shape for a moment and then crumble. A ball that stays wet and compacted is holding too much water. A mix that is dusty and pulls away from the glass is too dry.",
+      ),
+      pt.diagram(
+        "root-health",
+        "Roots tell you which problem you have",
+        "Healthy roots are firm and pale in a crumbly mix. Rotted roots are brown, soft and sitting in a dark, wet layer with little air.",
+      ),
+      pt.h2("Emergency triage"),
+      pt.ol([
+        "Stop watering and open the container wide.",
+        "Check the drainage layer for standing water.",
+        "Lift the plant and inspect the roots.",
+        "Cut away brown, soft roots with clean scissors.",
+        "Repot into fresh, free-draining mix at the same height.",
+        "Keep the plant humid but not wet for two weeks.",
+      ]),
+      pt.p(
+        "If the roots are pale and firm but the leaves are limp, the problem may be drought, heat or a root disturbance from recent planting. Water slowly at the edge, let it soak in and wait a day before adding more.",
+      ),
+      pt.h2("Rescuing a plant with partial roots"),
+      pt.p(
+        "A plant with some healthy roots can recover. Use a small container so the remaining roots are not sitting in a large volume of wet mix. Keep the substrate barely damp, put the plant in bright diffuse light and do not fertilise. A clear plastic bag over the top for a week can reduce transpiration, but open it daily to exchange air.",
+      ),
+      pt.p(
+        "Expect slow growth for a month. New leaves are the sign that the root system is working again. If the stem continues to soften, the plant is not recoverable.",
+      ),
+      pt.h2("Rebuilding the substrate"),
+      pt.p(
+        "If most of the root system is gone, or the substrate is sour and compacted, rebuild. Save the healthy tops as cuttings if the species propagates easily, discard the old mix and clean the container. Reusing a wet, anaerobic substrate is how the same problem returns.",
+      ),
+      pt.h2("Prevention"),
+      pt.ul([
+        "Water by substrate feel, not by calendar.",
+        "Keep a drainage layer and a mesh separation.",
+        "Use a mix that holds structure: bark, pumice and coir, not fine compost alone.",
+        "Leave the crown above the substrate line.",
+        "Vent the container and keep air moving.",
+        "Do not bury a plant deeper to hide a leggy stem.",
+      ]),
+      pt.h2("A root check without repotting everything"),
+      pt.p(
+        "You do not always need to lift the plant. If the container has a drainage layer, look at the water line and smell the aggregate. If the plant sits near the glass, check the substrate at the edge: dark, slimy mix against the glass is a bad sign. A gentle tug at the base tells you whether the roots are anchored. If the stem lifts with almost no resistance, stop tugging and inspect properly.",
+      ),
+      pt.p(
+        "For a plant rooted into a scape, lift the whole root ball with a spoon or a small fork rather than pulling the stem. Keep the root ball intact until you can see the outer roots. If the outer roots are pale and firm, the problem may be at the crown or above the substrate, not in the root zone.",
+      ),
+      pt.h2("What recovery actually looks like"),
+      pt.table("A realistic recovery timeline", [
+        ["When", "What you may see", "What it means"],
+        ["Day 1–3", "Leaves still limp, some yellowing", "Transplant shock; not a failure yet"],
+        ["Week 1", "No new growth, old leaves may drop", "Roots are rebuilding; keep it barely damp"],
+        ["Week 2–3", "First new leaf or bud", "The root system is working again"],
+        ["Week 4–6", "Firmer stems, smaller but stable leaves", "Gradual recovery; do not rush fertiliser"],
+      ]),
+      pt.p(
+        "Do not fertilise a recovering plant. It has few roots and cannot use the nutrients; the excess feeds algae and mould. Wait until there is a full new flush of growth, then use a very dilute feed if the plant looks pale.",
+      ),
+      pt.h2("Temperature and airflow change the risk"),
+      pt.p(
+        "A cool, wet substrate is more dangerous than a warm, moist one because roots use less water and the mix stays saturated for longer. A warm room with stagnant air is also risky: the plant transpires, the substrate stays wet and the oxygen drops. The safest combination is a moderate temperature, a free-draining mix and gentle air exchange.",
+      ),
+      pt.p(
+        "If the container sits against a cold window in winter, move it back a little. Condensation on the inside of the glass is normal; water running down the glass all day is not. Wipe the glass and vent the container rather than adding a heater.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can root rot recover on its own?"),
+      pt.p(
+        "Occasionally, if only a few fine roots are affected and the substrate dries. More often it spreads. Lifting the plant and cutting the damaged roots gives it a real chance.",
+      ),
+      pt.h3("Should I water a limp plant?"),
+      pt.p(
+        "Check the substrate first. If it is wet at depth and smells sour, water makes it worse. If it is dry and the leaves are crisp, water slowly and wait.",
+      ),
+      pt.h3("Does charcoal stop root rot?"),
+      pt.p(
+        "No. Charcoal can adsorb some odours, but it cannot restore oxygen to a saturated substrate. Drainage, a better mix and less water are the fixes.",
+      ),
+      pt.h3("Can I reuse the old substrate after drying it?"),
+      pt.p(
+        "For a small ornamental terrarium, it is rarely worth it. The structure has collapsed and the organic matter is breaking down. Use fresh mix and compost the old substrate.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If the plant is still alive but you are not sure what caused the collapse, run the ",
+        { text: "symptom checker", href: "/tools/symptom-checker" },
+        ". If the drainage layer is full, read the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " before you replant.",
+      ]),
+    ],
+  }),
+  article({
+    id: "algae-terrarium-glass",
+    title: "Algae on Terrarium Glass: Causes, Cleaning and Long-Term Balance",
+    summary:
+      "Green film on the glass is a light and nutrient problem, not just a cleaning problem. How to tell algae from cyanobacteria and stop it returning.",
+    category: "troubleshooting",
+    tags: ["lighting", "closed-terrarium", "substrate"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["anubias-barteri-nana", "taxiphyllum-barbieri"],
+    guides: ["maintain-terrarium", "troubleshoot-terrarium"],
+    articles: ["preventing-mold", "open-vs-closed"],
+    sources: ["wsu-houseplants", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "A green haze on the glass is not a cleaning failure. It is a sign that light, water and nutrients are arriving faster than the plants can use them. Cleaning the glass removes the evidence; changing the balance removes the cause.",
+      ),
+      pt.p(
+        "The first step is to identify what is growing. Green algae, cyanobacteria and hard-water film look similar in a photograph and behave very differently. Cleaning them the same way is why some terrariums stay cloudy for months.",
+      ),
+      pt.h2("Identify the film"),
+      pt.p(
+        "Green algae is usually a soft, green film on the glass, often strongest on the side facing the light. It wipes off easily and does not smell. Cyanobacteria is a dark green, blue-green or brownish mat on the substrate, wood or waterline. It can look slimy, lift in sheets and smell unpleasant. Hard-water film is white, chalky and crusty; it does not wipe away with water alone.",
+      ),
+      pt.diagram(
+        "algae-vs-cyano",
+        "Algae and cyanobacteria are different problems",
+        "Algae need light and grow as a green film on glass. Cyanobacteria form a dark mat on the substrate or waterline and often smell unpleasant.",
+      ),
+      pt.table("Three films that look alike", [
+        ["Film", "Where it grows", "Texture", "Smell"],
+        ["Green algae", "Glass, hardscape, near light", "Soft film", "None"],
+        ["Cyanobacteria", "Substrate, waterline, still water", "Slimy mat", "Often unpleasant"],
+        ["Hard-water film", "Glass, rim, leaves", "Chalky crust", "None"],
+      ]),
+      pt.h2("Cleaning without scratches"),
+      pt.p(
+        "Use a soft, clean cloth or a plastic scraper. Avoid kitchen scourers, steel wool and abrasive powders; they scratch glass and ruin acrylic. Do not use household glass cleaner inside a terrarium. A dilute vinegar solution can dissolve mineral film, but rinse the surface with water afterwards and keep it away from roots and moss.",
+      ),
+      pt.p(
+        "Work from the top down and wipe the scraper after each pass. If algae is thick, remove it with a paper towel first so you are not spreading it across the glass. Clean the lid as well; condensation carries nutrients and spores back down.",
+      ),
+      pt.h2("Light and photoperiod"),
+      pt.p(
+        "Algae respond to light faster than most terrarium plants do. If the glass greens within a week of cleaning, reduce the photoperiod or diffuse the light before adding anything else. A container on a sunny sill can receive several times more light in summer than in winter; the algae bloom is often seasonal.",
+      ),
+      pt.p(
+        "Do not solve it by turning the light off for a week. The plants slow down, the algae often return and the moss may brown. Reduce the intensity or duration gradually and keep a consistent daily cycle. The lighting planner can help you choose a realistic photoperiod for the plant group.",
+      ),
+      pt.h2("Nutrients and feeding"),
+      pt.p(
+        "Algae need nutrients as well as light. Over-fertilising, rich fresh compost, uneaten food, dead leaves and animal waste all feed it. In a closed terrarium, the nutrient load is whatever you put in at the start; every dead leaf adds to it. In a paludarium, fish waste and food are the main inputs.",
+      ),
+      pt.p(
+        "Do not add fertiliser to a terrarium with an algae problem. Remove dead tissue, feed less and do a partial water change in a water section. If the substrate is fresh and rich, give the plants time to root before judging the algae.",
+      ),
+      pt.h2("Water movement in a paludarium"),
+      pt.p(
+        "Still water is an algae invitation. A small pump, a filter outlet or even a gentle surface ripple keeps the water from stratifying and discourages cyanobacteria. Make sure the filter is accessible and clean it before flow drops. In a terrarium without a water section, airflow around the glass plays the same role.",
+      ),
+      pt.h2("Prevention that does not starve the plants"),
+      pt.ul([
+        "Keep enough plant mass to use the light you provide.",
+        "Clean the glass before the film becomes a mat.",
+        "Remove dead leaves and uneaten food promptly.",
+        "Avoid fertiliser unless a plant is genuinely deficient.",
+        "Use a consistent photoperiod rather than bursts of bright light.",
+        "In a paludarium, keep the filter running and change part of the water.",
+        "Add snails or shrimp only if the water volume and conditions suit them.",
+      ]),
+      pt.p(
+        "A cleanup crew can help in a paludarium, but it is not a substitute for light and nutrient control. Snails graze glass and surfaces; they do not remove the cause. In a small terrarium, manual cleaning is usually more reliable.",
+      ),
+      pt.h2("When to rebuild"),
+      pt.p(
+        "If cyanobacteria keeps returning across the substrate, if the lower layer smells sour, or if algae returns within days despite reduced light and cleaning, the substrate is the problem. Rebuild with a freer mix and a working drainage layer rather than cleaning the same surface every week.",
+      ),
+      pt.h2("A five-minute cleaning routine"),
+      pt.p(
+        "Once the balance is close, a weekly pass keeps the glass clear without turning cleaning into a project. Wipe the front and sides with a soft cloth, scrape the stubborn spots with a plastic blade, clean the lid and check the corners where condensation collects. Work top to bottom so debris falls onto the substrate rather than into a clean corner.",
+      ),
+      pt.p(
+        "Do not scrub moss or slow-growing leaves to remove algae. You will damage the surface you are trying to protect. If algae is growing on a plant, improve the light and nutrient balance; a physical scrub is a last resort.",
+      ),
+      pt.h2("When light is not the problem"),
+      pt.p(
+        "If the glass greens again within days after reducing light, look at nutrients. A rich new substrate, fertiliser, uneaten food, dead leaves or animal waste can all feed algae in moderate light. In a closed terrarium, the nutrient load is set at planting; in a paludarium, it arrives with every feed.",
+      ),
+      pt.p(
+        "Check the drainage layer too. A saturated base keeps organic matter breaking down and releases nutrients into the water film. Cleaning the glass without fixing the substrate is a weekly chore with no end.",
+      ),
+      pt.h2("Grazers are not a strategy"),
+      pt.p(
+        "Snails and shrimp can help in a paludarium with enough water volume, but they add waste and biosecurity risk, and they do not fix the light or nutrient imbalance. In a small terrarium, a snail may eat the moss you wanted to keep. Add animals only when the water section is stable and the species suits the tank.",
+      ),
+      pt.p(
+        "The same caution applies to algae-eating fish. They grow, produce waste and may disturb the bank. A planted paludarium with a filter and a sensible photoperiod needs less grazing than a bare tank, not more.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Cleaning with a dirty sponge that spreads algae back across the glass.",
+        "Using a kitchen scourer and leaving permanent scratches.",
+        "Turning the light off for a week and calling it a fix.",
+        "Adding fertiliser to a terrarium that already has an algae bloom.",
+        "Leaving dead leaves in the water section.",
+        "Sealing the lid tighter to keep humidity in when the substrate is already wet.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("Is algae harmful to terrarium plants?"),
+      pt.p(
+        "A light film is mostly cosmetic. A thick mat on the glass reduces light, and algae on moss or slow growers can smother them. Cyanobacteria is more serious because it signals low oxygen and poor water movement.",
+      ),
+      pt.h3("Can I use a magnet cleaner?"),
+      pt.p(
+        "Only if it is designed for glass and the pad is clean. A trapped grain of sand will scratch the surface. For acrylic, use a plastic scraper and plenty of water.",
+      ),
+      pt.h3("Does vinegar kill algae?"),
+      pt.p(
+        "It can help with mineral film and some surface algae, but it is not a systemic fix. Rinse thoroughly and keep it away from plant roots and moss.",
+      ),
+      pt.h3("Why does algae grow only on one side?"),
+      pt.p(
+        "That side receives more light or condensation. Rotating the container regularly evens out the exposure and makes the pattern easier to read.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If you are not sure whether the film is algae, cyanobacteria or mineral stain, use the ",
+        { text: "symptom checker", href: "/tools/symptom-checker" },
+        ". If light is the suspected driver, open the ",
+        { text: "lighting planner", href: "/tools/lighting-planner" },
+        " and compare your current photoperiod with the plant group.",
+      ]),
+    ],
+  }),
+  article({
+    id: "sour-smell-terrarium",
+    title: "Why a Terrarium Smells Sour (and What to Do in the First 48 Hours)",
+    summary:
+      "A sour terrarium smell means the substrate has gone anaerobic. A 48-hour triage, what can be saved, and when a rebuild is the honest choice.",
+    category: "troubleshooting",
+    tags: ["drainage", "mould", "closed-terrarium"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["peperomia-caperata", "fittonia-albivenis"],
+    guides: ["drainage-layer", "humidity-without-mould", "troubleshoot-terrarium"],
+    articles: ["drainage-and-substrate", "preventing-mold"],
+    sources: ["clemson-hgic", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "If opening the lid smells like a drain, the problem is oxygen. A sour, sewage or rotten-egg smell is not the smell of healthy soil. It is the smell of anaerobic bacteria working in a substrate that has lost its air spaces.",
+      ),
+      pt.p(
+        "This is different from the earthy smell of fresh substrate or the musty smell of surface mould. It is also more serious. Mould can sit on the surface while the root zone is still functioning. Anaerobic rot means the roots are already suffocating.",
+      ),
+      pt.p(
+        "The first 48 hours decide how much you can save. Acting quickly is better than waiting for the plant to collapse, because the smell often appears before the leaves do.",
+      ),
+      pt.h2("What the smell is telling you"),
+      pt.p(
+        "Anaerobic bacteria produce hydrogen sulphide and other volatile compounds when oxygen is low. The smell is a by-product of a substrate that is saturated and compacted, not a stain you can wipe away. Venting the top helps for an hour, but the lower layer stays airless until water drains or the mix is replaced.",
+      ),
+      pt.diagram(
+        "anaerobic-zones",
+        "A sour smell means the lower layer has no oxygen",
+        "Water fills the air spaces, oxygen drops with depth, and anaerobic bacteria produce hydrogen sulphide. Venting the top does not fix the bottom.",
+      ),
+      pt.table("Earthy vs sour vs fungal", [
+        ["Smell", "What it usually means", "First move"],
+        ["Fresh, earthy, mossy", "Normal substrate", "No action"],
+        ["Musty, mushroom-like", "Surface mould or fresh organic matter", "Remove mould, vent, dry the surface"],
+        ["Sour, sewage, rotten egg", "Anaerobic substrate", "Stop water, drain, inspect, rebuild if needed"],
+        ["Chemical or solvent", "Cleaner, glue or preservative", "Remove the source and ventilate"],
+      ]),
+      pt.h2("First 48 hours"),
+      pt.ol([
+        "Stop watering immediately.",
+        "Open the container and remove the lid for an hour.",
+        "Check the drainage layer for standing water.",
+        "Remove dead leaves, wet litter and any soft plant tissue.",
+        "Do not stir the deep substrate; that can spread the anaerobic layer.",
+        "Smell again after an hour. If the smell is still strong at depth, plan a rebuild.",
+      ]),
+      pt.p(
+        "If the container has an access point, siphon or tilt out the water in the drainage layer. If it does not, a paper towel wick can pull some water up from the reservoir, but it will not rescue a saturated substrate on its own.",
+      ),
+      pt.h2("Draining and venting"),
+      pt.p(
+        "Tilt the container carefully over a sink or a bowl, supporting the hardscape so it does not slide. Do not shake it; you will mix the anaerobic layer into the root zone. If the drainage layer is full, water may come out slowly. Give it time.",
+      ),
+      pt.p(
+        "After draining, leave the lid off in a bright, indirectly lit place for a few hours. Avoid direct sun. A small fan on the other side of the room can move air without blasting the plants. If the surface dries but the smell returns the next day, the lower layer is still the problem.",
+      ),
+      pt.h2("What can be saved"),
+      pt.p(
+        "Healthy plants with firm, pale roots can often be saved. Lift them, rinse the roots and remove any brown, soft tissue. Hardscape can be scrubbed and soaked; wood may need longer. Moss is usually discarded if it has been sitting on a sour layer, because the base is already dead even if the tips are green.",
+      ),
+      pt.p(
+        "Do not reuse the old substrate. It has lost structure and is full of the bacteria that caused the smell. Compost it or discard it, and clean the container before rebuilding.",
+      ),
+      pt.h2("When rebuilding is honest"),
+      pt.p(
+        "Rebuild if the smell returns within a day, if water is visible above the drainage stone after draining, if the substrate is compacted into a solid layer, or if most roots are brown. Patching a sour substrate with charcoal, more stone or a fragrance does not restore oxygen.",
+      ),
+      pt.h2("Rebuild checklist"),
+      pt.ol([
+        "Clean the container with water and a soft cloth; avoid soap residue.",
+        "Add fresh, rinsed drainage aggregate.",
+        "Cover it with mesh that reaches the walls.",
+        "Mix a fresh, free-draining substrate and moisten it lightly.",
+        "Replant healthy divisions at the correct depth.",
+        "Vent for the first week and water only when the surface dries.",
+      ]),
+      pt.h2("Prevention"),
+      pt.ul([
+        "Keep the drainage layer working and check it monthly.",
+        "Water less than you think, especially in a sealed container.",
+        "Use a mix with bark and pumice, not fine compost alone.",
+        "Avoid a deep substrate in a shallow container.",
+        "Remove dead leaves before they form a wet mat.",
+        "Do not seal a warm, wet container without air exchange.",
+      ]),
+      pt.h2("The drainage layer is your early warning"),
+      pt.p(
+        "A working drainage layer gives you a place to look before the plants show symptoms. Check the water line through the glass, smell the aggregate when you open the lid and look for a white mineral crust around the stones. If water sits above the stone for more than a day, the substrate is wicking it back up or the layer is blocked.",
+      ),
+      pt.p(
+        "If there is an access point, siphon the reservoir. If there is not, tilt the container and use a paper towel wick as a temporary measure. A permanent fix needs a drain point or a rebuild; a full reservoir will keep the lower substrate airless.",
+      ),
+      pt.h2("What not to do"),
+      pt.ul([
+        "Do not stir the deep substrate; you will mix the anaerobic layer into the root zone.",
+        "Do not add charcoal and close the lid; the smell may fade while the oxygen problem remains.",
+        "Do not perfume the room or use air freshener near the container.",
+        "Do not water to flush it through unless the container has a working drain.",
+        "Do not seal the lid to keep the humidity in while the substrate is wet.",
+        "Do not wait for the leaves to recover before acting; the smell is the earlier signal.",
+      ]),
+      pt.h2("Rebuilding without losing the scape"),
+      pt.p(
+        "You can often keep the hardscape and the healthy plants. Lift the plants, rinse the roots and cut away soft tissue. Scrub the wood and stone, then soak them in clean water for an hour. Clean the container with water and a soft cloth; avoid soap residue. Keep the moss only if it was on a healthy surface and the base is still green.",
+      ),
+      pt.p(
+        "Reassemble with fresh drainage, fresh mesh and a fresh mix. Do not reuse the old substrate as a bottom layer for the microbes. The microbes you want will colonise the new mix; the ones you do not want are already established in the old one.",
+      ),
+      pt.h2("A note on the smell and the room"),
+      pt.p(
+        "Hydrogen sulphide is the compound behind the rotten-egg smell. A small terrarium is not a major exposure risk, but do not hold your face over the opening and take a deep breath. Open a window, work in a ventilated room and take breaks if the smell is strong. If the container is large or the smell is intense, move it outside to drain before working on it.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Is a sour smell always root rot?"),
+      pt.p(
+        "Not always, but it is a serious warning. Surface mould can smell musty without the substrate going anaerobic. A sour or sewage smell at depth is the stronger signal.",
+      ),
+      pt.h3("Can charcoal remove the smell?"),
+      pt.p(
+        "It may mask it for a short time. It cannot restore oxygen or drain water. If the smell returns after charcoal, the substrate is still the problem.",
+      ),
+      pt.h3("Should I repot immediately?"),
+      pt.p(
+        "If the smell is strong at depth and the substrate is saturated, yes. If it is mild and the surface can dry, a 48-hour vent and drain is worth trying first.",
+      ),
+      pt.h3("Will the plants recover after a rebuild?"),
+      pt.p(
+        "Plants with healthy roots usually do. Expect some leaf loss and slow growth for a few weeks. Keep the new substrate barely damp, not wet.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If the smell comes with limp, yellowing plants, read the ",
+        { text: "root rot guide", href: "/blog/root-rot-vs-underwatering" },
+        ". If you are rebuilding, follow the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " so the new layer does not repeat the same mistake.",
+      ]),
     ],
   }),
 ];
