@@ -117,7 +117,11 @@ export const pt = {
       | "mite-damage"
       | "root-health"
       | "algae-vs-cyano"
-      | "anaerobic-zones",
+      | "anaerobic-zones"
+      | "particle-functions"
+      | "charcoal-saturation"
+      | "abg-layers"
+      | "coir-vs-peat",
     title: string,
     caption: string,
   ) => ({

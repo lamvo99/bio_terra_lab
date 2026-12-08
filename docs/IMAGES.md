@@ -56,6 +56,9 @@ The automatic importer is a discovery tool. A file-title match is not proof that
 ```bash
 npm run images:curated:dry        # show the reviewed plan
 npm run images:curated            # upload and patch the reviewed covers
+npm run images:inline             # insert reviewed material photos into draft article bodies
+npm run images:inline:commons     # download and insert reviewed Commons photos into article bodies
+npm run images:covers             # copy a reviewed material cover onto a draft article
 ```
 
 Each curated record stores the Commons file page, creator, licence, a note explaining what was checked and `verificationState: editor_verified`. If no truthful no-licence photograph exists, the record keeps its labelled “No verified photograph” plate or uses an original diagram.

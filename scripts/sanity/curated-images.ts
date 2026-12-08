@@ -165,4 +165,11 @@ export const curatedImages: CuratedImage[] = [
     caption:
       "A closed terrarium holds moisture. The drainage layer is what keeps the lower substrate from going anaerobic.",
   },
+  {
+    docId: "article-activated-charcoal-terrarium",
+    fileTitle: "File:Activated carbon.JPG",
+    alt: "Two glasses showing activated carbon removing colour from a red solution",
+    caption:
+      "Activated carbon adsorbs coloured compounds from a solution. In a terrarium, the air movement through a thin layer is much smaller.",
+  },
 ];

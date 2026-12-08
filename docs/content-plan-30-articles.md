@@ -596,9 +596,30 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 | Sour smell | 1,210 | 140 | `anaerobic-zones` | Burkhard Mücke, CC BY-SA 4.0 | Draft |
 
 - Inline internal links: 4 / 2 / 2 / 2 / 2, plus related plants, guides and articles.
+- Each article also received one inline photograph under the section it illustrates:
+  - fungus gnat macro (Katja Schulz, CC BY 2.0)
+  - spider mites and silk (Gilles San Martin, CC BY-SA 2.0)
+  - root ball (Beeblebrox, CC BY-SA 4.0)
+  - algae in stagnant water (Solasly, CC BY-SA 4.0)
+  - pumice drainage layer (Benjamint444, CC BY-SA 3.0)
 - All five are `status: draft` in Sanity; none appear on `/blog`.
 - Covers were opened and checked against the article before import; metadata and credits are stored in Sanity.
 - New diagrams are registered in the schema and the renderer; the body diagrams explain the mechanism rather than decorate it.
+
+### Batch 2 QA record
+
+| Article | Body words | Meta | Cover | Inline images | Diagram |
+|---|---:|---:|---|---:|---|
+| Akadama vs pumice vs lava rock | 1,125 | 147 | Pumice, CC BY-SA 3.0 | 2 | `particle-functions` |
+| Activated charcoal | 1,039 | 154 | Activated carbon demo, CC0 | 1 | `charcoal-saturation` |
+| Coco coir vs peat moss | 1,021 | 151 | Coir, CC BY-SA 3.0 | 1 | `coir-vs-peat` |
+| Perlite, vermiculite and sand | 1,035 | 141 | Perlite, CC BY-SA 3.0 | 2 | `particle-functions` |
+| ABG-style tropical mix | 1,025 | 140 | Bark, CC BY-SA 4.0 | 2 | `abg-layers` |
+
+- Eight inline photographs were inserted into the drafts, not just covers. Each one is placed under the section it illustrates.
+- The akadama image was sourced from an Openverse/Flickr CC BY 2.0 file and also fills the missing `material-akadama` cover.
+- All five remain `status: draft`; none are public.
+- Internal links checked against the full route inventory: 0 missing.
 
 ## 6. Audit rubric for existing articles and guides
 
@@ -623,7 +644,7 @@ The audit output will be a table of every article and guide with scores and the 
 | Batch | Articles | Drafted | QA | Pushed to Sanity | Notes |
 |---|---|---|---|---|---|
 | 1 | 1-5 | 5/5 | 5/5 pass | 5 drafts | 5 diagrams, 5 credited covers; 1,118–1,227 words |
-| 2 | 6–10 | — | — | — | — |
+| 2 | 6-10 | 5/5 | 5/5 pass | 5 drafts | 8 inline images, 5 covers, 4 diagrams; 1,021–1,125 words |
 | 3 | 11–15 | — | — | — | — |
 | 4 | 16–20 | — | — | — | — |
 | 5 | 21–25 | — | — | — | — |

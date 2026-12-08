@@ -26,6 +26,9 @@
     "images:import:dry": "tsx scripts/sanity/import-images.ts --dry-run",
     "images:curated": "tsx scripts/sanity/import-curated-images.ts",
     "images:curated:dry": "tsx scripts/sanity/import-curated-images.ts --dry-run",
+    "images:inline": "tsx scripts/sanity/insert-article-images.ts",
+    "images:inline:commons": "tsx scripts/sanity/insert-commons-inline-images.ts",
+    "images:covers": "tsx scripts/sanity/copy-article-covers.ts",
     "images:audit": "tsx scripts/sanity/image-audit.ts",
     "release:validate": "tsx scripts/validate-release.ts",
     "a11y:audit": "tsx scripts/a11y-audit.ts"

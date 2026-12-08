@@ -1,0 +1,169 @@
+import fs from "node:fs";
+import { createClient } from "@sanity/client";
+
+const raw = fs.readFileSync(".env.local", "utf8");
+const env: Record<string, string> = {};
+for (const line of raw.split(/\r?\n/)) {
+  const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+  if (match) env[match[1]!] = match[2]!.replace(/^"|"$/g, "");
+}
+
+const client = createClient({
+  projectId: "ild69yhn",
+  dataset: "production",
+  apiVersion: "2026-05-25",
+  token: env.SANITY_API_TOKEN,
+  useCdn: false,
+});
+
+interface InlineSpec {
+  docId: string;
+  afterHeading: string;
+  sourceId: string;
+  alt: string;
+  caption: string;
+}
+
+const specs: InlineSpec[] = [
+  {
+    docId: "article-akadama-pumice-lava-rock",
+    afterHeading: "Akadama",
+    sourceId: "material-akadama",
+    alt: "Akadama granules around the base of a bonsai",
+    caption:
+      "Akadama is a fired clay granule. It holds water and nutrients, but it softens and breaks down faster than pumice or lava rock.",
+  },
+  {
+    docId: "article-akadama-pumice-lava-rock",
+    afterHeading: "Lava rock",
+    sourceId: "material-lava-rock",
+    alt: "Lava rock on a river bank",
+    caption: "Lava rock is rough and open. It grips a bank but can damage soft roots.",
+  },
+  {
+    docId: "article-activated-charcoal-terrarium",
+    afterHeading: "What activated charcoal does",
+    sourceId: "material-activated-charcoal",
+    alt: "A pile of activated carbon granules",
+    caption:
+      "Activated carbon has a huge internal pore surface. In a terrarium, the amount of air moving through a thin layer is small.",
+  },
+  {
+    docId: "article-coco-coir-vs-peat-moss",
+    afterHeading: "Sustainability",
+    sourceId: "material-peat-moss",
+    alt: "A peat bog below a hillside",
+    caption:
+      "Peat forms in waterlogged bogs. The horticultural product is finer and compacts more than coir.",
+  },
+  {
+    docId: "article-perlite-vermiculite-sand",
+    afterHeading: "Vermiculite",
+    sourceId: "material-vermiculite",
+    alt: "Vermiculite flakes",
+    caption: "Vermiculite holds water on its surface and compacts more than perlite.",
+  },
+  {
+    docId: "article-perlite-vermiculite-sand",
+    afterHeading: "Sand",
+    sourceId: "material-horticultural-sand",
+    alt: "Coarse sand grains",
+    caption: "Coarse sand has visible grains. Fine sand fills the gaps and reduces drainage.",
+  },
+  {
+    docId: "article-abg-mix-recipe",
+    afterHeading: "The jobs of each component",
+    sourceId: "material-coco-coir",
+    alt: "A close-up of a coconut coir block",
+    caption: "Coir is the water-holding base. Moisten and break up clumps before mixing.",
+  },
+  {
+    docId: "article-abg-mix-recipe",
+    afterHeading: "Substitutes that work",
+    sourceId: "material-sphagnum-moss",
+    alt: "Sphagnum moss",
+    caption: "Sphagnum holds moisture around roots and on the surface. Chop long strands so they mix evenly.",
+  },
+  {
+    docId: "article-sour-smell-terrarium",
+    afterHeading: "The drainage layer is your early warning",
+    sourceId: "material-pumice",
+    alt: "Pumice stones with visible pores",
+    caption:
+      "A drainage layer should stay open. If water sits in the aggregate, the substrate above it loses oxygen.",
+  },
+];
+
+interface ImageObject {
+  image?: { asset?: { _ref?: string } };
+  alt?: string;
+  creator?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  licenseName?: string;
+  licenseUrl?: string;
+  rightsStatus?: string;
+  attributionRequired?: boolean;
+}
+
+interface Block {
+  _type: string;
+  _key?: string;
+  style?: string;
+  children?: Array<{ text?: string }>;
+  internalNotes?: string;
+}
+
+function headingText(block: Block): string {
+  return (block.children ?? []).map((child) => child.text ?? "").join("");
+}
+
+async function main() {
+for (const [index, spec] of specs.entries()) {
+  const [doc, source] = await Promise.all([
+    client.fetch<{ _id: string; body?: Block[] } | null>(`*[_id == $id][0]{_id, body}`, { id: spec.docId }),
+    client.fetch<{ mainImage?: ImageObject } | null>(`*[_id == $id][0]{mainImage}`, { id: spec.sourceId }),
+  ]);
+  if (!doc?.body) throw new Error(`Article not found: ${spec.docId}`);
+  if (!source?.mainImage?.image?.asset?._ref) throw new Error(`Source image not found: ${spec.sourceId}`);
+  const already = doc.body.some(
+    (block) => block._type === "imageWithAlt" && (block.internalNotes ?? "").includes(spec.sourceId),
+  );
+  if (already) {
+    console.log("skip existing", spec.docId, "<-", spec.sourceId);
+    continue;
+  }
+
+  const headingIndex = doc.body.findIndex(
+    (block) => block._type === "block" && block.style === "h2" && headingText(block) === spec.afterHeading,
+  );
+  if (headingIndex < 0) throw new Error(`Heading not found: ${spec.afterHeading} in ${spec.docId}`);
+
+  const body = [...doc.body] as unknown as Array<Record<string, unknown>>;
+  body.splice(headingIndex + 1, 0, {
+    _type: "imageWithAlt",
+    _key: `inline-${index}-${spec.docId}`,
+    image: { _type: "image", asset: { _type: "reference", _ref: source.mainImage.image.asset._ref } },
+    alt: spec.alt,
+    caption: spec.caption,
+    creator: source.mainImage.creator,
+    sourceName: source.mainImage.sourceName ?? "Wikimedia Commons",
+    sourceUrl: source.mainImage.sourceUrl,
+    licenseName: source.mainImage.licenseName,
+    licenseUrl: source.mainImage.licenseUrl,
+    rightsStatus: source.mainImage.rightsStatus ?? "unknown",
+    attributionRequired: source.mainImage.attributionRequired ?? true,
+    verificationState: "editor_verified",
+    verifiedAt: "2026-12-08",
+    internalNotes: `Inline image copied from ${spec.sourceId}; caption rewritten for this article.`,
+  });
+
+  await client.patch(spec.docId).set({ body }).commit();
+  console.log("inserted", spec.docId, "<-", spec.sourceId, "after", spec.afterHeading);
+}
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

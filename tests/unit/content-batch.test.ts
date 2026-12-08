@@ -9,6 +9,16 @@ const batchOne = [
   "article-sour-smell-terrarium",
 ];
 
+const batchTwo = [
+  "article-akadama-pumice-lava-rock",
+  "article-activated-charcoal-terrarium",
+  "article-coco-coir-vs-peat-moss",
+  "article-perlite-vermiculite-sand",
+  "article-abg-mix-recipe",
+];
+
+const batchIds = [...batchOne, ...batchTwo];
+
 interface BlockChild {
   text?: string;
 }
@@ -37,11 +47,11 @@ function wordCount(body: Block[]): number {
     .filter(Boolean).length;
 }
 
-describe("batch 1 drafts", () => {
-  const drafts = (allDocuments as unknown as Draft[]).filter((doc) => batchOne.includes(doc._id));
+describe("draft batches", () => {
+  const drafts = (allDocuments as unknown as Draft[]).filter((doc) => batchIds.includes(doc._id));
 
-  it("contains all five batch-one articles", () => {
-    expect(drafts).toHaveLength(batchOne.length);
+  it("contains all ten drafted articles", () => {
+    expect(drafts).toHaveLength(batchIds.length);
   });
 
   it("keeps every draft between 1,000 and 2,000 words", () => {

@@ -1621,4 +1621,724 @@ export const articles: SeedDocument[] = [
       ]),
     ],
   }),
+
+  article({
+    id: "akadama-pumice-lava-rock",
+    title: "Akadama vs Pumice vs Lava Rock: Which Drainage Layer Works?",
+    summary:
+      "Akadama, pumice and lava rock are not interchangeable. Compare weight, pore space, water retention, cost and how each ages before copying a recipe.",
+    category: "materials-and-substrates",
+    tags: ["drainage", "substrate", "beginner"],
+    reading: 8,
+    difficulty: "beginner",
+    status: "draft",
+    guides: ["drainage-layer", "build-closed-terrarium"],
+    articles: ["drainage-and-substrate", "preventing-mold"],
+    sources: ["abg-vivarium", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "The drainage layer is the most over-prescribed part of a terrarium. Most guides give a depth and a material without explaining what the material is doing. Akadama, pumice and lava rock are all sold as drainage, but they behave differently in the hand, on the scale and after a year in a wet container.",
+      ),
+      pt.p(
+        "The useful question is not which one is best. It is which one suits this container, this mix and this watering habit. A light 20 cm jar and a heavy 60 cm tank do not need the same aggregate.",
+      ),
+      pt.h2("What a drainage layer is for"),
+      pt.p(
+        "A drainage layer is a buffer. It gives excess water somewhere to go and keeps the bottom of the substrate out of standing water. It also creates a reservoir of air spaces, which is why coarse material works and fine sand does not. It is not a filter, and it does not make a dense mix drain freely.",
+      ),
+      pt.p(
+        "The layer only works if the pores are connected. If fine particles wash down and fill the gaps, water stops moving and the reservoir becomes stagnant. That is why the mesh separation matters as much as the stone.",
+      ),
+      pt.diagram(
+        "particle-functions",
+        "Particle shape sets the job",
+        "Coarse, porous materials create air space. Fine sand fills the gaps. A drainage layer needs connected pores, not just a hard material.",
+      ),
+      pt.h2("Akadama"),
+      pt.p(
+        "Akadama is a fired clay granule used in bonsai. It holds water inside the granule, holds nutrients at its surface and breaks down slowly into smaller particles. That makes it useful in a mix, but it is not the most efficient use of space in a pure drainage layer.",
+      ),
+      pt.p(
+        "In a terrarium, akadama is better used as a structural component of the substrate than as the drainage reservoir. It is heavy when wet, expensive, and it eventually softens. If you already use it for bonsai, a thin layer can work; if you are buying a drainage material from scratch, pumice or lava rock usually gives more air space for the money.",
+      ),
+      pt.h2("Pumice"),
+      pt.p(
+        "Pumice is volcanic glass full of closed and open pores. It is light, rinses clean and keeps its structure for years. The open pores hold a little water and provide surface for microbes, while the spaces between the pieces do the drainage work.",
+      ),
+      pt.p(
+        "The main drawbacks are dust and float. Rinse it until the runoff is clear, and mix it into the substrate rather than leaving a dry layer on top. In a shallow container, a 2–3 cm layer is enough; deeper layers take growing space without adding much benefit.",
+      ),
+      pt.h2("Lava rock"),
+      pt.p(
+        "Lava rock is heavier and rougher than pumice. Its surface is open and irregular, which makes it good for microbial colonisation and for gripping a bank in a paludarium. It is also cheap and available in several grades.",
+      ),
+      pt.p(
+        "The rough edges can damage roots if you press plants against them, and the dust is abrasive. Rinse it well and use a mesh layer. In a glass container, lava rock also makes the build heavier; check the shelf before you fill a large tank.",
+      ),
+      pt.h2("Weight, cost and container choice"),
+      pt.table("A practical comparison", [
+        ["Material", "Weight", "Air space", "Water held", "Aging"],
+        ["Akadama", "Heavy wet", "Moderate", "High", "Softens and breaks down"],
+        ["Pumice", "Light", "High", "Moderate", "Stable for years"],
+        ["Lava rock", "Medium–heavy", "High", "Low–moderate", "Stable, rough edges"],
+        ["Coarse gravel", "Heavy", "High", "Low", "Stable, cheap"],
+      ]),
+      pt.p(
+        "A light jar on a shelf is easier with pumice. A paludarium bank needs the weight and grip of lava rock. A bonsai-style display may already have akadama in the mix, and a thin layer can be justified. The container decides more than the label on the bag.",
+      ),
+      pt.h2("Reuse and cleaning"),
+      pt.p(
+        "Pumice and lava rock can be rinsed and reused if they are not contaminated with roots, algae or soap. Sieve out the fines, rinse until the water runs clear and dry them before storage. Akadama is more fragile; once it has broken down, it is better composted than reused as drainage.",
+      ),
+      pt.p(
+        "Never clean any of these with household soap or disinfectant. The residue stays in the pores and is difficult to rinse out. Plain water and a soft brush are enough.",
+      ),
+      pt.h2("A decision table"),
+      pt.table("Choose by job", [
+        ["Job", "First choice", "Why"],
+        ["Light jar, easy to move", "Pumice", "High air space at low weight"],
+        ["Paludarium bank", "Lava rock", "Grips, heavy, open surface"],
+        ["Bonsai-style mix", "Akadama", "Water and nutrient holding"],
+        ["Budget build", "Coarse gravel or pumice", "Cheap, stable, easy to rinse"],
+        ["Shallow moss dish", "Thin pumice or no layer", "Do not sacrifice root depth"],
+      ]),
+      pt.h2("How the layer behaves after a year"),
+      pt.p(
+        "Pumice and lava rock are stable. They may collect roots, fines and biofilm, but the particles do not dissolve. Akadama is different: it softens, cracks and breaks into smaller pieces. Those fines migrate into the mesh and reduce the pore space the layer was supposed to provide.",
+      ),
+      pt.p(
+        "If you use akadama, inspect it at the first rebuild. Sieve out the broken material and replace it rather than rinsing it back into service. A layer that has turned to paste is no longer a drainage layer.",
+      ),
+      pt.p(
+        "Pumice and lava can be reused after rinsing, but roots and algae should be removed. Do not reuse aggregate from a sour or diseased build without cleaning it thoroughly and drying it.",
+      ),
+      pt.h2("Depth and mesh"),
+      pt.p(
+        "Two to four centimetres is enough for most containers. A shallow moss dish may need only one to two centimetres, because root depth matters more than reservoir volume. A deep paludarium bank may need a false bottom and a siphon point instead of a simple stone layer.",
+      ),
+      pt.p(
+        "The mesh is not optional. Cut it slightly wider than the container so it climbs the walls, and overlap the corners. If substrate can wash into the aggregate, the layer will clog from the top down and you will not see it until water stops moving.",
+      ),
+      pt.h2("Washing dust without soap"),
+      pt.p(
+        "Rinse the aggregate in a bucket until the runoff is clear. Akadama and lava rock produce a lot of dust; pumice less so. Swirl the material with your hand, pour off the cloudy water and repeat. Do not use soap or disinfectant; the pores hold residue.",
+      ),
+      pt.p(
+        "Wear a mask when handling a large bag of dry pumice or akadama. The dust is fine and unpleasant, and there is no reason to breathe it in a small room.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Using a thick layer of stone and calling it drainage without a mesh separation.",
+        "Putting fine sand at the bottom because it looks like a filter.",
+        "Mixing akadama, pumice and lava into one layer without knowing what each is doing.",
+        "Reusing broken-down akadama because it is expensive.",
+        "Judging the layer by colour instead of by water level and smell.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("Can I mix all three?"),
+      pt.p(
+        "Yes, but keep the jobs separate. A thin pumice or lava drainage layer under a mix that contains akadama is reasonable. Mixing all three into the drainage layer does not create a better reservoir; it just makes the layer harder to inspect.",
+      ),
+      pt.h3("Is akadama better than pumice?"),
+      pt.p(
+        "Not for drainage. Akadama holds water and nutrients; pumice holds more air. If the goal is a free-draining base, pumice or lava rock is the more direct choice.",
+      ),
+      pt.h3("Does the drainage layer need to be 5 cm deep?"),
+      pt.p(
+        "Usually not. Two to four centimetres is enough in most containers. A deeper layer takes away root space and can become a stagnant reservoir if there is no way to remove water.",
+      ),
+      pt.h3("Can I use aquarium gravel?"),
+      pt.p(
+        "Yes, if it is inert and rinsed. Avoid gravel with limestone or shells in a soft-water paludarium; it can raise hardness. Coarse, rounded gravel is easier on roots than sharp lava.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Use the ",
+        { text: "substrate calculator", href: "/tools/substrate-calculator" },
+        " to turn the layer depth into litres, then read the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " for the mesh and false-bottom details.",
+      ]),
+    ],
+  }),
+  article({
+    id: "activated-charcoal-terrarium",
+    title: "Activated Charcoal in a Terrarium: Helpful or Habit?",
+    summary:
+      "Activated charcoal adsorbs some compounds, but it cannot fix a wet, airless terrarium. What it can do, what it cannot, and how much to use in a terrarium.",
+    category: "materials-and-substrates",
+    tags: ["substrate", "drainage", "mould"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    guides: ["drainage-layer", "humidity-without-mould"],
+    articles: ["drainage-and-substrate", "preventing-mold"],
+    sources: ["abg-vivarium", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "Charcoal is the most repeated advice in terrarium building and the least examined. A thin black layer appears in almost every tutorial, usually with the vague claim that it keeps the terrarium fresh. Sometimes it helps. Often it is a habit that takes up space and hides a wet substrate.",
+      ),
+      pt.p(
+        "The useful question is what you expect the charcoal to do. Odour control, drainage and biological stability are different jobs, and charcoal only does one of them partially.",
+      ),
+      pt.h2("What activated charcoal does"),
+      pt.p(
+        "Activated charcoal is carbon with a vast network of tiny pores. Those pores adsorb certain organic compounds and gases from the air and water that pass through them. It is used in filters because a large surface area gives contaminants somewhere to stick.",
+      ),
+      pt.p(
+        "In a terrarium, the amount of air movement through a thin layer is small. The charcoal may adsorb some odorous compounds near it, but it is not a circulating filter. It also does not absorb water like a sponge; the drainage layer does that job.",
+      ),
+      pt.diagram(
+        "charcoal-saturation",
+        "Charcoal has a finite capacity",
+        "Adsorption is fast at first and then slows as the pore sites fill. Once saturated, the charcoal stops helping and can release what it held.",
+      ),
+      pt.h2("What it does not do"),
+      pt.ul([
+        "It does not create air space; coarse stone does that.",
+        "It does not remove standing water from the drainage layer.",
+        "It does not oxygenate a compacted substrate.",
+        "It does not prevent mould if the surface stays wet.",
+        "It does not last forever.",
+      ]),
+      pt.p(
+        "This matters because charcoal is often used as a substitute for drainage discipline. A jar with a thick charcoal layer and a saturated base still smells. The charcoal may mask the smell for a week, which is worse than no charcoal at all.",
+      ),
+      pt.h2("Saturation"),
+      pt.p(
+        "Every pore site can fill. Once the charcoal is saturated, it stops adsorbing and can release compounds back into the system, especially if the substrate turns sour or the temperature rises. In a closed container with no flow, that point can arrive sooner than people expect.",
+      ),
+      pt.p(
+        "There is no useful service life you can read from the outside. If the charcoal has been in a wet, organic system for a year, treat it as exhausted rather than permanent.",
+      ),
+      pt.h2("How thick a layer"),
+      pt.p(
+        "If you use it, keep it thin: a few millimetres to one centimetre, above the mesh and below the substrate. It should not replace any part of the drainage aggregate. A thin band is enough to do the small job it can do without stealing root space.",
+      ),
+      pt.p(
+        "Do not bury a thick block of charcoal at the bottom of a sealed jar. It reduces the volume available for drainage and makes the layer harder to inspect.",
+      ),
+      pt.h2("Charcoal vs drainage stone"),
+      pt.table("Different jobs", [
+        ["Material", "Main job", "Failure mode"],
+        ["Charcoal", "Adsorbs some compounds", "Saturates; can release them"],
+        ["Pumice", "Creates air space", "Fines wash in and block pores"],
+        ["Lava rock", "Creates air space and grip", "Rough edges; heavy"],
+        ["Gravel", "Creates air space", "Weight; limestone can raise pH"],
+      ]),
+      pt.h2("When it is worth using"),
+      pt.p(
+        "A thin charcoal layer can be reasonable in a new build with a rich organic mix, where the first few weeks produce odours while the system settles. It can also be used in a small display where a little odour control matters and the drainage layer is already working.",
+      ),
+      pt.p(
+        "It is not worth using as a rescue for a sour substrate, as a replacement for mesh, or as an excuse to water more. In those cases, the charcoal is treating the symptom while the cause continues.",
+      ),
+      pt.h2("When it hides a problem"),
+      pt.p(
+        "If the terrarium smells sour, the charcoal is not the fix. A sour smell means the lower substrate has lost oxygen. Adding charcoal and closing the lid may reduce the smell for a few days while the roots continue to suffer.",
+      ),
+      pt.p(
+        "The same applies to a wet drainage layer. Charcoal cannot remove water. If the reservoir is full, the system needs drainage, a siphon point or a rebuild.",
+      ),
+      pt.h2("How to add it without making it a layer"),
+      pt.p(
+        "If you use charcoal, put a thin band above the mesh and below the substrate. Half a centimetre to one centimetre is enough. Do not mix it through the whole substrate; it is not a structural component and it does not need to be everywhere.",
+      ),
+      pt.p(
+        "Keep it optional. A build without charcoal, with a working drainage layer and a free-draining mix, is not missing a critical ingredient. A build with charcoal but a saturated base still has a problem.",
+      ),
+      pt.h2("Charcoal in a bioactive system"),
+      pt.p(
+        "In a bioactive terrarium, the microfauna and the substrate do the long-term processing. Charcoal does not feed springtails or isopods, and it does not replace leaf litter. It may adsorb some odorous compounds, but the living system is what keeps the substrate functioning.",
+      ),
+      pt.p(
+        "Do not add charcoal to “sterilise” a bioactive mix. The goal is a stable community, not a sterile one. If the substrate smells sour, the answer is oxygen and drainage, not more carbon.",
+      ),
+      pt.h2("A simple test for whether you need it"),
+      pt.ol([
+        "Open the container and smell the air. Earthy and fresh means the system is working.",
+        "Check the drainage layer. If water is visible above the stone, fix that first.",
+        "Feel the substrate at depth. If it is soggy, charcoal will not help.",
+        "If the only issue is a faint odour in a new, rich build, a thin charcoal band may be reasonable.",
+      ]),
+      pt.p(
+        "If the smell is strong or returns within days, skip the charcoal and investigate the substrate. Masking a sour smell is not the same as fixing it.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Using a thick block of charcoal as a drainage layer.",
+        "Using barbecue briquettes with binders and additives.",
+        "Adding charcoal to a waterlogged jar and closing the lid.",
+        "Assuming charcoal never needs replacing.",
+        "Using charcoal instead of a mesh separation.",
+      ]),
+      pt.h2("A note on water movement"),
+      pt.p(
+        "Charcoal is not a water filter. Water that passes through a thin band has very little contact time, and the flow in a sealed terrarium is close to zero. If the water section of a paludarium is cloudy, use a filter and partial water changes, not a charcoal layer under the bank.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Is charcoal required in a terrarium?"),
+      pt.p(
+        "No. A working drainage layer, a free-draining mix and sensible watering matter far more. Charcoal is optional.",
+      ),
+      pt.h3("Does charcoal go bad?"),
+      pt.p(
+        "It saturates. In a wet, organic system, replace it when you rebuild rather than treating it as a permanent component.",
+      ),
+      pt.h3("Can I use barbecue charcoal?"),
+      pt.p(
+        "No. Briquettes contain binders and additives, and lumpwood charcoal is not activated. Use activated carbon sold for filters or terrariums, and rinse it before use.",
+      ),
+      pt.h3("Will charcoal stop mould?"),
+      pt.p(
+        "It may adsorb some odorous compounds, but it does not remove the moisture or organic matter that mould needs. Ventilation and surface drying do that.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If the smell is the reason you are considering charcoal, read the ",
+        { text: "sour smell guide", href: "/blog/sour-smell-terrarium" },
+        " first. If the drainage layer is the problem, the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " is the place to start.",
+      ]),
+    ],
+  }),
+  article({
+    id: "coco-coir-vs-peat-moss",
+    title: "Coco Coir vs Peat Moss in Terrarium Substrate",
+    summary:
+      "Coco coir and peat moss both hold water, but they compact and age differently. Compare structure, pH, sustainability and how to adjust a terrarium mix.",
+    category: "materials-and-substrates",
+    tags: ["substrate", "beginner", "closed-terrarium"],
+    reading: 8,
+    difficulty: "beginner",
+    status: "draft",
+    guides: ["choose-plants", "build-closed-terrarium"],
+    articles: ["drainage-and-substrate", "beginner-closed-terrarium"],
+    sources: ["sphagnum-sustainability", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "The coco coir versus peat moss argument is usually framed as sustainability versus performance. That is part of the story, but it is not the whole story. The two materials hold water differently, compact differently and change the pH of a small container in different ways.",
+      ),
+      pt.p(
+        "For a terrarium, the practical question is which one keeps structure around roots for the next two years. Both can work. Neither is a complete substrate on its own.",
+      ),
+      pt.h2("What each material is"),
+      pt.p(
+        "Coco coir is the fibrous husk of coconut, processed and sold as bricks, blocks or loose fibre. It is a by-product of coconut production, washed and buffered to reduce salts. Peat moss is partially decomposed sphagnum harvested from bogs. It is finer, more uniform and naturally acidic.",
+      ),
+      pt.diagram(
+        "coir-vs-peat",
+        "Both hold water; they age differently",
+        "Coir keeps long fibres and air gaps. Peat is finer and compacts more as it breaks down, which changes drainage after a year.",
+      ),
+      pt.h2("Water holding and rewetting"),
+      pt.p(
+        "Coir holds a lot of water in its fibres and rehydrates fairly evenly. Peat holds water too, but dry peat can become hydrophobic and is harder to rewet. In a terrarium that is allowed to dry between waterings, coir is more forgiving. In a consistently moist closed system, both stay wet enough that the difference is smaller.",
+      ),
+      pt.p(
+        "Neither material should be the only water-holding component. Bark and pumice create the air spaces that keep the mix from turning into a wet block.",
+      ),
+      pt.h2("Compaction over time"),
+      pt.p(
+        "Peat breaks down into finer particles as it ages. Those particles fill the gaps between bark and pumice, and the mix drains more slowly in year two than it did in month one. Coir is slower to break down, but it can still compact if it is the dominant component.",
+      ),
+      pt.p(
+        "The fix is the same for both: keep at least a third of the mix as structural material such as bark, pumice or perlite, and plan to refresh the substrate every two to three years.",
+      ),
+      pt.h2("pH and nutrients"),
+      pt.p(
+        "Peat is acidic, which suits some bog plants and many tropicals. Coir is closer to neutral, although quality varies with washing. Neither brings much nutrition. If you are growing acid-loving plants, peat has an advantage; for general tropical foliage, coir is easier to balance.",
+      ),
+      pt.p(
+        "Do not add lime to a terrarium mix without a reason. Buffering the pH changes nutrient availability and can affect sensitive moss. Start with a mix that suits the plant group and adjust only if the plants show a clear deficiency.",
+      ),
+      pt.h2("Sustainability"),
+      pt.p(
+        "Peat extraction removes a slow-forming carbon store and damages bog habitat. Coir is a by-product, but it is transported long distances and production can involve water use and salts. Neither is a free choice. The honest position is to use less of both, choose peat-free mixes where they work, and avoid wasting material.",
+      ),
+      pt.p(
+        "If you use peat, use it where it performs a job that coir cannot do, such as an acid-loving bog planting. For a general tropical terrarium, coir plus bark and pumice is usually sufficient.",
+      ),
+      pt.h2("Substitutes in a recipe"),
+      pt.table("Starting points by volume", [
+        ["Mix", "Base", "Structure", "Drainage"],
+        ["General tropical", "2 coir", "2 bark", "1 pumice"],
+        ["Acid-loving", "2 peat", "2 bark", "1 perlite"],
+        ["Peat-free", "2 coir", "2 bark", "1 pumice"],
+        ["Moss dish", "1 coir", "1 fine bark", "1 pumice"],
+      ]),
+      pt.p(
+        "These are starting points, not standards. Sift the bark, rinse the pumice and moisten the coir before mixing. A mix that is dusty or clumped will not settle evenly around roots.",
+      ),
+      pt.h2("Testing a batch"),
+      pt.ol([
+        "Squeeze a handful: it should hold its shape and then crumble.",
+        "Wet it and check that water moves through instead of pooling.",
+        "Smell it: fresh and earthy, not sour.",
+        "Fill a small pot, water it and see how long the surface stays wet.",
+      ]),
+      pt.h2("Telling them apart in the bag"),
+      pt.p(
+        "Coir is fibrous. You can see individual strands, and a compressed block expands into a loose, reddish-brown material when water is added. Peat is finer and more uniform, dark brown to almost black, and feels spongy rather than stringy. Coir smells faintly woody; peat smells like a wet bog.",
+      ),
+      pt.p(
+        "Both can arrive too dry. Coir rehydrates more evenly, but a cheap block may need several soaks. Peat that has dried completely can resist water at first. Add water slowly and break up the clumps rather than dumping the whole block into a bucket.",
+      ),
+      pt.h2("Mixing for a closed terrarium"),
+      pt.ol([
+        "Rehydrate the coir or peat until it is moist but not dripping.",
+        "Sift the bark to remove dust and oversized pieces.",
+        "Rinse the pumice until the runoff is clear.",
+        "Mix two parts base, two parts bark and one part pumice by volume.",
+        "Moisten the batch evenly and squeeze a handful to test structure.",
+        "Let it rest for an hour before planting so the moisture distributes.",
+      ]),
+      pt.p(
+        "If the mix feels heavy and tight, add more bark. If it falls apart and feels dusty, add a little more base. The goal is a mix that holds a planting hole and still crumbles when poked.",
+      ),
+      pt.h2("What happens after a year"),
+      pt.p(
+        "The base compacts, the bark breaks down and the surface becomes a mat of roots and moss. In a closed container, the lower layer may stay wet for longer than it did in month one. That is normal aging, not necessarily a failure.",
+      ),
+      pt.p(
+        "Plan a refresh every two to three years, or sooner if the substrate smells sour, the water line stays high or the mix has become a solid block. Topping up the surface does not restore the structure below.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Using pure coir or pure peat as the whole substrate.",
+        "Adding garden compost to a sealed terrarium.",
+        "Soaking the mix before planting and then closing the lid.",
+        "Judging the mix by colour instead of by squeeze and drainage.",
+        "Forgetting that bark and pumice are doing the structural work.",
+      ]),
+      pt.h2("Common questions"),
+      pt.h3("Is coco coir better than peat?"),
+      pt.p(
+        "Not universally. Coir is easier to rewet and has a more neutral pH; peat is more acidic and still performs well for bog species. The better choice depends on the plant and the structure of the mix.",
+      ),
+      pt.h3("Can I use garden compost?"),
+      pt.p(
+        "Not as the main component. It is too rich and compacts in a container. A small amount can be mixed into a peat-free base, but it feeds algae and mould in a sealed terrarium.",
+      ),
+      pt.h3("Do I need to buffer coir?"),
+      pt.p(
+        "Good-quality coir is washed and buffered. Cheap blocks can carry salts. Rinse and soak according to the supplier, and avoid coir that smells chemical.",
+      ),
+      pt.h3("How often should I replace the mix?"),
+      pt.p(
+        "Every two to three years in a closed container, or sooner if it smells sour or has compacted into a solid layer.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Run your recipe through the ",
+        { text: "substrate calculator", href: "/tools/substrate-calculator" },
+        " before buying a block. A recipe written in parts is easy to scale wrong, and coir expands once it is wet.",
+      ]),
+    ],
+  }),
+  article({
+    id: "perlite-vermiculite-sand",
+    title: "Perlite, Vermiculite and Sand: What They Do in a Terrarium Mix",
+    summary:
+      "Perlite, vermiculite and sand are not interchangeable. See which one adds air, which holds water, and why fine sand is a poor drainage layer.",
+    category: "materials-and-substrates",
+    tags: ["substrate", "drainage", "beginner"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    guides: ["drainage-layer", "planting-terrarium"],
+    articles: ["drainage-and-substrate", "how-often-to-water-a-terrarium"],
+    sources: ["abg-vivarium", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "Perlite, vermiculite and sand are often treated as interchangeable “drainage” ingredients. They do opposite things. One adds air, one holds water and the third can fill the pore spaces that make drainage work.",
+      ),
+      pt.p(
+        "Once you know which job each material does, recipe adjustments become obvious. The goal is not a long ingredient list; it is a mix that stays open around roots.",
+      ),
+      pt.h2("The three jobs"),
+      pt.ul([
+        "Perlite creates air space and keeps the mix light.",
+        "Vermiculite holds water and some nutrients, and can compact.",
+        "Sand adds weight and a fine mineral fraction; fine sand reduces air space.",
+      ]),
+      pt.diagram(
+        "particle-functions",
+        "Particle shape sets the job",
+        "Coarse, porous materials create air space. Fine sand fills the gaps. A drainage layer needs connected pores, not just a hard material.",
+      ),
+      pt.h2("Perlite"),
+      pt.p(
+        "Perlite is expanded volcanic glass. It is light, white and full of closed pores. In a mix it creates air space and reduces the density of the substrate. It does not hold much water, and it floats when the mix is flooded.",
+      ),
+      pt.p(
+        "The dust is irritating. Moisten perlite before mixing and wear a mask if you are handling a large batch. Rinse it if the bag is very dusty; the fines are not useful in a terrarium.",
+      ),
+      pt.h2("Vermiculite"),
+      pt.p(
+        "Vermiculite is expanded mica. It holds water and nutrients on its surface and is heavier than perlite. It is useful in propagation mixes and in containers that dry quickly, but it can compact into a wet layer in a sealed terrarium.",
+      ),
+      pt.p(
+        "For a closed tropical build, a small amount of vermiculite can help a mix that drains too fast. For an arid display or a moss dish, it is usually the wrong choice.",
+      ),
+      pt.h2("Sand"),
+      pt.p(
+        "Sand is not one material. Coarse grit or aquarium sand has visible grains and can be used as a top dressing or a small part of a mineral mix. Fine builder’s sand fills the gaps between larger particles and reduces drainage.",
+      ),
+      pt.p(
+        "A layer of fine sand at the bottom of a jar is a classic mistake. It looks like drainage, but it holds water and blocks the pores. If you want a mineral layer, use coarse grit or pumice, not fine sand.",
+      ),
+      pt.h2("Particle size and compaction"),
+      pt.table("What each does in a mix", [
+        ["Material", "Air space", "Water held", "Compaction risk", "Best use"],
+        ["Perlite", "High", "Low", "Low", "Tropical, propagation"],
+        ["Vermiculite", "Low–moderate", "High", "Moderate–high", "Propagation, fast-drying mixes"],
+        ["Coarse grit", "Moderate–high", "Low", "Low", "Top dressing, mineral mix"],
+        ["Fine sand", "Very low", "Moderate", "High", "Avoid as drainage"],
+      ]),
+      pt.h2("Dust and safety"),
+      pt.p(
+        "Perlite and vermiculite dust is not something to breathe. Work outside or in a ventilated room, moisten the bag before scooping and wear a mask for large batches. Do not dry-sift perlite in a kitchen.",
+      ),
+      pt.p(
+        "Sand dust is also a respiratory irritant. Rinse coarse grit before use and keep the bag sealed.",
+      ),
+      pt.h2("Recipe adjustments"),
+      pt.table("A small change goes a long way", [
+        ["Problem", "Adjustment", "Why"],
+        ["Mix stays wet", "Add perlite or pumice", "More air space"],
+        ["Mix dries too fast", "Add a little vermiculite or coir", "More water holding"],
+        ["Surface crusts", "Remove fine sand; add bark", "Better structure"],
+        ["Mix is too light and floats", "Add coarse grit or pumice", "Weight and stability"],
+      ]),
+      pt.h2("When to leave them out"),
+      pt.p(
+        "A bog mix for carnivorous plants does not need perlite or vermiculite in the same way; it needs consistent moisture and low nutrients. An epiphyte mount needs a small pocket of sphagnum, not a mineral mix. A moss dish may need only a thin, fine layer.",
+      ),
+      pt.p(
+        "The ingredient list should follow the plant group, not a generic recipe. Adding every amendment to every mix is how substrates become complicated and poorly draining.",
+      ),
+      pt.h2("A simple air-space test"),
+      pt.p(
+        "Fill a clear jar with your mix, water it slowly and watch how fast the water moves. If it sits on the surface, the mix has too many fines. If it runs straight through and the mix feels loose and dry a day later, it may be too open. Compare two batches side by side; the difference is easier to see than to describe.",
+      ),
+      pt.p(
+        "You can also squeeze a handful and open your hand. A mix that stays in a tight ball is holding too much water. A mix that falls apart immediately is too loose to hold a planting hole. The middle ground is what you want.",
+      ),
+      pt.h2("Adjusting an existing mix"),
+      pt.p(
+        "If a batch stays wet, add perlite, pumice or bark. Do not add sand; it will make the problem worse. If a batch dries too fast, add a little coir or vermiculite, but keep the structural material above half the volume.",
+      ),
+      pt.p(
+        "Make adjustments in small batches. A handful of perlite changes a small terrarium mix quickly, and it is easier to add more than to remove an excess.",
+      ),
+      pt.h2("Top dressing and grit"),
+      pt.p(
+        "A thin layer of coarse grit can keep the surface tidy, weigh down light moss and reduce splash. Use a coarse grade with visible particles, not fine sand. The top dressing should allow water through, not seal the surface.",
+      ),
+      pt.p(
+        "Do not use coloured aquarium gravel as a deep substrate layer. It is inert and stable, but it provides no water holding and can look artificial. A thin decorative layer is fine; a deep layer is wasted space.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Putting fine sand at the bottom and calling it drainage.",
+        "Using vermiculite in an arid mix that needs to dry quickly.",
+        "Handling dry perlite without a mask in a closed room.",
+        "Adding every amendment to every mix.",
+        "Using a decorative gravel layer instead of a proper substrate.",
+      ]),
+      pt.h2("What to buy"),
+      pt.p(
+        "Look for coarse perlite with visible white granules, not a bag of dust. Horticultural grade is fine; avoid perlite that has been mixed with fertiliser or wetting agents unless you know what they are. Rinse it once and let it drain before mixing.",
+      ),
+      pt.p(
+        "Vermiculite comes in several grades. Medium grade is easier to mix; fine grade compacts more. For a terrarium, a small bag lasts a long time, so buy the grade that suits the job rather than the largest bag.",
+      ),
+      pt.p(
+        "Keep perlite and vermiculite in sealed bags. They absorb moisture from the air and dust settles into the mix. A damp bag of vermiculite can grow mould on the surface; dry it before use if it has been open for months.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I use perlite instead of pumice?"),
+      pt.p(
+        "In a substrate mix, often yes. In a drainage layer, pumice is more stable and less likely to float. Perlite is better mixed through the substrate than poured into the bottom of a jar.",
+      ),
+      pt.h3("Is vermiculite bad for terrariums?"),
+      pt.p(
+        "Not bad, just easy to overuse. It holds water and can compact. Use it in small amounts where a mix needs more moisture, not as a default drainage ingredient.",
+      ),
+      pt.h3("Can I use play sand?"),
+      pt.p(
+        "Fine play sand is a poor drainage layer. It can be a small part of a mineral mix, but it fills pore spaces and makes the mix heavier. Coarse grit is a better choice.",
+      ),
+      pt.h3("Do I need to sterilise these materials?"),
+      pt.p(
+        "Rinsing is usually enough. Baking or boiling perlite and sand is unnecessary and can create dust. If you are reusing material from an old build, rinse it and inspect for roots and algae.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Use the ",
+        { text: "substrate calculator", href: "/tools/substrate-calculator" },
+        " to scale a recipe, then read the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " before adding a separate mineral layer.",
+      ]),
+    ],
+  }),
+  article({
+    id: "abg-mix-recipe",
+    title: "Building an ABG-Style Tropical Mix That Doesn't Collapse",
+    summary:
+      "ABG-style mixes work because of structure, not a magic ratio. Build a durable tropical substrate, test it, and know when it needs replacing.",
+    category: "materials-and-substrates",
+    tags: ["substrate", "closed-terrarium", "bioactive"],
+    reading: 8,
+    difficulty: "intermediate",
+    status: "draft",
+    plants: ["ficus-pumila", "peperomia-caperata"],
+    guides: ["build-closed-terrarium", "planting-terrarium"],
+    articles: ["beginner-closed-terrarium", "drainage-and-substrate"],
+    sources: ["abg-vivarium", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "ABG is a shorthand, not a brand and not a fixed recipe. It refers to the layered, free-draining substrates used in planted display terrariums and popularised by public gardens. The useful part is the structure: a mix that holds moisture without collapsing into a wet block.",
+      ),
+      pt.p(
+        "Most failed ABG-style mixes fail for the same reason: too much fine organic material and not enough structural material. The recipe looks right on paper, then compacts after six months.",
+      ),
+      pt.h2("What ABG means"),
+      pt.p(
+        "An ABG-style mix is built from bark, a water-holding organic base, sphagnum and a coarse mineral component. It is not sterilised soil, and it is not a potting compost with a handful of perlite added. The ingredients are chosen for structure and air space as much as for water.",
+      ),
+      pt.diagram(
+        "abg-layers",
+        "ABG is a structure, not a magic ratio",
+        "Bark creates air space, coir holds water, sphagnum keeps the surface humid and pumice keeps the mix open. The ratio changes with the batch, not the principle.",
+      ),
+      pt.h2("The jobs of each component"),
+      pt.table("Four jobs", [
+        ["Component", "Job", "Too much"],
+        ["Bark", "Air space and structure", "Dries out; difficult to plant"],
+        ["Coir or peat-free base", "Water holding", "Compacts; stays wet"],
+        ["Sphagnum", "Surface moisture and root pockets", "Soggy surface; mould"],
+        ["Pumice or perlite", "Drainage and weight control", "Very free-draining; little water held"],
+      ]),
+      pt.p(
+        "Charcoal is optional and does not replace any of these jobs. A thin band can adsorb some odours; it cannot create structure or drainage.",
+      ),
+      pt.h2("A base recipe by volume"),
+      pt.p(
+        "A workable starting point for a tropical terrarium is three parts bark, two parts coir, one part sphagnum and two parts pumice. That is eight parts total, which is easy to scale. For a wetter build, increase the coir slightly; for a drier one, increase the pumice.",
+      ),
+      pt.table("Starting recipe", [
+        ["Part", "Component", "Notes"],
+        ["3", "Orchiata or pine bark", "Sift out dust; 5–15 mm pieces"],
+        ["2", "Coco coir", "Moisten and break up clumps"],
+        ["1", "Sphagnum", "Chop long strands; mix evenly"],
+        ["2", "Pumice", "Rinse; 3–8 mm grade"],
+      ]),
+      pt.p(
+        "These are volumes, not weights. A litre of bark and a litre of pumice do not weigh the same, and the mix is easier to judge by eye and hand than by the scale.",
+      ),
+      pt.h2("Substitutes that work"),
+      pt.ul([
+        "Peat-free compost can replace part of the coir if it is coarse and not rich.",
+        "Perlite can replace pumice, but it floats and is less stable in a drainage layer.",
+        "Leaf litter can replace a little sphagnum in a bioactive mix, but keep it sparse.",
+        "Akadama can add water and nutrient holding in a bonsai-style mix, but it breaks down.",
+      ]),
+      pt.h2("Substitutes that fail"),
+      pt.ul([
+        "Garden soil: compacts, brings pests and weeds, and clouds water.",
+        "Fine sand: fills the air spaces and makes a heavy, dense mix.",
+        "Pure compost: too rich and too fine; it turns into a wet block.",
+        "Fresh manure or fertiliser: feeds algae and mould in a sealed container.",
+      ]),
+      pt.h2("Mixing and moistening"),
+      pt.p(
+        "Mix the dry components first, breaking up clumps of coir and chopping long sphagnum strands. Add water slowly while mixing until the whole batch feels like a wrung-out sponge. It should hold together when squeezed and crumble when poked.",
+      ),
+      pt.p(
+        "Do not soak the mix. A wet mix compacts before it goes into the container and is difficult to dry back in a sealed jar. Moist, not dripping, is the target.",
+      ),
+      pt.h2("The squeeze and drainage test"),
+      pt.ol([
+        "Squeeze a handful: it holds shape, then crumbles.",
+        "Open your hand: no free water runs out.",
+        "Put a handful in a sieve and water it: water passes through, not around.",
+        "Smell it: earthy and fresh, not sour.",
+      ]),
+      pt.p(
+        "If water pools on the surface, the mix has too much fine material. Add bark or pumice and retest before planting.",
+      ),
+      pt.h2("Lifespan and replacement"),
+      pt.p(
+        "A tropical ABG-style mix can last two to three years in a closed container. The bark breaks down slowly, the coir compacts and the sphagnum disappears. A sour smell, a permanently wet base or a substrate line that has dropped are signs to rebuild.",
+      ),
+      pt.p(
+        "Do not top up an old mix with fresh material and call it a refresh. The structure below is what failed; replacing the top layer does not restore it.",
+      ),
+      pt.h2("Scaling the recipe"),
+      pt.p(
+        "The eight-part recipe is easy to scale: divide the target volume by eight, then multiply each part by that number. For a six-litre batch, one part is 0.75 litres, so you need 2.25 litres of bark, 1.5 litres of coir, 0.75 litres of sphagnum and 1.5 litres of pumice.",
+      ),
+      pt.p(
+        "Add a waste allowance of about ten per cent. Some mix stays in the bucket, some is lost to the bench and some is used to fill gaps around the hardscape. The substrate calculator does this arithmetic and can print a shopping list.",
+      ),
+      pt.h2("Layering in the container"),
+      pt.ol([
+        "Add two to four centimetres of rinsed drainage aggregate.",
+        "Cover it with mesh that reaches the walls.",
+        "Add the ABG-style mix in two passes, firming gently.",
+        "Leave two to three centimetres below the rim for planting and watering.",
+        "Plant, then add a thin surface layer of moss or litter.",
+      ]),
+      pt.p(
+        "Do not compact the mix with your fist. You want it settled around the hardscape, not pressed into a brick. Water lightly after planting and let the substrate settle on its own.",
+      ),
+      pt.h2("The first two weeks"),
+      pt.p(
+        "Expect the mix to settle and the surface to darken. Water lightly at the edges, vent the container and watch for mould on exposed organic matter. A little surface bloom is normal in a rich new mix; a spreading mat is a sign that the surface is too wet.",
+      ),
+      pt.p(
+        "Do not top up the substrate in the first week. Wait until the mix has settled, then add a thin layer if the roots are exposed. Topping up too early buries the crown and makes the surface stay wet.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Using garden soil because it looks like the mix in the photograph.",
+        "Adding fine sand to make the mix heavier.",
+        "Soaking the batch before planting.",
+        "Making the substrate so deep that the roots sit below the water line.",
+        "Skipping the mesh and letting the mix wash into the drainage layer.",
+      ]),
+      pt.p(
+        "A bag sold as ABG or tropical mix is a starting point, not a guarantee. Open the bag, look at the particle sizes and squeeze a handful. If it is mostly fine compost, add bark and pumice before using it in a sealed container.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Is ABG a brand?"),
+      pt.p(
+        "No. It is a style of mix associated with public-garden vivarium practice. Suppliers use the name loosely, so judge a bag by its components and structure, not the label.",
+      ),
+      pt.h3("Can I use it for a bioactive tank?"),
+      pt.p(
+        "Yes, provided the mix is deep enough for microfauna and the drainage layer works. Add leaf litter and a cleanup crew only after the substrate has settled.",
+      ),
+      pt.h3("Do I need charcoal in the mix?"),
+      pt.p(
+        "No. A thin optional layer can adsorb some odours, but it is not a structural component and it saturates.",
+      ),
+      pt.h3("Why does my mix stay wet?"),
+      pt.p(
+        "Usually too much coir or compost and too little bark or pumice. The fix is a batch with more structure, not more drainage stone underneath.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Scale the recipe with the ",
+        { text: "substrate calculator", href: "/tools/substrate-calculator" },
+        " and read the ",
+        { text: "build guide", href: "/guides/build-closed-terrarium" },
+        " for the layering order and mesh details.",
+      ]),
+    ],
+  }),
 ];

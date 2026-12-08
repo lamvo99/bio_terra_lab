@@ -1,0 +1,94 @@
+import fs from "node:fs";
+import { createClient } from "@sanity/client";
+
+const raw = fs.readFileSync(".env.local", "utf8");
+const env: Record<string, string> = {};
+for (const line of raw.split(/\r?\n/)) {
+  const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+  if (match) env[match[1]!] = match[2]!.replace(/^"|"$/g, "");
+}
+const client = createClient({ projectId: "ild69yhn", dataset: "production", apiVersion: "2026-05-25", token: env.SANITY_API_TOKEN, useCdn: false });
+
+const specs = [
+  {
+    docId: "article-akadama-pumice-lava-rock",
+    sourceId: "material-pumice",
+    alt: "Pumice stones with visible pores",
+    caption: "Pumice is light, porous and stable. It is one of three drainage materials compared in this article.",
+  },
+  {
+    docId: "article-coco-coir-vs-peat-moss",
+    sourceId: "material-coco-coir",
+    alt: "A close-up of a compressed coconut coir block",
+    caption: "Coir is fibrous and holds water in the strands. The article compares it with peat moss.",
+  },
+  {
+    docId: "article-perlite-vermiculite-sand",
+    sourceId: "material-perlite",
+    alt: "White perlite granules",
+    caption: "Perlite is expanded volcanic glass. It adds air space, not water holding.",
+  },
+  {
+    docId: "article-abg-mix-recipe",
+    sourceId: "material-orchiata-bark",
+    alt: "Pine bark mulch",
+    caption: "Bark is the structural part of an ABG-style mix.",
+  },
+];
+
+interface ImageObject {
+  image?: { asset?: { _ref?: string } };
+  creator?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  licenseName?: string;
+  licenseUrl?: string;
+  rightsStatus?: string;
+  attributionRequired?: boolean;
+}
+
+async function main() {
+  for (const spec of specs) {
+    const [doc, source] = await Promise.all([
+      client.fetch<{ _id: string; mainImage?: unknown } | null>(`*[_id == $id][0]{_id, mainImage}`, { id: spec.docId }),
+      client.fetch<{ mainImage?: ImageObject } | null>(`*[_id == $id][0]{mainImage}`, { id: spec.sourceId }),
+    ]);
+    if (!doc) throw new Error(`Article not found: ${spec.docId}`);
+    if (doc.mainImage) {
+      console.log("skip existing", spec.docId);
+      continue;
+    }
+    if (!source?.mainImage?.image?.asset?._ref) throw new Error(`Source image not found: ${spec.sourceId}`);
+
+    await client
+      .patch(spec.docId)
+      .set({
+        mainImage: {
+          _type: "imageWithAlt",
+          image: {
+            _type: "image",
+            asset: { _type: "reference", _ref: source.mainImage.image.asset._ref },
+          },
+          alt: spec.alt,
+          caption: spec.caption,
+          creator: source.mainImage.creator,
+          sourceName: source.mainImage.sourceName ?? "Wikimedia Commons",
+          sourceUrl: source.mainImage.sourceUrl,
+          licenseName: source.mainImage.licenseName,
+          licenseUrl: source.mainImage.licenseUrl,
+          rightsStatus: source.mainImage.rightsStatus ?? "unknown",
+          attributionRequired: source.mainImage.attributionRequired ?? true,
+          verificationState: "editor_verified",
+          verifiedAt: "2026-12-08",
+          internalNotes: `Cover copied from ${spec.sourceId}; caption rewritten for this article.`,
+        },
+      })
+      .commit();
+    console.log("cover set", spec.docId, "<-", spec.sourceId);
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

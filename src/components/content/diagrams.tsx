@@ -12,7 +12,11 @@ export type DiagramName =
   | "mite-damage"
   | "root-health"
   | "algae-vs-cyano"
-  | "anaerobic-zones";
+  | "anaerobic-zones"
+  | "particle-functions"
+  | "charcoal-saturation"
+  | "abg-layers"
+  | "coir-vs-peat";
 
 function Frame({
   title,
@@ -493,6 +497,174 @@ function AnaerobicZones({ title, caption }: { title?: string | null; caption?: s
   );
 }
 
+
+function ParticleFunctions({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Particle shape sets the job"}
+      caption={caption ?? "Coarse, porous materials create air space. Fine sand fills the gaps. A drainage layer needs connected pores, not just a hard material."}
+      label="Four-column comparison of pumice, lava rock, perlite and sand showing air space and water retention."
+    >
+      <Label x="50" y="8" anchor="middle">Same volume, different pore space</Label>
+      <Label x="8" y="14">AIR</Label>
+      <rect x="16" y="12" width="4" height="2" fill="var(--data-cool)" />
+      <Label x="24" y="14">WATER</Label>
+      <rect x="36" y="12" width="4" height="2" fill="var(--data-humidity)" />
+
+      <rect x="5" y="18" width="19" height="28" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.4" />
+      <g fill="var(--ink-muted)" opacity="0.45">
+        <circle cx="10" cy="24" r="2.2" />
+        <circle cx="16" cy="27" r="2.4" />
+        <circle cx="11" cy="33" r="2.1" />
+        <circle cx="18" cy="35" r="2.3" />
+        <circle cx="14" cy="41" r="2.2" />
+      </g>
+      <g fill="var(--surface)" opacity="0.8">
+        <circle cx="10" cy="24" r="0.7" />
+        <circle cx="16" cy="27" r="0.8" />
+        <circle cx="11" cy="33" r="0.6" />
+        <circle cx="18" cy="35" r="0.7" />
+      </g>
+      <Label x="14.5" y="52" anchor="middle">Pumice</Label>
+      <rect x="7" y="55" width="13" height="2.6" fill="var(--data-cool)" opacity="0.8" />
+      <rect x="7" y="59" width="5" height="2.6" fill="var(--data-humidity)" opacity="0.8" />
+
+      <rect x="28" y="18" width="19" height="28" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.4" />
+      <g fill="var(--danger)" opacity="0.35">
+        <circle cx="33" cy="24" r="2.4" />
+        <circle cx="39" cy="28" r="2.2" />
+        <circle cx="34" cy="34" r="2.5" />
+        <circle cx="41" cy="36" r="2.1" />
+        <circle cx="37" cy="42" r="2.3" />
+      </g>
+      <g fill="var(--surface)" opacity="0.75">
+        <circle cx="33" cy="24" r="0.8" />
+        <circle cx="39" cy="28" r="0.7" />
+        <circle cx="34" cy="34" r="0.8" />
+      </g>
+      <Label x="37.5" y="52" anchor="middle">Lava rock</Label>
+      <rect x="30" y="55" width="13" height="2.6" fill="var(--data-cool)" opacity="0.8" />
+      <rect x="30" y="59" width="6" height="2.6" fill="var(--data-humidity)" opacity="0.8" />
+
+      <rect x="51" y="18" width="19" height="28" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.4" />
+      <g fill="var(--surface)" stroke="var(--ink-muted)" strokeWidth="0.3">
+        <circle cx="56" cy="24" r="2.1" />
+        <circle cx="62" cy="27" r="2.4" />
+        <circle cx="57" cy="33" r="2.2" />
+        <circle cx="64" cy="35" r="2.3" />
+        <circle cx="60" cy="41" r="2.2" />
+      </g>
+      <Label x="60.5" y="52" anchor="middle">Perlite</Label>
+      <rect x="53" y="55" width="13" height="2.6" fill="var(--data-cool)" opacity="0.8" />
+      <rect x="53" y="59" width="4" height="2.6" fill="var(--data-humidity)" opacity="0.8" />
+
+      <rect x="74" y="18" width="19" height="28" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.4" />
+      <g fill="var(--warm)" opacity="0.55">
+        {Array.from({ length: 30 }).map((_, index) => (
+          <circle key={index} cx={77 + (index % 6) * 2.8} cy={22 + Math.floor(index / 6) * 3.4} r="0.7" />
+        ))}
+      </g>
+      <Label x="83.5" y="52" anchor="middle">Fine sand</Label>
+      <rect x="76" y="55" width="4" height="2.6" fill="var(--data-cool)" opacity="0.8" />
+      <rect x="76" y="59" width="15" height="2.6" fill="var(--data-humidity)" opacity="0.8" />
+
+      <Label x="50" y="69" anchor="middle">Air space falls as particles get finer</Label>
+    </Frame>
+  );
+}
+
+function CharcoalSaturation({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Charcoal has a finite capacity"}
+      caption={caption ?? "Adsorption is fast at first and then slows as the pore sites fill. Once saturated, the charcoal stops helping and can release what it held."}
+      label="Graph showing activated charcoal adsorption rising quickly and then plateauing as pore sites saturate."
+    >
+      <Label x="10" y="10">capacity</Label>
+      <Label x="78" y="66">time</Label>
+      <path d="M18 56h66M18 56V12" stroke="var(--ink-muted)" strokeWidth="0.5" />
+      <path d="M18 56C32 48 42 26 58 20S78 18 84 18" stroke="var(--brand)" strokeWidth="1" fill="none" />
+      <path d="M18 20h66" stroke="var(--line)" strokeWidth="0.4" strokeDasharray="1.5 1" />
+      <Label x="46" y="17">saturation</Label>
+      <g fill="var(--surface)" stroke="var(--ink-muted)" strokeWidth="0.3">
+        <circle cx="26" cy="46" r="2" />
+        <circle cx="31" cy="40" r="2" />
+        <circle cx="36" cy="35" r="2" />
+      </g>
+      <g fill="var(--ink-muted)" opacity="0.8">
+        <circle cx="66" cy="26" r="2" />
+        <circle cx="72" cy="26" r="2" />
+        <circle cx="78" cy="26" r="2" />
+      </g>
+      <Label x="27" y="62">open pores</Label>
+      <Label x="68" y="34">filled pores</Label>
+      <Label x="50" y="70" anchor="middle">A thin layer is a buffer, not a filter</Label>
+    </Frame>
+  );
+}
+
+function AbgLayers({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "ABG is a structure, not a magic ratio"}
+      caption={caption ?? "Bark creates air space, coir holds water, sphagnum keeps the surface humid and pumice keeps the mix open. The ratio changes with the batch, not the principle."}
+      label="Cross-section of an ABG-style mix showing bark, coir, sphagnum and pumice as separate structural roles."
+    >
+      <Label x="50" y="9" anchor="middle">Four jobs in one mix</Label>
+      <rect x="16" y="14" width="68" height="44" rx="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="19" y="17" width="62" height="10" fill="var(--warm)" opacity="0.55" />
+      <rect x="19" y="27" width="62" height="10" fill="var(--ink-muted)" opacity="0.45" />
+      <rect x="19" y="37" width="62" height="10" fill="var(--leaf)" opacity="0.4" />
+      <rect x="19" y="47" width="62" height="8" fill="var(--data-cool)" opacity="0.35" />
+      <g fill="var(--surface)" opacity="0.7">
+        <circle cx="28" cy="22" r="1" />
+        <circle cx="44" cy="21" r="0.9" />
+        <circle cx="62" cy="22" r="1" />
+        <circle cx="72" cy="21" r="0.8" />
+      </g>
+      <Label x="22" y="23">Bark</Label>
+      <Label x="22" y="33">Coir</Label>
+      <Label x="22" y="43">Sphagnum</Label>
+      <Label x="22" y="53">Pumice</Label>
+      <Label x="66" y="23">air</Label>
+      <Label x="66" y="33">water</Label>
+      <Label x="66" y="43">surface</Label>
+      <Label x="66" y="53">drainage</Label>
+      <Label x="50" y="66" anchor="middle">Mix by volume, then test with a squeeze</Label>
+    </Frame>
+  );
+}
+
+function CoirVsPeat({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Both hold water; they age differently"}
+      caption={caption ?? "Coir keeps long fibres and air gaps. Peat is finer and compacts more as it breaks down, which changes drainage after a year."}
+      label="Two-panel comparison of fibrous coco coir with air gaps and fine peat moss with a dense water film."
+    >
+      <Label x="50" y="9" anchor="middle">Structure, not just water holding</Label>
+
+      <rect x="8" y="16" width="38" height="40" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <g stroke="var(--warm)" strokeWidth="0.7" opacity="0.8" fill="none">
+        <path d="M13 24c6-4 12 2 18-2s8 2 10 0" />
+        <path d="M13 31c7-3 13 3 19-1s7 2 9 1" />
+        <path d="M13 38c6-3 12 2 18-1s8 3 10 1" />
+        <path d="M13 45c7-4 13 2 19-2s8 2 9 0" />
+      </g>
+      <Label x="27" y="66" anchor="middle">Coir: fibres + air</Label>
+
+      <rect x="54" y="16" width="38" height="40" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <g fill="var(--ink-muted)" opacity="0.45">
+        {Array.from({ length: 40 }).map((_, index) => (
+          <circle key={index} cx={58 + (index % 8) * 3.8} cy={21 + Math.floor(index / 8) * 6} r="0.7" />
+        ))}
+      </g>
+      <path d="M56 48h34" stroke="var(--data-humidity)" strokeWidth="0.5" strokeDasharray="1 0.8" />
+      <Label x="73" y="66" anchor="middle">Peat: fine + compacts</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -527,6 +699,14 @@ export function Diagram({
       return <AlgaeVsCyano title={title} caption={caption} />;
     case "anaerobic-zones":
       return <AnaerobicZones title={title} caption={caption} />;
+    case "particle-functions":
+      return <ParticleFunctions title={title} caption={caption} />;
+    case "charcoal-saturation":
+      return <CharcoalSaturation title={title} caption={caption} />;
+    case "abg-layers":
+      return <AbgLayers title={title} caption={caption} />;
+    case "coir-vs-peat":
+      return <CoirVsPeat title={title} caption={caption} />;
     default:
       return null;
   }
