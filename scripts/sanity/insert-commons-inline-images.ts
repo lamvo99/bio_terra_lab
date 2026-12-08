@@ -56,6 +56,20 @@ const specs: Spec[] = [
     alt: "A group of Begonia rex with silver, pink and black leaves",
     caption: "Rex begonia colour is strongest in bright, diffuse light. Wet leaves and still air are what damage them.",
   },
+  {
+    docId: "article-springtails-vs-isopods",
+    afterHeading: "What each group eats",
+    fileTitle: "File:Cloportes sur planche d'aggloméré.jpg",
+    alt: "Woodlice on a wooden board",
+    caption: "Isopods are larger shredders. They process leaf litter and wood, not fine mould.",
+  },
+  {
+    docId: "article-glass-vs-acrylic-terrarium",
+    afterHeading: "Clarity over time",
+    fileTitle: "File:Mason Jar with Screw Top.JPG",
+    alt: "A clear glass mason jar with a screw-top lid",
+    caption: "Glass stays clear and resists scratches, but a full jar is heavy and brittle.",
+  },
 ];
 
 interface Block {

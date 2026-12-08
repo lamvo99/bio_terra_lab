@@ -190,6 +190,27 @@ const specs: InlineSpec[] = [
     alt: "Boston fern with arching fronds",
     caption: "Boston fern is often listed as non-toxic, but verify the exact species and keep the display out of reach.",
   },
+  {
+    docId: "article-bioactive-vs-sterile-terrarium",
+    afterHeading: "The living substrate",
+    sourceId: "material-leaf-litter",
+    alt: "Fallen leaves forming a leaf litter layer",
+    caption: "Leaf litter is food and habitat for a cleanup crew. A thick wet mat is not a healthy litter layer.",
+  },
+  {
+    docId: "article-misting-vs-watering-terrarium",
+    afterHeading: "What misting does",
+    sourceId: "article-preventing-mold",
+    alt: "Condensation on the glass of a sealed terrarium",
+    caption: "Misting wets the surface and the glass. It does not deliver water to the root zone.",
+  },
+  {
+    docId: "article-rebuild-vs-rescue-terrarium",
+    afterHeading: "Salvage checklist",
+    sourceId: "article-root-rot-vs-underwatering",
+    alt: "A dense root ball with pale, circling roots",
+    caption: "Lift the root ball before deciding. Firm, pale roots can be salvaged; brown, soft roots cannot.",
+  },
 ];
 
 interface ImageObject {

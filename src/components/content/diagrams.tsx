@@ -29,7 +29,12 @@ export type DiagramName =
   | "desk-light"
   | "wicking"
   | "packing"
-  | "pet-barrier";
+  | "pet-barrier"
+  | "food-web"
+  | "bioactive-vs-sterile"
+  | "water-paths"
+  | "glass-vs-acrylic"
+  | "rebuild-decision";
 
 function Frame({
   title,
@@ -1016,6 +1021,144 @@ function PetBarrier({ title, caption }: { title?: string | null; caption?: strin
   );
 }
 
+
+function FoodWeb({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Different jobs, same direction"}
+      caption={caption ?? "Springtails work on fine mould and detritus. Isopods process larger leaf litter. Neither replaces the conditions that keep the substrate aerobic."}
+      label="Diagram of a terrarium food web with springtails, isopods and microfauna processing mould, leaf litter and detritus."
+    >
+      <rect x="8" y="18" width="24" height="14" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <Label x="20" y="24" anchor="middle">Springtails</Label>
+      <Label x="20" y="29" anchor="middle">fine mould</Label>
+      <rect x="38" y="18" width="24" height="14" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <Label x="50" y="24" anchor="middle">Isopods</Label>
+      <Label x="50" y="29" anchor="middle">leaf litter</Label>
+      <rect x="68" y="18" width="24" height="14" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <Label x="80" y="24" anchor="middle">Microfauna</Label>
+      <Label x="80" y="29" anchor="middle">bacteria</Label>
+      <path d="M20 32v10M50 32v10M80 32v10" stroke="var(--data-cool)" strokeWidth="0.5" markerEnd="url(#food-arrow)" />
+      <rect x="8" y="46" width="84" height="8" fill="var(--warm)" opacity="0.25" />
+      <Label x="50" y="51" anchor="middle">Dead organic matter</Label>
+      <path d="M20 54c0 8 30 8 30 0M80 54c0 8-30 8-30 0" stroke="var(--leaf)" strokeWidth="0.5" fill="none" markerEnd="url(#food-arrow)" />
+      <defs>
+        <marker id="food-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="50" y="69" anchor="middle">A crew processes waste; it does not add oxygen</Label>
+    </Frame>
+  );
+}
+
+function BioactiveVsSterile({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Bioactive is not automatically better"}
+      caption={caption ?? "A living substrate can process waste and support a cleanup crew. A sterile build is easier to inspect and has fewer pests. The right choice depends on the container and the keeper."}
+      label="Two-column comparison of a bioactive terrarium with microfauna and leaf litter and a sterile terrarium with clean substrate."
+    >
+      <Label x="25" y="10" anchor="middle">Bioactive</Label>
+      <Label x="75" y="10" anchor="middle">Sterile</Label>
+      <rect x="8" y="16" width="34" height="42" rx="2" fill="var(--warm)" opacity="0.2" stroke="var(--line)" strokeWidth="0.4" />
+      <rect x="58" y="16" width="34" height="42" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.4" />
+      <g fill="var(--leaf)">
+        <circle cx="18" cy="24" r="1.2" />
+        <circle cx="25" cy="28" r="1" />
+        <circle cx="32" cy="23" r="1.1" />
+        <circle cx="22" cy="36" r="1" />
+      </g>
+      <Label x="25" y="46" anchor="middle">Leaf litter</Label>
+      <Label x="25" y="52" anchor="middle">Microfauna</Label>
+      <Label x="75" y="46" anchor="middle">Clean mix</Label>
+      <Label x="75" y="52" anchor="middle">Manual care</Label>
+      <Label x="25" y="66" anchor="middle">More stable, more moving parts</Label>
+      <Label x="75" y="66" anchor="middle">Easier to inspect, less alive</Label>
+    </Frame>
+  );
+}
+
+function WaterPaths({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Misting wets the surface; watering reaches the roots"}
+      caption={caption ?? "A spray bottle changes humidity and leaf surface moisture. Water poured into the substrate reaches the root zone. Using one as the other is a common mistake."}
+      label="Two-panel comparison of misting the leaf surface and watering the root zone of a terrarium."
+    >
+      <Label x="25" y="9" anchor="middle">Misting</Label>
+      <rect x="8" y="16" width="34" height="40" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <path d="M18 22v-6M22 24v-7M26 22v-6" stroke="var(--data-humidity)" strokeWidth="0.5" markerEnd="url(#mist-arrow)" />
+      <path d="M12 28c6-3 16-3 26 0" stroke="var(--leaf)" strokeWidth="0.6" fill="none" />
+      <path d="M12 44h26v8H12Z" fill="var(--warm)" opacity="0.3" />
+      <Label x="25" y="62" anchor="middle">Surface + humidity</Label>
+
+      <Label x="75" y="9" anchor="middle">Watering</Label>
+      <rect x="58" y="16" width="34" height="40" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <path d="M70 22v18" stroke="var(--data-cool)" strokeWidth="0.8" markerEnd="url(#mist-arrow)" />
+      <path d="M62 44h26v8H62Z" fill="var(--warm)" opacity="0.3" />
+      <path d="M62 40h26" stroke="var(--data-cool)" strokeWidth="0.4" strokeDasharray="1 1" />
+      <Label x="75" y="62" anchor="middle">Root zone</Label>
+      <defs>
+        <marker id="mist-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
+        </marker>
+      </defs>
+      <Label x="50" y="69" anchor="middle">They are not interchangeable</Label>
+    </Frame>
+  );
+}
+
+function GlassVsAcrylic({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Glass and acrylic age differently"}
+      caption={caption ?? "Glass stays clear and resists scratching, but it is heavy and brittle. Acrylic is lighter and warmer, but it scratches and can yellow under strong light."}
+      label="Two-panel comparison of glass and acrylic terrarium materials with their trade-offs."
+    >
+      <Label x="25" y="10" anchor="middle">Glass</Label>
+      <Label x="75" y="10" anchor="middle">Acrylic</Label>
+      <rect x="8" y="16" width="34" height="36" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="58" y="16" width="34" height="36" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" strokeDasharray="1.5 1" />
+      <path d="M14 44h22v6H14ZM64 44h22v6H64Z" fill="var(--warm)" opacity="0.3" />
+      <Label x="25" y="58" anchor="middle">Clear, heavy</Label>
+      <Label x="25" y="64" anchor="middle">Scratch-resistant</Label>
+      <Label x="75" y="58" anchor="middle">Light, warm</Label>
+      <Label x="75" y="64" anchor="middle">Scratches, yellows</Label>
+      <Label x="50" y="70" anchor="middle">Match the material to the room and the maintenance</Label>
+    </Frame>
+  );
+}
+
+function RebuildDecision({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Rescue or rebuild? Follow the evidence"}
+      caption={caption ?? "Smell, drainage, substrate age and plant survival decide the answer. If the lower layer is sour and the reservoir stays full, a rebuild is faster than another patch."}
+      label="Decision tree for rescuing or rebuilding a terrarium based on smell, drainage, substrate age and plant survival."
+    >
+      <rect x="31" y="8" width="38" height="10" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <Label x="50" y="14" anchor="middle">Sour smell at depth?</Label>
+      <path d="M50 18v10" stroke="var(--ink-muted)" strokeWidth="0.5" markerEnd="url(#decision-arrow)" />
+      <rect x="31" y="28" width="38" height="10" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <Label x="50" y="34" anchor="middle">Reservoir stays full?</Label>
+      <path d="M50 38v10" stroke="var(--ink-muted)" strokeWidth="0.5" markerEnd="url(#decision-arrow)" />
+      <rect x="31" y="48" width="38" height="10" rx="2" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.5" />
+      <Label x="50" y="54" anchor="middle">Most roots brown?</Label>
+      <path d="M31 53H12V30" stroke="var(--danger)" strokeWidth="0.5" fill="none" markerEnd="url(#decision-arrow)" />
+      <path d="M69 53h19V30" stroke="var(--brand)" strokeWidth="0.5" fill="none" markerEnd="url(#decision-arrow)" />
+      <Label x="16" y="26" anchor="middle">Rebuild</Label>
+      <Label x="84" y="26" anchor="middle">Rescue</Label>
+      <defs>
+        <marker id="decision-arrow" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+          <path d="M0 0 4 2 0 4z" fill="var(--ink-muted)" />
+        </marker>
+      </defs>
+      <Label x="50" y="69" anchor="middle">One clear “yes” is enough to rebuild</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -1084,6 +1227,16 @@ export function Diagram({
       return <Packing title={title} caption={caption} />;
     case "pet-barrier":
       return <PetBarrier title={title} caption={caption} />;
+    case "food-web":
+      return <FoodWeb title={title} caption={caption} />;
+    case "bioactive-vs-sterile":
+      return <BioactiveVsSterile title={title} caption={caption} />;
+    case "water-paths":
+      return <WaterPaths title={title} caption={caption} />;
+    case "glass-vs-acrylic":
+      return <GlassVsAcrylic title={title} caption={caption} />;
+    case "rebuild-decision":
+      return <RebuildDecision title={title} caption={caption} />;
     default:
       return null;
   }

@@ -214,4 +214,22 @@ export const curatedImages: CuratedImage[] = [
     alt: "A cat sitting in a plant pot",
     caption: "Access is the real safety feature. A secure lid and a shelf out of reach matter more than a list of “safe” plants.",
   },
+  {
+    docId: "article-springtails-vs-isopods",
+    fileTitle: "File:Springtail (Collembola Symphypleona) on soil.jpg",
+    alt: "A springtail on damp soil",
+    caption: "Springtails are small, wingless arthropods that graze fine mould and detritus on the substrate surface.",
+  },
+  {
+    docId: "article-misting-vs-watering-terrarium",
+    fileTitle: "File:Spray bottle.jpg",
+    alt: "A handheld spray bottle",
+    caption: "A spray bottle is for surface moisture and humidity, not for delivering water to the root zone.",
+  },
+  {
+    docId: "article-glass-vs-acrylic-terrarium",
+    fileTitle: "File:Glass terrarium and succulent (Unsplash).jpg",
+    alt: "A clear glass terrarium planted with a succulent",
+    caption: "Glass stays clear and resists scratching, but it is heavy. Acrylic is lighter and scratches more easily.",
+  },
 ];

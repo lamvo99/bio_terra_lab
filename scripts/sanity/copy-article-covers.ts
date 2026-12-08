@@ -82,6 +82,18 @@ const specs = [
     alt: "A planted glass terrarium",
     caption: "A full terrarium is heavy and top-heavy. Drain, brace and keep it upright when moving.",
   },
+  {
+    docId: "article-bioactive-vs-sterile-terrarium",
+    sourceId: "terrarium-bioactive-vivarium",
+    alt: "A planted bioactive vivarium",
+    caption: "A bioactive build is a living substrate, not a no-maintenance box. The crew processes waste; it does not fix drainage.",
+  },
+  {
+    docId: "article-rebuild-vs-rescue-terrarium",
+    sourceId: "terrarium-mossarium",
+    alt: "An established moss terrarium in a shallow container",
+    caption: "An established scape is worth saving if the base is sound. If the substrate is sour and the reservoir stays full, rebuild.",
+  },
 ];
 
 interface ImageObject {

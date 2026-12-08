@@ -664,6 +664,20 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - The pet article is labelled `needs-review` in the plan because toxicity data is incomplete; it explicitly says no plant list replaces a vet.
 - All five remain `status: draft`; none are public.
 
+### Batch 6 QA record
+
+| Article | Body words | Meta | Cover | Inline image | Diagram |
+|---|---:|---:|---|---:|---|
+| Springtails vs isopods | 1,008 | 146 | Springtail, CC BY-SA 4.0 | 1 | `food-web` |
+| Bioactive vs sterile | 1,024 | 147 | Bioactive vivarium, CC BY-SA 3.0 | 1 | `bioactive-vs-sterile` |
+| Misting vs watering | 1,031 | 154 | Spray bottle, CC BY-SA 3.0 | 1 | `water-paths` |
+| Glass vs acrylic | 1,010 | 149 | Glass terrarium, CC0 | 1 | `glass-vs-acrylic` |
+| Rebuild vs rescue | 1,006 | 150 | Mossarium, CC BY-SA 4.0 | 1 | `rebuild-decision` |
+
+- Five comparison/decision diagrams were added.
+- Every article has a cover, one inline photograph and at least one inline internal link.
+- All five remain `status: draft`; none are public.
+
 ## 6. Audit rubric for existing articles and guides
 
 After the 30 new articles are drafted, every existing article and guide is scored against the same rubric. Each item is pass/fail with a note.
@@ -691,7 +705,7 @@ The audit output will be a table of every article and guide with scores and the 
 | 3 | 11-15 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 3 diagrams; 1,020–1,063 words |
 | 4 | 16-20 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,009–1,057 words |
 | 5 | 21-25 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,004–1,023 words |
-| 6 | 26–30 | — | — | — | — |
+| 6 | 26-30 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 5 diagrams; 1,006–1,031 words |
 | Audit | Existing 21 | — | — | — | — |
 
 ## 8. Approval gate

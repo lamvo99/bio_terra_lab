@@ -4399,4 +4399,730 @@ export const articles: SeedDocument[] = [
       ]),
     ],
   }),
+
+  article({
+    id: "springtails-vs-isopods",
+    title: "Springtails vs Isopods: Which Cleanup Crew Does What?",
+    summary:
+      "Springtails and isopods do different jobs. Compare diet, moisture needs, space and population balance before adding a cleanup crew to a terrarium.",
+    category: "ecology-and-science",
+    tags: ["bioactive", "pests", "substrate"],
+    reading: 7,
+    difficulty: "intermediate",
+    status: "draft",
+    guides: ["cleanup-crew", "humidity-without-mould", "troubleshoot-terrarium"],
+    articles: ["preventing-mold", "drainage-and-substrate", "bioactive-vs-sterile-terrarium"],
+    sources: ["abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "A cleanup crew is not a self-cleaning button. Springtails and isopods process different kinds of waste, need different amounts of space and fail in different ways. Treating them as interchangeable is why some bioactive terrariums end up with a population boom and others with nothing visible after a month.",
+      ),
+      pt.h2("What each group eats"),
+      pt.p(
+        "Springtails are small, wingless arthropods that graze fine mould, algae, fungal hyphae and detritus. They are the cleanup crew for the surface and the top centimetre of substrate. Isopods are larger crustaceans that process leaf litter, wood and bigger pieces of dead plant material. They are the shredders, not the micro-cleaners.",
+      ),
+      pt.diagram(
+        "food-web",
+        "Different jobs, same direction",
+        "Springtails work on fine mould and detritus. Isopods process larger leaf litter. Neither replaces the conditions that keep the substrate aerobic.",
+      ),
+      pt.p(
+        "Microfauna — bacteria, fungi and tiny nematodes — do the part you cannot see. A healthy substrate is a community, not a bag of bugs. Adding a crew to a sterile, waterlogged mix does not create that community.",
+      ),
+      pt.h2("Moisture and space"),
+      pt.p(
+        "Springtails need constant moisture. They can survive in a closed terrarium, but they die quickly if the substrate dries. Isopods need a damp retreat and some airflow; a sealed, saturated jar is not a good home. Most isopods also need more floor space than a small bottle provides.",
+      ),
+      pt.p(
+        "A 30 cm cube can support a small colony of a dwarf isopod species. A narrow bottle cannot. If the container is small, springtails are the more realistic addition; if it is large and well ventilated, both can work.",
+      ),
+      pt.h2("Starting a culture"),
+      pt.p(
+        "Add springtails first and give them two weeks to establish. Place the culture near the dampest part of the substrate, not on dry moss. Do not add a large culture to a new, rich mix; the population may boom and then crash.",
+      ),
+      pt.p(
+        "Add isopods only after leaf litter is breaking down and the substrate has settled. Start with a small group and provide a damp retreat under a piece of cork or wood. A population that is visible in daylight is often hungry or overcrowded.",
+      ),
+      pt.h2("Population balance"),
+      pt.p(
+        "A healthy crew is visible but not overwhelming. Springtails appear when you mist or lift a leaf; isopods hide under litter and come out at night. If isopods swarm the surface in daylight, they need food, space or drier conditions.",
+      ),
+      pt.p(
+        "Population booms are usually a sign of excess organic matter. A crash is usually a sign of dryness, heat or a sour substrate. Check the conditions before adding more animals.",
+      ),
+      pt.h2("Mould blooms after introduction"),
+      pt.p(
+        "A new cleanup crew often arrives with a flush of mould. The animals disturb the substrate, the organic matter is fresh and the humidity is high. A small bloom is normal; a spreading mat means the substrate is too wet or the crew is too small for the load.",
+      ),
+      pt.p(
+        "Remove the visible mould, vent the container and reduce the organic matter. Do not add more animals to a wet, airless base; they will not fix it.",
+      ),
+      pt.h2("What a crew cannot fix"),
+      pt.ul([
+        "A waterlogged, sour substrate.",
+        "A blocked drainage layer.",
+        "A sealed container with no air exchange.",
+        "A mix that is mostly fine compost.",
+        "A mould bloom caused by overfeeding.",
+      ]),
+      pt.h2("Isopods that suit terrariums"),
+      pt.p(
+        "Dwarf species are the safest choice for a planted terrarium. Larger species can browse soft stems when leaf litter runs out. Avoid isopods that need a dry surface or a lot of space, and do not mix species without knowing their requirements.",
+      ),
+      pt.p(
+        "If you keep isopods, provide a damp retreat, a dry retreat and a supply of leaf litter. A single damp corner is not enough for a colony.",
+      ),
+      pt.h2("When to skip the crew"),
+      pt.p(
+        "Skip the crew if the container is small, the substrate is new and wet, or the plants are already stressed. Fix the environment first. A cleanup crew is a support for a functioning system, not a rescue team.",
+      ),
+      pt.h2("A simple introduction plan"),
+      pt.p(
+        "Add springtails first and wait two weeks. Add a small group near the dampest part of the substrate, not on dry moss. Keep the lid vented and do not feed for the first week. If the population is visible and active after two weeks, the conditions are close.",
+      ),
+      pt.p(
+        "Add isopods only when leaf litter is breaking down. Provide a damp retreat under cork or wood and a dry retreat nearby. Start with a small group; a large release in a new tank often crashes.",
+      ),
+      pt.h2("Population crashes"),
+      pt.p(
+        "A crash is usually a moisture or temperature problem. Springtails disappear when the substrate dries; isopods disappear when the retreat dries or the substrate goes sour. Check the base before restocking.",
+      ),
+      pt.p(
+        "Do not add more animals to a crashing culture. Fix the moisture, airflow and organic matter first, then reintroduce a small group.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Adding a crew to a waterlogged or sour substrate.",
+        "Releasing a large culture into a new, rich mix.",
+        "Keeping isopods in a small sealed jar.",
+        "Feeding vegetables that mould before they are eaten.",
+        "Expecting the crew to replace drainage and watering discipline.",
+      ]),
+      pt.h2("A note on springtail species"),
+      pt.p(
+        "Most temperate springtails sold for terrariums are small and white or grey. Tropical species can be more colourful but need warmer, more stable conditions. Start with a temperate culture unless the container is consistently warm.",
+      ),
+      pt.h2("A note on feeding"),
+      pt.p(
+        "A new colony does not need feeding. The substrate and leaf litter are the food. If you add a piece of vegetable, remove what is left after two days. Uneaten food moulds and attracts fungus gnats, which is the opposite of what a cleanup crew is for.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Will springtails eat mould?"),
+      pt.p(
+        "They graze surface mould and fine detritus, but they do not fix the moisture or organic load that produced it. A large bloom needs a change in conditions, not more animals.",
+      ),
+      pt.h3("Can I keep isopods and springtails together?"),
+      pt.p(
+        "Yes, and they do different jobs. Start with springtails, then add a small isopod colony once leaf litter is established.",
+      ),
+      pt.h3("How often should I feed them?"),
+      pt.p(
+        "Rarely, if at all. Leaf litter and dead plant material are the diet. A small piece of vegetable matter once a week is plenty in a new colony; remove anything uneaten.",
+      ),
+      pt.h3("Do I need a cleanup crew in a closed terrarium?"),
+      pt.p(
+        "Not necessarily. A small, stable closed terrarium can be maintained by hand. A crew helps in a larger bioactive build with leaf litter and a deep substrate.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "cleanup crew guide", href: "/guides/cleanup-crew" },
+        " for introduction and feeding, then compare the two systems in the ",
+        { text: "bioactive vs sterile article", href: "/blog/bioactive-vs-sterile-terrarium" },
+        ".",
+      ]),
+    ],
+  }),
+  article({
+    id: "bioactive-vs-sterile-terrarium",
+    title: "Bioactive vs Sterile Terrariums: The Real Trade-Offs",
+    summary:
+      "Bioactive terrariums are not automatically better. Compare stability, pests, smell and maintenance against a clean sterile build before you commit.",
+    category: "ecology-and-science",
+    tags: ["bioactive", "substrate", "mould"],
+    reading: 7,
+    difficulty: "intermediate",
+    status: "draft",
+    guides: ["cleanup-crew", "humidity-without-mould", "maintain-terrarium"],
+    articles: ["preventing-mold", "springtails-vs-isopods", "drainage-and-substrate"],
+    sources: ["abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "Bioactive is a design philosophy, not a quality label. It means the terrarium contains a living substrate, microfauna and a cycle of waste processing. A sterile terrarium is cleaned by hand and has fewer moving parts. Both can work; they fail in different ways.",
+      ),
+      pt.p(
+        "The useful question is not which is more natural. It is which one you can maintain in your container, with your light, humidity and free time.",
+      ),
+      pt.h2("What bioactive means"),
+      pt.p(
+        "A bioactive terrarium has a substrate that supports bacteria, fungi and microfauna, plus leaf litter and a cleanup crew. The animals process waste, the plants use the nutrients and the substrate is meant to mature rather than be replaced every few months.",
+      ),
+      pt.p(
+        "It is not a no-maintenance system. You still remove dead leaves, check drainage, prune plants and monitor the population. The difference is that the waste is processed inside the container rather than removed by you.",
+      ),
+      pt.diagram(
+        "bioactive-vs-sterile",
+        "Bioactive is not automatically better",
+        "A living substrate can process waste and support a cleanup crew. A sterile build is easier to inspect and has fewer pests. The right choice depends on the container and the keeper.",
+      ),
+      pt.h2("The living substrate"),
+      pt.p(
+        "A bioactive mix needs structure: bark, pumice, coir, sphagnum and leaf litter. It also needs depth, because the microfauna and roots both use the lower layer. A shallow dish with a thin layer of compost is not a bioactive system.",
+      ),
+      pt.p(
+        "The substrate should be moist but not saturated. Anaerobic conditions kill the microfauna and produce the sour smell that bioactive builds are supposed to avoid.",
+      ),
+      pt.h2("Stability and smell"),
+      pt.p(
+        "A mature bioactive system can be very stable. The microfauna process waste, the plants take up nutrients and the substrate develops a crumb structure. The smell is earthy when it is working and sour when it is not.",
+      ),
+      pt.p(
+        "A sterile system is easier to inspect. You can see the substrate, replace it and know exactly what is in the container. It may need more frequent cleaning, but it is less likely to develop a hidden population problem.",
+      ),
+      pt.h2("Pest and mould risk"),
+      pt.p(
+        "Bioactive systems can support fungus gnats, springtails, isopods and other organisms. Some are beneficial; some are pests. A sterile system has fewer places for pests to hide, but it is not immune, especially if new plants are not quarantined.",
+      ),
+      pt.p(
+        "Mould is a moisture and organic-matter issue in both systems. A cleanup crew can slow a bloom, but it cannot fix a wet, airless substrate.",
+      ),
+      pt.h2("Maintenance"),
+      pt.table("Two maintenance profiles", [
+        ["Task", "Bioactive", "Sterile"],
+        ["Watering", "Check substrate and humidity", "Check substrate more often"],
+        ["Cleaning", "Remove excess waste, monitor crew", "Remove dead leaves and clean glass"],
+        ["Substrate", "Refresh every few years", "Replace more often if compacted"],
+        ["Pests", "Monitor population and mould", "Inspect new plants and surfaces"],
+      ]),
+      pt.h2("When bioactive is wrong"),
+      pt.p(
+        "Bioactive is a poor fit for a small sealed jar, a shallow moss dish or a container with no drainage. It is also wrong for a keeper who wants a clean, minimal display and does not want to manage animals.",
+      ),
+      pt.p(
+        "Do not add a cleanup crew to rescue a waterlogged or sour substrate. The animals will die and the problem will get worse.",
+      ),
+      pt.h2("Converting a sterile build"),
+      pt.p(
+        "You can convert a sterile terrarium, but do it slowly. Add leaf litter, wait for the fungal community to establish, then add springtails. Keep the drainage layer working and do not seal the container.",
+      ),
+      pt.p(
+        "Do not add isopods until the substrate has settled and there is a reliable food source. A new conversion is not a finished ecosystem.",
+      ),
+      pt.h2("A decision table"),
+      pt.table("Choose by situation", [
+        ["Situation", "Better choice", "Why"],
+        ["Small sealed jar", "Sterile", "Limited space and airflow"],
+        ["Large front-opening tank", "Bioactive", "Room for a crew and leaf litter"],
+        ["Low-maintenance display", "Sterile", "Fewer moving parts"],
+        ["Long-term planted scape", "Bioactive", "Waste processing and stable substrate"],
+        ["First terrarium", "Sterile or simple", "Easier to learn the basics"],
+      ]),
+      pt.h2("How to start a bioactive build"),
+      pt.p(
+        "Start with a drainage layer, a mesh separation and a deep, structured substrate. Add leaf litter and a small amount of moss. Wait for the fungal community to establish before adding animals. A new bioactive tank is not a finished ecosystem.",
+      ),
+      pt.p(
+        "Add springtails first, then isopods if the container has space. Keep the lid vented and monitor the moisture. Do not seal a wet, fresh substrate and call it bioactive.",
+      ),
+      pt.h2("The first three months"),
+      pt.p(
+        "Expect a flush of mould, a population boom and a period of adjustment. The substrate is settling, the plants are rooting and the microfauna are finding their food. Remove excess waste, vent the container and avoid adding more animals until the system stabilises.",
+      ),
+      pt.p(
+        "By month three, a working bioactive tank should smell earthy, process leaf litter and support visible life without swarming. If it smells sour or the crew is climbing the glass, the substrate is too wet or too rich.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Using a shallow dish as a bioactive system.",
+        "Adding animals before the substrate has settled.",
+        "Sealing a wet container to keep humidity in.",
+        "Overfeeding the crew with vegetable scraps.",
+        "Expecting the crew to fix a blocked drainage layer.",
+      ]),
+      pt.h2("Bioactive in a small container"),
+      pt.p(
+        "A small container can support a living substrate, but it cannot support a large cleanup crew. If the jar is under 20 cm, keep the system simple: a structured mix, leaf litter and a small springtail culture. Do not add isopods to a jar that has no floor space.",
+      ),
+      pt.h2("A note on leaf litter"),
+      pt.p(
+        "Leaf litter is food and habitat. Use dry, chemical-free leaves from a safe source, and add them in small amounts. A thick wet mat of leaves is not a healthy litter layer; it is a mould factory. Replace litter as it breaks down rather than piling more on top.",
+      ),
+      pt.h2("Springtails in a sterile build"),
+      pt.p(
+        "You can add springtails to a simple planted terrarium without turning it into a full bioactive system. They will graze surface mould and detritus, but they will not process large leaf litter. Treat them as a small support, not a complete waste system.",
+      ),
+      pt.h2("A note on cleaning"),
+      pt.p(
+        "A bioactive tank still needs cleaning. Remove dead leaves, wipe the glass and check the drainage. The crew processes waste, but it does not remove a fallen leaf from the front glass or unblock a filter. Plan a short maintenance pass every two weeks.",
+      ),
+      pt.p(
+        "A bioactive system is not a sealed terrarium. Even a living substrate needs air exchange; without it, the microfauna and the roots suffocate. Vent the lid, watch the glass and keep the drainage working.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Is bioactive more natural?"),
+      pt.p(
+        "It is closer to a living soil system, but a glass box is still artificial. Natural is not the same as low-maintenance.",
+      ),
+      pt.h3("Do I need a cleanup crew?"),
+      pt.p(
+        "Not for every terrarium. A small sterile build can be maintained by hand. A larger bioactive build benefits from one.",
+      ),
+      pt.h3("Can I make a bioactive terrarium without animals?"),
+      pt.p(
+        "You can have a living substrate with bacteria and fungi, but the visible cleanup crew is what most people mean by bioactive. Without animals, you are still doing more manual removal.",
+      ),
+      pt.h3("Why does my bioactive tank smell?"),
+      pt.p(
+        "The substrate is probably anaerobic. Check drainage, reduce water and increase airflow before adding more animals.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Compare the two crews in the ",
+        { text: "springtails vs isopods article", href: "/blog/springtails-vs-isopods" },
+        ", then read the ",
+        { text: "bioactive substrate recipe", href: "/substrates/bioactive-vivarium-mix" },
+        " before converting a tank.",
+      ]),
+    ],
+  }),
+  article({
+    id: "misting-vs-watering-terrarium",
+    title: "Misting vs Watering: What Each One Actually Does",
+    summary:
+      "Misting and watering do different things. Learn when surface humidity helps, when the root zone needs water, and why a spray bottle is not a watering can.",
+    category: "plant-care",
+    tags: ["humidity", "closed-terrarium", "beginner"],
+    reading: 6,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["fittonia-albivenis", "hypnum-cupressiforme", "nephrolepis-exaltata"],
+    guides: ["humidity-without-mould", "maintain-terrarium", "choose-plants"],
+    articles: ["how-often-to-water-a-terrarium", "preventing-mold", "ferns-for-humid-spaces"],
+    sources: ["wsu-houseplants", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "Misting feels like watering. It is not. A spray bottle puts a fine film of water on the leaves and the glass; it does not deliver a meaningful amount to the root zone. If you treat misting as watering, the surface stays wet while the roots dry out.",
+      ),
+      pt.p(
+        "Both actions have a place. The skill is knowing which one the terrarium needs right now.",
+      ),
+      pt.h2("What misting does"),
+      pt.p(
+        "Misting raises the humidity around the leaves and the glass. It wets the surface of the substrate, the moss and any exposed roots. It can cool the air slightly and it can clean dust from the leaves. It does not replace a watering can.",
+      ),
+      pt.diagram(
+        "water-paths",
+        "Misting wets the surface; watering reaches the roots",
+        "A spray bottle changes humidity and leaf surface moisture. Water poured into the substrate reaches the root zone. Using one as the other is a common mistake.",
+      ),
+      pt.h2("What watering does"),
+      pt.p(
+        "Watering delivers water to the substrate, where the roots can take it up. A slow pour at the edge soaks the mix and reaches the root ball. In a closed container, the water then cycles through the substrate, the plants and the glass.",
+      ),
+      pt.p(
+        "For a plant with a deep root ball, watering is the only way to rehydrate the root zone. Misting the leaves does not fix a dry root ball.",
+      ),
+      pt.h2("The root zone vs the surface"),
+      pt.p(
+        "The surface can be dry while the root zone is moist, or wet while the root zone is dry. A finger or a bamboo skewer at 2 cm tells you more than the look of the surface. Moss and dense groundcover can hide a dry substrate underneath.",
+      ),
+      pt.p(
+        "Check both: the surface for moss and seedlings, the root zone for established plants. Water only when the root zone needs it.",
+      ),
+      pt.h2("Hard water and stains"),
+      pt.p(
+        "Misting with hard tap water leaves mineral deposits on the glass and the leaves. Over time, the white film is difficult to remove and can burn moss tips. Rainwater, distilled water or filtered water is safer for misting.",
+      ),
+      pt.p(
+        "Watering with hard water also adds minerals to the substrate. In a closed container, those minerals accumulate. If you see a white crust around the drainage line, switch water sources.",
+      ),
+      pt.h2("Closed vs open"),
+      pt.p(
+        "In a closed terrarium, water is recycled. Misting is often unnecessary once the system is balanced; the glass should fog overnight and clear during the day. In an open bowl, the surface dries faster, so misting and watering both play a role.",
+      ),
+      pt.p(
+        "Do not seal an open bowl to keep the humidity in. If the plants need more humidity, choose a different container rather than trapping water.",
+      ),
+      pt.h2("When to mist"),
+      pt.ul([
+        "The moss is crisp and the surface is dry.",
+        "The glass has not fogged overnight.",
+        "The room is very dry and the plant group needs higher humidity.",
+        "You are establishing moss or a new cutting.",
+        "You are cleaning dust from leaves.",
+      ]),
+      pt.h2("When to water the substrate"),
+      pt.ul([
+        "The substrate is dry 2 cm down.",
+        "The container feels light.",
+        "The leaves are limp and the surface is dry.",
+        "The glass no longer clears during the day.",
+        "A newly planted root ball is dry after settling.",
+      ]),
+      pt.h2("A simple routine"),
+      pt.p(
+        "Check the substrate first. If it is moist, do nothing. If it is dry, water slowly at the edge. Mist only if the surface or the moss is dry, and mist in the morning so the leaves dry before the cooler night.",
+      ),
+      pt.p(
+        "Keep a small spray bottle for misting and a narrow-spout watering can or a funnel for the substrate. Using one tool for both jobs is how people overwater the surface and underwater the roots.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Misting every day because the glass looks dry.",
+        "Pouring water over the leaves instead of the substrate.",
+        "Using a spray bottle to revive a dry root ball.",
+        "Misting in the evening and leaving the leaves wet overnight.",
+        "Using hard tap water and blaming the plant for the stains.",
+      ]),
+      pt.h2("A week of observation"),
+      pt.p(
+        "For one week, check the glass and the substrate at the same time each day. Note when the glass fogs, when it clears and whether the surface is dry. You will learn more about the container in a week than from a year of watering on a schedule.",
+      ),
+      pt.p(
+        "If the glass fogs overnight and clears by midday, the cycle is close. If it stays fogged, vent and stop misting. If it never fogs and the substrate is dry, water the root zone.",
+      ),
+      pt.h2("Tools that make it easier"),
+      pt.p(
+        "Use a fine mist spray bottle for the surface and a narrow-spout watering can or a funnel for the substrate. Keep a soft cloth for the glass and a bamboo skewer for checking depth. A small hygrometer helps in a larger container, but it does not replace the substrate check.",
+      ),
+      pt.h2("A note on humidity meters"),
+      pt.p(
+        "A hygrometer measures the air, not the root zone. A reading of 90% does not mean the substrate is wet, and a reading of 60% does not mean the plant is dry. Use the meter as one signal, not the only one.",
+      ),
+      pt.h2("What about humidity trays?"),
+      pt.p(
+        "A tray of wet pebbles beside the container raises the humidity in the room slightly, but it is not a substitute for a lid or a proper substrate check. It can help in a dry room, but it will not rehydrate a dry root ball.",
+      ),
+      pt.h2("A note on leaf wetness"),
+      pt.p(
+        "Wet leaves in still air are a mildew risk. If you mist, do it in the morning and give the leaves time to dry before the cooler night. A plant that stays wet for hours is more likely to develop fungal spots than one that dries quickly.",
+      ),
+      pt.p(
+        "A spray bottle is also a poor way to water a large container. The output is small, the surface wets first and the root ball may still be dry. Use a narrow-spout can for the substrate and keep the mister for the surface.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Should I mist a closed terrarium?"),
+      pt.p(
+        "Usually not once it is balanced. A closed terrarium recycles water. Mist only if the moss or surface is genuinely dry.",
+      ),
+      pt.h3("Can misting replace watering?"),
+      pt.p(
+        "No. Misting wets the surface; watering reaches the roots. A plant can look damp and still be dry at the root ball.",
+      ),
+      pt.h3("Why do the leaves have white spots?"),
+      pt.p(
+        "Hard water deposits. Switch to rainwater or distilled water and wipe the leaves with a soft damp cloth.",
+      ),
+      pt.h3("Is it better to water from the top or the bottom?"),
+      pt.p(
+        "For a terrarium, water at the edge of the substrate so it soaks in. Bottom watering is difficult in a decorative container and can keep the base too wet.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "watering article", href: "/blog/how-often-to-water-a-terrarium" },
+        " for enclosure-specific intervals, then use the ",
+        { text: "humidity planner", href: "/tools/humidity-planner" },
+        " to check the target range.",
+      ]),
+    ],
+  }),
+  article({
+    id: "glass-vs-acrylic-terrarium",
+    title: "Glass vs Acrylic Terrariums: Clarity, Weight and Longevity",
+    summary:
+      "Glass and acrylic terrariums age differently. Compare clarity, scratching, weight and repairability before choosing a container for years, not weeks.",
+    category: "materials-and-substrates",
+    tags: ["beginner", "closed-terrarium", "hardscape"],
+    reading: 6,
+    difficulty: "beginner",
+    status: "draft",
+    guides: ["choose-container", "build-closed-terrarium", "maintain-terrarium"],
+    articles: ["beginner-closed-terrarium", "bottle-garden-design", "open-vs-closed"],
+    sources: ["wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "The container is the most expensive part of many terrariums and the hardest to replace. Glass and acrylic look similar in a shop and behave very differently after a year of cleaning, planting and condensation.",
+      ),
+      pt.p(
+        "The choice is not about which is “better”. It is about which trade-off you can live with: weight, scratches, clarity, insulation or repairability.",
+      ),
+      pt.h2("Clarity over time"),
+      pt.p(
+        "Glass stays clear for decades. It does not yellow under normal indoor light and it resists most cleaning chemicals. Acrylic is clear when new, but it can yellow under strong UV or heat and it develops a fine haze after repeated wiping.",
+      ),
+      pt.p(
+        "For a display you want to look at every day, glass is the safer long-term choice. For a lightweight propagation box or a temporary build, acrylic is fine.",
+      ),
+      pt.diagram(
+        "glass-vs-acrylic",
+        "Glass and acrylic age differently",
+        "Glass stays clear and resists scratching, but it is heavy and brittle. Acrylic is lighter and warmer, but it scratches and can yellow under strong light.",
+      ),
+      pt.h2("Scratching"),
+      pt.p(
+        "Glass is harder than most tools and resists scratches from tweezers, sand and cleaning pads. Acrylic scratches easily; a single grain of sand under a cloth can leave a permanent mark. Once scratched, acrylic catches light and algae in the grooves.",
+      ),
+      pt.p(
+        "If you use acrylic, rinse the inside with plenty of water before wiping and use a soft, clean cloth. Never use a scraper or an abrasive pad.",
+      ),
+      pt.h2("Weight and safety"),
+      pt.p(
+        "Glass is heavy. A filled 30 cm cube can weigh more than 15 kg, and a large tank can be much heavier. Check the shelf, the desk and the bracket before you fill it. Acrylic is lighter, which makes it easier to move and safer on thin shelves.",
+      ),
+      pt.p(
+        "Glass is brittle. A chip at the rim can turn into a crack under the weight of wet substrate. Acrylic flexes rather than shattering, but it can crack at a sharp impact.",
+      ),
+      pt.h2("Insulation and condensation"),
+      pt.p(
+        "Glass conducts heat more readily than acrylic. A glass container near a cold window can chill the substrate and condense more water on the inside. Acrylic insulates slightly better, but it also scratches more when you wipe the condensation.",
+      ),
+      pt.h2("Repairability"),
+      pt.p(
+        "Glass can be cleaned, polished in some cases and replaced pane by pane in a framed tank. Acrylic can be polished with a specialist compound, but deep scratches are difficult to remove and the surface never looks new again.",
+      ),
+      pt.p(
+        "For a decorative container, replacement is often easier than repair. Choose a standard size so a replacement is available.",
+      ),
+      pt.h2("Cost"),
+      pt.p(
+        "Glass is usually cheaper for a given size, especially standard jars and aquariums. Acrylic can be more expensive, particularly for thick, clear sheets. The cheapest container may cost more over five years if it scratches or yellows.",
+      ),
+      pt.h2("Cleaning"),
+      pt.p(
+        "Glass tolerates a plastic scraper, a soft cloth and a dilute vinegar rinse. Acrylic needs a soft cloth, plenty of water and no abrasives. For both, avoid household cleaners inside the container.",
+      ),
+      pt.h2("Which suits a beginner"),
+      pt.p(
+        "A glass jar or a small glass tank is the easiest first container. It is clear, cheap and forgiving of cleaning. Acrylic is better for a lightweight display or a child’s project where weight matters more than longevity.",
+      ),
+      pt.h2("A decision table"),
+      pt.table("Choose by priority", [
+        ["Priority", "Better choice", "Why"],
+        ["Long-term clarity", "Glass", "Does not yellow or haze"],
+        ["Light weight", "Acrylic", "Much lighter for the size"],
+        ["Scratch resistance", "Glass", "Harder surface"],
+        ["Low cost", "Glass", "Standard sizes are cheaper"],
+        ["Child-friendly", "Acrylic", "Lighter and less brittle"],
+        ["Repairability", "Glass", "Framed tanks can be repaired"],
+      ]),
+      pt.h2("How to inspect a used container"),
+      pt.p(
+        "Check the rim for chips, the base for cracks and the seams for separation. Look through the glass at a low angle; scratches and hazing show up better than in direct light. For acrylic, run a fingernail gently along the surface; if it catches, the scratch is deep.",
+      ),
+      pt.p(
+        "Ask how the container was cleaned. A glass tank cleaned with an abrasive may look fine but have fine scratches. An acrylic tank cleaned with a scraper may be permanently hazy.",
+      ),
+      pt.h2("A note on framed tanks"),
+      pt.p(
+        "A framed glass tank is heavier but easier to repair and more rigid. The silicone seams can be resealed if they fail, and the glass panes can be replaced. An unframed acrylic box is lighter but harder to repair once the surface is damaged.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Using a kitchen scourer on either material.",
+        "Cleaning acrylic with a dry cloth and trapping grit.",
+        "Putting a heavy glass tank on a thin shelf.",
+        "Buying a tinted container for a plant display.",
+        "Assuming a used tank is scratch-free without checking.",
+      ]),
+      pt.h2("A note on silicone and seals"),
+      pt.p(
+        "A framed glass tank relies on silicone. Inspect the seams for gaps, bubbles or peeling. A reseal is possible but must be done with aquarium-safe silicone and fully cured before planting. Acrylic boxes often rely on solvent welds; a failed weld is difficult to repair.",
+      ),
+      pt.h2("What to look for in a first tank"),
+      pt.p(
+        "Choose a standard size with a wide opening, a flat base and a lid you can vent. Avoid tinted glass, deep scratches and decorative frames that trap water. A simple tank is easier to clean, plant and inspect than an ornate one.",
+      ),
+      pt.h2("A note on shipping"),
+      pt.p(
+        "Glass is heavy and fragile; acrylic is lighter but scratches in transit. If a container arrives by post, inspect the corners and the rim before filling it. A hairline crack can fail under the weight of wet substrate.",
+      ),
+      pt.h2("A note on display lighting"),
+      pt.p(
+        "A glass tank under a bright LED can concentrate heat at the top, while an acrylic tank may yellow under strong UV. Keep the lamp at the recommended distance and use a timer. If the surface feels hot, raise the light or reduce the photoperiod.",
+      ),
+      pt.h2("A note on weight distribution"),
+      pt.p(
+        "A filled glass tank carries most of its weight at the base. A thin shelf that flexes under the load can crack the glass even if the tank is not dropped. Use a solid surface, a plywood base or a stand rated for the filled weight.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Does acrylic yellow?"),
+      pt.p(
+        "It can under strong UV or heat. Indoor LED light is less of a problem than direct sun. If the container sits in a bright window, glass is safer.",
+      ),
+      pt.h3("Can I use glass cleaner on the inside?"),
+      pt.p(
+        "No. The residue can harm plants and moss. Use water and a soft cloth, and rinse thoroughly if you use vinegar.",
+      ),
+      pt.h3("Is acrylic safe for a terrarium?"),
+      pt.p(
+        "Yes, if you accept the scratching and cleaning trade-offs. It is a good choice for lightweight or temporary builds.",
+      ),
+      pt.h3("Which is better for a paludarium?"),
+      pt.p(
+        "Glass is usually better for a water section because it resists scratching and is easier to clean. Acrylic can work, but it scratches when you remove algae.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "container guide", href: "/guides/choose-container" },
+        " for opening size and ventilation, then use the ",
+        { text: "size calculator", href: "/tools/terrarium-size-calculator" },
+        " to compare usable volume.",
+      ]),
+    ],
+  }),
+  article({
+    id: "rebuild-vs-rescue-terrarium",
+    title: "When to Rebuild a Terrarium Instead of Rescuing It",
+    summary:
+      "Some terrariums are worth rescuing; others are a weekend of patching. Use smell, drainage, substrate age and plant survival to decide when to rebuild.",
+    category: "troubleshooting",
+    tags: ["drainage", "substrate", "mould"],
+    reading: 7,
+    difficulty: "intermediate",
+    status: "draft",
+    plants: ["ficus-pumila", "fittonia-albivenis", "peperomia-caperata"],
+    guides: ["troubleshoot-terrarium", "drainage-layer", "maintain-terrarium"],
+    articles: ["root-rot-vs-underwatering", "drainage-and-substrate", "preventing-mold"],
+    sources: ["clemson-hgic", "abg-vivarium", "grower-observation"],
+    content: [
+      pt.p(
+        "There is a point where rescuing a terrarium becomes a series of small, expensive patches. The substrate is sour, the drainage layer is full, the plants are declining and every fix buys a few weeks. At that point, a rebuild is the cheaper and kinder option.",
+      ),
+      pt.p(
+        "The hard part is admitting it. Sunk cost, attachment and the fear of losing the scape keep bad builds alive. A short, evidence-based check makes the decision easier.",
+      ),
+      pt.h2("The rescue trap"),
+      pt.p(
+        "Rescuing feels productive: you remove mould, add charcoal, change the water and prune the plants. But if the lower substrate is anaerobic or the drainage layer is blocked, those actions treat the surface. The cause stays in the base.",
+      ),
+      pt.p(
+        "A rebuild is not a failure. It is a reset with the structure fixed. The plants and hardscape often survive; the old mix does not.",
+      ),
+      pt.h2("Smell and drainage"),
+      pt.p(
+        "Open the lid and smell the air at substrate level. Earthy is fine; sour or sewage-like is not. Check the drainage layer for standing water. If the reservoir stays full after draining, the substrate is wicking water back up or the layer is blocked.",
+      ),
+      pt.p(
+        "A single surface mould patch is not a rebuild signal. A sour smell at depth, or water that will not leave the base, is.",
+      ),
+      pt.diagram(
+        "rebuild-decision",
+        "Rescue or rebuild? Follow the evidence",
+        "Smell, drainage, substrate age and plant survival decide the answer. If the lower layer is sour and the reservoir stays full, a rebuild is faster than another patch.",
+      ),
+      pt.h2("Substrate age"),
+      pt.p(
+        "Organic mixes break down. Bark softens, coir compacts and the air spaces close. In a closed container, two to three years is a realistic lifespan. If the substrate has dropped, feels dense or smells old, it is due for replacement.",
+      ),
+      pt.p(
+        "Topping up the surface does not restore the structure below. The lower layer is what failed.",
+      ),
+      pt.h2("Plant survival"),
+      pt.p(
+        "If most of the plant mass is healthy and the roots are firm, a rebuild can save it. If the roots are brown and soft across the scape, the plants are not worth rescuing. Take cuttings from healthy tips and start again.",
+      ),
+      pt.p(
+        "A plant that has survived a sour substrate may still decline later. Inspect the roots, not just the leaves.",
+      ),
+      pt.h2("Hardscape collapse"),
+      pt.p(
+        "A collapsed bank, a leaning stone or a wood piece that has rotted through is a structural problem. Patching it with more substrate usually fails. Rebuild the support and reset the scape.",
+      ),
+      pt.h2("Cost and time"),
+      pt.p(
+        "Add up the cost of another bag of charcoal, another plant, another weekend of cleaning. A rebuild takes one focused session and gives you a known starting point. Repeated patching takes longer and rarely solves the cause.",
+      ),
+      pt.h2("A decision tree"),
+      pt.p(
+        "Ask four questions: does the base smell sour, does the reservoir stay full, is the substrate old or compacted, and are most roots brown? One clear yes is enough to plan a rebuild. If all four are no, a rescue is reasonable.",
+      ),
+      pt.h2("Salvage checklist"),
+      pt.ul([
+        "Lift healthy plants and inspect the roots.",
+        "Cut away soft, brown tissue.",
+        "Save hardscape, then scrub and soak it.",
+        "Discard the old substrate.",
+        "Clean the container without soap residue.",
+        "Take cuttings from any plant that is uncertain.",
+      ]),
+      pt.h2("Rebuild sequence"),
+      pt.ol([
+        "Clean the container and check for cracks.",
+        "Add fresh drainage aggregate and mesh.",
+        "Mix a fresh, free-draining substrate.",
+        "Replant the healthiest divisions at the correct depth.",
+        "Add a thin surface layer of moss or litter.",
+        "Vent for the first week and water only when the surface dries.",
+      ]),
+      pt.h2("Aftercare"),
+      pt.p(
+        "Expect slow growth and some leaf loss. Keep the new build in diffuse light, vent it daily and do not fertilise. The first month is about roots, not new leaves.",
+      ),
+      pt.h2("What a rebuild costs"),
+      pt.p(
+        "A rebuild costs a bag of substrate, a bag of drainage aggregate, a few hours and some plant loss. Repeated patching costs charcoal, treatments, replacement plants and weekends. The rebuild is usually cheaper once the base has failed.",
+      ),
+      pt.p(
+        "If the container is large or the hardscape is complex, plan the rebuild over two sessions: one to lift and clean, one to replant. Do not rush the planting after a long day.",
+      ),
+      pt.h2("A note on timing"),
+      pt.p(
+        "Rebuild in a cool, shaded spot, not in direct sun. Keep the roots damp in a bowl while you work. If the plants are in active growth, they recover faster; if they are stressed, take cuttings first.",
+      ),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Reusing the old substrate because it looks fine on top.",
+        "Replanting without cleaning the container.",
+        "Fertilising a new rebuild.",
+        "Keeping the old drainage aggregate without rinsing it.",
+        "Trying to rescue a scape that has already collapsed structurally.",
+      ]),
+      pt.h2("A salvage-only option"),
+      pt.p(
+        "If the container is structurally sound and the plants are healthy, you can salvage without a full rebuild: lift the plants, replace the substrate and reuse the hardscape. That is still a rebuild of the base, but it preserves the scape.",
+      ),
+      pt.h2("A note on the old hardscape"),
+      pt.p(
+        "Wood that has been wet for years may be soft and harbour mould. Scrub it, soak it and inspect the core. If it crumbles or smells sour, replace it. Stone can be reused after scrubbing; cork usually cannot.",
+      ),
+      pt.h2("Keep a record"),
+      pt.p(
+        "Write down what failed: the smell, the water level, the substrate age, the plants lost. A rebuild is easier to justify and easier to improve when you know which condition caused the collapse. The next build can avoid the same mistake.",
+      ),
+      pt.h2("A note on plant selection"),
+      pt.p(
+        "A rebuild is a chance to choose plants that suit the container, not just the ones that survived. Replace a fast vine that covered the glass with a slower grower. Replace a plant that needed more light with one that matches the room.",
+      ),
+      pt.p(
+        "A rebuild is also a chance to check the container. Look for cracks, chips and failed seals before you fill it again. A leak after a rebuild is a second rebuild.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I reuse the old substrate?"),
+      pt.p(
+        "Rarely. It has lost structure and may carry the bacteria that caused the problem. Use fresh mix and compost the old substrate.",
+      ),
+      pt.h3("Will the plants survive a rebuild?"),
+      pt.p(
+        "Healthy plants with firm roots usually do. Expect a few weeks of slow growth and some leaf loss.",
+      ),
+      pt.h3("How often should I rebuild?"),
+      pt.p(
+        "Every two to three years in a closed container, or sooner if the base smells sour or the drainage fails.",
+      ),
+      pt.h3("Is rebuilding stressful for the plants?"),
+      pt.p(
+        "Yes, but less stressful than staying in a sour substrate. Do it in a cool, shaded spot and keep the roots damp during the work.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "drainage guide", href: "/guides/drainage-layer" },
+        " before rebuilding, and check the ",
+        { text: "root rot guide", href: "/blog/root-rot-vs-underwatering" },
+        " if you are unsure whether the plants are salvageable.",
+      ]),
+    ],
+  }),
 ];

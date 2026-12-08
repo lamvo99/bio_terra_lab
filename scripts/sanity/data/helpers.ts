@@ -134,7 +134,12 @@ export const pt = {
       | "desk-light"
       | "wicking"
       | "packing"
-      | "pet-barrier",
+      | "pet-barrier"
+      | "food-web"
+      | "bioactive-vs-sterile"
+      | "water-paths"
+      | "glass-vs-acrylic"
+      | "rebuild-decision",
     title: string,
     caption: string,
   ) => ({
