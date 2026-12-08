@@ -49,6 +49,13 @@ const specs: Spec[] = [
     alt: "Green algae in stagnant water",
     caption: "Green algae in still water. The same light and nutrient balance drives the film on terrarium glass.",
   },
+  {
+    docId: "article-begonia-rex-terrarium",
+    afterHeading: "Why the leaves melt",
+    fileTitle: "File:Blattbegonie (Begonia rex) (22656824786).jpg",
+    alt: "A group of Begonia rex with silver, pink and black leaves",
+    caption: "Rex begonia colour is strongest in bright, diffuse light. Wet leaves and still air are what damage them.",
+  },
 ];
 
 interface Block {

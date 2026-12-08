@@ -17,7 +17,15 @@ const batchTwo = [
   "article-abg-mix-recipe",
 ];
 
-const batchIds = [...batchOne, ...batchTwo];
+const batchThree = [
+  "article-fittonia-terrarium-care",
+  "article-peperomia-terrarium-care",
+  "article-ficus-pumila-terrarium",
+  "article-begonia-rex-terrarium",
+  "article-carnivorous-plants-terrarium",
+];
+
+const batchIds = [...batchOne, ...batchTwo, ...batchThree];
 
 interface BlockChild {
   text?: string;
@@ -50,7 +58,7 @@ function wordCount(body: Block[]): number {
 describe("draft batches", () => {
   const drafts = (allDocuments as unknown as Draft[]).filter((doc) => batchIds.includes(doc._id));
 
-  it("contains all ten drafted articles", () => {
+  it("contains all fifteen drafted articles", () => {
     expect(drafts).toHaveLength(batchIds.length);
   });
 

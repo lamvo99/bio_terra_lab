@@ -172,4 +172,28 @@ export const curatedImages: CuratedImage[] = [
     caption:
       "Activated carbon adsorbs coloured compounds from a solution. In a terrarium, the air movement through a thin layer is much smaller.",
   },
+  {
+    docId: "article-fittonia-terrarium-care",
+    fileTitle: "File:Fittonia albivenis 61868979.jpg",
+    alt: "Fittonia albivenis growing as a low carpet of veined leaves",
+    caption: "Fittonia is a creeping understory plant. It stays compact with bright, diffuse light and regular pinching.",
+  },
+  {
+    docId: "article-peperomia-terrarium-care",
+    fileTitle: "File:Peperomia caperata 'Rosso' 1.jpg",
+    alt: "Peperomia caperata 'Rosso' with dark ribbed leaves and red undersides",
+    caption: "Peperomia caperata stores water in thick leaves. The stem base still needs air, not a wet crown.",
+  },
+  {
+    docId: "article-ficus-pumila-terrarium",
+    fileTitle: "File:Starr-110307-1915-Ficus pumila-leaves-Kula Botanical Garden-Maui (24450381383).jpg",
+    alt: "Ficus pumila leaves in green and bronze tones",
+    caption: "Juvenile Ficus pumila has small leaves and a creeping habit. It is a vine to train, not a carpet.",
+  },
+  {
+    docId: "article-begonia-rex-terrarium",
+    fileTitle: "File:Begonia Rex 1.jpg",
+    alt: "A Begonia rex leaf with pink, silver and green patterning",
+    caption: "Rex begonia colour is strongest in bright, diffuse light. Wet foliage and still air are the usual causes of collapse.",
+  },
 ];

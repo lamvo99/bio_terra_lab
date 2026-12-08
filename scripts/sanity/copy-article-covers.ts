@@ -34,6 +34,12 @@ const specs = [
     alt: "Pine bark mulch",
     caption: "Bark is the structural part of an ABG-style mix.",
   },
+  {
+    docId: "article-carnivorous-plants-terrarium",
+    sourceId: "plant-dionaea-muscipula",
+    alt: "A Venus flytrap with closed traps",
+    caption: "Venus flytraps need strong light, mineral-free water and a winter rest. A warm sealed jar is usually the wrong home.",
+  },
 ];
 
 interface ImageObject {

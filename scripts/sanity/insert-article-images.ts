@@ -92,6 +92,34 @@ const specs: InlineSpec[] = [
     caption:
       "A drainage layer should stay open. If water sits in the aggregate, the substrate above it loses oxygen.",
   },
+  {
+    docId: "article-fittonia-terrarium-care",
+    afterHeading: "Why Fittonia is dramatic",
+    sourceId: "plant-fittonia-albivenis",
+    alt: "Fittonia albivenis cultivars with contrasting vein colours",
+    caption: "The white, pink and red vein forms need the same conditions; the difference is colour and vigour.",
+  },
+  {
+    docId: "article-peperomia-terrarium-care",
+    afterHeading: "How Peperomia grows in habitat",
+    sourceId: "plant-peperomia-caperata",
+    alt: "Peperomia caperata with deeply ribbed leaves",
+    caption: "Peperomia stores water in thick leaves; the roots still need air around them.",
+  },
+  {
+    docId: "article-ficus-pumila-terrarium",
+    afterHeading: "What it climbs",
+    sourceId: "plant-ficus-pumila",
+    alt: "Ficus pumila leaves",
+    caption: "Juvenile Ficus pumila has small leaves and aerial roots that grip rough surfaces.",
+  },
+  {
+    docId: "article-carnivorous-plants-terrarium",
+    afterHeading: "Cape sundew",
+    sourceId: "plant-drosera-capensis",
+    alt: "Cape sundew with sticky tentacles",
+    caption: "Drosera capensis is more forgiving than a Venus flytrap, but it still needs distilled water and strong light.",
+  },
 ];
 
 interface ImageObject {

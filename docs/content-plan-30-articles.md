@@ -621,6 +621,20 @@ Each batch is written, checked and pushed to Sanity as drafts before the next ba
 - All five remain `status: draft`; none are public.
 - Internal links checked against the full route inventory: 0 missing.
 
+### Batch 3 QA record
+
+| Article | Body words | Meta | Cover | Inline image | Diagram |
+|---|---:|---:|---|---:|---|
+| Fittonia in a terrarium | 1,020 | 147 | Fittonia, CC BY 4.0 | 1 | `pruning-cut` |
+| Peperomia in a closed terrarium | 1,027 | 142 | Peperomia 'Rosso', CC BY-SA 3.0 | 1 | `root-health` |
+| Ficus pumila in a terrarium | 1,055 | 142 | Ficus pumila leaves, CC BY 3.0 us | 1 | `pruning-cut` |
+| Begonia rex in a terrarium | 1,047 | 147 | Begonia rex, CC BY-SA 3.0 | 1 | `begonia-crown` |
+| Carnivorous plants in a terrarium | 1,063 | 144 | Venus flytrap, CC BY-SA 2.5 | 1 | `bog-water-level` |
+
+- All five have a cover, at least one inline photograph under the relevant section, a diagram and inline internal links.
+- The Begonia cover was replaced for this article because the plant record used a historical botanical illustration; the article uses a modern leaf photograph.
+- All five remain `status: draft`; none are public.
+
 ## 6. Audit rubric for existing articles and guides
 
 After the 30 new articles are drafted, every existing article and guide is scored against the same rubric. Each item is pass/fail with a note.
@@ -645,7 +659,7 @@ The audit output will be a table of every article and guide with scores and the 
 |---|---|---|---|---|---|
 | 1 | 1-5 | 5/5 | 5/5 pass | 5 drafts | 5 diagrams, 5 credited covers; 1,118–1,227 words |
 | 2 | 6-10 | 5/5 | 5/5 pass | 5 drafts | 8 inline images, 5 covers, 4 diagrams; 1,021–1,125 words |
-| 3 | 11–15 | — | — | — | — |
+| 3 | 11-15 | 5/5 | 5/5 pass | 5 drafts | 5 covers, 5 inline photos, 3 diagrams; 1,020–1,063 words |
 | 4 | 16–20 | — | — | — | — |
 | 5 | 21–25 | — | — | — | — |
 | 6 | 26–30 | — | — | — | — |

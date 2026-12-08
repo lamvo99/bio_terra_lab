@@ -16,7 +16,10 @@ export type DiagramName =
   | "particle-functions"
   | "charcoal-saturation"
   | "abg-layers"
-  | "coir-vs-peat";
+  | "coir-vs-peat"
+  | "pruning-cut"
+  | "begonia-crown"
+  | "bog-water-level";
 
 function Frame({
   title,
@@ -665,6 +668,89 @@ function CoirVsPeat({ title, caption }: { title?: string | null; caption?: strin
   );
 }
 
+
+function PruningCut({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Cut above a node, not through bare stem"}
+      caption={caption ?? "A clean cut just above a leaf node leaves a bud that can break. A long stub dies back and invites rot."}
+      label="Two-panel diagram showing a pruning cut just above a leaf node and a cut leaving a long bare stub."
+    >
+      <Label x="50" y="9" anchor="middle">Where the cut goes</Label>
+
+      <g>
+        <path d="M20 58V18" stroke="var(--brand)" strokeWidth="1.2" />
+        <path d="M20 40c-5-3-8-6-9-10M20 40c5-3 8-6 9-10M20 30c-5-2-7-5-8-9M20 30c5-2 7-5 8-9" stroke="var(--leaf)" strokeWidth="0.8" fill="none" />
+        <circle cx="20" cy="42" r="1.4" fill="var(--warm)" />
+        <path d="M13 42h14" stroke="var(--danger)" strokeWidth="0.5" strokeDasharray="1 1" />
+        <Label x="20" y="66" anchor="middle">Cut just above a node</Label>
+        <Label x="20" y="70" anchor="middle">New shoots break here</Label>
+      </g>
+
+      <g>
+        <path d="M75 58V18" stroke="var(--brand)" strokeWidth="1.2" />
+        <path d="M75 46c-5-3-8-6-9-10M75 46c5-3 8-6 9-10M75 34c-5-2-7-5-8-9M75 34c5-2 7-5 8-9" stroke="var(--leaf)" strokeWidth="0.8" fill="none" />
+        <path d="M68 54h14" stroke="var(--danger)" strokeWidth="0.5" strokeDasharray="1 1" />
+        <path d="M75 54v-6" stroke="var(--danger)" strokeWidth="0.8" />
+        <Label x="75" y="66" anchor="middle">Long bare stub</Label>
+        <Label x="75" y="70" anchor="middle">Dies back and rots</Label>
+      </g>
+    </Frame>
+  );
+}
+
+function BegoniaCrown({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "The crown stays above the mix"}
+      caption={caption ?? "A buried crown stays wet and rots. Plant the stem high, angle it slightly and water the substrate at the edge, not over the leaves."}
+      label="Two-panel cross-section of a Begonia planted with the crown above the substrate and another with the crown buried."
+    >
+      <Label x="50" y="9" anchor="middle">Plant height decides survival</Label>
+
+      <g>
+        <rect x="8" y="40" width="34" height="18" fill="var(--warm)" opacity="0.35" />
+        <path d="M25 40V24" stroke="var(--brand)" strokeWidth="1" />
+        <path d="M25 28c-5-3-8-6-9-10M25 28c5-3 8-6 9-10M25 34c-5-2-7-5-8-8M25 34c5-2 7-5 8-8" stroke="var(--leaf)" strokeWidth="0.8" fill="none" />
+        <path d="M14 40h22" stroke="var(--data-cool)" strokeWidth="0.4" strokeDasharray="1 1" />
+        <Label x="25" y="63" anchor="middle">Crown above the mix</Label>
+      </g>
+
+      <g>
+        <rect x="58" y="40" width="34" height="18" fill="var(--ink-muted)" opacity="0.4" />
+        <path d="M75 52V26" stroke="var(--danger)" strokeWidth="1" />
+        <path d="M75 30c-5-3-8-6-9-10M75 30c5-3 8-6 9-10" stroke="var(--leaf)" strokeWidth="0.8" fill="none" opacity="0.6" />
+        <path d="M66 40h18" stroke="var(--data-cool)" strokeWidth="0.4" strokeDasharray="1 1" />
+        <Label x="75" y="63" anchor="middle">Crown buried and wet</Label>
+        <Label x="75" y="67" anchor="middle">Stem base rots</Label>
+      </g>
+    </Frame>
+  );
+}
+
+function BogWaterLevel({ title, caption }: { title?: string | null; caption?: string | null }) {
+  return (
+    <Frame
+      title={title ?? "Bog plants want the waterline below the crown"}
+      caption={caption ?? "A bog tray keeps the substrate saturated, but the growing crown stays above the water. Distilled or rainwater only; minerals and fertiliser accumulate."}
+      label="Cross-section of a carnivorous bog tray showing a saturated substrate, a water tray and the crown above the waterline."
+    >
+      <rect x="16" y="12" width="68" height="46" rx="2" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.6" />
+      <rect x="19" y="30" width="62" height="25" fill="var(--ink-muted)" opacity="0.35" />
+      <rect x="19" y="46" width="62" height="9" fill="var(--data-cool)" opacity="0.45" />
+      <path d="M19 46h62" stroke="var(--data-cool)" strokeWidth="0.5" strokeDasharray="1 1" />
+      <path d="M50 46V24" stroke="var(--brand)" strokeWidth="1" />
+      <path d="M50 28c-5-3-8-6-9-10M50 28c5-3 8-6 9-10" stroke="var(--leaf)" strokeWidth="0.8" fill="none" />
+      <circle cx="50" cy="24" r="1.2" fill="var(--warm)" />
+      <Label x="24" y="26">Crown above water</Label>
+      <Label x="24" y="42">Saturated mix</Label>
+      <Label x="24" y="52">Water tray</Label>
+      <Label x="50" y="66" anchor="middle">Waterline stays below the crown</Label>
+      <Label x="50" y="70" anchor="middle">Distilled or rainwater only</Label>
+    </Frame>
+  );
+}
+
 export function Diagram({
   name,
   title,
@@ -707,6 +793,12 @@ export function Diagram({
       return <AbgLayers title={title} caption={caption} />;
     case "coir-vs-peat":
       return <CoirVsPeat title={title} caption={caption} />;
+    case "pruning-cut":
+      return <PruningCut title={title} caption={caption} />;
+    case "begonia-crown":
+      return <BegoniaCrown title={title} caption={caption} />;
+    case "bog-water-level":
+      return <BogWaterLevel title={title} caption={caption} />;
     default:
       return null;
   }

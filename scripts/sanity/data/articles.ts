@@ -2341,4 +2341,669 @@ export const articles: SeedDocument[] = [
       ]),
     ],
   }),
+
+  article({
+    id: "fittonia-terrarium-care",
+    title: "Fittonia in a Terrarium: Why It Melts and How to Keep It Compact",
+    summary:
+      "Fittonia collapses fast when moisture swings. Learn why it melts, how to tell thirst from root rot, and how to pinch it back into a compact carpet.",
+    category: "plant-care",
+    tags: ["houseplants", "humidity", "closed-terrarium"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["fittonia-albivenis", "peperomia-caperata"],
+    guides: ["choose-plants", "planting-terrarium", "humidity-without-mould"],
+    articles: ["beginner-closed-terrarium", "root-rot-vs-underwatering", "how-often-to-water-a-terrarium"],
+    sources: ["wsu-houseplants", "rhs-plant-selector", "grower-observation"],
+    content: [
+      pt.p(
+        "Fittonia is the plant that tells you it is unhappy by collapsing. One day the leaves are flat and bright; the next they hang over the edge of the substrate like a wet cloth. New growers often panic and water immediately. Sometimes that is right. Sometimes it finishes the plant off.",
+      ),
+      pt.p(
+        "The dramatic wilt is a survival mechanism, not a diagnosis. Fittonia has thin leaves and a shallow root system, so it reacts faster to moisture changes than most terrarium plants. The useful skill is reading the substrate and the stem before you reach for the spray bottle.",
+      ),
+      pt.p(
+        "It is also one of the best carpet plants for a closed tropical terrarium if you keep it in scale. The same vigour that makes it collapse also makes it spread. Pinching is not optional.",
+      ),
+      pt.h2("Why Fittonia is dramatic"),
+      pt.p(
+        "Fittonia albivenis comes from the understory of South American forests, where humidity is high and the soil stays consistently moist but not flooded. Its leaves are thin and its roots are fine. When the root zone dries, the plant loses turgor quickly; when the root zone stays wet, the roots suffocate and the same wilt appears.",
+      ),
+      pt.p(
+        "The plant also responds to disturbance. Repotting, a sudden drop in humidity or a move to brighter light can cause a collapse that looks worse than the actual damage. If the substrate is right, it often recovers within a day.",
+      ),
+      pt.h2("Thirst vs root rot"),
+      pt.table("Reading the same wilt", [
+        ["Signal", "Too dry", "Too wet"],
+        ["Leaves", "Crisp, curling, dull", "Soft, limp, maybe yellow"],
+        ["Substrate", "Dry at 2 cm, pulls from glass", "Wet at depth, compacted"],
+        ["Stem base", "Firm", "Soft or dark"],
+        ["Smell", "Earthy", "Sour or musty"],
+        ["Recovery", "Water at the edge", "Vent, dry back, inspect roots"],
+      ]),
+      pt.p(
+        "If the substrate is dry and the stem is firm, water slowly at the edge and wait an hour. If the substrate is wet and the stem is soft, do not water. Open the lid, check the drainage layer and lift the plant if the collapse continues.",
+      ),
+      pt.h2("Light and colour"),
+      pt.p(
+        "Fittonia is sold as a low-light plant, but low light usually means slower growth and a leggy, pale carpet. Bright, diffuse light keeps the leaves compact and the vein colour strong. Direct sun through glass can bleach or scorch the leaves, especially in a sealed container.",
+      ),
+      pt.p(
+        "If the new growth is small and the stems are stretching toward the glass, the plant needs more light. If the leaves are washed out and the surface is hot, it needs less direct sun. Move the container or adjust the lamp rather than changing the watering.",
+      ),
+      pt.h2("Planting position"),
+      pt.p(
+        "Plant Fittonia at the front or middle of the scape, where it can spill over an edge without covering the whole floor. Keep the crown above the substrate line and leave 2–3 cm between the leaves and the glass. The plant grows toward the light and the open space; if it touches the glass, condensation collects on the leaves and the edges rot.",
+      ),
+      pt.p(
+        "Do not bury a leggy stem to make it look fuller. The buried section often rots. Cut the stem back instead and let the plant branch.",
+      ),
+      pt.h2("Pinching and propagation"),
+      pt.p(
+        "Pinch the growing tips every few weeks to keep the carpet dense and low. Cut just above a pair of leaves; the plant will push side shoots from the nodes below. A long runner with bare stem between leaves is a sign that the plant is stretching, not that it needs more water.",
+      ),
+      pt.diagram(
+        "pruning-cut",
+        "Cut above a node, not through bare stem",
+        "A clean cut just above a leaf node leaves a bud that can break. A long stub dies back and invites rot.",
+      ),
+      pt.p(
+        "The cuttings root easily in water or in damp substrate. Remove the lowest leaves, place the stem in a small container and keep it humid. Roots usually appear in one to two weeks. Do not root a cutting in the terrarium if the parent plant had root rot; use fresh mix.",
+      ),
+      pt.h2("Humidity and airflow"),
+      pt.p(
+        "Fittonia likes high humidity but still needs air exchange. A sealed jar with wet leaves and no vent is a recipe for fungal spots and rot. Open the lid for a few minutes a day, or use a vented lid. Keep the leaves dry overnight if you mist.",
+      ),
+      pt.p(
+        "In a semi-open container, group Fittonia with other humidity-loving plants so the local air stays moist. In a dry room, a closed or semi-open build is easier than an open bowl.",
+      ),
+      pt.h2("A 30-day recovery plan"),
+      pt.ol([
+        "Day 1: check the substrate at depth and smell it.",
+        "Day 2: if dry, water at the edge; if wet, vent and do not water.",
+        "Day 3: inspect the stem base for soft tissue.",
+        "Day 4–7: keep the light diffuse and the lid vented.",
+        "Week 2: remove dead leaves and any mushy stems.",
+        "Week 3: pinch the healthy tips to encourage branching.",
+        "Week 4: judge the plant by new growth, not by the old wilted leaves.",
+      ]),
+      pt.h2("Common mistakes"),
+      pt.ul([
+        "Watering every time the leaves droop.",
+        "Burying a leggy stem to hide bare nodes.",
+        "Sealing a wet container to raise humidity.",
+        "Placing the plant in direct sun to bring out colour.",
+        "Letting it cover the front glass and the other plants.",
+        "Rooting cuttings from a plant with stem rot.",
+      ]),
+      pt.h2("Choosing a cultivar"),
+      pt.p(
+        "The white-veined, pink-veined and red-veined forms are the same species and need the same conditions. The difference is mostly colour and vigour. Green-leaved cultivars can be slightly more tolerant of lower light, while the highly variegated forms are slower and quicker to bleach under strong sun.",
+      ),
+      pt.p(
+        "Choose a plant with several stems and healthy lower leaves, not a single long runner. A dense division establishes faster and gives you something to pinch within a month.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Why does Fittonia collapse and then recover in an hour?"),
+      pt.p(
+        "It is responding to a short moisture or humidity swing. If the substrate is moist and the stem is firm, the collapse is usually temporary. Do not water again until you have checked the root zone.",
+      ),
+      pt.h3("Can Fittonia live in an open terrarium?"),
+      pt.p(
+        "It can, but it needs a humid room and frequent checking. A semi-open or closed container is more forgiving. In an open bowl, the leaves dry faster and the plant may wilt every afternoon.",
+      ),
+      pt.h3("How do I keep it from taking over?"),
+      pt.p(
+        "Pinch the runners and remove sections that cross the front glass. Fittonia roots along the stem, so a trimmed piece can become a new plant or be discarded.",
+      ),
+      pt.h3("Is Fittonia safe for pets?"),
+      pt.p(
+        "Check the current ASPCA listing for the exact species and cultivar before assuming it is safe. A plant not listed as toxic is not automatically proven safe, and a terrarium should be kept out of reach if pets chew plants.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If you are choosing companions, run the list through the ",
+        { text: "compatibility checker", href: "/tools/plant-compatibility" },
+        ". If the plant keeps collapsing in wet substrate, read the ",
+        { text: "root rot guide", href: "/blog/root-rot-vs-underwatering" },
+        ".",
+      ]),
+    ],
+  }),
+  article({
+    id: "peperomia-terrarium-care",
+    title: "Peperomia in a Closed Terrarium: Watering, Light and Stem Rot",
+    summary:
+      "Peperomia rots at the stem long before it looks thirsty. Learn the mix, planting height and watering rhythm that keep it firm in a closed jar.",
+    category: "plant-care",
+    tags: ["houseplants", "humidity", "closed-terrarium"],
+    reading: 7,
+    difficulty: "beginner",
+    status: "draft",
+    plants: ["peperomia-caperata", "fittonia-albivenis"],
+    guides: ["choose-plants", "planting-terrarium", "drainage-layer"],
+    articles: ["how-often-to-water-a-terrarium", "root-rot-vs-underwatering", "beginner-closed-terrarium"],
+    sources: ["wsu-houseplants", "rhs-plant-selector", "grower-observation"],
+    content: [
+      pt.p(
+        "Peperomia is sold as an easy houseplant, and in a pot with drainage it often is. In a closed terrarium, the same plant can rot at the stem while the leaves still look firm. The problem is rarely the species; it is the planting depth, the mix and the watering rhythm.",
+      ),
+      pt.p(
+        "Many Peperomia species are semi-epiphytic. They grow on bark or in loose leaf litter rather than in dense soil, and they keep their stems and crowns above the wettest layer. A terrarium can mimic that, but only if the mix is chunky and the plant is set high.",
+      ),
+      pt.h2("How Peperomia grows in habitat"),
+      pt.p(
+        "Peperomia caperata and its relatives come from tropical understory and epiphytic niches. They have thick, water-storing leaves and fine roots that expect air around them. A mix that stays saturated compacts those roots and opens the stem to rot.",
+      ),
+      pt.p(
+        "The plant also stores water in its leaves, so it can survive a short dry spell better than a long wet one. That asymmetry should shape every watering decision.",
+      ),
+      pt.h2("Substrate that breathes"),
+      pt.p(
+        "Use a mix with bark, pumice and a small amount of coir or peat-free base. An epiphyte-style mix works well: two parts fine bark, one part pumice, one part coir, with a little sphagnum around the roots. Avoid dense compost and fine sand.",
+      ),
+      pt.p(
+        "The substrate should hold a planting hole but crumble when poked. If it forms a wet ball, add bark or pumice before planting.",
+      ),
+      pt.h2("Planting height"),
+      pt.p(
+        "Set the crown slightly above the substrate line. The stem base should be visible, not buried. If the plant is wobbly, support it with a small piece of wood or a stone rather than pushing it deeper.",
+      ),
+      pt.diagram(
+        "root-health",
+        "Roots tell you which problem you have",
+        "Healthy roots are firm and pale in a crumbly mix. Rotted roots are brown, soft and sitting in a dark, wet layer with little air.",
+      ),
+      pt.p(
+        "A plant that sits too low in a closed jar stays wet around the crown even when the surface looks dry. That is why planting height matters more than the watering schedule.",
+      ),
+      pt.h2("Watering by weight"),
+      pt.p(
+        "Pick up the container or feel the substrate at depth. A dry Peperomia pot feels light and the leaves lose a little firmness. A wet one feels heavy and the stem base may darken. Water at the edge, let it soak in and wait a day before adding more.",
+      ),
+      pt.p(
+        "Do not mist the crown. In a closed container, water sitting between the stems is the start of stem rot. If you mist, mist the glass or the surrounding substrate, not the plant.",
+      ),
+      pt.h2("Light and leaf colour"),
+      pt.p(
+        "Bright, diffuse light keeps the leaves compact and the colour strong. Direct sun through glass can scorch the leaves; deep shade produces pale, stretched growth. A small LED for 8–10 hours is enough for most indoor setups.",
+      ),
+      pt.p(
+        "If the leaves are small and the stems are long, the plant needs more light. If the leaf edges are brown and the surface is hot, it needs less direct sun.",
+      ),
+      pt.h2("Stem rot rescue"),
+      pt.ol([
+        "Lift the plant and inspect the stem base.",
+        "Cut away soft, dark tissue with clean scissors.",
+        "Discard the old mix if it smells sour or is compacted.",
+        "Repot into fresh, chunky mix with the crown high.",
+        "Keep the plant barely damp and in diffuse light.",
+        "Take a cutting from healthy stem tissue as insurance.",
+      ]),
+      pt.p(
+        "If the stem is soft all the way to the crown, the plant is unlikely to recover. A healthy leaf or stem cutting is a better investment than a rescue attempt.",
+      ),
+      pt.h2("Propagation"),
+      pt.p(
+        "Peperomia propagates from stem cuttings or leaf cuttings, depending on the species. A stem with two or three leaves roots readily in damp mix. Keep it humid but not wet, and do not bury the stem.",
+      ),
+      pt.h2("Suitable companions"),
+      pt.p(
+        "Fittonia, small ferns and moss work well because they share the humidity but do not crowd the Peperomia crown. Avoid fast vines that will cover it and succulents that need a dry root zone.",
+      ),
+      pt.h2("A ten-minute monthly check"),
+      pt.ol([
+        "Lift the container or feel its weight: a wet jar is noticeably heavier.",
+        "Look at the stem base where it meets the substrate.",
+        "Turn a few leaves over and check for pests or soft spots.",
+        "Smell the substrate when you open the lid.",
+        "Check the drainage layer for standing water.",
+        "Look at the newest leaves: small and pale means more light is needed.",
+      ]),
+      pt.p(
+        "Write down one observation each month. A Peperomia decline is slow, and a note about when the stem first darkened is more useful than trying to remember.",
+      ),
+      pt.h2("If the leaves drop"),
+      pt.p(
+        "Sudden leaf drop is usually stress: a cold draught, a wet root ball, a dry root ball or a sudden change in light. Check the substrate and the position before assuming disease. Do not fertilise a dropping plant; it has no root capacity to use the nutrients.",
+      ),
+      pt.p(
+        "If the stem base is still firm and the roots are pale, the plant can recover. Keep it in diffuse light, water sparingly and wait for new growth. If the stem is soft, take a cutting and start again.",
+      ),
+      pt.h2("A note on leaf shine"),
+      pt.p(
+        "Do not use leaf-shine products or oils on a Peperomia in a terrarium. The coating traps dust, blocks gas exchange and can burn the leaf under bright light. Wipe the leaves with a soft, dry cloth if they are dusty, and fix the airflow rather than polishing the plant.",
+      ),
+      pt.p(
+        "Dust is a sign that the container is open to the room or that the air is not moving. A closed terrarium should not accumulate visible dust on the leaves.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Why is the stem black at the base?"),
+      pt.p(
+        "That is rot, usually from a buried crown or a mix that stays wet. Cut above the rot and repot higher in fresh mix.",
+      ),
+      pt.h3("Can Peperomia live in a sealed jar?"),
+      pt.p(
+        "It can, but a vented or semi-open container is safer. A sealed jar with a wet crown is the fastest route to stem rot.",
+      ),
+      pt.h3("Should I let it dry out?"),
+      pt.p(
+        "Allow the surface to dry slightly between waterings, but do not leave the root ball bone dry. The leaves store water, so a short dry spell is less dangerous than a long wet one.",
+      ),
+      pt.h3("Is Peperomia safe for pets?"),
+      pt.p(
+        "Check the ASPCA listing for the exact species. Some Peperomia are listed as non-toxic, but absence from a list is not proof of safety, and a closed terrarium should still be kept out of reach.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If the stem base is already soft, read the ",
+        { text: "root rot guide", href: "/blog/root-rot-vs-underwatering" },
+        ". If you are still choosing a container, the ",
+        { text: "container guide", href: "/guides/choose-container" },
+        " explains why a vented lid is easier than a sealed one.",
+      ]),
+    ],
+  }),
+  article({
+    id: "ficus-pumila-terrarium",
+    title: "Ficus pumila in a Terrarium: Training, Pruning and Scale",
+    summary:
+      "Creeping fig is a structural plant, not a carpet. Learn how it climbs, where to cut, and how to keep Ficus pumila in scale inside a terrarium.",
+    category: "plant-care",
+    tags: ["houseplants", "hardscape", "closed-terrarium"],
+    reading: 7,
+    difficulty: "intermediate",
+    status: "draft",
+    plants: ["ficus-pumila", "fittonia-albivenis"],
+    guides: ["choose-plants", "mount-epiphytes", "maintain-terrarium"],
+    articles: ["plants-for-miniature-forest", "moss-growth-and-care", "open-vs-closed"],
+    sources: ["rhs-plant-selector", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "Creeping fig is the plant that eats the terrarium. It starts as a neat little vine with heart-shaped leaves, then sends runners across the glass, up the wood and over the other plants. By the time it looks impressive, it is usually blocking the light and hiding the scape.",
+      ),
+      pt.p(
+        "Ficus pumila is still one of the best structural plants for a miniature forest, but only if you treat it as a vine to train rather than a carpet to plant. The difference is pruning, position and light.",
+      ),
+      pt.h2("Juvenile vs adult growth"),
+      pt.p(
+        "The small leaves sold in terrarium pots are juvenile growth. This form creeps and climbs tightly against surfaces. If the plant finds enough light and vertical space, it can produce larger adult leaves and a more shrubby habit. In a small container, the juvenile form is the one you want.",
+      ),
+      pt.p(
+        "Do not expect the adult form to appear in a sealed jar. If it does, the plant is telling you it has more light and space than you thought.",
+      ),
+      pt.h2("What it climbs"),
+      pt.p(
+        "Ficus pumila climbs by aerial roots that grip rough surfaces. Cork, driftwood and stone work well; smooth glass is harder. A piece of vertical wood gives the plant a place to attach and gives the scape a trunk line.",
+      ),
+      pt.p(
+        "The plant can also run along the substrate. Those runners are useful for filling a corner, but they root where they touch and become difficult to remove without damaging the carpet.",
+      ),
+      pt.h2("Planting position"),
+      pt.p(
+        "Put the plant at the back or side, near the vertical element you want it to cover. Keep the root ball in the substrate and the crown above it. Leave a clear gap between the plant and the front glass; if it touches the glass, condensation and algae follow.",
+      ),
+      pt.p(
+        "A single small division is enough. Planting three turns a controlled vine into a thicket within a month.",
+      ),
+      pt.h2("Training on wood"),
+      pt.p(
+        "Tie the vine loosely to the wood with dark thread or fishing line, or tuck it into a crack. Do not glue the stem. As the aerial roots grip, you can remove the tie. Train the growth upward and to one side rather than letting it fan in every direction.",
+      ),
+      pt.h2("Pruning for scale"),
+      pt.p(
+        "Cut just above a leaf node, not in the middle of a bare stem. Remove runners that cross the front glass, cover other plants or leave the intended silhouette. Keep the oldest leaves near the base and let the newer growth extend the line.",
+      ),
+      pt.diagram(
+        "pruning-cut",
+        "Cut above a node, not through bare stem",
+        "A clean cut just above a leaf node leaves a bud that can break. A long stub dies back and invites rot.",
+      ),
+      pt.p(
+        "Prune little and often. A hard cut once a year leaves a visible gap and a tangle of regrowth. A monthly pinch keeps the plant in scale and makes the scape look intentional.",
+      ),
+      pt.h2("Light and leaf size"),
+      pt.p(
+        "Bright, diffuse light keeps the leaves small and the internodes short. Deep shade produces longer stems and a looser habit. Direct sun through glass can scorch the leaves, especially in a sealed jar.",
+      ),
+      pt.p(
+        "If the plant is stretching across the glass with long gaps between leaves, it needs more light or a harder prune. If the leaves are pale and the newest growth is small, the plant may be running out of nutrients or root space.",
+      ),
+      pt.h2("Water and root run"),
+      pt.p(
+        "Ficus pumila tolerates a moist mix but not a saturated one. Keep the substrate evenly moist and let the surface dry slightly between waterings. A plant in a closed jar needs less water than the same plant in a pot, because the water cycles inside the container.",
+      ),
+      pt.p(
+        "If the leaves drop suddenly, check the root zone. Ficus is more likely to drop leaves from a wet root ball or a cold draught than from a missed watering.",
+      ),
+      pt.h2("When to remove it"),
+      pt.p(
+        "Remove or replace the plant when it covers more than a third of the glass, when it shades the moss floor, or when it has rooted into the substrate and hardscape so densely that pruning damages the scape. A younger cutting will restore the scale faster than a hard renovation.",
+      ),
+      pt.h2("A planting plan for a 30 cm cube"),
+      pt.p(
+        "Place one small division at the back-left, next to a vertical piece of cork or wood. Let the vine grow upward and to the right rather than across the front. Keep at least 5 cm between the leaves and the front glass, and prune any runner that crosses that line.",
+      ),
+      pt.p(
+        "Pair it with a low carpet and one contrasting mid-size plant. The fig provides the vertical line; the carpet keeps the floor readable. Three vines in the same cube will fight for the same space and turn the scape into a hedge.",
+      ),
+      pt.h2("Aerial roots and glass"),
+      pt.p(
+        "Aerial roots grip rough surfaces and leave marks on glass. If the vine climbs the front pane, you will see the roots, the condensation they trap and the algae that follows. Train it away from the viewing side or accept that the glass will need regular cleaning.",
+      ),
+      pt.p(
+        "Do not cut every aerial root. The plant uses them to anchor. Remove only the roots that are lifting the stem away from the wood or growing into the substrate where you do not want a new plant.",
+      ),
+      pt.h2("Fallen leaves are a signal"),
+      pt.p(
+        "Ficus pumila drops older leaves when it is stressed. A few yellow leaves after a move or a hard prune are normal. A shower of green leaves is not. Check the root zone, the temperature and the light before changing the watering.",
+      ),
+      pt.p(
+        "Remove fallen leaves from the substrate. In a closed container they become a wet mat and feed mould. A clean surface also makes it easier to see whether the plant is still actively growing.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Does Ficus pumila need a trellis?"),
+      pt.p(
+        "It needs a rough vertical surface to grip. A piece of cork or driftwood is enough. It can climb glass, but the aerial roots leave marks and are harder to control.",
+      ),
+      pt.h3("Why are the leaves turning yellow and dropping?"),
+      pt.p(
+        "Usually wet roots, cold glass or a sudden change in light. Check the substrate and move the container away from a cold window before changing the watering schedule.",
+      ),
+      pt.h3("Can I keep it as a small carpet?"),
+      pt.p(
+        "You can, but it wants to climb. Regular pruning keeps it low; a piece of wood gives it a controlled place to go.",
+      ),
+      pt.h3("Is creeping fig safe for pets?"),
+      pt.p(
+        "Check the current ASPCA listing for Ficus pumila. Ficus species can be irritating if chewed, and a terrarium should be kept out of reach when pets or children have access.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If you are planning a miniature forest, read the ",
+        { text: "planting guide", href: "/guides/planting-terrarium" },
+        " and the ",
+        { text: "miniature forest essay", href: "/blog/plants-for-miniature-forest" },
+        " before you choose the vertical element.",
+      ]),
+    ],
+  }),
+  article({
+    id: "begonia-rex-terrarium",
+    title: "Begonia Rex in a Terrarium: Humidity Without Melting the Leaves",
+    summary:
+      "Rex begonias want humidity, not a wet crown. Learn how to place, water and ventilate Begonia rex so the leaves stay hard and the mildew stays away.",
+    category: "plant-care",
+    tags: ["houseplants", "humidity", "mould"],
+    reading: 7,
+    difficulty: "intermediate",
+    status: "draft",
+    plants: ["begonia-rex", "fittonia-albivenis"],
+    guides: ["humidity-without-mould", "choose-plants", "troubleshoot-terrarium"],
+    articles: ["preventing-mold", "ferns-for-humid-spaces", "how-often-to-water-a-terrarium"],
+    sources: ["rhs-plant-selector", "wsu-houseplants", "grower-observation"],
+    content: [
+      pt.p(
+        "Rex begonias are sold for their leaves, and those leaves are the first thing to fail in a terrarium. The plant collapses at the crown, the edges go brown, or a white powder appears on the surface. The cause is usually the same: water sitting where it cannot dry.",
+      ),
+      pt.p(
+        "Begonia rex likes high humidity, but it does not like wet foliage, a buried crown or still air. Once those three conditions are separated, it becomes a striking foliage plant rather than a short-lived purchase.",
+      ),
+      pt.h2("Why the leaves melt"),
+      pt.p(
+        "The leaves are thin and the stem is soft. Water that sits in the crown or on the leaf surface encourages bacterial soft rot and powdery mildew. Cold water on a warm leaf, or a closed lid with condensation dripping back onto the plant, makes it worse.",
+      ),
+      pt.p(
+        "The plant also resents a wet root ball. A begonia in dense, saturated mix can lose its roots while the leaves still look turgid, then collapse suddenly when the stem gives way.",
+      ),
+      pt.h2("Humidity vs wet foliage"),
+      pt.p(
+        "Aim for humid air and a dry leaf surface. That sounds contradictory, but it is the same principle as a greenhouse: high humidity in the air, good airflow across the leaves, and water delivered to the substrate rather than the foliage.",
+      ),
+      pt.p(
+        "Mist the glass, not the plant. If condensation forms on the leaves, increase ventilation or reduce the amount of water in the substrate. Do not seal a wet container to keep the humidity in.",
+      ),
+      pt.h2("Planting angle"),
+      pt.p(
+        "Plant the begonia with the crown above the substrate and the stem slightly angled. The growing point should be visible and exposed to air. If the stem is tall and wobbly, support it with a small stake or a piece of cork rather than burying it deeper.",
+      ),
+      pt.diagram(
+        "begonia-crown",
+        "The crown stays above the mix",
+        "A buried crown stays wet and rots. Plant the stem high, angle it slightly and water the substrate at the edge, not over the leaves.",
+      ),
+      pt.p(
+        "A shallow planting hole is better than a deep one. Begonia roots are fine and shallow; a deep hole stays wet longer and gives the stem no air.",
+      ),
+      pt.h2("Watering at the base"),
+      pt.p(
+        "Water the substrate at the edge of the container, preferably with room-temperature water. Let it soak in and wait before adding more. Do not pour water over the crown to “flush” the plant; that is how the stem base starts to rot.",
+      ),
+      pt.p(
+        "In a closed container, the substrate may stay moist for weeks. Check it at depth before watering. A begonia that looks limp in wet substrate is not thirsty; it is drowning.",
+      ),
+      pt.h2("Airflow"),
+      pt.p(
+        "Good airflow is the difference between a humid terrarium and a stagnant one. Open the lid for a few minutes a day, use a vented lid, or place a small fan on the other side of the room. Do not blow air directly onto the plant.",
+      ),
+      pt.p(
+        "If the glass stays fogged all day and the leaves are wet, the airflow is too low or the substrate is too wet. Fix those before adding another plant.",
+      ),
+      pt.h2("Light and colour"),
+      pt.p(
+        "Bright, diffuse light keeps the leaf colour strong and the plant compact. Direct sun through glass can scorch the leaves and raise the temperature inside the container. A small LED for 8–10 hours is usually enough.",
+      ),
+      pt.p(
+        "If the new leaves are small and pale, the plant needs more light. If the edges are brown and crispy, it is getting too much direct light or too little humidity.",
+      ),
+      pt.h2("Mildew signs"),
+      pt.p(
+        "Powdery mildew looks like white flour on the leaf surface. It spreads in still, humid air and can defoliate a plant quickly. Remove affected leaves, increase airflow, and avoid wetting the foliage.",
+      ),
+      pt.p(
+        "Do not use a household fungicide inside a sealed terrarium. The residue persists and can harm moss and microfauna. Physical removal and environmental correction are safer first steps.",
+      ),
+      pt.h2("Leaf propagation"),
+      pt.p(
+        "Begonia rex propagates from leaf cuttings. Cut a healthy leaf into sections with a main vein, lay the sections on damp mix and keep them humid. Small plantlets form at the cuts. This is a useful way to keep a favourite cultivar when the parent plant outgrows the scape.",
+      ),
+      pt.h2("When to remove it"),
+      pt.p(
+        "Remove the plant when it outgrows the container, when mildew returns despite airflow, or when the crown is soft and the stem cannot be saved. A young leaf cutting is easier to manage than a large, top-heavy plant.",
+      ),
+      pt.h2("A simple care calendar"),
+      pt.p(
+        "Weekly: open the lid, check the crown, remove any fallen leaf and wipe condensation from the glass. Monthly: inspect the stem base, look at the leaf undersides and trim a leaf that is shading the crown. Seasonally: check whether the plant has outgrown its space and whether the substrate has compacted.",
+      ),
+      pt.p(
+        "Do not fertilise on a schedule. A terrarium begonia in a fresh mix has enough nutrients for months. If growth is pale and slow after a year, a very dilute feed once in spring is enough.",
+      ),
+      pt.h2("After a collapse"),
+      pt.p(
+        "If the plant collapses, cut the stem back to firm tissue, remove the mushy base and check the roots. If there is healthy stem left, root it in damp mix. If the crown is black and soft, discard the plant and clean the container before replanting.",
+      ),
+      pt.p(
+        "Do not reuse the old substrate for the cutting. The pathogen that caused the collapse is still in the mix. Use fresh, chunky substrate and keep the new plant on the drier side.",
+      ),
+      pt.h2("Water temperature matters"),
+      pt.p(
+        "Use room-temperature water. Cold water on a warm crown or root ball can shock the plant and leave spots on the leaves. Let tap water stand overnight if you use it, and avoid water that has been sitting in a cold bucket.",
+      ),
+      pt.p(
+        "Water the substrate, not the leaves, and give the surface time to dry before closing the lid. A Begonia that is watered carefully but kept in still air will still struggle; the two fixes work together.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Why are the leaf edges turning brown?"),
+      pt.p(
+        "Usually dry air, direct sun or water on the leaves. Check the humidity and light before changing the watering.",
+      ),
+      pt.h3("Can Begonia rex live in a sealed jar?"),
+      pt.p(
+        "It can, but it is risky. A vented or semi-open container gives better airflow and reduces the chance of crown rot and mildew.",
+      ),
+      pt.h3("Should I mist the leaves?"),
+      pt.p(
+        "No. Mist the glass or the substrate surface if you need humidity. Wet leaves in still air are an invitation to mildew.",
+      ),
+      pt.h3("Is Begonia rex safe for pets?"),
+      pt.p(
+        "Begonias are generally listed as toxic to cats and dogs. Check the ASPCA listing and keep the terrarium out of reach.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "If mildew keeps returning, read the ",
+        { text: "mould guide", href: "/blog/preventing-mold" },
+        " and the ",
+        { text: "humidity guide", href: "/guides/humidity-without-mould" },
+        ". For a safer companion list, use the ",
+        { text: "compatibility checker", href: "/tools/plant-compatibility" },
+        ".",
+      ]),
+    ],
+  }),
+  article({
+    id: "carnivorous-plants-terrarium",
+    title: "Carnivorous Plants in a Terrarium: Which Ones Work and Which Don't",
+    summary:
+      "Not every carnivorous plant belongs in a terrarium. Compare bog and tropical species, water quality, dormancy and the setups that actually work.",
+    category: "plant-care",
+    tags: ["carnivorous", "high-humidity", "substrate"],
+    reading: 9,
+    difficulty: "advanced",
+    status: "draft",
+    plants: ["dionaea-muscipula", "drosera-capensis"],
+    guides: ["choose-plants", "build-closed-terrarium", "drainage-layer"],
+    articles: ["root-rot-vs-underwatering", "preventing-mold", "drainage-and-substrate"],
+    sources: ["carnivorous-plants-icps", "grower-observation"],
+    content: [
+      pt.p(
+        "Carnivorous plants are not a single care group. A Venus flytrap and a tropical pitcher plant come from different habitats, need different water and light, and have different relationships with dormancy. Treating them as one category is why so many die in terrariums.",
+      ),
+      pt.p(
+        "The first decision is not which terrarium to build. It is which plant you can actually provide for. Some carnivorous plants are outdoor bog plants; others are tropical epiphytes. Only a few fit a sealed indoor container.",
+      ),
+      pt.h2("The two groups"),
+      pt.table("Two very different habits", [
+        ["Group", "Examples", "Water", "Light", "Dormancy"],
+        ["Temperate bog", "Venus flytrap, Cape sundew, Sarracenia", "Saturated, low-mineral", "Strong", "Often yes"],
+        ["Tropical", "Nepenthes, some Drosera, Heliamphora", "Humid, free-draining", "Bright, diffuse", "Usually no"],
+      ]),
+      pt.p(
+        "The bog group wants wet feet and a seasonal rest. The tropical group wants humid air, a well-drained root zone and steady warmth. Mixing them in one closed jar gives both the wrong conditions.",
+      ),
+      pt.h2("Water quality"),
+      pt.p(
+        "Carnivorous plants are sensitive to minerals. Tap water leaves salts in the substrate and can burn the roots over time. Use distilled water, rainwater or reverse-osmosis water. If you use tap water, know its hardness and do not rely on it for a long-term bog.",
+      ),
+      pt.p(
+        "This is not a preference; it is a requirement for the bog species. A Venus flytrap in hard tap water may look fine for a month and then decline without an obvious cause.",
+      ),
+      pt.h2("Light"),
+      pt.p(
+        "Bog species want strong light. A windowsill may be enough in summer, but a sealed terrarium under a weak lamp usually is not. Tropical species want bright, diffuse light and can scorch under direct sun through glass.",
+      ),
+      pt.p(
+        "If the traps are small and pale, or the sundew lacks dew, light is the first thing to check. The second is water quality.",
+      ),
+      pt.h2("Dormancy"),
+      pt.p(
+        "Venus flytraps and many temperate sundews need a cooler, slower season. In a warm indoor terrarium that stays the same all year, the plant may exhaust itself. A cold windowsill in winter can help, but a sealed jar in a heated room is the wrong environment for dormancy.",
+      ),
+      pt.p(
+        "Tropical species do not need a cold rest, but they do need stable warmth and humidity. Do not assume that because a plant is carnivorous, it wants the same winter treatment.",
+      ),
+      pt.h2("Venus flytrap in a terrarium"),
+      pt.p(
+        "A Venus flytrap can survive in a large, well-lit, open bog tray, but it is a poor choice for a small sealed jar. The roots want to be wet and airy, the leaves want strong light, and the plant wants a winter rest. A closed container gives it warm, still, humid air and often too little light.",
+      ),
+      pt.p(
+        "If you already have one, treat it as an outdoor or windowsill bog plant. Keep the substrate wet with distilled water, give it direct light and let it rest in winter. Do not feed it terrarium fertilizer.",
+      ),
+      pt.h2("Cape sundew"),
+      pt.p(
+        "Drosera capensis is more forgiving than a Venus flytrap. It grows in wet, low-nutrient substrate and can tolerate a bright windowsill. It still wants distilled water and strong light, and it can become leggy if the light is too weak.",
+      ),
+      pt.p(
+        "In a terrarium, a Cape sundew can work in an open or semi-open bog tray with a waterline below the crown. In a sealed jar, the leaves stay wet and the plant is prone to mould.",
+      ),
+      pt.h2("Tropical species"),
+      pt.p(
+        "Tropical pitcher plants and Heliamphora need more specialised conditions than a general terrarium. They want bright light, high humidity, moving air and a free-draining root zone. Some are better grown mounted or in a dedicated orchid-style setup than in a closed jar with wet substrate.",
+      ),
+      pt.p(
+        "If you are new to carnivorous plants, start with a Cape sundew or a temperate bog tray outdoors. Add tropical species only when you can control light, water and airflow separately.",
+      ),
+      pt.h2("Bog tray design"),
+      pt.p(
+        "A bog tray is a shallow container with a water reservoir, a low-nutrient substrate and a crown that sits above the waterline. Use a mix of sphagnum and coarse sand or perlite; avoid compost and fertilizer.",
+      ),
+      pt.diagram(
+        "bog-water-level",
+        "Bog plants want the waterline below the crown",
+        "A bog tray keeps the substrate saturated, but the growing crown stays above the water. Distilled or rainwater only; minerals and fertiliser accumulate.",
+      ),
+      pt.p(
+        "Keep the tray in strong light and top up with distilled water. In winter, reduce watering but do not let the substrate dry completely for temperate species.",
+      ),
+      pt.h2("Feeding"),
+      pt.p(
+        "Carnivorous plants catch their own food outdoors. Indoors, you can feed a trap occasionally with a small insect, but do not overfeed and never use fertilizer. A closed trap that cannot digest its meal can rot.",
+      ),
+      pt.p(
+        "Do not feed a weak plant. Fix light and water first; a struggling plant cannot use the nutrients.",
+      ),
+      pt.h2("Common failures"),
+      pt.ul([
+        "Tap water and mineral buildup.",
+        "A sealed jar with wet leaves and no airflow.",
+        "Too little light for a bog species.",
+        "No dormancy for a temperate plant.",
+        "Fertiliser or rich compost.",
+        "Feeding traps that are already dying.",
+      ]),
+      pt.h2("Choosing your first plant"),
+      pt.p(
+        "If you have a bright windowsill and can use distilled water, start with a Cape sundew in an open bog tray. If you have a cool, bright outdoor spot, a Venus flytrap is a better choice than any indoor jar. If you want a tropical display, research the species before buying; many need more light and airflow than a sealed terrarium provides.",
+      ),
+      pt.p(
+        "Do not buy a carnivorous plant as a decoration for a closed tropical scape. The conditions that suit ferns and moss are usually wrong for a bog species, and the plant will decline slowly enough that the mistake is hard to see.",
+      ),
+      pt.h2("A winter check"),
+      pt.p(
+        "For temperate species, reduce watering in winter but do not let the substrate dry completely. Keep the plant in the brightest available light and remove dead leaves. For tropical species, keep the temperature stable and the airflow moving; do not copy the temperate winter routine.",
+      ),
+      pt.h2("A note on humidity"),
+      pt.p(
+        "High humidity is not the same as a sealed jar. Bog species want wet roots and moving air; tropical species want humid air and a free-draining root zone. In both cases, stagnant air encourages mould and weak growth. Vent the container, keep the crown above the water and do not confuse a wet substrate with a healthy one.",
+      ),
+      pt.h2("Common questions"),
+      pt.h3("Can I keep a Venus flytrap in a closed terrarium?"),
+      pt.p(
+        "It is not a good fit. The plant wants strong light, wet airy roots and a winter rest. A sealed warm jar usually provides none of those.",
+      ),
+      pt.h3("Do carnivorous plants need distilled water?"),
+      pt.p(
+        "Bog species do. Tap water minerals accumulate in the substrate and damage the roots. Rainwater, distilled or reverse-osmosis water is safer.",
+      ),
+      pt.h3("Can I mix sundews and tropical plants?"),
+      pt.p(
+        "Usually not. They disagree on water, light and dormancy. Build separate displays rather than compromising both.",
+      ),
+      pt.h3("Why is my sundew losing its dew?"),
+      pt.p(
+        "Low light, dry air or mineral buildup. Check the light first, then the water quality.",
+      ),
+      pt.h2("The next useful step"),
+      pt.pLinks([
+        "Read the ",
+        { text: "bog tray ecosystem page", href: "/terrarium-types/bog" },
+        " and the ",
+        { text: "carnivorous substrate recipe", href: "/substrates/carnivorous-mix" },
+        " before buying a plant. If you are choosing a first terrarium, start with the ",
+        { text: "closed terrarium guide", href: "/guides/build-closed-terrarium" },
+        ".",
+      ]),
+    ],
+  }),
 ];

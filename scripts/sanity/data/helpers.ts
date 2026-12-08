@@ -121,7 +121,10 @@ export const pt = {
       | "particle-functions"
       | "charcoal-saturation"
       | "abg-layers"
-      | "coir-vs-peat",
+      | "coir-vs-peat"
+      | "pruning-cut"
+      | "begonia-crown"
+      | "bog-water-level",
     title: string,
     caption: string,
   ) => ({
