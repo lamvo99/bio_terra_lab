@@ -82,12 +82,13 @@ The endpoint returns 401 without the correct secret and 400 for unsupported type
 
 ## 7. Sanity Studio access
 
-The Studio is served at `/studio` from the same deployment. Users sign in with Sanity accounts. Manage members and roles in Sanity project settings; there is no separate Studio password.
+The Studio is served at `/studio` from the same deployment and uses Sanity's native multi-workspace setup. `/studio` redirects to the default Production workspace at `/studio/production`; the Life Explorer workspace is at `/studio/life-explorer` and uses dataset `life_explorer` in the same `ild69yhn` project. Users sign in with Sanity accounts and can switch workspaces in the Studio. Manage members and roles in Sanity project settings; there is no separate Studio password.
 
 ## 8. Post-deploy verification
 
 - [ ] Homepage, plant listing, plant detail and one tool load.
-- [ ] `/studio` loads and signs in.
+- [ ] `/studio` redirects to `/studio/production`, loads and signs in.
+- [ ] `/studio/life-explorer` loads the Life Explorer workspace with dataset `life_explorer`.
 - [ ] `/sitemap.xml` contains detail URLs.
 - [ ] `/robots.txt` disallows `/studio` and `/api/`.
 - [ ] 404 returns the custom page.

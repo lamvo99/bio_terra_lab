@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Embedded Studio is multi-workspace. /studio opens the Production
+      // workspace by default; each workspace has its own stable basePath.
+      { source: "/studio", destination: "/studio/production", permanent: false },
       // Legacy / convenience aliases keep internal navigation stable without
       // creating duplicate indexable pages.
       { source: "/plant-database", destination: "/plants", permanent: true },

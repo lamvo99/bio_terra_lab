@@ -18,7 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "sanity:check": "sanity schema extract --path schema.json",
+    "sanity:check": "sanity schema extract --path schema.json --workspace production && sanity schema extract --path schema.life-explorer.json --workspace life-explorer",
     "sanity:seed": "tsx scripts/sanity/seed.ts",
     "sanity:seed:dry": "tsx scripts/sanity/seed.ts --dry-run",
     "sanity:validate-content": "tsx scripts/sanity/validate-content.ts",

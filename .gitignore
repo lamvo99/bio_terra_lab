@@ -42,6 +42,7 @@ sanity-backups/
 
 # Generated artefacts
 schema.json
+schema.life-explorer.json
 screenshots/
 docs/image-import-report.json
 /*.zip

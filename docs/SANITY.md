@@ -7,9 +7,20 @@
 | Project ID | `ild69yhn` |
 | Dataset | `production` |
 | API version | `2026-05-25` |
-| Studio path | `/studio` |
+| Studio path | `/studio` (redirects to `/studio/production`) |
 
-The API version lives in one place: `sanity/env.ts`. Frontend, Studio, scripts and the webhook all read it from there.
+The API version for the Production frontend lives in one place: `sanity/env.ts`. Frontend, Studio scripts and the webhook all read it from there.
+
+## Embedded multi-workspace Studio
+
+`/studio` uses Sanity's native multi-workspace configuration (`defineConfig([...])` in `sanity.config.ts`) with the same project and two isolated datasets:
+
+| Workspace | Title | Base path | Dataset | API version |
+|---|---|---|---|---|
+| `production` | BioTerraLab — Production | `/studio/production` | `production` | `2026-05-25` |
+| `life-explorer` | Life Explorer | `/studio/life-explorer` | `life_explorer` | `2026-05-25` |
+
+`/studio` redirects to the Production workspace, which remains the default. Use the workspace switcher inside the Studio (or the dedicated paths) to move between datasets. Access is controlled by Sanity user authentication and project roles; no extra write token is bundled into the Studio. Life Explorer schema types are isolated under `sanity/life-explorer/` and all use the `life` prefix.
 
 ## Clients
 
@@ -30,7 +41,7 @@ Validate the schema locally:
 npm run sanity:check
 ```
 
-This runs `sanity schema extract` and writes `schema.json`, which will fail if the schema cannot be loaded.
+This runs `sanity schema extract --workspace production` and `--workspace life-explorer`, writing `schema.json` and `schema.life-explorer.json`; either command fails if its workspace schema cannot be loaded.
 
 ## Content workflow
 
