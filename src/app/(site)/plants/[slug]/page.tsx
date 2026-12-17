@@ -213,6 +213,23 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                   </a>
                 ) : null}
               </div>
+            ) : plant.petSafety || plant.toxicitySourceUrl ? (
+              <p className="mt-3 text-[0.75rem] leading-relaxed text-muted">
+                {plant.petSafety || "Not yet verified"}.
+                {plant.toxicitySourceUrl ? (
+                  <>
+                    {" "}
+                    <a
+                      href={plant.toxicitySourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="link-underline text-ink"
+                    >
+                      ASPCA species record
+                    </a>
+                  </>
+                ) : null}
+              </p>
             ) : null}
           </div>
         </div>
