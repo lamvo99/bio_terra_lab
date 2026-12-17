@@ -87,6 +87,14 @@ The 30-article content plan uses a stricter rule than the existing library: new 
 - Do not use AI-generated imagery as a species, symptom or material record.
 - If no suitable image exists, keep the labelled “No verified photograph” plate and list the record in the audit report.
 
+## Sourcing from free-stock and community sites
+
+- Accepted external sources are limited to images whose licence and source page can be recorded in Sanity: Wikimedia Commons, Openverse-indexed CC/public-domain Flickr material, and free-stock libraries such as Unsplash or Pixabay where the photo page states the licence and creator. Every upload stores `creator`, `sourceUrl`, `licenseName`, `licenseUrl`, `rightsStatus`, `attributionRequired` and `verifiedAt`.
+- Do **not** copy photographs from Facebook, Instagram, Pinterest or other sites merely because they have no visible licence notice; absence of a notice is not a licence. Those images are only usable with direct permission recorded as `licensed`, or if the uploader explicitly released them under a recognised licence.
+- Do not present a stock, Wikimedia or Flickr photograph as a BioTerraLab build or test result. Captions must say it is representative and preserve any credit/watermark.
+- Specific scapes, substrate recipes and symptom records keep data-driven diagrams when no verified photograph of the actual build/symptom exists; generic terrarium stock would misrepresent them. Representative free-licensed photos are used only where the subject is clear (for example material close-ups and indoor concepts).
+- Current representative Flickr/Openverse additions (2026-12-17): fibreglass mesh by warrenski (CC BY-SA 2.0), Ohko/dragon stone by Joel Carnat (CC BY 2.0), and a low-light apartment living wall by mannewaar (CC BY 2.0). All were visually checked and record the original Flickr page.
+
 ## Frontend behaviour
 
 - Sanity images are served through the Sanity image CDN with responsive widths and `next/image` sizing.

@@ -27,3 +27,4 @@ Today’s public content changes were limited to 15 documents (8 guides + 7 plan
 - Re-check affected URLs with GSC after access is provided (3, 7, 14 days after each change).
 - Retry one capped SERP run after 24h; log results in `SERP-LOG.jsonl`; stop on block.
 - Evaluate only after both core updates complete + 7 days (`EVAL-2026-12-17.md` checklist).
+- **Round 2 (2026-12-17 afternoon):** see `reports/TRENDS-AND-PRIORITIES-2026-12-17.md` for updated trend research and ranked priorities. Both core updates remain active; broad rewrites stay frozen. Owner-confirmed editor/email, 3 CC representative images, 7 more sourced guides, 6 sourced high-intent articles and 5 more exact ASPCA plant URLs are live; Chrome Google SERP capture waits until 2026-12-18 05:13 UTC per 24h CAPTCHA rule.

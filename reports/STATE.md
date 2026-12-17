@@ -43,3 +43,13 @@ See `reports/NEEDS_HUMAN.md`.
 ## Evaluation timing
 
 Not due yet. Earliest fair evaluation date = (both active core updates marked complete) + 7 days. Then compare the week after completion against the pre-update baseline week (25 Nov–1 Dec 2026, noisy due to US Thanksgiving) and against the previous 28 days, separated from our changes via `reports/CHANGELOG.md`.
+
+## Round 2 — 2026-12-17 afternoon (owner answers + cleanup)
+
+- Branch: `seo/phase2-round2`; pre-mutation backup `production-2026-12-17-round2.tar.gz` (13,221,888 bytes, SHA-256 `675538DA8330E1C0CE4BE779C897A92F7DA81BB7B72851895A0E2C3E1198F861`, 232 docs + 130 assets).
+- Owner-confirmed identity applied: editor **Xing Zhuang** (role Editor, no invented credentials), contact email **qingxun5201314@gmail.com** across site pages, footer, schema seed, live siteSettings and import UA.
+- Source/trust enrichment: added verified Penn State / Mississippi State / Iowa State Extension refs to 7 more guides (8 total) and 6 high-intent closed-terrarium articles; 5 remaining exact ASPCA species URLs added to live plants (9 total exact species URLs live); mount-epiphytes/cleanup-crew relabelled `community-observation` to match grower-observation sources; all guides now honest labels (8 `needs-review`, 2 `community-observation`, 2 existing grower/needs-review).
+- Images: 3 CC-licensed representative photos imported via Openverse/Flickr after visual check and metadata logging (fibreglass mesh — warrenski CC BY-SA 2.0; Ohko/dragon stone — Joel Carnat CC BY 2.0; low-light apartment living wall — mannewaar CC BY 2.0). Image audit now 122 covers / 67.4% all docs, 35 image-required records remain (substrates/scapes/problems diagrams by design + 1 seiryu stone). Unlicensed Facebook/Instagram images were not used.
+- Trends/priority research completed from live Google status + Google Trends Year in Search Gardening 2026 signal (“mini garden” all-time high) + niche publications; no GSC/ranking numbers invented. Plan in `reports/TRENDS-AND-PRIORITIES-2026-12-17.md`: keep broad rewrites frozen while both core updates are active (dashboard last updated 2026-12-17 01:20 PST), do Tier 1 trust/source/safety only, queue Tier 2 drafts for after completion + 7 days.
+- Google SERP 24h wait: previous CAPTCHA at 2026-12-17T05:13:47Z; earliest Chrome agent capped Google run is 2026-12-18T05:13Z. Current time at round 2 ~09:xx UTC, so no Google query was retried.
+- Owner asked for Google Search data via Chrome agent without API; blocked by the 24h rule today; Chrome agent itself is connected (`browse` status connected) for tomorrow's capped run / other non-Google tasks.

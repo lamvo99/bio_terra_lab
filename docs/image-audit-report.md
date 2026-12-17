@@ -1,12 +1,12 @@
 # Image audit report
 
-Generated: 2026-12-08T05:16:45.400Z
+Generated: 2026-12-17T09:40:51.915Z
 
 ## Summary
 
-- Published documents audited: **151**
-- Image-required records: **127**; with a cover image: **87** (68.5%)
-- Image-required records without a cover image: **40**
+- Published documents audited: **181**
+- Image-required records: **157**; with a cover image: **122** (77.7%)
+- Image-required records without a cover image: **35**
 - All covers with metadata issues: **0**
 - Gallery images: **10** (metadata issues: 0)
 
@@ -17,30 +17,28 @@ Coverage is measured on published records that are expected to carry a cover pho
 | Type | Records | With image | Missing | Coverage |
 |---|---:|---:|---:|---:|
 | plant | 36 | 36 | 0 | 100% |
-| material | 20 | 17 | 3 | 85% |
+| material | 20 | 19 | 1 | 95% |
 | substrate | 10 | 0 | 10 | 0% |
 | terrariumType | 10 | 10 | 0 | 100% |
 | scape | 12 | 0 | 12 | 0% |
-| guide | 12 | 11 | 1 | 92% |
-| article | 9 | 8 | 1 | 89% |
+| guide | 12 | 12 | 0 | 100% |
+| article | 39 | 39 | 0 | 100% |
 | problem | 12 | 0 | 12 | 0% |
-| indoorGreenSpace | 6 | 5 | 1 | 83% |
+| indoorGreenSpace | 6 | 6 | 0 | 100% |
 | glossaryTerm *(optional)* | 15 | 0 | 15 | 0% |
 | tool *(optional)* | 9 | 0 | 9 | 0% |
 
 ## Rights status distribution
 
-- `cc_by_sa`: 56
-- `cc_by`: 20
-- `cc0`: 6
+- `cc_by_sa`: 78
+- `cc_by`: 31
+- `cc0`: 8
 - `public_domain`: 5
 
 ## Documents still missing a licensed cover image
 
 ### material
 
-- Dragon stone (Ohko) (`material-dragon-stone`)
-- Fibreglass window mesh (`material-fibreglass-mesh`)
 - Seiryu stone (`material-seiryu-stone`)
 
 ### substrate
@@ -71,14 +69,6 @@ Coverage is measured on published records that are expected to carry a cover pho
 - Stone Terrace (`scape-stone-terrace`)
 - Tiny Taiga (`scape-tiny-taiga`)
 
-### guide
-
-- Drainage layers and false bottoms explained (`guide-drainage-layer`)
-
-### article
-
-- Understanding Drainage Layers and Substrate (`article-drainage-and-substrate`)
-
 ### problem
 
 - Algae growing on the glass (`problem-algae-glass`)
@@ -93,10 +83,6 @@ Coverage is measured on published records that are expected to carry a cover pho
 - Root rot and collapsed stems (`problem-root-rot`)
 - Spider mites (`problem-spider-mites`)
 - Yellowing leaves (`problem-yellowing-leaves`)
-
-### indoorGreenSpace
-
-- Low-light apartment greenery (`indoor-low-light-apartment`)
 
 ## Images requiring metadata review
 
