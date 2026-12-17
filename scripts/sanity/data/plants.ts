@@ -31,6 +31,7 @@ export interface PlantInput {
   propagation: string;
   toxicity: Toxicity;
   toxicityNotes?: string;
+  toxicitySourceUrl?: string;
   petSafety?: string;
   terrarium: Suitability;
   paludarium: Suitability;
@@ -83,6 +84,7 @@ export function plant(i: PlantInput): SeedDocument {
     propagation: i.propagation,
     toxicity: i.toxicity,
     toxicityNotes: i.toxicityNotes,
+    toxicitySourceUrl: i.toxicitySourceUrl,
     petSafety: i.petSafety ?? "Not yet verified",
     incompatibleConditions: i.incompatible ?? [],
     commonProblems: (i.problems ?? []).map((p) => ref(`problem-${p}`)),
@@ -212,6 +214,8 @@ export const tropicalPlants: SeedDocument[] = [
     toxicity: "toxic",
     toxicityNotes:
       "Contains insoluble calcium oxalate crystals. Ingestion causes oral irritation in cats and dogs; listed as toxic by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/golden-pothos",
     petSafety: "Toxic to cats and dogs if chewed. Keep trailing stems out of reach.",
     terrarium: "good",
     paludarium: "limited",
@@ -253,6 +257,8 @@ export const tropicalPlants: SeedDocument[] = [
     toxicity: "toxic",
     toxicityNotes:
       "Calcium oxalate crystals cause oral pain and swelling if chewed. Listed as toxic to cats and dogs by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron",
     petSafety: "Toxic to cats and dogs if ingested.",
     terrarium: "good",
     paludarium: "limited",
@@ -292,6 +298,8 @@ export const tropicalPlants: SeedDocument[] = [
     propagation: "Stem cuttings with a node; also divides at the base.",
     toxicity: "toxic",
     toxicityNotes: "Insoluble calcium oxalates; listed as toxic to cats and dogs by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/arrow-head-vine",
     petSafety: "Toxic to cats and dogs if chewed.",
     terrarium: "good",
     paludarium: "limited",
@@ -330,6 +338,8 @@ export const tropicalPlants: SeedDocument[] = [
     propagation: "Leaf cuttings or division; leaf cuttings root slowly but reliably.",
     toxicity: "non-toxic",
     toxicityNotes: "Peperomia species are listed as non-toxic to cats and dogs by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/emerald-ripple-peperomia",
     petSafety: "Considered non-toxic to cats and dogs.",
     terrarium: "good",
     paludarium: "not-suitable",
@@ -488,6 +498,8 @@ export const tropicalPlants: SeedDocument[] = [
     propagation: "Plantlets on runners root in water or directly in damp mix.",
     toxicity: "non-toxic",
     toxicityNotes: "Listed as non-toxic to cats and dogs by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ribbon-plant-chlorophytum-comosum",
     petSafety: "Considered non-toxic to cats and dogs.",
     terrarium: "limited",
     paludarium: "not-suitable",
@@ -528,6 +540,8 @@ export const tropicalPlants: SeedDocument[] = [
     propagation: "Leaf cuttings or rhizome division.",
     toxicity: "toxic",
     toxicityNotes: "Begonia species are listed as toxic to cats and dogs by the ASPCA due to soluble oxalates.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rex-begonia",
     petSafety: "Toxic to cats and dogs if chewed.",
     terrarium: "limited",
     paludarium: "not-suitable",
@@ -606,9 +620,10 @@ export const tropicalPlants: SeedDocument[] = [
     airflow: "gentle",
     size: [25, 40],
     propagation: "Division of rhizomes.",
-    toxicity: "non-toxic",
-    toxicityNotes: "Listed as non-toxic to cats and dogs by the ASPCA.",
-    petSafety: "Considered non-toxic to cats and dogs.",
+    toxicity: "unknown",
+    toxicityNotes:
+      "No species-specific ASPCA record was verified for Maranta leuconeura. Do not assume it is safe for pets.",
+    petSafety: "Not yet verified",
     terrarium: "good",
     paludarium: "not-suitable",
     bioactive: "good",
@@ -618,7 +633,7 @@ export const tropicalPlants: SeedDocument[] = [
     compatible: ["plant-fittonia-albivenis", "plant-peperomia-caperata", "plant-goeppertia-orbifolia"],
     tags: ["closed-terrarium", "high-humidity", "low-light"],
     sources: ["aspca-toxic-plants", "missouri-botanical-garden"],
-    confidence: "verified",
+    confidence: "needs-review",
     body: [
       "The nightly leaf movement is a genuine nyctinastic response, not a sign of stress. A plant that stops folding may be telling you the light cycle or temperature has become inconsistent.",
       "Maranta is slower and better behaved than many tropical plants in containers. Give it room at the front or side of a larger scape.",
@@ -890,6 +905,8 @@ export const tropicalPlants: SeedDocument[] = [
     propagation: "Stem cuttings root readily in water or damp mix.",
     toxicity: "toxic",
     toxicityNotes: "Listed as toxic to cats, dogs and horses by the ASPCA; berries are especially hazardous.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/english-ivy",
     petSafety: "Toxic to cats and dogs if ingested; sap can cause contact dermatitis.",
     terrarium: "limited",
     paludarium: "not-suitable",

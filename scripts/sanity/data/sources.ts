@@ -134,6 +134,30 @@ export const sources = [
     "grower-observation",
     "Documented observations from long-running indoor builds. Treated as experience, not proof.",
   ),
+  source(
+    "penn-state-closed-terrarium",
+    "Creating a Closed Terrarium",
+    "Penn State Extension",
+    "https://extension.psu.edu/creating-a-closed-terrarium",
+    "university-extension",
+    "Closed-terrarium construction and care: soilless low-fertility potting mix, charcoal, condensation management and cautious watering. Notes that a bottom pebble layer is no longer considered necessary for drainage.",
+  ),
+  source(
+    "msstate-closed-terrarium",
+    "How to Design a Closed-System Terrarium",
+    "Mississippi State University Extension",
+    "https://extension.msstate.edu/publications/how-design-closed-system-terrarium",
+    "university-extension",
+    "Closed-system layering sequence (gravel, charcoal, soil), equilibrium venting and keeping foliage away from glass.",
+  ),
+  source(
+    "isu-terrarium",
+    "How to Create and Care for a Terrarium",
+    "Iowa State University Extension and Outreach",
+    "https://yardandgarden.extension.iastate.edu/how-to/how-create-and-care-terrarium",
+    "university-extension",
+    "Explains the closed terrarium water cycle, high-humidity conditions, lighting and watering indicators; includes a layered gravel and charcoal example.",
+  ),
 ];
 
 export const sourceId = (id: string) => `source-${id}`;

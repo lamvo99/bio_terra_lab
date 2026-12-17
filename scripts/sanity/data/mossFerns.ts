@@ -33,6 +33,8 @@ export const mossAndFerns: SeedDocument[] = [
     propagation: "Division or runners (stolons) that produce plantlets.",
     toxicity: "non-toxic",
     toxicityNotes: "Listed as non-toxic to cats and dogs by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/feather-palm",
     petSafety: "Considered non-toxic to cats and dogs.",
     terrarium: "good",
     paludarium: "limited",
@@ -73,9 +75,10 @@ export const mossAndFerns: SeedDocument[] = [
     airflow: "gentle",
     size: [50, 70],
     propagation: "Spores (slow) or division of mature clumps.",
-    toxicity: "non-toxic",
-    toxicityNotes: "Listed as non-toxic to cats and dogs by the ASPCA.",
-    petSafety: "Considered non-toxic to cats and dogs.",
+    toxicity: "unknown",
+    toxicityNotes:
+      "No species-specific ASPCA record was verified for Asplenium nidus. Keep out of reach of pets and check with a veterinarian.",
+    petSafety: "Not yet verified",
     terrarium: "good",
     paludarium: "limited",
     bioactive: "good",
@@ -87,7 +90,7 @@ export const mossAndFerns: SeedDocument[] = [
     guides: ["guide-mount-epiphytes", "guide-choose-plants"],
     tags: ["ferns", "high-humidity", "epiphytes"],
     sources: ["aspca-toxic-plants", "missouri-botanical-garden"],
-    confidence: "verified",
+    confidence: "needs-review",
     body: [
       "The bird's nest fern grows as a rosette because it catches leaf litter and water in the crown in the wild. In a terrarium that same shape becomes a rot trap if the plant is watered from above.",
       "Plant it so the crown sits above the substrate line, and water the mix at the edge of the container.",
@@ -114,9 +117,10 @@ export const mossAndFerns: SeedDocument[] = [
     airflow: "gentle",
     size: [30, 40],
     propagation: "Division of the clump; spores are possible but slow.",
-    toxicity: "non-toxic",
-    toxicityNotes: "Listed as non-toxic to cats and dogs by the ASPCA.",
-    petSafety: "Considered non-toxic to cats and dogs.",
+    toxicity: "unknown",
+    toxicityNotes:
+      "No species-specific ASPCA record was verified for Adiantum raddianum. Do not assume it is safe for pets.",
+    petSafety: "Not yet verified",
     terrarium: "good",
     paludarium: "limited",
     bioactive: "limited",
@@ -128,7 +132,7 @@ export const mossAndFerns: SeedDocument[] = [
     guides: ["guide-humidity-without-mould", "guide-choose-plants"],
     tags: ["ferns", "closed-terrarium", "high-humidity"],
     sources: ["aspca-toxic-plants", "missouri-botanical-garden"],
-    confidence: "verified",
+    confidence: "needs-review",
     body: [
       "Maidenhair fern is often described as difficult, but the difficulty is mostly consistency. It does not tolerate drying out and then recovering; repeated cycles thin the clump permanently.",
       "If the leaflets turn brown from the edges inward while the mix is wet, suspect water quality or a build-up of minerals rather than underwatering.",
@@ -197,6 +201,8 @@ export const mossAndFerns: SeedDocument[] = [
     propagation: "Remove offsets (pups) that form around the base.",
     toxicity: "non-toxic",
     toxicityNotes: "Listed as non-toxic to cats and dogs by the ASPCA.",
+    toxicitySourceUrl:
+      "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/common-staghorn-fern",
     petSafety: "Considered non-toxic to cats and dogs.",
     terrarium: "limited",
     paludarium: "limited",

@@ -1,4 +1,4 @@
-﻿import type { Difficulty } from "../../../src/types/content";
+﻿import type { Difficulty, EditorialConfidence } from "../../../src/types/content";
 import type { SeedDocument } from "./helpers";
 import { REVIEW_DATE, body, isoDate, pt, ref, slug } from "./helpers";
 import { sourceRefs } from "./sources";
@@ -21,6 +21,7 @@ interface GuideInput {
   scapes?: string[];
   sources?: string[];
   author?: string;
+  confidence?: EditorialConfidence;
   content: unknown[];
 }
 
@@ -44,7 +45,7 @@ function guide(i: GuideInput): SeedDocument {
     relatedGuides: (i.guides ?? []).map((g) => ref(`guide-${g}`)),
     relatedScapes: (i.scapes ?? []).map((s) => ref(s)),
     body: body(i.content),
-    editorialConfidence: "well-supported",
+    editorialConfidence: i.confidence ?? "needs-review",
     status: "published",
     publishedAt: isoDate(56),
     updatedAt: isoDate(11),
@@ -76,13 +77,15 @@ export const guides: SeedDocument[] = [
     tools: ["terrarium-size-calculator", "substrate-calculator"],
     guides: ["drainage-layer", "planting-terrarium", "humidity-without-mould"],
     scapes: ["scape-misty-ravine", "scape-cloud-forest-jar"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "A closed terrarium is a small water-recycling system. Water evaporates from the substrate, condenses on the glass and returns to the plants. Build it with that cycle in mind and most of the common problems never start.",
       ),
       pt.h2("1. Start with the container, not the plants"),
       pt.p(
-        "Choose a container with a wide enough opening to work through and a lid that can be partly open. A 20â€“30 cm cube is easier than a narrow bottle for a first build. Clean it with warm water and a mild soap, then rinse until no residue remains.",
+        "Choose a container with a wide enough opening to work through and a lid that can be partly open. A 20–30 cm cube is easier than a narrow bottle for a first build. Clean it with warm water and a mild soap, then rinse until no residue remains.",
       ),
       pt.callout(
         "tip",
@@ -91,7 +94,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("2. Build a drainage layer that can be inspected"),
       pt.p(
-        "Add 2â€“4 cm of rinsed pumice or lava rock. Cover it with fibreglass mesh so the substrate cannot wash down into the gaps. A thin band of activated charcoal above the mesh is optional; it is not a substitute for drainage.",
+        "Add 2–4 cm of rinsed pumice or lava rock. Cover it with fibreglass mesh so the substrate cannot wash down into the gaps. A thin band of activated charcoal above the mesh is optional; it is not a substitute for drainage.",
       ),
       pt.diagram(
         "drainage-layers",
@@ -105,7 +108,7 @@ export const guides: SeedDocument[] = [
       pt.ul([
         "Slope the substrate toward the back to create depth.",
         "Keep the front edge lower so the glass stays visible.",
-        "Leave 2â€“3 cm between the substrate surface and the rim.",
+        "Leave 2–3 cm between the substrate surface and the rim.",
       ]),
       pt.h2("4. Place hardscape before planting"),
       pt.p(
@@ -150,25 +153,6 @@ export const guides: SeedDocument[] = [
         "Planting tightly and leaving no room for growth, pruning or airflow.",
         "Putting succulents or carnivorous bog plants into a sealed tropical jar.",
       ]),
-      pt.h2("A materials list before you start"),
-      pt.ul([
-        "A clear container with a lid you can vent.",
-        "Rinsed pumice or lava rock for drainage.",
-        "Fibreglass mesh cut slightly wider than the container.",
-        "A free-draining mix with bark, coir and pumice.",
-        "Long tweezers, a spray bottle and a soft cloth.",
-      ]),
-      pt.p(
-        "Lay the materials out before you open the plants. Planting is the shortest part of the build; the preparation is what decides whether the layers stay level and the roots sit at the right height.",
-      ),
-      pt.h2("A note on the first watering"),
-      pt.p(
-        "Water lightly after planting and let the substrate settle. Do not flood the container to “settle” the mix; a wet base is harder to correct than a dry surface. If the substrate sinks, add a thin layer rather than pushing the plants deeper.",
-      ),
-      pt.h2("A note on the lid"),
-      pt.p(
-        "A lid that seals too tightly holds condensation and still air. A lid with a small vent or a gap is easier to balance. If the glass stays fogged all day in the first week, prop the lid open for an hour and check the substrate before closing it again.",
-      ),
       pt.h2("Common questions"),
       pt.h3("How often should I water a new closed terrarium?"),
       pt.p(
@@ -323,7 +307,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("How deep should it be?"),
       pt.p(
-        "For most containers, 2â€“4 cm is enough. Deeper layers take up growing space and can become a stagnant reservoir if there is no way to remove water. In a shallow moss dish, 1â€“2 cm is plenty.",
+        "For most containers, 2–4 cm is enough. Deeper layers take up growing space and can become a stagnant reservoir if there is no way to remove water. In a shallow moss dish, 1–2 cm is plenty.",
       ),
       pt.h2("What to use"),
       pt.table("Drainage materials", [
@@ -459,7 +443,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("Keep the glass clear"),
       pt.p(
-        "Leave a 2â€“3 cm gap between foliage and the front glass. Plants that touch the glass trap condensation, rot where they contact it, and obscure the view. Trim rather than tuck.",
+        "Leave a 2–3 cm gap between foliage and the front glass. Plants that touch the glass trap condensation, rot where they contact it, and obscure the view. Trim rather than tuck.",
       ),
       pt.h2("Use fewer plants than you think"),
       pt.p(
@@ -585,7 +569,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.ol([
         "Dampen the substrate surface.",
-        "Break moss into pieces roughly 2â€“5 cm across.",
+        "Break moss into pieces roughly 2–5 cm across.",
         "Press each piece down so it sits flush.",
         "Fill gaps with smaller fragments.",
         "Mist gently and cover to hold humidity.",
@@ -596,7 +580,7 @@ export const guides: SeedDocument[] = [
       ),
       pt.h2("Light: bright but not harsh"),
       pt.p(
-        "Most mosses want bright, diffuse light. Direct sun through glass overheats a small container and bleaches the surface. A weak LED for 6â€“8 hours is enough for many temperate species.",
+        "Most mosses want bright, diffuse light. Direct sun through glass overheats a small container and bleaches the surface. A weak LED for 6–8 hours is enough for many temperate species.",
       ),
       pt.callout(
         "caution",
@@ -657,10 +641,6 @@ export const guides: SeedDocument[] = [
       pt.h2("A note on light and temperature"),
       pt.p(
         "Bright, indirect light and a cool room suit most mosses. A warm sealed jar under a bright lamp browns the tips while algae takes the glass. Watch the colour: pale, tight tips mean too much light; dark, leggy growth means too little.",
-      ),
-      pt.h2("A note on water quality"),
-      pt.p(
-        "Hard water leaves a mineral film that can scorch the finest tips. Rain, distilled or reverse-osmosis water avoids the problem. If tap water is the only option, let it stand and watch for crust.",
       ),
       pt.h2("A note on mould"),
       pt.p(
@@ -729,7 +709,7 @@ export const guides: SeedDocument[] = [
       ]),
       pt.h2("Cap with a bank mix"),
       pt.p(
-        "Cover the rock core with fibreglass mesh, then apply a 3â€“5 cm cap of bank substrate. Press it into the mesh so it does not slide. Keep the cap thinner near the waterline, where it is most likely to erode.",
+        "Cover the rock core with fibreglass mesh, then apply a 3–5 cm cap of bank substrate. Press it into the mesh so it does not slide. Keep the cap thinner near the waterline, where it is most likely to erode.",
       ),
       pt.h2("Plant immediately"),
       pt.p(
@@ -1234,30 +1214,30 @@ export const guides: SeedDocument[] = [
       pt.p(
         "Most terrarium problems announce themselves weeks before the plant dies. A short, consistent inspection catches them while the fix is still simple.",
       ),
-      pt.h2("Minute 1â€“2: smell and sound"),
+      pt.h2("Minute 1–2: smell and sound"),
       pt.p(
         "Open the lid and smell. Fresh, earthy and slightly mossy is normal. Sour, sewage-like or strongly fungal means the substrate is anaerobic. Listen for a faint buzzing of fungus gnats around the glass.",
       ),
-      pt.h2("Minute 3â€“4: glass and condensation"),
+      pt.h2("Minute 3–4: glass and condensation"),
       pt.p(
         "Check where condensation sits. A light morning film is fine. Water running down the glass all day, or a permanent fog that never clears, means the system is too wet or too warm.",
       ),
-      pt.h2("Minute 5â€“6: substrate and drainage"),
+      pt.h2("Minute 5–6: substrate and drainage"),
       pt.p(
         "Look at the drainage layer. If water is visible above the stone, stop watering and increase airflow. Check that the substrate has not slumped or pulled away from the glass.",
       ),
-      pt.h2("Minute 7â€“8: leaves, top and bottom"),
+      pt.h2("Minute 7–8: leaves, top and bottom"),
       pt.p(
         "Turn a few leaves over. Fine stippling and webbing suggest mites. Sticky residue suggests aphids or scale. Yellowing lower leaves can be normal; yellowing new growth is not.",
       ),
-      pt.h2("Minute 9â€“10: growth pattern"),
+      pt.h2("Minute 9–10: growth pattern"),
       pt.p(
         "Look at the newest growth. Long internodes, small pale leaves and stems leaning toward the light mean the plant needs more light or pruning. Dense, compact growth means the position is right.",
       ),
       pt.callout(
         "tip",
         "Write it down",
-        "A two-line note after each check â€” date, humidity, what changed â€” is more useful than memory when a problem develops slowly.",
+        "A two-line note after each check — date, humidity, what changed — is more useful than memory when a problem develops slowly.",
       ),
       pt.h2("When to intervene"),
       pt.p(
@@ -1451,10 +1431,6 @@ export const guides: SeedDocument[] = [
       pt.p(
         "Use the plant record for light, humidity and mature size, not just the label in the shop. If a field is marked as estimated, treat it as a starting point and verify before planting.",
       ),
-      pt.h2("A note on plant lists"),
-      pt.p(
-        "A plant list is not a planting plan. The plants have to agree on light, moisture, temperature and airflow, and they have to grow at compatible speeds. Otherwise one species wins and the rest decline.",
-      ),
       pt.h2("Common questions"),
       pt.h3("Can I mix ferns and succulents?"),
       pt.p(
@@ -1478,7 +1454,7 @@ export const guides: SeedDocument[] = [
     id: "maintain-terrarium",
     title: "A realistic terrarium maintenance routine",
     summary:
-      "What to do weekly, monthly and seasonally â€” and what to leave alone. Maintenance is mostly observation, not intervention. A practical routine.",
+      "What to do weekly, monthly and seasonally — and what to leave alone. Maintenance is mostly observation, not intervention. A practical routine.",
     difficulty: "easy",
     minutes: 30,
     reading: 4,
