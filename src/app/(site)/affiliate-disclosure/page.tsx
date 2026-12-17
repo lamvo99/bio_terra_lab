@@ -54,7 +54,7 @@ export default function AffiliateDisclosurePage() {
 
           <h2>Questions</h2>
           <p>
-            Email <a href="mailto:hello@bioterralab.com">hello@bioterralab.com</a> if a link or recommendation looks
+            Email <a href="mailto:qingxun5201314@gmail.com">qingxun5201314@gmail.com</a> if a link or recommendation looks
             inconsistent with this policy.
           </p>
       </LegalLayout>

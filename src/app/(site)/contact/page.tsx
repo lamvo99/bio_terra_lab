@@ -24,10 +24,10 @@ export default function ContactPage() {
           <div className="rounded-md border border-line bg-sunken/50 p-6">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Email</p>
             <a
-              href="mailto:hello@bioterralab.com"
+              href="mailto:qingxun5201314@gmail.com"
               className="mt-2 block font-display text-2xl text-ink underline decoration-line underline-offset-4 hover:decoration-leaf"
             >
-              hello@bioterralab.com
+              qingxun5201314@gmail.com
             </a>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               We aim to reply to editorial corrections within five working days. There is no support line for plant

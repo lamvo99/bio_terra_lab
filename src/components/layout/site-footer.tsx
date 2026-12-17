@@ -46,7 +46,7 @@ const COLUMNS = [
 ];
 
 export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
-  const email = settings?.contactEmail ?? "hello@bioterralab.com";
+  const email = settings?.contactEmail ?? "qingxun5201314@gmail.com";
   return (
     <footer className="mt-24 border-t border-line bg-deep text-inverse/80">
       <div className="container-page py-16">

@@ -85,7 +85,7 @@ export default function PrivacyPage() {
             Depending on where you live, you may have rights to access, correct or delete personal data, or to object to
             processing. Because we do not run accounts and do not store tool inputs, there is usually very little personal
             data to act on. Send requests to{" "}
-            <a href="mailto:hello@bioterralab.com">hello@bioterralab.com</a> with the subject
+            <a href="mailto:qingxun5201314@gmail.com">qingxun5201314@gmail.com</a> with the subject
             &ldquo;Privacy request&rdquo;.
           </p>
 

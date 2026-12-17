@@ -96,9 +96,9 @@ export default function EditorialPolicyPage() {
 
           <h2>Corrections and updates</h2>
           <p>
-            Each technical record has a review date. When content meaningfully changes, the updated date changes too. To
-            report an error, email{" "}
-            <a href="mailto:hello@bioterralab.com">hello@bioterralab.com</a> with the page URL and, where possible, a
+            BioTerraLab is edited by Xing Zhuang. Each technical record has a review date. When content meaningfully
+            changes, the updated date changes too. To report an error, email{" "}
+            <a href="mailto:qingxun5201314@gmail.com">qingxun5201314@gmail.com</a> with the page URL and, where possible, a
             source.
           </p>
 
@@ -123,8 +123,8 @@ export default function EditorialPolicyPage() {
           <div className="rounded-md border border-line bg-surface p-5 text-muted">
             <p className="font-medium text-ink">Report an error</p>
             <p className="mt-1">
-              <a href="mailto:hello@bioterralab.com" className="link-underline text-ink">
-                hello@bioterralab.com
+              <a href="mailto:qingxun5201314@gmail.com" className="link-underline text-ink">
+                qingxun5201314@gmail.com
               </a>
             </p>
             <p className="mt-2">Include the URL, the claim and a source if you have one.</p>

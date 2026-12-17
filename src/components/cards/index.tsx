@@ -459,7 +459,7 @@ export function ArticleCardItem({
           </div>
           <div className="border-t border-inverse/20 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <p className="text-[0.6875rem] leading-relaxed text-inverse/55">
-              {article.author?.name ?? "BioTerraLab editorial team"}
+              {article.author?.name ?? "Xing Zhuang"}
               {article.readingTime ? ` · ${article.readingTime} min read` : ""}
             </p>
             <span className="mt-4 inline-flex items-center gap-2 text-[0.75rem] font-medium text-inverse">

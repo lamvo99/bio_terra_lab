@@ -10,7 +10,7 @@ for (const line of raw.split(/\r?\n/)) {
 const client = createClient({ projectId: "ild69yhn", dataset: "production", apiVersion: "2026-05-25", token: env.SANITY_API_TOKEN, useCdn: false });
 
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
-const UA = "BioTerraLabImageImporter/1.0 (educational project; contact hello@bioterralab.com)";
+const UA = "BioTerraLabImageImporter/1.0 (educational project; contact qingxun5201314@gmail.com)";
 
 interface Spec {
   docId: string;

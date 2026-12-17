@@ -53,7 +53,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     description: article.summary,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    author: { "@type": "Organization", name: article.author?.name ?? "BioTerraLab Editorial Team" },
+    author: { "@type": article.author ? "Person" : "Organization", name: article.author?.name ?? "Xing Zhuang" },
     publisher: {
       "@type": "Organization",
       name: "BioTerraLab",

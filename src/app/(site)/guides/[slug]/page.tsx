@@ -49,7 +49,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     description: guide.summary,
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt,
-    author: { "@type": "Organization", name: guide.author?.name ?? "BioTerraLab Editorial Team" },
+    author: { "@type": guide.author ? "Person" : "Organization", name: guide.author?.name ?? "Xing Zhuang" },
     publisher: {
       "@type": "Organization",
       name: "BioTerraLab",

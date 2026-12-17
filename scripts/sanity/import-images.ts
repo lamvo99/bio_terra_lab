@@ -33,7 +33,7 @@ const offsetArg = Number(process.argv.find((arg) => arg.startsWith("--offset="))
 const limitArg = Number(process.argv.find((arg) => arg.startsWith("--limit="))?.split("=")[1] ?? 0);
 
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
-const UA = "BioTerraLabImageImporter/1.0 (educational project; contact hello@bioterralab.com)";
+const UA = "BioTerraLabImageImporter/1.0 (educational project; contact qingxun5201314@gmail.com)";
 const BLOCKLIST = /film|movie|poster|title card|logo|map|diagram|drawing|illustration|painting|cover|screenshot|stamp/i;
 
 type RightsStatus = "public_domain" | "cc0" | "cc_by" | "cc_by_sa";

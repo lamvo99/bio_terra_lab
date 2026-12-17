@@ -36,7 +36,7 @@ export const siteSettings = defineType({
       name: "contactEmail",
       title: "Contact email",
       type: "string",
-      initialValue: "hello@bioterralab.com",
+      initialValue: "qingxun5201314@gmail.com",
       validation: (rule) => rule.email(),
     }),
     defineField({

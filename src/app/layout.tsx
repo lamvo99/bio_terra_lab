@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "Terrarium and paludarium guides, a measured plant database, substrate recipes and working planners for building a miniature ecosystem that lasts.",
   applicationName: "BioTerraLab",
-  authors: [{ name: "BioTerraLab Editorial Team" }],
+  authors: [{ name: "Xing Zhuang" }],
   creator: "BioTerraLab",
   publisher: "BioTerraLab",
   formatDetection: { telephone: false, address: false, email: false },

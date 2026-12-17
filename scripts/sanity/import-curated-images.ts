@@ -26,7 +26,7 @@ const dryRun = process.argv.includes("--dry-run");
 const force = process.argv.includes("--force");
 
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
-const UA = "BioTerraLabImageImporter/1.0 (educational project; contact hello@bioterralab.com)";
+const UA = "BioTerraLabImageImporter/1.0 (educational project; contact qingxun5201314@gmail.com)";
 const VERIFIED_AT = "2026-12-07";
 
 type RightsStatus = "public_domain" | "cc0" | "cc_by" | "cc_by_sa";

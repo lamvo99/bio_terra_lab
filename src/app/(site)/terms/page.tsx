@@ -89,7 +89,7 @@ export default function TermsPage() {
 
           <h2>11. Contact</h2>
           <p>
-            Questions about these terms: <a href="mailto:hello@bioterralab.com">hello@bioterralab.com</a>.
+            Questions about these terms: <a href="mailto:qingxun5201314@gmail.com">qingxun5201314@gmail.com</a>.
           </p>
 
           <h2>Jurisdiction note</h2>
