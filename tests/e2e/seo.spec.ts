@@ -44,7 +44,9 @@ test("the new watering article renders with a diagram and visible answers", asyn
 test("the main build guide keeps FAQ answers visible without FAQPage markup", async ({ page }) => {
   await page.goto("/guides/build-closed-terrarium", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Common questions" })).toBeVisible();
-  await expect(page.getByText("How often should I water a new closed terrarium?")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "How often should I water a new closed terrarium?" }),
+  ).toBeVisible();
   const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(jsonLd.some((value) => value.includes('"Article"'))).toBe(true);
   expect(jsonLd.some((value) => value.includes('"FAQPage"'))).toBe(false);
