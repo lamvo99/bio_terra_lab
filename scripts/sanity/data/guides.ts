@@ -182,6 +182,8 @@ export const guides: SeedDocument[] = [
     tools: ["terrarium-size-calculator", "scape-builder"],
     guides: ["build-closed-terrarium", "choose-plants"],
     scapes: ["scape-moss-carpet-study", "scape-desert-shelf"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "Most failed terraria are designed from the plants inward. The container decides how much light reaches the floor, how much air moves and how easily you can reach the back corner. Start there.",
@@ -301,6 +303,8 @@ export const guides: SeedDocument[] = [
     tools: ["terrarium-size-calculator", "substrate-calculator"],
     guides: ["build-closed-terrarium", "troubleshoot-terrarium"],
     scapes: ["scape-misty-ravine", "scape-cork-cliff"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "A drainage layer gives excess water somewhere to go and keeps the bottom of the substrate out of standing water. It does not make a dense, waterlogged mix drain freely. Those are different jobs.",
@@ -427,6 +431,8 @@ export const guides: SeedDocument[] = [
     tools: ["plant-compatibility", "terrarium-size-calculator"],
     guides: ["choose-plants", "build-closed-terrarium"],
     scapes: ["scape-misty-ravine", "scape-night-jungle"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "A newly planted terrarium should look slightly empty. Everything you plant will grow, and the space between plants is what allows light, air and maintenance access later.",
@@ -826,6 +832,7 @@ export const guides: SeedDocument[] = [
     guides: ["humidity-without-mould", "planting-terrarium"],
     scapes: ["scape-epiphyte-wall", "scape-cork-cliff"],
     sources: ["grower-observation"],
+    confidence: "community-observation",
     content: [
       pt.p(
         "Epiphytes grow on surfaces rather than in soil. The mount is their habitat, and the two most common failures are burying the rhizome and keeping the mount permanently soaked.",
@@ -954,6 +961,8 @@ export const guides: SeedDocument[] = [
     tools: ["humidity-planner", "maintenance-planner"],
     guides: ["troubleshoot-terrarium", "moss-carpet"],
     scapes: ["scape-misty-ravine", "scape-night-jungle"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "Mould is not caused by humidity alone. It is caused by still, warm, wet conditions with plenty of organic material. You can keep humidity at 90% and still have clean glass if the air moves.",
@@ -1079,6 +1088,7 @@ export const guides: SeedDocument[] = [
     guides: ["drainage-layer", "troubleshoot-terrarium"],
     scapes: ["scape-fallen-log", "scape-epiphyte-wall"],
     sources: ["grower-observation"],
+    confidence: "community-observation",
     content: [
       pt.p(
         "A cleanup crew is not a self-cleaning button. Springtails and isopods process waste and mould, but they need moisture, food and a functioning substrate. If those are wrong, the crew dies and the waste stays.",
@@ -1210,6 +1220,8 @@ export const guides: SeedDocument[] = [
     tools: ["maintenance-planner", "humidity-planner"],
     guides: ["humidity-without-mould", "maintain-terrarium"],
     scapes: ["scape-misty-ravine"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "Most terrarium problems announce themselves weeks before the plant dies. A short, consistent inspection catches them while the fix is still simple.",
@@ -1338,6 +1350,8 @@ export const guides: SeedDocument[] = [
     tools: ["plant-compatibility", "lighting-planner"],
     guides: ["planting-terrarium", "build-closed-terrarium"],
     scapes: ["scape-night-jungle", "scape-misty-ravine"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "A plant list is not a planting plan. The plants have to agree on light, moisture, temperature and airflow, and they have to grow at compatible speeds. Otherwise one species wins and the rest decline.",
@@ -1464,6 +1478,8 @@ export const guides: SeedDocument[] = [
     tools: ["maintenance-planner", "humidity-planner"],
     guides: ["troubleshoot-terrarium", "humidity-without-mould"],
     scapes: ["scape-misty-ravine", "scape-night-jungle"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "Terrarium maintenance is closer to gardening than to cleaning. The goal is to keep the system in balance, not to reset it every week. Most containers need less attention than their owners give them.",

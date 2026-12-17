@@ -5,10 +5,10 @@ export const authors: SeedDocument[] = [
   {
     _id: "author-editorial-team",
     _type: "author",
-    name: "BioTerraLab Editorial Team",
+    name: "Xing Zhuang",
     slug: slug("bioterralab-editorial-team"),
-    role: "Editorial and horticulture desk",
-    bio: "The BioTerraLab editorial team writes and reviews practical growing guides, species profiles and tool explanations. Records are checked against botanical institutions, university extension publications and specialist growers, and each entry states how well supported it is. Where evidence is thin, we say so rather than filling the gap with confident-sounding advice.",
+    role: "Editor",
+    bio: "Xing Zhuang is the editor of BioTerraLab. The site checks technical records against botanical institutions, university extension publications and specialist sources, and labels each entry with its level of support. Where evidence is thin, we say so rather than filling the gap with confident-sounding advice.",
   },
   {
     _id: "author-grower-network",

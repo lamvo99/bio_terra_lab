@@ -62,6 +62,8 @@ export const articles: SeedDocument[] = [
     plants: ["ficus-pumila", "fittonia-albivenis", "hypnum-cupressiforme"],
     guides: ["build-closed-terrarium", "drainage-layer", "choose-plants"],
     articles: ["open-vs-closed", "drainage-and-substrate", "how-often-to-water-a-terrarium"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     featured: true,
     content: [
       pt.p(
@@ -197,6 +199,8 @@ export const articles: SeedDocument[] = [
     difficulty: "beginner",
     guides: ["build-closed-terrarium", "choose-plants"],
     articles: ["beginner-closed-terrarium", "preventing-mold", "how-often-to-water-a-terrarium"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "The difference between an open and a closed terrarium is not a style choice. It changes the humidity, the airflow, the plants that can survive and the amount of work required.",
@@ -332,6 +336,8 @@ export const articles: SeedDocument[] = [
     difficulty: "beginner",
     guides: ["drainage-layer", "build-closed-terrarium"],
     articles: ["beginner-closed-terrarium", "preventing-mold", "how-often-to-water-a-terrarium"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "Terrarium substrate advice is full of confident ratios and very little explanation. The ratios matter, but only because of what each component does. Once you understand the jobs, you can adapt any recipe.",
@@ -473,6 +479,8 @@ export const articles: SeedDocument[] = [
     plants: ["nephrolepis-exaltata", "ficus-pumila", "hypnum-cupressiforme", "asplenium-nidus"],
     guides: ["choose-plants", "planting-terrarium"],
     articles: ["beginner-closed-terrarium", "ferns-for-humid-spaces"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "A miniature forest is a trick of scale. The viewer has to believe that the trunks are trees, the ferns are understory and the moss is the forest floor. Plant choice does most of that work.",
@@ -901,6 +909,8 @@ export const articles: SeedDocument[] = [
     difficulty: "beginner",
     guides: ["humidity-without-mould", "troubleshoot-terrarium"],
     articles: ["beginner-closed-terrarium", "drainage-and-substrate"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     featured: true,
     content: [
       pt.p(
@@ -1185,6 +1195,8 @@ export const articles: SeedDocument[] = [
     plants: ["ficus-pumila", "fittonia-albivenis", "hypnum-cupressiforme"],
     guides: ["humidity-without-mould", "build-closed-terrarium", "choose-plants"],
     articles: ["beginner-closed-terrarium", "open-vs-closed", "preventing-mold"],
+    sources: ["penn-state-closed-terrarium", "msstate-closed-terrarium", "isu-terrarium"],
+    confidence: "needs-review",
     content: [
       pt.p(
         "Most terrarium watering advice fails because it starts with a number: mist twice a week, water every ten days, add a cup a month. A sealed jar and an open bowl do not lose water at the same rate. The substrate, the room and the plant mass all change the answer.",
