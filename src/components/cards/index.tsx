@@ -307,7 +307,7 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
               <SanityImage
                 image={scape.mainImage}
                 fallbackSeed={slugOf(scape)}
-                alt={scape.mainImage?.alt ?? `${scape.title} build`}
+                alt={scape.mainImage?.alt ?? `${scape.title} design plan`}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 priority={priority}
               />
@@ -341,12 +341,12 @@ export function ScapeCardItem({ scape, priority }: { scape: ScapeCard; priority?
             <TitleLink href={`/scapes/${slugOf(scape)}`}>{scape.title}</TitleLink>
           </h3>
           <span className="shrink-0 pt-1 font-mono text-[0.625rem] text-muted">
-            {scape.setupTimeHours ? `${scape.setupTimeHours} h` : ""}
+            {scape.setupTimeHours ? `est. ${scape.setupTimeHours} h` : ""}
           </span>
         </div>
         <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{scape.summary}</p>
         <MetaRow className="mt-auto pt-3">
-          <span>{difficultyLabel(scape.buildDifficulty)} build</span>
+          <span>Design plan · {difficultyLabel(scape.buildDifficulty)}</span>
           {scape.dimensions ? (
             <>
               <Dot />

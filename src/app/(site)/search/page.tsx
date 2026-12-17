@@ -111,7 +111,7 @@ export default async function SearchPage({
             {[...grouped.entries()].map(([type, rows]) => (
               <section key={type} aria-label={typeLabel(type)}>
                 <h2 className="border-b border-line pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {typeLabel(type)} Â· {rows.length}
+                  {typeLabel(type)} · {rows.length}
                 </h2>
                 <ul className="divide-y divide-line">
                   {rows.map((row) => (

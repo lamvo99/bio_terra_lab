@@ -43,6 +43,11 @@ export default function EditorialPolicyPage() {
 
           <h2>Confidence levels</h2>
           <p>Every technical database record shows one of four levels:</p>
+          <p>
+            The label is shown conservatively: if a record cites only general institutional home, listing or search
+            pages rather than claim-specific sources, the page displays <em>Needs review</em> until better references
+            are attached.
+          </p>
           <div className="not-prose my-5 grid gap-3 sm:grid-cols-2">
             <Level name="Verified">
               Checked against a primary or institutional source. Used sparingly, for claims that are genuinely settled.

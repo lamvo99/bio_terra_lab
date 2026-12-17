@@ -5,8 +5,9 @@ import { PlantCardItem, ScapeCardItem } from "@/components/cards";
 import { ImageCredit } from "@/components/content/image-credit";
 import { SanityImage } from "@/components/content/sanity-image";
 import { PortableText } from "@/components/content/portable-text";
+import { SourceList } from "@/components/content/article-parts";
 import { Breadcrumbs } from "@/components/ui/navigation";
-import { Badge, ButtonLink } from "@/components/ui/primitives";
+import { Badge, ButtonLink, ConfidenceBadge } from "@/components/ui/primitives";
 import { DetailFact } from "@/components/ui/detail";
 import { RoomPlacementDiagram } from "@/components/ui/lab";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
@@ -47,6 +48,7 @@ export default async function IndoorSpacePage({ params }: { params: Promise<{ sl
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="forest">Indoor concept</Badge>
           {space.maintenanceLevel ? <Badge tone="neutral">{humanLevel(space.maintenanceLevel)} upkeep</Badge> : null}
+          <ConfidenceBadge value={space.editorialConfidence} sources={space.sources} />
         </div>
         <h1 className="mt-3 text-4xl leading-[1.03] md:text-5xl">{space.title}</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/85">{space.summary}</p>
@@ -109,6 +111,8 @@ export default async function IndoorSpacePage({ params }: { params: Promise<{ sl
               </p>
             </section>
           ) : null}
+
+          <SourceList sources={space.sources} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">

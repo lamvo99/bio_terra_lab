@@ -91,7 +91,7 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
                     {difficultyLabel(ecosystem.difficulty)}
                   </span>
                 ) : null}
-                <ConfidenceBadge value={ecosystem.editorialConfidence} />
+                <ConfidenceBadge value={ecosystem.editorialConfidence} sources={ecosystem.sources} />
               </div>
               <h1 className="mt-3 max-w-4xl text-[2.6rem] leading-[1.02] text-inverse sm:text-5xl lg:text-[4rem]">
                 {ecosystem.title}

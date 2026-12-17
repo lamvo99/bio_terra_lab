@@ -35,36 +35,40 @@ export function SourceList({ sources }: { sources?: SourceRef[] | null }) {
         Sources & further reading
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        Claims in this record were checked against the references below. Where a topic has no solid source, the record
-        says so instead of presenting a guess as fact.
+        Sources are the institutional references consulted for this record. A page is labelled as a claim-specific
+        source only when its URL points to that record; home, search-tool and overview pages are marked as background
+        pages and are not treated as proof of a specific claim.
       </p>
       <ol className="mt-5 space-y-3 list-none">
-        {sources.map((source, index) => (
-          <li key={source._id} className="flex gap-3 text-sm leading-relaxed">
-            <span className="w-5 shrink-0 text-muted">{index + 1}.</span>
-            <div>
-              {source.url && sourceUrlIsSpecific(source.url) ? (
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className="link-underline text-ink"
-                >
-                  {source.title}
-                </a>
-              ) : (
-                <span className="text-ink">{source.title}</span>
-              )}
-              <span className="text-muted">
-                {" "}
-                — {source.publisher}
-                {source.sourceType ? ` · ${titleCase(source.sourceType)}` : ""}
-                {source.accessedAt ? ` · accessed ${formatDate(source.accessedAt)}` : ""}
-                {source.url && !sourceUrlIsSpecific(source.url) ? " · institutional home page" : ""}
-              </span>
-            </div>
-          </li>
-        ))}
+        {sources.map((source, index) => {
+          const specific = sourceUrlIsSpecific(source.url);
+          return (
+            <li key={source._id} className="flex gap-3 text-sm leading-relaxed">
+              <span className="w-5 shrink-0 text-muted">{index + 1}.</span>
+              <div>
+                {source.url ? (
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="link-underline text-ink"
+                  >
+                    {source.title}
+                  </a>
+                ) : (
+                  <span className="text-ink">{source.title}</span>
+                )}
+                <span className="text-muted">
+                  {" "}
+                  — {source.publisher}
+                  {source.sourceType ? ` · ${titleCase(source.sourceType)}` : ""}
+                  {source.accessedAt ? ` · accessed ${formatDate(source.accessedAt)}` : ""}
+                  {source.url && !specific ? " · institutional overview page (background only)" : ""}
+                </span>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

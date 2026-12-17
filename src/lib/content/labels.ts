@@ -1,4 +1,4 @@
-import type { SubstrateCard } from "@/types/content";
+import type { EditorialConfidence, SourceRef, SubstrateCard } from "@/types/content";
 
 export const PLANT_GROUP_LABELS: Record<string, string> = {
   tropical: "Tropical foliage",
@@ -94,10 +94,74 @@ export function sourceUrlIsSpecific(url?: string | null): boolean {
     const path = parsed.pathname.replace(/\/+$/, "");
     if (!path || path === "/") return false;
     if (/(^|\/)(search|index|home)(\/|$)/i.test(path)) return false;
+    // Common institutional landing, listing and search-tool pages. These are
+    // useful background but do not identify the record that supports a claim.
+    if (/plantfindersearch/i.test(path)) return false;
+    if (/^\/pet-care\/animal-poison-control\/toxic-and-non-toxic-plants$/i.test(path)) return false;
+    if (/^\/plants$/i.test(path)) return false;
     return true;
   } catch {
     return false;
   }
+}
+
+export const CONFIDENCE_LABELS: Record<EditorialConfidence, string> = {
+  verified: "Verified",
+  "well-supported": "Well supported",
+  "community-observation": "Grower observation",
+  "needs-review": "Needs review",
+};
+
+export interface EffectiveConfidence {
+  value: EditorialConfidence;
+  originalValue: EditorialConfidence;
+  label: string;
+  title: string;
+  downgraded: boolean;
+  specificSourceCount: number;
+}
+
+/**
+ * Shown confidence must never exceed the evidence attached to the record.
+ * "Verified" needs at least one claim-specific source; "well-supported" needs
+ * at least two. Records that only cite institutional home/overview pages are
+ * displayed as "Needs review" until better references are attached.
+ */
+export function effectiveEditorialConfidence(
+  value?: EditorialConfidence | string | null,
+  sources?: Pick<SourceRef, "url">[] | null,
+  extraUrls: (string | null | undefined)[] = [],
+): EffectiveConfidence | null {
+  if (!value) return null;
+  const original = value as EditorialConfidence;
+  const urls = new Set<string>();
+  for (const source of sources ?? []) {
+    if (sourceUrlIsSpecific(source.url)) urls.add(String(source.url));
+  }
+  for (const url of extraUrls) {
+    if (sourceUrlIsSpecific(url)) urls.add(String(url));
+  }
+  const specificSourceCount = urls.size;
+  let downgraded = false;
+  if (original === "verified" && specificSourceCount < 1) downgraded = true;
+  if (original === "well-supported" && specificSourceCount < 2) downgraded = true;
+  const effective: EditorialConfidence = downgraded ? "needs-review" : original;
+  return {
+    value: effective,
+    originalValue: original,
+    label: CONFIDENCE_LABELS[effective],
+    title: downgraded
+      ? "Shown conservatively as Needs review: the attached references are general institutional pages or do not identify a claim-specific source."
+      : original === "verified"
+        ? "Checked against at least one claim-specific institutional or primary source."
+        : original === "well-supported"
+          ? "Consistent across at least two claim-specific reputable sources."
+          : original === "community-observation"
+            ? "Based on documented grower experience, not controlled study."
+            : "Incomplete or uncertain - treat with caution.",
+    downgraded,
+    specificSourceCount,
+  };
 }
 
 export function imageAltFor(title: string, scientificName?: string | null, context?: string | null): string {

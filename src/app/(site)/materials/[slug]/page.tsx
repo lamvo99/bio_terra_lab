@@ -47,7 +47,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ slug:
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="earth">{humanLevel(material.materialType)}</Badge>
-            <ConfidenceBadge value={material.editorialConfidence} />
+            <ConfidenceBadge value={material.editorialConfidence} sources={material.sources} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">{material.title}</h1>
           <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{material.summary}</p>

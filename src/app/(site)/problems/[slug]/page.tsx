@@ -53,7 +53,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
             <Badge tone={SEVERITY_TONE[problem.severity ?? "moderate"] ?? "warning"}>
               {humanLevel(problem.severity ?? "moderate")} severity
             </Badge>
-            <ConfidenceBadge value={problem.editorialConfidence} />
+            <ConfidenceBadge value={problem.editorialConfidence} sources={problem.sources} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.04] md:text-5xl">{problem.title}</h1>
           <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{problem.summary}</p>

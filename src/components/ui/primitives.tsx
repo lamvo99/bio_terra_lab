@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { effectiveEditorialConfidence, type EffectiveConfidence } from "@/lib/content/labels";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
 type ButtonSize = "sm" | "md" | "lg";
@@ -99,11 +100,21 @@ const CONFIDENCE: Record<string, { label: string; tone: BadgeTone; title: string
   },
 };
 
-export function ConfidenceBadge({ value }: { value?: string | null }) {
+export function ConfidenceBadge({
+  value,
+  sources,
+  extraUrls,
+}: {
+  value?: string | null;
+  sources?: { url?: string | null }[] | null;
+  extraUrls?: (string | null | undefined)[];
+}) {
   if (!value) return null;
-  const config = CONFIDENCE[value] ?? CONFIDENCE["needs-review"]!;
+  const effective: EffectiveConfidence | null = effectiveEditorialConfidence(value, sources, extraUrls);
+  if (!effective) return null;
+  const config = CONFIDENCE[effective.value] ?? CONFIDENCE["needs-review"]!;
   return (
-    <span title={config.title}>
+    <span title={effective.title}>
       <Badge tone={config.tone}>{config.label}</Badge>
     </span>
   );

@@ -51,7 +51,7 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="earth">{recipe.ecosystem?.title ?? "Substrate recipe"}</Badge>
-            <ConfidenceBadge value={recipe.editorialConfidence} />
+            <ConfidenceBadge value={recipe.editorialConfidence} sources={recipe.sources} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">{recipe.title}</h1>
           <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{recipe.summary}</p>

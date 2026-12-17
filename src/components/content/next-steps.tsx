@@ -192,18 +192,30 @@ const FALLBACK: NextStep[] = [
   },
 ];
 
-export function ArticleNextSteps({ category }: { category?: CategoryRef | null }) {
+export function ArticleNextSteps({
+  category,
+  hideHeading,
+}: {
+  category?: CategoryRef | null;
+  hideHeading?: boolean;
+}) {
   const slug = category?.slug?.current;
   const steps = (slug && PATHS[slug]) || FALLBACK;
 
   return (
-    <section aria-labelledby="next-steps-heading" className="mt-14 border-t border-line pt-8">
+    <section
+      aria-labelledby={hideHeading ? undefined : "next-steps-heading"}
+      aria-label={hideHeading ? "The next useful step" : undefined}
+      className="mt-14 border-t border-line pt-8"
+    >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-warm">Put it into practice</p>
-          <h2 id="next-steps-heading" className="mt-2 font-display text-2xl text-ink">
-            The next useful step
-          </h2>
+          {hideHeading ? null : (
+            <h2 id="next-steps-heading" className="mt-2 font-display text-2xl text-ink">
+              The next useful step
+            </h2>
+          )}
         </div>
         <Link href="/tools" className="text-[0.75rem] font-medium text-ink link-underline">
           All tools <span aria-hidden="true">→</span>

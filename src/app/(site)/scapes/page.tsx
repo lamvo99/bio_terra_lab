@@ -11,9 +11,9 @@ import { DIFFICULTY_OPTIONS } from "@/lib/content/labels";
 import type { ScapeCard, TerrariumTypeCard } from "@/types/content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Terrarium & Paludarium Builds",
+  title: "Terrarium & Paludarium Design Plans",
   description:
-    "Naturalistic terrarium, paludarium and vivarium builds with plant lists, materials, substrate recipes and step-by-step notes.",
+    "Design plans for naturalistic terrarium, paludarium and vivarium builds with plant lists, materials, substrate recipes and step-by-step sequences.",
   path: "/scapes",
 });
 
@@ -43,9 +43,9 @@ export default async function ScapesPage({
   return (
     <>
       <PageHeader
-        eyebrow="Inspiration library"
-        title="Builds you can actually reproduce"
-        intro="Every build shows its substrate layers, planting plan, materials and sequence. Where no photograph exists, the cross-section carries the information."
+        eyebrow="Design plan library"
+        title="Design plans you can reproduce"
+        intro="Every design plan shows its substrate layers, planting plan, materials and sequence. These are planning specifications, not records of completed builds; where no photograph exists, the cross-section carries the plan."
       >
         <ButtonLink href="/scapes/planner" variant="secondary">
           Plan your own scape
@@ -59,8 +59,8 @@ export default async function ScapesPage({
               <DirectoryFilters
                 basePath="/scapes"
                 values={flat}
-                searchLabel="Search builds"
-                searchPlaceholder="Ecosystem, material or build name"
+                searchLabel="Search design plans"
+                searchPlaceholder="Ecosystem, material or plan name"
                 searchId="scape-filter-search"
                 selects={[
                   {
@@ -82,16 +82,16 @@ export default async function ScapesPage({
           </aside>
 
           <div className="min-w-0">
-            <h2 className="sr-only">Builds</h2>
+            <h2 className="sr-only">Design plans</h2>
             <p className="border-b border-line pb-4 text-sm text-muted">
               <span className="font-medium text-ink">{scapes.length}</span>{" "}
-              {scapes.length === 1 ? "build" : "builds"}
+              {scapes.length === 1 ? "design plan" : "design plans"}
             </p>
 
             {scapes.length === 0 ? (
               <div className="mt-8">
                 <EmptyState
-                  title="No builds match these filters"
+                  title="No design plans match these filters"
                   description="Clear the filters to see the full library, or search for a material such as stone or cork."
                   action={
                     <Link href="/scapes" className="text-sm font-medium text-ink underline underline-offset-4">

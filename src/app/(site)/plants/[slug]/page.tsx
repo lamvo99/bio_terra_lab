@@ -13,6 +13,7 @@ import { BotanicalPlate, ClocheFrame, FieldNote, ParamGauge, SpecimenLabel } fro
 import {
   difficultyLabel,
   difficultyLevel,
+  effectiveEditorialConfidence,
   levelGauge,
   plantGroupLabel,
 } from "@/lib/content/labels";
@@ -60,6 +61,11 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
       ? `${plant.temperature.minC}–${plant.temperature.maxC} °C`
       : "Not yet verified";
   const hasPhoto = Boolean(plant.mainImage?.image?.asset?._ref);
+  const shownConfidence = effectiveEditorialConfidence(
+    plant.editorialConfidence,
+    plant.sources,
+    plant.toxicitySourceUrl ? [plant.toxicitySourceUrl] : [],
+  );
   const schema = {
     "@context": "https://schema.org",
     "@type": "Taxon",
@@ -116,7 +122,11 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="forest">{plantGroupLabel(plant.plantGroup)}</Badge>
               <Badge tone="neutral">{difficultyLabel(plant.difficulty)}</Badge>
-              <ConfidenceBadge value={plant.editorialConfidence} />
+              <ConfidenceBadge
+                value={plant.editorialConfidence}
+                sources={plant.sources}
+                extraUrls={plant.toxicitySourceUrl ? [plant.toxicitySourceUrl] : []}
+              />
             </div>
             <h1 className="mt-4 text-4xl leading-[1.01] md:text-[3.6rem]">{plant.title}</h1>
             <p className="mt-2 font-display text-xl italic text-ink/80">{plant.scientificName}</p>
@@ -213,9 +223,9 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
               {plant.airflow
                 ? `Airflow: ${humanLevel(plant.airflow)}. `
                 : "Airflow has not been verified for this record. "}
-              {plant.editorialConfidence
-                ? `Editorial confidence is recorded as ${plant.editorialConfidence.replace("-", " ")}.`
-                : "Editorial confidence is still under review."}
+              {shownConfidence
+                ? `Evidence label shown: ${shownConfidence.label}. ${shownConfidence.downgraded ? "The confidence is shown conservatively until claim-specific sources are attached. " : ""}`
+                : "Editorial confidence is still under review. "}
             </FieldNote>
 
             {plant.body ? <PortableText value={plant.body} /> : null}

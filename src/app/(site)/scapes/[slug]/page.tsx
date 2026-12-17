@@ -79,11 +79,15 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
         <div className="flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="forest">{scape.ecosystemType?.title ?? "Scape"}</Badge>
-            {scape.buildDifficulty ? <Badge tone="neutral">{difficultyLabel(scape.buildDifficulty)} build</Badge> : null}
-            <ConfidenceBadge value={scape.editorialConfidence} />
+            <Badge tone="earth">Design plan · not built by us</Badge>
+            {scape.buildDifficulty ? <Badge tone="neutral">{difficultyLabel(scape.buildDifficulty)} difficulty</Badge> : null}
+            <ConfidenceBadge value={scape.editorialConfidence} sources={scape.sources} />
           </div>
           <h1 className="mt-3 text-4xl leading-[1.03] md:text-[3.2rem]">{scape.title}</h1>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/85">{scape.summary}</p>
+          <p className="mt-2 text-[0.75rem] leading-relaxed text-muted">
+            This is a design plan and planning specification, not documentation of a build we completed or tested.
+          </p>
 
           <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
             <div>
@@ -99,8 +103,8 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
               </dd>
             </div>
             <div>
-              <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Build time</dt>
-              <dd className="mt-1">{scape.setupTimeHours ? `~${scape.setupTimeHours} hours` : "—"}</dd>
+              <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Est. build time</dt>
+              <dd className="mt-1">{scape.setupTimeHours ? `~${scape.setupTimeHours} hours (estimate)` : "—"}</dd>
             </div>
             <div>
               <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Estimate</dt>
@@ -113,7 +117,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           </dl>
           {scape.attribution ? <p className="mt-4 text-[0.75rem] text-muted">Design: {scape.attribution}</p> : null}
           <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href={`/scapes/planner?scape=${encodeURIComponent(slug)}`}>Rebuild this scape</ButtonLink>
+            <ButtonLink href={`/scapes/planner?scape=${encodeURIComponent(slug)}`}>Plan this scape</ButtonLink>
             <ButtonLink href="/scapes" variant="secondary">
               Back to the library
             </ButtonLink>
@@ -161,7 +165,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           {scape.buildSteps && scape.buildSteps.length > 0 ? (
             <section aria-labelledby="steps" className="mt-12">
               <h2 id="steps" className="font-display text-2xl text-ink">
-                Build sequence
+                Planned build sequence
               </h2>
               <ol className="mt-5 space-y-4">
                 {scape.buildSteps.map((step, index) => (
@@ -257,7 +261,7 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
             href="/scapes/planner"
             className="block rounded-md border border-brand/20 bg-brand/[0.04] p-4 text-sm text-ink"
           >
-            Plan a variation of this build →
+            Plan a variation of this design →
           </Link>
         </aside>
       </div>

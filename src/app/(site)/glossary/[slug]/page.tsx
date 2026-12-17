@@ -40,7 +40,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
       />
 
       <div className="mx-auto mt-8 max-w-2xl">
-        <ConfidenceBadge value={term.editorialConfidence} />
+        <ConfidenceBadge value={term.editorialConfidence} sources={term.sources} />
         <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">{term.term}</h1>
         {term.alsoKnownAs && term.alsoKnownAs.length > 0 ? (
           <p className="mt-2 text-sm text-muted">Also known as {term.alsoKnownAs.join(", ")}.</p>

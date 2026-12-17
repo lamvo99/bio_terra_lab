@@ -17,7 +17,6 @@ import { imageUrl } from "@/sanity/lib/image";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { difficultyLabel } from "@/lib/content/labels";
 import { formatDate } from "@/lib/utils";
-import { extractFaqs } from "@/lib/content/portable-text";
 import { siteUrl } from "@/sanity/env";
 import type { GuideDetail } from "@/types/content";
 
@@ -43,19 +42,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = await sanityFetch<GuideDetail | null>(guideDetailQuery, { slug }, [tags.guide]);
   if (!guide) notFound();
 
-  const faqs = extractFaqs(guide.body);
-  const faqSchema =
-    faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: { "@type": "Answer", text: faq.answer },
-          })),
-        }
-      : null;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -91,7 +77,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="flex flex-wrap items-center gap-2">
           {guide.category ? <Badge tone="forest">{guide.category.title}</Badge> : null}
           <Badge tone="neutral">{difficultyLabel(guide.difficulty)}</Badge>
-          <ConfidenceBadge value={guide.editorialConfidence} />
+          <ConfidenceBadge value={guide.editorialConfidence} sources={guide.sources} />
         </div>
         <h1 className="mt-4 text-4xl leading-[1.04] md:text-[3.25rem]">{guide.title}</h1>
         <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{guide.summary}</p>
@@ -157,9 +143,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <PortableText value={guide.body} />
           <SourceList sources={guide.sources} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-          {faqSchema ? (
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-          ) : null}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
