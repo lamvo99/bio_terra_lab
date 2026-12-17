@@ -232,6 +232,12 @@ export function RoomPlanner() {
                 you can offer against the general requirements of each ecosystem type. It deliberately favours a safe
                 fit over an ambitious one.
               </p>
+              <p className="mt-2">
+                Worked example: a dim living room with 50 cm of surface and limited maintenance time favours a
+                low-light mossarium with a small LED over a paludarium. Limits: it uses rules of thumb for light,
+                surface and upkeep, not room measurements; check temperature, humidity and weight where the container
+                will stand.
+              </p>
             </ToolMethod>
           </div>
         ) : (

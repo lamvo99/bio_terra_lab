@@ -49,4 +49,24 @@ describe("lighting planner", () => {
     expect(succulent.recommendedMinHours).toBe(10);
     expect(succulent.recommendedMaxHours).toBe(14);
   });
+
+  it("warns when an LED is too far away", () => {
+    const result = calculateLighting({ ...base, distanceCm: 70 });
+    expect(result.intensityLabel).toBe("Low");
+    expect(result.warnings.some((line) => line.includes("60 cm"))).toBe(true);
+  });
+
+  it("warns about very short photoperiods", () => {
+    const result = calculateLighting({ ...base, photoperiodHours: 3 });
+    expect(result.warnings.some((line) => line.includes("Less than four hours"))).toBe(true);
+  });
+
+  it("uses fluorescent and natural distance guidance", () => {
+    const fluorescent = calculateLighting({ ...base, lightSource: "fluorescent", distanceCm: 20 });
+    expect(fluorescent.recommendedDistanceMin).toBe(12);
+    expect(fluorescent.recommendedDistanceMax).toBe(25);
+    const natural = calculateLighting({ ...base, lightSource: "natural", distanceCm: 0 });
+    expect(natural.recommendedDistanceMax).toBe(0);
+    expect(natural.adjustments.some((line) => line.includes("Rotate"))).toBe(true);
+  });
 });

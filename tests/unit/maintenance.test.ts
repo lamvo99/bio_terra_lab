@@ -92,4 +92,51 @@ describe("maintenance planner", () => {
     });
     expect(result.notes.some((note) => note.includes("less than two weeks"))).toBe(true);
   });
+
+  it("shortens intervals for hands-on care", () => {
+    const balanced = buildMaintenancePlan({
+      ecosystem: "closed",
+      plantGroups: ["fern"],
+      humidity: "high",
+      preference: "balanced",
+      today,
+    });
+    const handsOn = buildMaintenancePlan({
+      ecosystem: "closed",
+      plantGroups: ["fern"],
+      humidity: "high",
+      preference: "hands-on",
+      today,
+    });
+    expect(handsOn.tasks.find((task) => task.id === "pruning")!.intervalDays).toBeLessThan(
+      balanced.tasks.find((task) => task.id === "pruning")!.intervalDays,
+    );
+  });
+
+  it("checks mould more often in high humidity", () => {
+    const high = buildMaintenancePlan({ ecosystem: "closed", plantGroups: ["fern"], humidity: "high", preference: "balanced", today });
+    const medium = buildMaintenancePlan({ ecosystem: "closed", plantGroups: ["fern"], humidity: "medium", preference: "balanced", today });
+    expect(high.tasks.find((task) => task.id === "mould")!.intervalDays).toBeLessThan(
+      medium.tasks.find((task) => task.id === "mould")!.intervalDays,
+    );
+  });
+
+  it("adds arid and bioactive specific tasks", () => {
+    const arid = buildMaintenancePlan({ ecosystem: "open", plantGroups: ["succulent-arid"], humidity: "low", preference: "balanced", today });
+    const bioactive = buildMaintenancePlan({ ecosystem: "bioactive", plantGroups: ["tropical"], humidity: "medium", preference: "balanced", today });
+    expect(arid.notes.some((note) => note.includes("dry-down"))).toBe(true);
+    expect(bioactive.tasks.some((task) => task.id === "water-change")).toBe(true);
+  });
+
+  it("notes older substrates over a year old", () => {
+    const result = buildMaintenancePlan({
+      ecosystem: "closed",
+      plantGroups: ["fern"],
+      humidity: "medium",
+      preference: "balanced",
+      setupDate: "2025-01-01",
+      today,
+    });
+    expect(result.notes.some((note) => note.includes("over a year old"))).toBe(true);
+  });
 });

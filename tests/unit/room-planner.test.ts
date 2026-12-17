@@ -50,4 +50,35 @@ describe("room-to-ecosystem planner", () => {
     const result = planRoom({ ...base, maintenanceTime: "low" });
     expect(result.maintenanceProfile.toLowerCase()).toContain("fortnight");
   });
+
+  it("warns about warm rooms and small surfaces", () => {
+    const result = planRoom({ ...base, temperatureC: 29, widthCm: 25, depthCm: 25 });
+    expect(result.notes.some((note) => note.includes("above 27"))).toBe(true);
+    expect(result.notes.some((note) => note.includes("available surface is small"))).toBe(true);
+  });
+
+  it("warns about cold rooms and low maintenance", () => {
+    const result = planRoom({ ...base, temperatureC: 12, maintenanceTime: "low" });
+    expect(result.notes.some((note) => note.includes("below 15"))).toBe(true);
+    expect(result.notes.some((note) => note.includes("sealed or semi-sealed"))).toBe(true);
+  });
+
+  it("explains the paludarium surface requirement when too small", () => {
+    const result = planRoom({
+      ...base,
+      aesthetic: "water-inspired",
+      widthCm: 30,
+      depthCm: 20,
+      maintenanceTime: "high",
+    });
+    expect(result.recommendations.some((item) => item.key === "paludarium")).toBe(false);
+    expect(result.notes.some((note) => note.includes("45"))).toBe(true);
+  });
+
+  it("returns at most three recommendations and includes a confidence note", () => {
+    const result = planRoom({ ...base, naturalLight: "low", humidity: "humid", roomType: "bathroom" });
+    expect(result.recommendations.length).toBeLessThanOrEqual(3);
+    expect(result.recommendations.length).toBeGreaterThan(0);
+    expect(result.confidenceNote.toLowerCase()).toContain("starting point");
+  });
 });

@@ -178,6 +178,11 @@ export function LightingPlanner() {
                 Photoperiod is not the same as intensity. If growth is weak, move the light closer or add a second
                 fixture before extending the hours beyond the recommended range.
               </p>
+              <p className="mt-2">
+                Worked example: a tropical LED at 30 cm with a 9-hour photoperiod sits inside the 8–12 hour range;
+                setting 20 hours triggers the &gt;16 h warning. Limits: hours and distances are general cultivation
+                heuristics from plant group, not measured PPFD/DLI or species-specific trials.
+              </p>
             </ToolMethod>
           </div>
         ) : (

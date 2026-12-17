@@ -226,6 +226,11 @@ export function VolumeCalculator() {
                 Usable volume multiplies the filled volume by your percentage. It does not include displacement from
                 stone, wood or pots.
               </p>
+              <p className="mt-2">
+                Worked example: a 30 × 30 × 30 cm cube is 27 L gross; a 5 cm fill depth uses 4.5 L before the usable
+                percentage is applied. Limits: measure internal dimensions, account separately for hardscape
+                displacement, and treat the 12–20% drainage estimate as a planning starting point, not a rule.
+              </p>
             </ToolMethod>
           </div>
         ) : (

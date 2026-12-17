@@ -83,7 +83,7 @@ export function calculateHumidity(input: HumidityInput): HumidityResult {
   if (input.ventilation === "none" && targetMax > 85) {
     risks.push("Still air at very high humidity is the classic mould and rot combination. Add a small vent or open the lid daily.");
   }
-  if (input.ventilation === "high" && targetMin > 70) {
+  if (input.ventilation === "high" && targetMin >= 70) {
     risks.push("High ventilation will stop this enclosure reaching the humidity the plants need.");
   }
   if (achievable === "no") {

@@ -145,6 +145,12 @@ export function SymptomChecker() {
                   score or a diagnosis: it gives the most likely cause, the first checks and the relevant reference
                   page. Change one variable at a time and record what you did.
                 </p>
+                <p className="mt-2">
+                  Worked example: &ldquo;White fuzz on soil or wood&rdquo; returns likely causes, first moves and the
+                  mould-problem record rather than a diagnosis. Limits: it covers a short list of visible signs and
+                  cannot identify pests, diseases or toxins from a description. Severe or spreading problems need
+                  direct inspection.
+                </p>
               </ToolMethod>
             </>
           ) : (

@@ -72,4 +72,32 @@ describe("plant compatibility checker", () => {
     const result = checkCompatibility(many, closedHumid);
     expect(result.assessments).toHaveLength(8);
   });
+
+  it("adds enclosure-specific adjustments", () => {
+    const closed = checkCompatibility([fittonia], closedHumid);
+    const open = checkCompatibility([fittonia], { ...closedHumid, enclosure: "open" });
+    expect(closed.adjustments.some((line) => line.includes("sealed container"))).toBe(true);
+    expect(open.adjustments.some((line) => line.includes("open container"))).toBe(true);
+  });
+
+  it("flags inadequate light and humidity", () => {
+    const result = checkCompatibility(
+      [
+        {
+          ...fittonia,
+          lightLevel: "high",
+          humidity: "high",
+        },
+      ],
+      { ...closedHumid, light: "low", humidity: "medium" },
+    );
+    expect(result.assessments[0]?.issues.some((issue) => issue.includes("more light"))).toBe(true);
+    expect(result.assessments[0]?.issues.some((issue) => issue.includes("more humidity"))).toBe(true);
+  });
+
+  it("returns a lower score for unsuitable records", () => {
+    const unsuitable = checkCompatibility([{ ...fittonia, suitability: "not-suitable" }], closedHumid);
+    expect(unsuitable.assessments[0]?.score).toBeLessThan(70);
+    expect(unsuitable.assessments[0]?.issues.some((issue) => issue.includes("not suitable"))).toBe(true);
+  });
 });

@@ -60,4 +60,24 @@ describe("substrate calculator", () => {
     const result = calculateSubstrate(2, [{ id: "a", name: "Only", parts: 1 }]);
     expect(result.warnings.length).toBeGreaterThan(0);
   });
+
+  it("rejects target volumes over 2000 litres and parts over 100", () => {
+    expect(validateSubstrateInput(2001, parts, 0).ok).toBe(false);
+    expect(validateSubstrateInput(5, [{ id: "a", name: "A", parts: 101 }], 0).ok).toBe(false);
+  });
+
+  it("rejects more than twelve ingredients", () => {
+    const many = Array.from({ length: 13 }, (_, index) => ({ id: `p${index}`, name: `Part ${index}`, parts: 1 }));
+    const validation = validateSubstrateInput(5, many, 0);
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.parts).toContain("12");
+  });
+
+  it("warns when one ingredient dominates the mix", () => {
+    const result = calculateSubstrate(4, [
+      { id: "a", name: "Coir", parts: 8 },
+      { id: "b", name: "Pumice", parts: 1 },
+    ]);
+    expect(result.warnings.some((line) => line.includes("75%"))).toBe(true);
+  });
 });

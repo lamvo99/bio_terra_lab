@@ -4,6 +4,7 @@ import {
   difficultyLabel,
   difficultyLevel,
   difficultyQueryValues,
+  effectiveEditorialConfidence,
   normalizeDifficulty,
   plantGroupLabel,
   sourceUrlIsSpecific,
@@ -32,10 +33,31 @@ describe("source URL validation", () => {
   it("accepts specific records and rejects homepages and indexes", () => {
     expect(sourceUrlIsSpecific("https://extension.wsu.edu/houseplants/selection-and-care/")).toBe(true);
     expect(sourceUrlIsSpecific("https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/fittonia")).toBe(true);
+    expect(sourceUrlIsSpecific("https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants")).toBe(false);
+    expect(sourceUrlIsSpecific("https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderSearch.aspx")).toBe(false);
+    expect(sourceUrlIsSpecific("https://www.rhs.org.uk/plants")).toBe(false);
     expect(sourceUrlIsSpecific("https://extension.wsu.edu/")).toBe(false);
     expect(sourceUrlIsSpecific("https://example.org/search?q=moss")).toBe(false);
     expect(sourceUrlIsSpecific("not-a-url")).toBe(false);
     expect(sourceUrlIsSpecific(null)).toBe(false);
+  });
+
+  it("never displays a confidence label stronger than the attached evidence", () => {
+    const homeOnly = [{ url: "https://extension.wsu.edu/" }];
+    const oneSpecific = [{ url: "https://extension.psu.edu/creating-a-closed-terrarium" }];
+    const twoSpecific = [
+      { url: "https://extension.psu.edu/creating-a-closed-terrarium" },
+      { url: "https://extension.msstate.edu/publications/how-design-closed-system-terrarium" },
+    ];
+
+    expect(effectiveEditorialConfidence("verified", homeOnly)?.value).toBe("needs-review");
+    expect(effectiveEditorialConfidence("well-supported", homeOnly)?.value).toBe("needs-review");
+    expect(effectiveEditorialConfidence("well-supported", oneSpecific)?.value).toBe("needs-review");
+    expect(effectiveEditorialConfidence("well-supported", twoSpecific)?.value).toBe("well-supported");
+    expect(effectiveEditorialConfidence("verified", [], ["https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/golden-pothos"])?.value).toBe("verified");
+    expect(effectiveEditorialConfidence("community-observation", homeOnly)?.value).toBe("community-observation");
+    expect(effectiveEditorialConfidence("needs-review", twoSpecific)?.value).toBe("needs-review");
+    expect(effectiveEditorialConfidence(null, twoSpecific)).toBeNull();
   });
 });
 

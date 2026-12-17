@@ -111,4 +111,33 @@ describe("terrarium volume calculator", () => {
     expect(drainageEstimate(10)).toEqual({ minLiters: 1.2, maxLiters: 2 });
     expect(drainageEstimate(0)).toEqual({ minLiters: 0, maxLiters: 0 });
   });
+
+  it("rejects zero or negative usable percentages", () => {
+    const validation = validateVolumeInput({
+      shape: "rectangular",
+      width: 10,
+      length: 10,
+      height: 10,
+      unit: "cm",
+      usablePercent: 0,
+    });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.usablePercent).toBeTruthy();
+  });
+
+  it("applies fill height and usable percentage to a cylinder in inches", () => {
+    const result = calculateVolume({
+      shape: "cylindrical",
+      width: 10,
+      length: 10,
+      height: 12,
+      unit: "in",
+      fillHeight: 3,
+      usablePercent: 50,
+    });
+    const radiusCm = (10 * 2.54) / 2;
+    const expectedFilled = Math.PI * radiusCm ** 2 * (3 * 2.54);
+    expect(result.usableCm3).toBeCloseTo(expectedFilled * 0.5, 0);
+    expect(result.warnings.some((line) => line.includes("tall cylinder"))).toBe(true);
+  });
 });

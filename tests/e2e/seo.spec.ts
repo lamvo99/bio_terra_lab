@@ -22,14 +22,15 @@ test("guides index exposes an onboarding path", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Build the layers/ })).toHaveAttribute("href", "/guides/drainage-layer");
 });
 
-test("article shows related plants and FAQ structured data", async ({ page }) => {
+test("article shows related plants and FAQ answers without FAQPage markup", async ({ page }) => {
   await page.goto("/blog/beginner-closed-terrarium", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Plants in this essay" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "The next useful step" })).toBeVisible();
   await expect(page.getByRole("img", { name: /Cross-section diagram of a closed terrarium/i })).toBeVisible();
   const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
-  expect(jsonLd.some((value) => value.includes('"FAQPage"'))).toBe(true);
-  expect(jsonLd.some((value) => value.includes('"Question"'))).toBe(true);
+  expect(jsonLd.some((value) => value.includes('"Article"'))).toBe(true);
+  expect(jsonLd.some((value) => value.includes('"FAQPage"'))).toBe(false);
+  expect(jsonLd.some((value) => value.includes('"Question"'))).toBe(false);
 });
 
 test("the new watering article renders with a diagram and visible answers", async ({ page }) => {
@@ -40,12 +41,14 @@ test("the new watering article renders with a diagram and visible answers", asyn
   await expect(page.getByRole("heading", { name: "Common questions" })).toBeVisible();
 });
 
-test("the main build guide exposes FAQ structured data", async ({ page }) => {
+test("the main build guide keeps FAQ answers visible without FAQPage markup", async ({ page }) => {
   await page.goto("/guides/build-closed-terrarium", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Common questions" })).toBeVisible();
+  await expect(page.getByText("How often should I water a new closed terrarium?")).toBeVisible();
   const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
-  expect(jsonLd.some((value) => value.includes('"FAQPage"'))).toBe(true);
-  expect(jsonLd.some((value) => value.includes('"How often should I water a new closed terrarium?"'))).toBe(true);
+  expect(jsonLd.some((value) => value.includes('"Article"'))).toBe(true);
+  expect(jsonLd.some((value) => value.includes('"FAQPage"'))).toBe(false);
+  expect(jsonLd.some((value) => value.includes('"Question"'))).toBe(false);
 });
 
 test("RSS feed returns the latest articles and guides", async ({ request }) => {

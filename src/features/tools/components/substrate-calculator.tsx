@@ -242,6 +242,11 @@ export function SubstrateCalculator({
                 A litre of loose substrate is not a litre of solid material. Buy slightly more than the calculated
                 volume if the ingredient is sold by dry volume.
               </p>
+              <p className="mt-2">
+                Worked example: a 3:2:1 mix for 6 L with 10% waste makes 6.6 L in total: 3.3 L coir, 2.2 L bark and
+                1.1 L pumice. Limits: parts are loose volume, not weight; settling, moisture and compaction change
+                real yield, and the tool does not judge whether a recipe suits a plant or ecosystem.
+              </p>
             </ToolMethod>
           </div>
         ) : (

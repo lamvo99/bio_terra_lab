@@ -172,6 +172,11 @@ export function HumidityPlanner() {
                 a penalty for ventilation. Target ranges come from the plant groups you selected. It is an estimate for
                 planning, not a measurement.
               </p>
+              <p className="mt-2">
+                Worked example: 45% room air in a closed enclosure with low ventilation is estimated at 75% RH (45 + 32
+                − 2). Limits: real humidity depends on substrate moisture, plant mass, temperature and vent size; measure
+                with a hygrometer at plant level rather than treating this as a guarantee.
+              </p>
             </ToolMethod>
           </div>
         ) : (

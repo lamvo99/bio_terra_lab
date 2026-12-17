@@ -42,4 +42,29 @@ describe("terrarium symptom checker", () => {
     const ids = SYMPTOMS.map((symptom) => symptom.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it("returns high-severity triage for a sour smell", () => {
+    const result = triageSymptom("sour-smell");
+    expect(result?.severity).toBe("high");
+    expect(result?.severityLabel).toBe("Act now");
+    expect(result?.problemSlug).toBe("root-rot");
+  });
+
+  it("filters symptoms by area", () => {
+    expect(symptomsForArea("surface").length).toBeGreaterThan(0);
+    expect(symptomsForArea("pests").length).toBeGreaterThan(0);
+  });
+
+  it("gives every symptom at least one linked problem or guide", () => {
+    for (const symptom of SYMPTOMS) {
+      expect(Boolean(symptom.problemSlug) || Boolean(symptom.guideHref)).toBe(true);
+    }
+  });
+
+  it("uses severity labels consistently", () => {
+    for (const symptom of SYMPTOMS) {
+      const result = triageSymptom(symptom.id);
+      expect(result?.severityLabel).toMatch(/Watch|Act/);
+    }
+  });
 });

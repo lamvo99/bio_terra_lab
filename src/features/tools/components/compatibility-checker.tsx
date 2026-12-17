@@ -487,6 +487,11 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
             confidence instead of counting as a match.
           </p>
           <p className="mt-2">
+            Worked example: a high-light plant placed in a low-light enclosure loses points for the two-level
+            difference and is flagged for more light or algae risk. Limits: the score is a heuristic over the fields
+            recorded in each plant record, not a biological guarantee.
+          </p>
+          <p className="mt-2">
             A high score means &ldquo;these records broadly agree&rdquo;, not &ldquo;this combination is guaranteed to
             thrive&rdquo;. Plant behaviour varies with provenance, substrate and local microclimate.
           </p>

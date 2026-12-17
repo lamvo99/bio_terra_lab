@@ -70,4 +70,43 @@ describe("humidity planner", () => {
     });
     expect(result.guidance.some((line) => line.includes("above what this setup can hold"))).toBe(true);
   });
+
+  it("flags an explicit target below the plant-group range", () => {
+    const result = calculateHumidity({
+      enclosure: "closed",
+      plantGroups: ["moss"],
+      roomHumidity: 50,
+      ventilation: "low",
+      targetHumidity: 40,
+    });
+    expect(result.guidance.some((line) => line.includes("below the range"))).toBe(true);
+  });
+
+  it("warns when high ventilation blocks a humid target", () => {
+    const result = calculateHumidity({
+      enclosure: "semi-open",
+      plantGroups: ["moss"],
+      roomHumidity: 55,
+      ventilation: "high",
+    });
+    expect(result.risks.some((line) => line.includes("High ventilation"))).toBe(true);
+  });
+
+  it("adds monitoring advice for every result", () => {
+    const result = calculateHumidity({
+      enclosure: "semi-open",
+      plantGroups: ["fern"],
+      roomHumidity: 45,
+      ventilation: "moderate",
+    });
+    expect(result.monitoring.length).toBeGreaterThanOrEqual(4);
+    expect(result.monitoring.some((line) => line.includes("hygrometer"))).toBe(true);
+  });
+
+  it("gives different guidance for open and semi-open enclosures", () => {
+    const open = calculateHumidity({ enclosure: "open", plantGroups: ["tropical"], roomHumidity: 50, ventilation: "low" });
+    const semi = calculateHumidity({ enclosure: "semi-open", plantGroups: ["fern"], roomHumidity: 50, ventilation: "low" });
+    expect(open.guidance.some((line) => line.includes("pebble tray"))).toBe(true);
+    expect(semi.guidance.some((line) => line.includes("vented lid"))).toBe(true);
+  });
 });

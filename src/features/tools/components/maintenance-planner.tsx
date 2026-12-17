@@ -321,6 +321,11 @@ export function MaintenancePlanner() {
               Base intervals are set by ecosystem type, then multiplied by a preference factor (minimal 1.35, balanced
               1.0, hands-on 0.75) and rounded to whole days. Dates are calculated from today, not from the setup date.
             </p>
+            <p className="mt-2">
+              Worked example: a closed terrarium on balanced care checks moisture every 14 days; on minimal care the
+              interval becomes round(14 × 1.35) = 19 days. Limits: intervals are prompts to check, not a watering
+              schedule. Read substrate moisture and condensation before adding water.
+            </p>
           </ToolMethod>
         </div>
       }
