@@ -26,6 +26,7 @@ All timestamps UTC unless stated. `reports/sanity-mutations.jsonl` contains befo
 - 2026-12-17 | `/tools/*` components (volume, substrate, lighting, humidity, maintenance, compatibility, symptom) | Added worked example and explicit limits paragraphs | Tool methodology/expectation clarity under Phase 2 trust fixes | `ae73a53`
 - 2026-12-17 | `src/features/tools/lib/humidity.ts` | Changed high-ventilation risk condition from `targetMin > 70` (unreachable; max group min = 70) to `>= 70` | Fix dead warning branch; test added | `ae73a53`
 - 2026-12-17 | tests | Added encoding/SSR/FAQPage regression tests, evidence-label tests, and raised calculator/checker test files to ≥10 tests each (147 unit tests total); updated SEO e2e FAQPage assertions | Prevent regression and satisfy calculator test expectation | `ae73a53`
+- 2026-12-17 | `tests/e2e/seo.spec.ts` | Scoped visible FAQ assertion to heading role after removing FAQPage schema | Avoid strict locator ambiguity in E2E | `bc6b970`
 
 ## 2026-12-17 — Reports & monitoring artifacts
 
