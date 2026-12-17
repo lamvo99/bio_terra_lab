@@ -30,4 +30,6 @@ All timestamps UTC unless stated. `reports/sanity-mutations.jsonl` contains befo
 
 ## 2026-12-17 — Reports & monitoring artifacts
 
-- 2026-12-17 | reports | Created `INVENTORY.csv`, `AUDIT-2026-12-17.md`, `BASELINE-2026-12-17.md`, `BASELINE-urls.csv`, `SCHEMA-MAP.md`, `STATE.md`, `NEEDS_HUMAN.md`, `OPPORTUNITIES-2026-12-17.md`, `SERP-LOG.jsonl`, `DAILY.md`, `EVAL-2026-12-17.md`, `sanity-mutations.jsonl`, `CHANGELOG.md` | Protocol section 2 required files and audit trail | report commit below |
+- 2026-12-17 | reports | Created `INVENTORY.csv`, `AUDIT-2026-12-17.md`, `BASELINE-2026-12-17.md`, `BASELINE-urls.csv`, `SCHEMA-MAP.md`, `STATE.md`, `NEEDS_HUMAN.md`, `OPPORTUNITIES-2026-12-17.md`, `SERP-LOG.jsonl`, `DAILY.md`, `EVAL-2026-12-17.md`, `sanity-mutations.jsonl`, `CHANGELOG.md` | Protocol section 2 required files and audit trail | `5d156dc`
+- 2026-12-17 | production `main` (`05b708f..17fd772`) | Fast-forward merged `seo/phase0-audit-loop`, pushed to main; Vercel production deployed and verified with clean 201-URL live crawl and changed-page checks | Complete Phase 2 deployment and live verification | `17fd772`
+- 2026-12-17 | reports | Regenerated final `INVENTORY.csv` from live final crawl and added `FINAL-VERIFICATION.md` (live clean crawl; Lighthouse G5 blocked by host benchmark drop logged to NEEDS_HUMAN) | Final evidence and gate record | `17fd772` + follow-up reports commit

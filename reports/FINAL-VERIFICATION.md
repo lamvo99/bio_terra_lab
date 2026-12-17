@@ -20,9 +20,19 @@
 
 ## Production deployment verification
 
-Pending push to `main` and Vercel deployment; append live smoke + Lighthouse results here after deployment.
+- Vercel deployment: live new build detected at 2026-12-17 14:50 +07 (`main` push `17fd772`).
+- Live `/studio` returns HTTP 307 → `/studio/production`; `/robots.txt` still disallows `/studio`, `/studio/`, `/api/`, `/search` and points to sitemap.
+- Live full crawl of all 201 sitemap URLs (`bioterra-live-final-crawl.json`): 201/201 HTTP 200; **0** raw loader fallback/streaming hidden body, **201/201** main H1/content SSR directly; **0** mojibake, **0** FAQPage, **0** invalid JSON-LD, **0** non-self canonical, **0** noindex, **0** h1≠1, **0** duplicate title/description, **0** same-tag duplicate headings, **0** placeholder text. 36 empty alt attributes remain on decorative planner thumbnails only.
+- Live changed-page checks (24 representative/changed URLs fetched with no-cache): guide build has 3 extension sources and no removed duplicate sections; all 7 mojibake guides clean; `asplenium-nidus`/`adiantum-raddianum`/`maranta-leuconeura` show unknown/Needs review; toxic plants link exact ASPCA pages; indoor space shows sources; all 12 scapes show design-plan badge/label; blog pages have no FAQPage and correct heading structure; tool pages contain worked examples/limits; editorial policy explains conservative confidence; property/material pages show `Needs review` + institutional overview label where sources are general. Two text-check misses were raw HTML entity (`&amp;`) / non-rendered note for `unknown` toxicity, not failures.
+- `reports/INVENTORY.csv` regenerated from live final crawl + live CMS: 201 rows, avg rubric 64.0 (articles 67.6, guides 68.0), 186 IMPROVE / 15 REWRITE (remaining issue categories: general-source-only 176, glossary <250 words 14, decorative alt 1 page/36 images).
+- Live Lighthouse 5-URL comparison (Lighthouse 12.8.2, mobile, same command as baseline):
 
-- Vercel deployment status: pending
-- Live `/studio` → `/studio/production` redirect: pending
-- Live 201-page re-crawl summary: pending
-- Live Lighthouse 5-URL comparison: pending
+| URL | Baseline perf | Post perf | Baseline LCP | Post LCP | Baseline TBT | Post TBT | Host benchmarkIndex base → post |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `/` | 88 | 35 | 2.6 s | 5.8 s | 360 ms | 4,150 ms | 1513 → 486 |
+| `/guides/build-closed-terrarium` | 74 | 71 | 2.6 s | 2.2 s | 1,100 ms | 1,980 ms | 1033 → 402 |
+| `/plants/nephrolepis-exaltata` | 67 | 52 | 4.1 s | 4.3 s | 790 ms | 2,020 ms | 811 → 533 |
+| `/tools/terrarium-size-calculator` | 93 | 69 | 1.8 s | 2.2 s | 300 ms | 1,630 ms | 1513 → ~400-500 |
+| `/scapes/misty-ravine` | 78 | 61 | 1.9 s | 3.2 s | 990 ms | 1,750 ms | 1033 → ~400-500 |
+
+**Gate G5 status: inconclusive / not fair to pass or fail.** The Lighthouse host `environment.benchmarkIndex` fell from 810–1513 during baseline to 401–533 during post-deploy runs (Chrome host was 2–3× slower; host had multiple user Chrome/IDE processes active). Build output shows no client-bundle growth regression: shared First Load JS stayed 103 kB; guide detail stayed 170 kB total / 3.1 kB page; plant detail stayed 169 kB / 2.43 kB; scape detail stayed 169 kB / 2.43 kB; volume tool went 174 kB → 175 kB (+0.14 kB page). Re-run Lighthouse on an idle host before drawing a performance conclusion — logged as a blocked-gate item in `NEEDS_HUMAN.md`. CLS remained 0 on all URLs except home 0.036 (still good); accessibility/best-practices/SEO all 100.

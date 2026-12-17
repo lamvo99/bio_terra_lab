@@ -29,6 +29,13 @@ Source: https://status.search.google.com/ and https://developers.google.com/sear
 - Mutations log (before/after): `reports/sanity-mutations.jsonl`.
 - CMS mutations this run: 15 public content documents (8 guides + 7 plants) and 3 new `source` reference records, all at 2026-12-17 ~05:56 UTC; a second patch to one of the same guide docs fixed its SEO meta description. No documents deleted, no dataset/permission changes.
 
+## Deployment verification
+
+- Merged fast-forward to `main` and pushed `05b708f..17fd772` at 2026-12-17 ~07:48 UTC; Vercel production new build live by 07:50 UTC (14:50 +07).
+- Live 201-URL crawl clean (0 loader fallback, 0 mojibake, 0 FAQPage, 0 invalid JSON-LD, 0 canonical/noindex/h1/duplicate heading issues, 201/201 status 200).
+- Live changed-page checks passed; `reports/INVENTORY.csv` regenerated from live final crawl.
+- Lighthouse post-deploy run affected by host CPU benchmark drop; see `FINAL-VERIFICATION.md` / `NEEDS_HUMAN.md` for the blocked G5 re-run.
+
 ## Open decisions / human items
 
 See `reports/NEEDS_HUMAN.md`.
