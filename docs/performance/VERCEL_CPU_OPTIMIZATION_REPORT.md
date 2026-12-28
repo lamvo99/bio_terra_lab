@@ -4,6 +4,7 @@
 **Repository:** `F:\TerraLab\bio_terra_lab`  
 **Branch:** `perf/vercel-cpu-optimization` (from `main` at `75fec81`)  
 **Audit companion:** [`VERCEL_RESOURCE_AUDIT.md`](./VERCEL_RESOURCE_AUDIT.md)  
+**Consolidated overview (shared docs):** `F:\Application\utility_platform\docs\performance\VERCEL_MULTI_WEBSITE_RESOURCE_OVERVIEW.md`  
 **Production:** `https://www.bioterralab.space` (unchanged; no production deployment performed)
 
 ## 1. Executive summary
@@ -166,7 +167,32 @@ Key observations:
 ### 3.3 Production / Preview
 
 - **Production:** not deployed or modified; production remains on the previous build.
-- **Preview:** Preview verification results are recorded below after the deployment is performed. No Preview or Production deployment was made before the local build/tests completed.
+- **Preview:** **Preview deployment performed (not production):**
+
+- Command: `vercel deploy --environment preview --yes --logs` from the working tree at the reviewed commit.
+- Deployment: `dpl_BrwsmUrsCR7VhPRjQGPhPzUpaPZH` — `environment: preview`, `target: null` (not production), `readyState: READY`, `productionUrl: null`.
+- URL: `https://bio-terra-scie32q3a-xing-zhuang.vercel.app` (Deployment Protection: Vercel Authentication).
+- Remote build: completed in 144 s (2 min); 212/212 static pages generated; route table showed listing pages, `/feed.xml`, `/sitemap.xml`, `/tools/substrate-calculator` and `/terrarium-types/[slug]` as static/SSG with `1h` revalidate.
+- Preview is protected by Vercel Authentication; verification used `vercel curl` (which required automatic protection bypass). **Side effect to disclose:** `vercel curl` automatically created a Deployment Protection Bypass for Automation secret on project `bio-terra-lab` to reach the Preview deployment. The secret was not printed or committed; the owner may revoke it in Vercel project settings if not wanted.
+
+Preview probes (via `vercel curl`, response headers observed):
+
+| Preview path | Status | `X-Vercel-Cache` | Effective `Cache-Control` | Notes |
+| --- | ---: | --- | --- | --- |
+| `/plants` | 200 | `PRERENDER` | `public, max-age=0, must-revalidate` | `X-Nextjs-Prerender: 1`; `X-Robots-Tag: noindex, nofollow` (preview header) |
+| `/plants?light=low` | 200 | `HIT` | `public, max-age=0, must-revalidate` | Same static payload; no dynamic SSR |
+| `/materials`, `/guides`, `/problems?q=mould`, `/glossary?q=moss`, `/tools/substrate-calculator?volume=10`, `/scapes/planner?plant=ficus-pumila` | 200 | `PRERENDER` | `public, max-age=0, must-revalidate` | Static/ISR confirmed on Vercel Preview; `X-Nextjs-Prerender: 1` |
+| `/terrarium-types/bog` | 200 | `PRERENDER` | `public, max-age=0, must-revalidate` | Newly generated ecosystem page served static |
+| `/feed.xml` | 200 | `PRERENDER` | `public, s-maxage=3600, stale-while-revalidate=86400` | RSS content verified (`<rss version="2.0">`, `<item>`) |
+| `/sitemap.xml` | 200 | `PRERENDER` | `public, max-age=0, must-revalidate` | Contains `terrarium-types/bog` and `/plants` URLs |
+| `/api/search?q=moss` | 200 | `MISS` then `HIT` (Age 30 s) | `public` (visible header; Vercel normalizes internal TTL) | CDN cached on repeated request; JSON results returned |
+| `/search?q=moss` | 200 | `MISS` | `private, no-cache, no-store, max-age=0, must-revalidate` | Intentionally dynamic |
+| `/plants/compare?ids=test` | 200 | `MISS` | `private, no-cache, no-store, max-age=0, must-revalidate` | Intentionally dynamic |
+| `/api/revalidate` (GET) | 405 | `MISS` | `public, max-age=0, must-revalidate` | `Allow: POST` preserved |
+
+Preview HTML markers verified for `/plants` (title, self-canonical `https://www.bioterralab.space/plants`, `ItemList` JSON-LD, “Filter the database”) and `/terrarium-types/bog` (title, self-canonical, JSON-LD). `/api/og?title=Preview%20Check&kind=record` returned a PNG body; its headers could not be captured cleanly through the Preview bypass curl wrapper (local and live baseline headers were verified separately).
+
+**Production remains unchanged** (no promote, no production alias, no DNS). Preview traffic from these probes is negligible and cannot validate Fluid Active CPU savings; post-deploy measurement still requires project telemetry.
 
 ## 4. Verified facts vs estimates
 
@@ -177,8 +203,9 @@ Key observations:
 | 181 prerendered routes used 300 s ISR revalidate before this change | **Verified** — pre-change `.next/prerender-manifest.json` + `sanityFetch` source |
 | `/feed.xml` was dynamic with missing production cache lifetime | **Verified** — source + live `X-Vercel-Cache: MISS`, `Cache-Control: public` |
 | `/api/og` took ~2 s in live and local probes; `kind` was uncapped | **Verified** — live/local measurement + source |
-| Converted listing pages and tools are now statically generated/ISR with `revalidate = 3600` and no server `searchParams` reads | **Verified** — post-change build manifest/output, typecheck, lint, local header probes **(see validation record)** |
-| Filtering/search/pagination and `?volume=`/`?plant=`/`?scape=` handoffs still work | **Verified by tests / browser checks** — **(see validation record)** |
+| Converted listing pages, tools and terrarium detail pages are now statically generated/ISR with `revalidate = 3600` and no server `searchParams` reads | **Verified** — post-change build manifest/output, local header probes, and Vercel Preview `X-Vercel-Cache: PRERENDER/HIT` probes |
+| Filtering/search/pagination and `?volume=`/`?plant=`/`?scape=` handoffs still work | **Verified** — final unit suite (154 tests) + Playwright E2E (87 passed / 43 skipped full run; 8 passed / 2 skipped targeted after final build) |
+| Preview deployment is Preview-only and serves the static/ISR behavior | **Verified** — deployment target `null`/`environment: preview`, `productionUrl: null`, route table `1h`, Preview header probes above |
 | A 12x reduction in scheduled ISR refresh opportunities (300 s → 3600 s for 181 routes) | **Verified arithmetic; runtime-effect estimate** — actual regenerations depend on traffic, cache hit rate, and publish webhook frequency. 181 routes × 12 fewer TTL cycles is an upper-bound opportunity, not a measured CPU reduction |
 | Absolute Fluid Active CPU saved after deployment | **Estimate / unverified** — no route-level observability and no production deployment; needs 7–14 days of project telemetry |
 | Production vs Preview usage attribution | **Unverified** — not exposed by CLI; Preview traffic may be included in team totals |
@@ -194,7 +221,7 @@ Key observations:
 ## 6. Remaining risks and follow-ups
 
 1. **Webhook dependency:** verify Sanity's production webhook still targets `/api/revalidate` with the valid secret and covers publish/update/delete. Without it, tag/path invalidation will not run and content may be stale up to 1 hour.
-2. **Preview verification:** verify on an authorized Preview deployment that Vercel's edge honors the new static/ISR headers and that `/api/search` `s-maxage` behaves as intended; local `next start` alone does not prove CDN behavior.
+2. **Preview verified, with follow-ups:** the authorized Preview confirmed `PRERENDER`/`HIT` static responses for converted routes and `/feed.xml`, and repeated `/api/search` requests hit Vercel's CDN (`X-Vercel-Cache: HIT`). Vercel exposes the visible API header as `Cache-Control: public` (s-maxage normalized internally), so confirm effective cache TTL/behavior in the owning dashboard if needed. The automated protection-bypass secret created by `vercel curl` should be revoked if the owner does not want it retained.
 3. **Client-side filter UX:** filtered views render the canonical unfiltered HTML first and apply URL filters after hydration. This is intentional and SEO-safe, but the small hydration delay should be confirmed on low-end mobile if filter deep links are promoted.
 4. **Residual dynamic routes:** `/search`, `/plants/compare`, `/api/search`, `/api/og`, `/api/newsletter` remain dynamic. Monitor route-level telemetry when accessible; `/search` is noindex and `/plants/compare` is low-volume share state.
 5. **Telemetry access:** request project-scoped Vercel usage/Observability access to measure Fluid Active CPU, ISR reads/writes, Fast Origin Transfer, Deployment Storage and Image Optimization before/after over 7–14 days.

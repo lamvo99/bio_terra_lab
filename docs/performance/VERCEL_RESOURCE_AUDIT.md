@@ -4,7 +4,8 @@
 **Production:** `https://www.bioterralab.space`  
 **Repository:** `F:\TerraLab\bio_terra_lab`  
 **Branch:** `perf/vercel-cpu-optimization` (created from `main` at `75fec81`)  
-**Companion report:** [`VERCEL_CPU_OPTIMIZATION_REPORT.md`](./VERCEL_CPU_OPTIMIZATION_REPORT.md)
+**Companion report:** [`VERCEL_CPU_OPTIMIZATION_REPORT.md`](./VERCEL_CPU_OPTIMIZATION_REPORT.md)  
+**Consolidated overview (shared docs):** `F:\Application\utility_platform\docs\performance\VERCEL_MULTI_WEBSITE_RESOURCE_OVERVIEW.md`
 
 ## 1. Executive summary
 
