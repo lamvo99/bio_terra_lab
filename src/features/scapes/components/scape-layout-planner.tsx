@@ -71,8 +71,8 @@ interface ScapeLayoutPlannerProps {
   plants: PlannerPlant[];
   recipes: RecipeOption[];
   presets: ScapePreset[];
-  plantPreset: PlantPreset | null;
-  initialScape: ScapePreset | null;
+  plantPreset?: PlantPreset | null;
+  initialScape?: ScapePreset | null;
 }
 
 function SettingNumber({
@@ -141,25 +141,34 @@ function SettingNumber({
   );
 }
 
+function buildInitialPlan(
+  scape: ScapePreset | null,
+  preset: PlantPreset | null,
+  plants: PlannerPlant[],
+): LayoutPlan {
+  let plan = createEmptyPlan(defaultSettings(scape));
+  if (preset) {
+    plan = updateSettings(plan, { name: `Build for ${preset.title}` });
+    const plant = plants.find((entry) => entry.slug === preset.slug);
+    if (plant) plan = addItem(plan, createPlantItem(plant, plan));
+  }
+  return plan;
+}
+
 export function ScapeLayoutPlanner({
   plants,
   recipes,
   presets,
-  plantPreset,
-  initialScape,
+  plantPreset = null,
+  initialScape = null,
 }: ScapeLayoutPlannerProps) {
   const plantsById = useMemo(() => createPlantMap(plants), [plants]);
 
-  const initialPlan = useMemo(() => {
-    const startingSettings = defaultSettings(initialScape);
-    let plan = createEmptyPlan(startingSettings);
-    if (plantPreset) {
-      plan = updateSettings(plan, { name: `Build for ${plantPreset.title}` });
-      const plant = plants.find((entry) => entry.slug === plantPreset.slug);
-      if (plant) plan = addItem(plan, createPlantItem(plant, plan));
-    }
-    return plan;
-  }, [initialScape, plantPreset, plants]);
+  const initialPlan = useMemo(
+    () => buildInitialPlan(initialScape, plantPreset, plants),
+    [initialScape, plantPreset, plants],
+  );
+  const [activePlantPreset, setActivePlantPreset] = useState<PlantPreset | null>(plantPreset);
 
   const [plan, setPlan] = useState<LayoutPlan>(initialPlan);
   const planRef = useRef(plan);
@@ -205,18 +214,36 @@ export function ScapeLayoutPlanner({
     }
     storageRef.current = storage;
     const stored = readLibrary(storage);
-    const hasPreset = Boolean(plantPreset || initialScape);
+
+    // Shared/bookmarked planner URLs (?plant=slug, ?scape=slug) are resolved
+    // after hydration so the page itself stays statically generated.
+    const params = new URLSearchParams(window.location.search);
+    const plantSlug = params.get("plant");
+    const scapeSlug = params.get("scape");
+    const matchedScape = scapeSlug ? presets.find((preset) => preset.slug === scapeSlug) ?? null : initialScape;
+    const matchedPlant = plantSlug ? plants.find((plant) => plant.slug === plantSlug) ?? null : null;
+    const matchedPlantPreset: PlantPreset | null = plantSlug
+      ? matchedPlant
+        ? { slug: matchedPlant.slug, title: matchedPlant.title, plantGroup: matchedPlant.group }
+        : null
+      : plantPreset ?? null;
+    setActivePlantPreset(matchedPlantPreset);
+    const hasPreset = Boolean(matchedPlantPreset || matchedScape);
+    const resolvedInitialPlan = hasPreset
+      ? buildInitialPlan(matchedScape, matchedPlantPreset, plants)
+      : initialPlan;
+
     if (stored) {
       if (hasPreset && stored.projects.length < MAX_PROJECTS) {
         const existing = stored.projects.find(
           (project) =>
-            project.name === initialPlan.settings.name &&
-            project.plan.items.length === initialPlan.items.length &&
-            initialPlan.items.every((item) =>
+            project.name === resolvedInitialPlan.settings.name &&
+            project.plan.items.length === resolvedInitialPlan.items.length &&
+            resolvedInitialPlan.items.every((item) =>
               project.plan.items.some((existingItem) => existingItem.refId === item.refId && existingItem.source === item.source),
             ),
         );
-        const project = existing ?? createProject(initialPlan);
+        const project = existing ?? createProject(resolvedInitialPlan);
         const next = existing
           ? { ...stored, activeId: project.id }
           : { ...stored, activeId: project.id, projects: [...stored.projects, project] };
@@ -233,10 +260,10 @@ export function ScapeLayoutPlanner({
         if (hasPreset) setNotice("Your saved local layout was restored. Open a new layout to start from the page preset.");
       }
     } else {
-      const next = newLibrary(initialPlan);
+      const next = newLibrary(resolvedInitialPlan);
       libraryRef.current = next;
       setLibrary(next);
-      setPlan(initialPlan);
+      setPlan(resolvedInitialPlan);
       writeLibrary(next, storage);
     }
     setHydrated(true);
@@ -795,7 +822,7 @@ export function ScapeLayoutPlanner({
                   onAddPlant={addPlant}
                   onAddHardscape={addHardscape}
                   itemCount={plan.items.length}
-                  presetGroup={plantPreset?.plantGroup}
+                  presetGroup={activePlantPreset?.plantGroup}
                 />
               ) : null}
               {tab === "item" ? (

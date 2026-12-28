@@ -19,7 +19,7 @@ export const plantCardProjection = `{
 
 export const materialCardProjection = `{
   _id, _type, title, slug, summary, featured, editorialConfidence,
-  materialType, waterRetention, drainage, aeration, suitableEcosystems,
+  materialType, description, waterRetention, drainage, aeration, suitableEcosystems,
   "mainImage": mainImage${imageFields},
   "tags": ${tagFields}
 }`;
@@ -119,6 +119,17 @@ export function plantsListQuery(sort: PlantSort): string {
 }
 
 export const plantsCountQuery = `count(*[${plantFilters}])`;
+
+// Full directory payload used by the statically generated /plants, /moss and
+// /ferns hubs. Filtering, sorting and pagination happen in the browser so
+// query-string visits no longer execute a server render per request.
+export const plantDirectoryQuery = `*[_type == "plant" && status == "published"] | order(featured desc, title asc) {
+  _id, _type, title, slug, summary, featured, editorialConfidence,
+  scientificName, commonNames, synonyms, plantGroup, difficulty, lightLevel, humidity, toxicity,
+  growthRate, growthHabit, aquatic, lastReviewedAt,
+  "mainImage": mainImage${imageFields},
+  "tags": ${tagFields}
+}`;
 
 export const plantDetailQuery = `*[_type == "plant" && slug.current == $slug && status == "published"][0]{
   _id, _type, title, slug, summary, featured, editorialConfidence,

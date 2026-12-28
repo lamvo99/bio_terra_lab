@@ -10,12 +10,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/ferns",
 });
 
-export default async function FernsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const params = await searchParams;
+export const revalidate = 3600;
+
+export default async function FernsPage() {
   return (
     <>
       <PageHeader
@@ -23,7 +20,7 @@ export default async function FernsPage({
         title="Ferns for humid miniature landscapes"
         intro="Ferns want humidity and moving air. These records cover the common species, their crown-care requirements and the containers they outgrow."
       />
-      <PlantDirectory searchParams={params} lockedGroup="fern" basePath="/ferns" />
+      <PlantDirectory lockedGroup="fern" basePath="/ferns" />
     </>
   );
 }

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CardGrid, GuideCardItem } from "@/components/cards";
-import { DirectoryFilters } from "@/components/filters/directory-filters";
 import { PageHeader } from "@/components/ui/navigation";
-import { EmptyState } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
 import { guidesListQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { siteUrl } from "@/sanity/env";
 import type { GuideSummary } from "@/types/content";
+import { GuidesClient } from "./guides-client";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terrarium & Paludarium Guides",
@@ -17,23 +15,14 @@ export const metadata: Metadata = buildMetadata({
   path: "/guides",
 });
 
-export default async function GuidesPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const raw = await searchParams;
-  const flat: Record<string, string> = {};
-  for (const [key, value] of Object.entries(raw)) {
-    const single = Array.isArray(value) ? value[0] : value;
-    if (single) flat[key] = single;
-  }
+export const revalidate = 3600;
 
-  const params = {
-    difficulty: flat.difficulty ?? null,
-    q: flat.q ? `*${flat.q}*` : null,
-  };
-  const guides = await sanityFetch<GuideSummary[]>(guidesListQuery, params, [tags.guide]);
+export default async function GuidesPage() {
+  const guides = await sanityFetch<GuideSummary[]>(
+    guidesListQuery,
+    { difficulty: null, q: null },
+    [tags.guide],
+  );
   const listSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -101,59 +90,7 @@ export default async function GuidesPage({
           </ol>
         </section>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
-          <aside aria-label="Filters" className="min-w-0">
-            <div className="lg:sticky lg:top-24">
-              <DirectoryFilters
-                basePath="/guides"
-                values={flat}
-                searchLabel="Search guides"
-                searchPlaceholder="Container, substrate or technique"
-                searchId="guide-filter-search"
-                selects={[
-                  {
-                    name: "difficulty",
-                    label: "Level",
-                    options: [
-                      { value: "beginner", label: "Beginner" },
-                      { value: "easy", label: "Easy" },
-                      { value: "moderate", label: "Moderate" },
-                      { value: "advanced", label: "Advanced" },
-                    ],
-                  },
-                ]}
-              />
-            </div>
-          </aside>
-          <div className="min-w-0">
-            <h2 className="sr-only">Guides</h2>
-            <p className="border-b border-line pb-4 text-sm text-muted">
-              <span className="font-medium text-ink">{guides.length}</span>{" "}
-              {guides.length === 1 ? "guide" : "guides"}
-            </p>
-            {guides.length === 0 ? (
-              <div className="mt-8">
-                <EmptyState
-                  title="No guides match"
-                  description="Try clearing the level filter or searching for a broader topic such as humidity or substrate."
-                  action={
-                    <Link href="/guides" className="text-sm font-medium text-ink underline underline-offset-4">
-                      All guides
-                    </Link>
-                  }
-                />
-              </div>
-            ) : (
-              <div className="mt-6">
-                <CardGrid className="xl:grid-cols-2">
-                  {guides.map((guide) => (
-                    <GuideCardItem key={guide._id} guide={guide} />
-                  ))}
-                </CardGrid>
-              </div>
-            )}
-          </div>
-        </div>
+        <GuidesClient guides={guides} />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
     </>

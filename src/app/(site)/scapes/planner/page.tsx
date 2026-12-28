@@ -5,10 +5,10 @@ import { ScapeLayoutPlanner } from "@/features/scapes/components/scape-layout-pl
 import type { RecipeOption } from "@/features/tools/components/substrate-calculator";
 import { imageUrl } from "@/sanity/lib/image";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
-import { plannerPlantsQuery, plantPresetQuery, scapeOptionsQuery, substratesListQuery } from "@/sanity/lib/queries";
+import { plannerPlantsQuery, scapeOptionsQuery, substratesListQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
 import type { Level, PlantGroup, SubstrateCard, Toxicity } from "@/types/content";
-import type { PlannerPlant, PlantPreset, ScapePreset } from "@/features/scapes/types";
+import type { PlannerPlant, ScapePreset } from "@/features/scapes/types";
 
 interface ScapePresetRow {
   slug: { current: string };
@@ -17,11 +17,6 @@ interface ScapePresetRow {
   dimensions?: { width?: number | null; length?: number | null; height?: number | null; unit?: string | null } | null;
   ecosystem?: string | null;
   recipe?: string | null;
-}
-
-interface PlantPresetRow {
-  title: string;
-  plantGroup?: string | null;
 }
 
 interface PlannerPlantRow {
@@ -49,20 +44,15 @@ export const metadata: Metadata = buildMetadata({
   path: "/scapes/planner",
 });
 
-export default async function ScapePlannerPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const raw = await searchParams;
-  const plantSlug = typeof raw.plant === "string" ? raw.plant : undefined;
-  const scapeSlug = typeof raw.scape === "string" ? raw.scape : undefined;
+// ?plant= and ?scape= presets are resolved in the client planner after
+// hydration so this route is statically generated/ISR instead of dynamic.
+export const revalidate = 3600;
 
-  const [plantRows, recipes, scapeRows, plantPresetRow] = await Promise.all([
+export default async function ScapePlannerPage() {
+  const [plantRows, recipes, scapeRows] = await Promise.all([
     sanityFetch<PlannerPlantRow[]>(plannerPlantsQuery, {}, [tags.plant]),
     sanityFetch<SubstrateCard[]>(substratesListQuery, {}, [tags.substrate]),
     sanityFetch<ScapePresetRow[]>(scapeOptionsQuery, {}, [tags.scape]),
-    plantSlug ? sanityFetch<PlantPresetRow | null>(plantPresetQuery, { slug: plantSlug }, [tags.plant]) : Promise.resolve(null),
   ]);
 
   const plants: PlannerPlant[] = plantRows.map((row) => ({
@@ -120,12 +110,6 @@ export default async function ScapePlannerPage({
     };
   });
 
-  const initialScape = scapeSlug ? presets.find((preset) => preset.slug === scapeSlug) ?? null : null;
-  const plantPreset: PlantPreset | null =
-    plantSlug && plantPresetRow
-      ? { slug: plantSlug, title: plantPresetRow.title, plantGroup: plantPresetRow.plantGroup ?? null }
-      : null;
-
   return (
     <>
       <div className="border-b border-line bg-sunken/50">
@@ -150,13 +134,7 @@ export default async function ScapePlannerPage({
           </p>
         </div>
       </div>
-      <ScapeLayoutPlanner
-        plants={plants}
-        recipes={recipeOptions}
-        presets={presets}
-        plantPreset={plantPreset}
-        initialScape={initialScape}
-      />
+      <ScapeLayoutPlanner plants={plants} recipes={recipeOptions} presets={presets} />
     </>
   );
 }

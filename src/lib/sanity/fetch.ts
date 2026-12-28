@@ -8,7 +8,13 @@ import { client } from "@/sanity/lib/client";
  * A single retry is attempted for transport-level failures. Sanity's CDN
  * occasionally closes an idle keep-alive connection; retrying immediately
  * avoids turning a transient socket reset into a failed page navigation.
+ *
+ * The 1-hour time-based fallback keeps ISR regeneration CPU low. Publish
+ * events in Sanity call /api/revalidate, which clears the shared "sanity"
+ * tag plus the affected type tags so content updates stay immediate.
  */
+export const SANITY_REVALIDATE_SECONDS = 3600;
+
 export async function sanityFetch<T>(
   query: string,
   params: Record<string, unknown> = {},
@@ -16,7 +22,7 @@ export async function sanityFetch<T>(
 ): Promise<T> {
   const options = {
     next: {
-      revalidate: 300,
+      revalidate: SANITY_REVALIDATE_SECONDS,
       tags: ["sanity", ...tags],
     },
   };

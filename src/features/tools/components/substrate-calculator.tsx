@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { calculateSubstrate, formatLitres, validateSubstrateInput } from "@/features/tools/lib/substrate";
 import {
   Field,
@@ -35,9 +35,23 @@ export function SubstrateCalculator({
   initialVolume?: string;
 }) {
   const [recipeId, setRecipeId] = useState(recipes[0]?.id ?? CUSTOM);
+  const [prefilledVolume, setPrefilledVolume] = useState<string | undefined>(initialVolume);
   const [target, setTarget] = useState(initialVolume ?? "6");
   const [waste, setWaste] = useState("10");
   const [custom, setCustom] = useState(DEFAULT_CUSTOM);
+
+  // The page is statically generated. Read the optional ?volume= handoff in
+  // the browser after hydration so share/prefill URLs do not make the route
+  // dynamic and execute on the server for every visit.
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("volume");
+    if (!raw) return;
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed) || parsed <= 0) return;
+    const value = String(Math.round(parsed * 100) / 100);
+    setPrefilledVolume(value);
+    setTarget(value);
+  }, []);
 
   const selectedRecipe = recipes.find((recipe) => recipe.id === recipeId);
   const useCustom = recipeId === CUSTOM || !selectedRecipe;
@@ -69,7 +83,7 @@ export function SubstrateCalculator({
 
   function reset() {
     setRecipeId(recipes[0]?.id ?? CUSTOM);
-    setTarget(initialVolume ?? "6");
+    setTarget(prefilledVolume ?? "6");
     setWaste("10");
     setCustom(DEFAULT_CUSTOM);
   }
@@ -80,9 +94,9 @@ export function SubstrateCalculator({
       intro="Enter the volume of substrate you need. The recipe is normalised automatically, so any ratio works."
       form={
         <>
-          {initialVolume ? (
+          {prefilledVolume ? (
             <p className="border-l-2 border-leaf/60 pl-3 text-[0.75rem] leading-relaxed text-muted">
-              Prefilled with <strong className="text-ink">{initialVolume} L</strong> from the container volume
+              Prefilled with <strong className="text-ink">{prefilledVolume} L</strong> from the container volume
               calculator. You can adjust it.
             </p>
           ) : null}

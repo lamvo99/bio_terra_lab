@@ -133,6 +133,12 @@ export interface PlantCard extends BaseCard {
   tags?: TagRef[] | null;
 }
 
+export interface PlantDirectoryItem extends PlantCard {
+  commonNames?: string[] | null;
+  synonyms?: string[] | null;
+  lastReviewedAt?: string | null;
+}
+
 export interface PlantCompare extends PlantCard {
   family?: string | null;
   origin?: string | null;
@@ -190,6 +196,7 @@ export interface PlantDetail extends PlantCard {
 export interface MaterialCard extends BaseCard {
   _type: "material";
   materialType: string;
+  description?: string | null;
   waterRetention?: Level | null;
   drainage?: Level | null;
   aeration?: Level | null;

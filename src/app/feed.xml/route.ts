@@ -25,6 +25,10 @@ function itemUrl(row: FeedRow): string {
   return `${siteUrl}/${row._type === "article" ? "blog" : "guides"}/${row.slug.current}`;
 }
 
+// Cache the generated feed as a static ISR route instead of rebuilding the XML
+// on every request. The revalidate webhook also clears /feed.xml on publish.
+export const revalidate = 3600;
+
 export async function GET() {
   let rows: FeedRow[] = [];
   try {

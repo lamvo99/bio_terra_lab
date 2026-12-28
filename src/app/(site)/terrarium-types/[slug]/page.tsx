@@ -9,7 +9,7 @@ import { SanityImage } from "@/components/content/sanity-image";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { ConfidenceBadge } from "@/components/ui/primitives";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
-import { plantsForGroupsQuery, terrariumTypeDetailQuery } from "@/sanity/lib/queries";
+import { plantsForGroupsQuery, slugsByTypeQuery, terrariumTypeDetailQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { difficultyLabel } from "@/lib/content/labels";
 import { formatDate, humanLevel } from "@/lib/utils";
@@ -381,4 +381,9 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
       <div className="h-14" />
     </article>
   );
+}
+
+export async function generateStaticParams() {
+  const slugs = await sanityFetch<string[]>(slugsByTypeQuery, { type: "terrariumType" }, [tags.terrariumType]);
+  return slugs.map((slug) => ({ slug }));
 }

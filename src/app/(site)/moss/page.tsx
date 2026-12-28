@@ -10,12 +10,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/moss",
 });
 
-export default async function MossPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const params = await searchParams;
+export const revalidate = 3600;
+
+export default async function MossPage() {
   return (
     <>
       <PageHeader
@@ -23,7 +20,7 @@ export default async function MossPage({
         title="Moss, and the plants sold as moss"
         intro="Moss has no roots and absorbs water through its leaves. These records explain what each species actually needs — including the ones that fail indoors."
       />
-      <PlantDirectory searchParams={params} lockedGroup="moss" basePath="/moss" />
+      <PlantDirectory lockedGroup="moss" basePath="/moss" />
     </>
   );
 }

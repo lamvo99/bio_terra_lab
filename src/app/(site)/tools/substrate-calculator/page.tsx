@@ -14,17 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const raw = await searchParams;
-  const volumeParam = typeof raw.volume === "string" ? raw.volume : undefined;
-  const initialVolume =
-    volumeParam && Number.isFinite(Number(volumeParam)) && Number(volumeParam) > 0
-      ? String(Math.round(Number(volumeParam) * 100) / 100)
-      : undefined;
+// The ?volume= handoff is read client-side by SubstrateCalculator so this page
+// stays statically generated/ISR instead of dynamically rendering per query.
+export const revalidate = 3600;
+
+export default async function Page() {
   const recipes = await sanityFetch<SubstrateCard[]>(substratesListQuery, {}, [tags.substrate]);
 
   const options: RecipeOption[] = recipes.map((recipe) => ({
@@ -45,7 +39,7 @@ export default async function Page({
       fallbackDescription="Turn a substrate recipe written in parts into exact volumes for your container, including a waste allowance and shopping list."
       slug="substrate-calculator"
     >
-      <SubstrateCalculator recipes={options} initialVolume={initialVolume} />
+      <SubstrateCalculator recipes={options} />
     </ToolPage>
   );
 }

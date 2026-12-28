@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { siteUrl } from "@/sanity/env";
 
@@ -54,11 +54,13 @@ export function Pagination({
   totalPages,
   basePath,
   searchParams,
+  onPageChange,
 }: {
   page: number;
   totalPages: number;
   basePath: string;
   searchParams: Record<string, string | undefined>;
+  onPageChange?: (page: number) => void;
 }) {
   if (totalPages <= 1) return null;
 
@@ -72,6 +74,16 @@ export function Pagination({
     return query ? `${basePath}?${query}` : basePath;
   };
 
+  const handlePageClick = (target: number) =>
+    onPageChange
+      ? (event: ReactMouseEvent<HTMLAnchorElement>) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          onPageChange(target);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      : undefined;
+
   const pages = new Set<number>([1, totalPages, page - 1, page, page + 1]);
   const visible = [...pages].filter((value) => value >= 1 && value <= totalPages).sort((a, b) => a - b);
 
@@ -84,6 +96,7 @@ export function Pagination({
         {page > 1 ? (
           <Link
             href={href(page - 1)}
+            onClick={handlePageClick(page - 1)}
             className="rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors hover:border-brand/40 hover:bg-page"
           >
             Previous
@@ -97,6 +110,7 @@ export function Pagination({
               {gap ? <span className="px-1 text-muted">…</span> : null}
               <Link
                 href={href(value)}
+                onClick={handlePageClick(value)}
                 aria-current={value === page ? "page" : undefined}
                 className={cn(
                   "min-w-9 rounded-md px-2.5 py-2 text-center text-sm transition-colors",
@@ -113,6 +127,7 @@ export function Pagination({
         {page < totalPages ? (
           <Link
             href={href(page + 1)}
+            onClick={handlePageClick(page + 1)}
             className="rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors hover:border-brand/40 hover:bg-page"
           >
             Next

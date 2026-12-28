@@ -10,12 +10,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/plants",
 });
 
-export default async function PlantsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const params = await searchParams;
+export const revalidate = 3600;
+
+export default async function PlantsPage() {
   return (
     <>
       <PageHeader
@@ -23,7 +20,7 @@ export default async function PlantsPage({
         title="Species records for miniature ecosystems"
         intro="Filter by group, difficulty, light, humidity and verified pet-safety status. Records with unknown fields say so rather than guessing."
       />
-      <PlantDirectory searchParams={params} />
+      <PlantDirectory />
     </>
   );
 }

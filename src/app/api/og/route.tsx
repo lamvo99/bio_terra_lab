@@ -2,11 +2,16 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
+function cleanText(value: string | null, fallback: string, maxLength: number): string {
+  const normalized = (value ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!normalized) return fallback;
+  return normalized.length > maxLength ? `${normalized.slice(0, maxLength - 2)}…` : normalized;
+}
+
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const rawTitle = searchParams.get("title") ?? "BioTerraLab";
-  const kind = searchParams.get("kind") ?? "field record";
-  const title = rawTitle.length > 96 ? `${rawTitle.slice(0, 94)}…` : rawTitle;
+  const title = cleanText(searchParams.get("title"), "BioTerraLab", 96);
+  const kind = cleanText(searchParams.get("kind"), "field record", 32);
 
   return new ImageResponse(
     (

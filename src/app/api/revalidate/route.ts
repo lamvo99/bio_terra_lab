@@ -65,6 +65,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: `Unsupported document type: ${_type}` }, { status: 400 });
   }
 
+  // Almost every public Sanity query carries the shared "sanity" tag (see
+  // sanityFetch and /api/search). Clearing it as well as the type tags keeps
+  // cross-referenced pages and long-TTL ISR pages fresh without needing a
+  // short revalidate window on every route.
+  revalidateTag("sanity");
   for (const tag of typeTags) revalidateTag(tag);
   revalidatePath("/");
 
@@ -75,6 +80,9 @@ export async function POST(request: Request) {
       revalidatePath(`${collection === "/" ? "" : collection}/${slug.current}`);
     }
   }
+
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/feed.xml");
 
   return NextResponse.json({
     revalidated: true,

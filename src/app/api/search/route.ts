@@ -18,10 +18,21 @@ const TYPES = [
 
 const WINDOW_MS = 60_000;
 const LIMIT = 40;
+const MAX_TRACKED_CLIENTS = 5_000;
 const hits = new Map<string, { count: number; resetAt: number }>();
+let lastPrunedAt = 0;
+
+function pruneExpired(now: number) {
+  if (hits.size < MAX_TRACKED_CLIENTS || now - lastPrunedAt < WINDOW_MS) return;
+  for (const [key, entry] of hits) {
+    if (entry.resetAt <= now) hits.delete(key);
+  }
+  lastPrunedAt = now;
+}
 
 function rateLimit(key: string): boolean {
   const now = Date.now();
+  pruneExpired(now);
   const entry = hits.get(key);
   if (!entry || entry.resetAt < now) {
     hits.set(key, { count: 1, resetAt: now + WINDOW_MS });
@@ -52,11 +63,17 @@ export async function GET(request: Request) {
     const results = await client.fetch(
       searchQuery,
       { q: `*${parsed.data.q}*`, types: TYPES },
-      { next: { revalidate: 60, tags: ["sanity", "sanity:search"] } },
+      { next: { revalidate: 300, tags: ["sanity", "sanity:search"] } },
     );
-    return NextResponse.json({ results });
+    return NextResponse.json(
+      { results },
+      { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
+    );
   } catch (error) {
     console.error("Search query failed", error instanceof Error ? error.message : error);
-    return NextResponse.json({ error: "Search is temporarily unavailable.", results: [] }, { status: 500 });
+    return NextResponse.json(
+      { error: "Search is temporarily unavailable.", results: [] },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
   }
 }

@@ -18,6 +18,7 @@ export function DirectoryFilters({
   searchLabel = "Search plants",
   searchPlaceholder = "Common or scientific name",
   searchId = "plant-filter-search",
+  onChange,
 }: {
   basePath: string;
   values: Record<string, string | undefined>;
@@ -26,6 +27,7 @@ export function DirectoryFilters({
   searchLabel?: string;
   searchPlaceholder?: string;
   searchId?: string;
+  onChange?: (next: Record<string, string>) => void;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -44,15 +46,29 @@ export function DirectoryFilters({
   }, [activeCount]);
 
   function push(next: Record<string, string | undefined>) {
-    const params = new URLSearchParams();
     const merged = { ...values, ...next };
+    const clean: Record<string, string> = {};
     for (const [key, value] of Object.entries(merged)) {
-      if (value && key !== "page") params.set(key, value);
+      if (value && key !== "page") clean[key] = value;
     }
+    if (onChange) {
+      onChange(clean);
+      return;
+    }
+    const params = new URLSearchParams(clean);
     const search = params.toString();
     startTransition(() => {
       router.push(search ? `${basePath}?${search}` : basePath, { scroll: false });
     });
+  }
+
+  function clear() {
+    setQuery("");
+    if (onChange) {
+      onChange({});
+      return;
+    }
+    startTransition(() => router.push(basePath, { scroll: false }));
   }
 
   const hasFilters = Boolean(
@@ -136,10 +152,7 @@ export function DirectoryFilters({
         {hasFilters ? (
           <button
             type="button"
-            onClick={() => {
-              setQuery("");
-              startTransition(() => router.push(basePath, { scroll: false }));
-            }}
+            onClick={clear}
             className="mt-5 text-[0.75rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-leaf"
           >
             Clear filters
