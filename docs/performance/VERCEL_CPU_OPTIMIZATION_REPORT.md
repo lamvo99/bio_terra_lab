@@ -1,5 +1,7 @@
 # BioTerraLab — Vercel CPU Optimization Report
 
+> **Post-approval production release update (28 Dec 2026):** After local/Preview validation below, the owner explicitly approved merging to `main` and pushing to deploy. `perf/vercel-cpu-optimization` was fast-forward merged into `main` (`bfd960f`) and pushed; Vercel production deployment `dpl_3STJm5zewmQRHgErCSanoYZ558yQ` from `bfd960f` became READY. Live production verification: converted listing/tool pages and tested `/terrarium-types/[slug]` pages are 200 `PRERENDER`/`HIT` with public ISR cache headers; `/feed.xml` and `/sitemap.xml` are `PRERENDER`; `/api/search` MISS→HIT; `/search` and `/plants/compare` remain dynamic MISS + `private, no-store`; canonicals/titles/JSON-LD/meta robots verified with no Preview `noindex` header. Statements below about “production unchanged” describe the audit/pre-approval phase before this authorized release.
+
 **Date:** 28 December 2026  
 **Repository:** `F:\TerraLab\bio_terra_lab`  
 **Branch:** `perf/vercel-cpu-optimization` (from `main` at `75fec81`)  

@@ -1,5 +1,7 @@
 # BioTerraLab — Vercel Resource Audit
 
+> **Post-approval production release update (28 Dec 2026):** After the audit and Preview checks in this report, the owner explicitly approved merging to `main` and pushing to deploy. `perf/vercel-cpu-optimization` was fast-forward merged into `main` (`bfd960f`) and pushed; Vercel production deployment `dpl_3STJm5zewmQRHgErCSanoYZ558yQ` from `bfd960f` became READY. Live production probes confirmed converted listing/tool pages and tested `/terrarium-types/[slug]` pages return 200 with `X-Vercel-Cache: PRERENDER`/`HIT` and public ISR cache headers; `/feed.xml` and `/sitemap.xml` are `PRERENDER`; `/api/search` returned MISS then HIT; `/search` and `/plants/compare` remain dynamic MISS + `private, no-store`; titles, canonicals, JSON-LD and meta robots were validated with no Preview `noindex` header in Production. Statements below describing the audit/pre-approval phase (“production unchanged”, etc.) refer to the period before this authorized release.
+
 **Audit date:** 28 December 2026  
 **Production:** `https://www.bioterralab.space`  
 **Repository:** `F:\TerraLab\bio_terra_lab`  
