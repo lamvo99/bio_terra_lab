@@ -10,6 +10,8 @@ A knowledge platform and working toolset for terrariums, paludariums, mossariums
 
 The site is built as a real product: every calculator runs a tested formula, every database page is populated from Sanity, and technical claims carry a visible editorial confidence level.
 
+**BioTerra World** adds an interactive atlas of 25 real-world biomes and landscapes at `/world`, dedicated field guides at `/world/[slug]`, and a browser-local Explorer Journal at `/world/journal`. World content is typed in `src/content/world/` (with a matching `worldRegion` Sanity schema for future editorial migration), and every related BioTerraLab link is validated against the existing content inventory.
+
 Design and release documentation:
 
 - [`docs/ui-ux-audit.md`](docs/ui-ux-audit.md) — earlier UI/UX audit
@@ -182,16 +184,19 @@ src/
     api/revalidate/  Sanity webhook (secret-verified)
     studio/          embedded Sanity Studio
   components/        layout, cards, content renderers, UI, tools, filters
+  content/world/     BioTerra World region dataset, taxonomy and validated resource links
   features/
     plants/          plant directory
     tools/           calculation modules + tool UIs
+    world/           map, isometric scenes, journal and learning activities
   lib/
     content/         routes, portable text helpers
     sanity/          cached fetch wrapper + cache tags
     seo/             metadata helpers
     utils/           formatting, slugs
     validation/      Zod schemas
-  types/             GROQ result types
+    world/           map projection + browser-local journal state
+  types/             GROQ result types and World data model
 sanity/
   schemaTypes/       modular document + object schemas
   lib/               clients, image builder, GROQ queries

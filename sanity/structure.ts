@@ -98,6 +98,40 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.listItem()
+        .title("BioTerra World")
+        .child(
+          S.list()
+            .title("BioTerra World")
+            .items([
+              S.listItem()
+                .title("All World regions")
+                .child(
+                  S.documentTypeList("worldRegion")
+                    .title("World regions")
+                    .defaultOrdering([{ field: "name", direction: "asc" }]),
+                ),
+              S.listItem()
+                .title("Detailed field guides")
+                .child(
+                  S.documentList()
+                    .title("Detailed field guides")
+                    .schemaType("worldRegion")
+                    .filter('_type == "worldRegion" && detailed == true')
+                    .defaultOrdering([{ field: "name", direction: "asc" }]),
+                ),
+              S.listItem()
+                .title("Published World regions")
+                .child(
+                  S.documentList()
+                    .title("Published World regions")
+                    .schemaType("worldRegion")
+                    .filter('_type == "worldRegion" && publishedStatus == "published"')
+                    .defaultOrdering([{ field: "name", direction: "asc" }]),
+                ),
+            ]),
+        ),
+
+      S.listItem()
         .title("Learn")
         .child(
           S.list()

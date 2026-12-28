@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { effectiveEditorialConfidence, type EffectiveConfidence } from "@/lib/content/labels";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -14,6 +14,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "border border-line bg-transparent text-ink hover:border-leaf/50 hover:bg-sunken",
   ghost: "text-ink hover:bg-sunken",
   inverse: "bg-inverse text-deep hover:bg-chlorophyll",
+  danger: "border border-danger/40 bg-danger/10 text-danger hover:bg-danger/15",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -127,6 +128,7 @@ export function SectionHeading({
   action,
   className,
   level = 2,
+  id,
 }: {
   eyebrow?: string;
   title: string;
@@ -134,13 +136,14 @@ export function SectionHeading({
   action?: ReactNode;
   className?: string;
   level?: 1 | 2 | 3;
+  id?: string;
 }) {
   const Heading = level === 1 ? "h1" : level === 3 ? "h3" : "h2";
   return (
     <div className={cn("flex flex-col gap-5 md:flex-row md:items-end md:justify-between", className)}>
       <div className="max-w-2xl">
         {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
-        <Heading className={cn(level === 1 ? "text-4xl md:text-5xl" : "text-2xl md:text-[2rem]")}>{title}</Heading>
+        <Heading id={id} className={cn(level === 1 ? "text-4xl md:text-5xl" : "text-2xl md:text-[2rem]")}>{title}</Heading>
         {intro ? <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-muted">{intro}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

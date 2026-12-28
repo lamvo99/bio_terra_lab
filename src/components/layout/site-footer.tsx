@@ -6,6 +6,7 @@ const COLUMNS = [
   {
     title: "Explore",
     links: [
+      { label: "BioTerra World", href: "/world" },
       { label: "Terrarium types", href: "/terrarium-types" },
       { label: "Plant database", href: "/plants" },
       { label: "Moss", href: "/moss" },
@@ -29,6 +30,7 @@ const COLUMNS = [
       { label: "Guides", href: "/guides" },
       { label: "Blog", href: "/blog" },
       { label: "Tools", href: "/tools" },
+      { label: "Explorer Journal", href: "/world/journal" },
       { label: "Search", href: "/search" },
     ],
   },

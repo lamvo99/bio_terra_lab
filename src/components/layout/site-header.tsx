@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { label: "Explore", href: "/terrarium-types" },
+  { label: "Explore World", href: "/world" },
   { label: "Plant database", href: "/plants" },
   { label: "Materials", href: "/materials" },
   { label: "Guides", href: "/guides" },
@@ -25,6 +26,7 @@ const SECONDARY = [
   { label: "Problems", href: "/problems" },
   { label: "Glossary", href: "/glossary" },
   { label: "Indoor green spaces", href: "/indoor-green-spaces" },
+  { label: "Explorer Journal", href: "/world/journal" },
 ];
 
 export function SiteHeader() {

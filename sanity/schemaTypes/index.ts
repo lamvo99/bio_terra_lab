@@ -29,6 +29,7 @@ import { substrate } from "./documents/substrate";
 import { tag } from "./documents/tag";
 import { terrariumType } from "./documents/terrariumType";
 import { tool } from "./documents/tool";
+import { worldRegion } from "./documents/worldRegion";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Documents
@@ -42,6 +43,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   article,
   glossaryTerm,
   indoorGreenSpace,
+  worldRegion,
   tool,
   author,
   category,
