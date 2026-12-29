@@ -195,6 +195,30 @@ test("field activities quiz and climate comparison respond to input", async ({ p
   await assertNoConsoleErrors();
 });
 
+test("3D landscape model loads, orbits and resets without errors", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop WebGL 3D check");
+  test.setTimeout(240_000);
+  await open(page, "/world/swiss-alps");
+  const section = page.locator("#model-3d");
+  await expect(section.getByRole("heading", { name: "Swiss Alps in three dimensions" })).toBeVisible();
+  await section.scrollIntoViewIfNeeded();
+  const canvas = section.locator("canvas");
+  await expect(canvas).toBeVisible({ timeout: 60_000 });
+  await expect(section.getByText("Building 3D landscape")).toHaveCount(0, { timeout: 60_000 });
+  await expect
+    .poll(async () => {
+      const box = await canvas.boundingBox();
+      return Math.min(box?.width ?? 0, box?.height ?? 0);
+    }, { timeout: 30_000 })
+    .toBeGreaterThan(200);
+  await section.getByRole("button", { name: /Pause orbit|Auto orbit/ }).click();
+  await section.getByRole("button", { name: "Reset view" }).click();
+  await section.getByTestId("region-3d-stage").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Home");
+  await assertNoConsoleErrors();
+});
+
 test("world map and region scene work on mobile without overflow", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile World check");
   await open(page, "/world");

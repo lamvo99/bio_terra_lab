@@ -14,6 +14,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { formatCoordinates, formatLongitude } from "@/lib/world/geo";
 import { formatDate } from "@/lib/utils";
 import { siteUrl } from "@/sanity/env";
+import { Region3DScene } from "@/features/world/region-3d";
 import { RegionScene } from "@/features/world/region-scene";
 import { RegionVisitTracker } from "@/features/world/region-visit-tracker";
 
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const SECTION_LINKS = [
   { id: "scene", label: "Landscape & field notes" },
+  { id: "model-3d", label: "3D model" },
   { id: "geography", label: "Geography" },
   { id: "climate", label: "Climate" },
   { id: "ecosystem", label: "Ecosystem" },
@@ -291,7 +293,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
         </div>
       </nav>
 
-      <section id="scene" className="container-page scroll-mt-24 py-10 md:py-14">
+      <section id="scene" className="container-page scroll-mt-24 pb-8 pt-10 md:pb-10 md:pt-14">
         <SectionHeading
           eyebrow="Real landscape"
           title={`Inside ${region.name}`}
@@ -304,6 +306,26 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
             environment={region.visualEnvironment}
             species={allSpecies}
             media={region.media}
+          />
+        </div>
+      </section>
+
+      <section id="model-3d" className="container-page scroll-mt-24 pb-10 md:pb-14">
+        <SectionHeading
+          eyebrow="Interactive 3D"
+          title={`${region.name} in three dimensions`}
+          intro="Explore a real-time 3D reconstruction of the region's terrain and ecosystem. Orbit around the landscape to inspect canopy layers, dune relief, glaciers, wetlands or reef structure from any angle."
+        />
+        <div className="mt-7">
+          <Region3DScene
+            slug={region.slug}
+            name={region.name}
+            biome={region.biome}
+            scene={region.visualEnvironment.scene}
+            variant={region.visualEnvironment.variant}
+            palette={region.visualEnvironment.palette}
+            latitude={region.latitude}
+            longitude={region.longitude}
           />
         </div>
       </section>

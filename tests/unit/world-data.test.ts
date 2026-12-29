@@ -255,6 +255,25 @@ describe("BioTerra World region dataset", () => {
     expect(fs.statSync(mapFile).size, "world-map.jpg size").toBeGreaterThan(50_000);
   });
 
+  it("ships the local CC0 surface textures required by the 3D landscape models", () => {
+    for (const file of [
+      "sand_diff.jpg",
+      "sand_normal.jpg",
+      "forest_diff.jpg",
+      "forest_normal.jpg",
+      "rock_diff.jpg",
+      "rock_normal.jpg",
+      "snow_diff.jpg",
+      "snow_normal.jpg",
+      "coral_diff.jpg",
+      "coral_normal.jpg",
+    ]) {
+      const asset = path.join(process.cwd(), "public", "world", "3d", "textures", file);
+      expect(fs.existsSync(asset), `${file} exists`).toBe(true);
+      expect(fs.statSync(asset).size, `${file} size`).toBeGreaterThan(100_000);
+    }
+  });
+
   it("gives every region credible institutional references with access dates", () => {
     for (const region of worldRegions) {
       expect(region.references.length, `${region.slug} references`).toBeGreaterThanOrEqual(2);
