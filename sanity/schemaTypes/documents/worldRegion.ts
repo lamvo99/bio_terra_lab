@@ -284,6 +284,26 @@ export const worldRegion = defineType({
       ],
     }),
     defineField({
+      name: "media",
+      title: "Real landscape photograph",
+      type: "object",
+      group: "content",
+      description:
+        "Licensed photograph used as the primary visual environment for this region. Store the file locally or in Sanity; never hotlink an external image.",
+      fields: [
+        defineField({ name: "src", title: "Image path", type: "string", validation: (rule) => rule.required() }),
+        defineField({ name: "alt", title: "Alt text", type: "text", rows: 2, validation: (rule) => rule.required() }),
+        defineField({ name: "caption", title: "Caption", type: "text", rows: 2 }),
+        defineField({ name: "credit", title: "Creator / credit", type: "string", validation: (rule) => rule.required() }),
+        defineField({ name: "licenseName", title: "Licence name", type: "string", validation: (rule) => rule.required() }),
+        defineField({ name: "licenseUrl", title: "Licence URL", type: "url" }),
+        defineField({ name: "sourceName", title: "Source name", type: "string" }),
+        defineField({ name: "sourceUrl", title: "Source page URL", type: "url" }),
+        defineField({ name: "width", title: "Pixel width", type: "number" }),
+        defineField({ name: "height", title: "Pixel height", type: "number" }),
+      ],
+    }),
+    defineField({
       name: "references",
       title: "References",
       type: "array",

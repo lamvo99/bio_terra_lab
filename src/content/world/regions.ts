@@ -6,15 +6,22 @@ import type {
   WorldSpeciesIndexEntry,
 } from "@/types/world";
 import { biomeMeta, continentLabel, ecosystemLabel } from "./taxonomy";
+import { WORLD_REGION_MEDIA } from "./media";
 import { detailedRegions } from "./regions-detailed";
 import { forestRegions } from "./regions-forests";
 import { remainingRegions } from "./regions-remaining";
 
-export const worldRegions: WorldRegion[] = [
+const baseRegions: Omit<WorldRegion, "media">[] = [
   ...detailedRegions,
   ...forestRegions,
   ...remainingRegions,
 ];
+
+export const worldRegions: WorldRegion[] = baseRegions.map((region) => {
+  const media = WORLD_REGION_MEDIA[region.slug];
+  if (!media) throw new Error(`Missing World media metadata for ${region.slug}`);
+  return { ...region, media };
+});
 
 const regionBySlug = new Map(worldRegions.map((region) => [region.slug, region]));
 
@@ -50,6 +57,7 @@ export function summarizeWorldRegion(region: WorldRegion): WorldRegionSummary {
     temperatureBrief: region.climate.temperature,
     precipitationBrief: region.climate.precipitation,
     seasonsBrief: region.climate.seasons,
+    media: region.media,
     featured: region.featured,
     detailed: region.detailed,
   };

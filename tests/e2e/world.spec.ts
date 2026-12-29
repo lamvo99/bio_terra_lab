@@ -39,7 +39,14 @@ test("world map filters, previews and opens a region", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Explore the living world");
   const map = page.getByTestId("world-map");
   await expect(map.getByRole("button")).toHaveCount(25);
-  await expect(page.getByTestId("world-preview").getByRole("heading", { name: "Amazon Rainforest" })).toBeVisible();
+  const mapImage = map.locator("img").first();
+  await expect(mapImage).toBeVisible();
+  expect(await mapImage.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const preview = page.getByTestId("world-preview");
+  await expect(preview.getByRole("heading", { name: "Amazon Rainforest" })).toBeVisible();
+  const previewImage = preview.locator("img").first();
+  await expect(previewImage).toBeVisible();
+  expect(await previewImage.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
   await page.getByRole("group", { name: "Biome", exact: true }).getByRole("button", { name: /^Desert/ }).click();
   await expect(map.getByRole("button")).toHaveCount(6);
@@ -67,6 +74,13 @@ test("region scene records species and field notes in the local journal", async 
   await open(page, "/world/amazon-rainforest");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Amazon Rainforest");
   await expect(page.getByTestId("region-journal-status")).toContainText("Saved in your journal", { timeout: 10_000 });
+  await expect(page.getByText("Real landscape photograph").first()).toBeVisible();
+  const heroImage = page.getByTestId("region-hero").locator("img").first();
+  await expect(heroImage).toBeVisible();
+  expect(await heroImage.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const sceneImage = page.locator("#scene img").first();
+  await expect(sceneImage).toBeVisible();
+  expect(await sceneImage.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
   const jaguar = page.getByRole("button", { name: /^Jaguar on the riverbank/ }).first();
   await jaguar.scrollIntoViewIfNeeded();
@@ -130,6 +144,10 @@ test("non-detailed region renders a complete field guide with valid links", asyn
     await expect(page.locator(`#${id}`), `section #${id}`).toBeVisible();
   }
   await expect(page.getByText("What kind of place is this?").first()).toBeVisible();
+  await expect(page.locator("#scene").getByText("Real landscape photograph")).toBeVisible();
+  const sceneImage = page.locator("#scene img").first();
+  await expect(sceneImage).toBeVisible();
+  expect(await sceneImage.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(
     page.locator("#species").getByRole("heading", { name: "Wild Bactrian camel", exact: true }).first(),
   ).toBeVisible();

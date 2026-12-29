@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { effectiveEditorialConfidence, type EffectiveConfidence } from "@/lib/content/labels";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "danger";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "inverse-outline" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -14,6 +14,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "border border-line bg-transparent text-ink hover:border-leaf/50 hover:bg-sunken",
   ghost: "text-ink hover:bg-sunken",
   inverse: "bg-inverse text-deep hover:bg-chlorophyll",
+  "inverse-outline": "border border-white/40 bg-white/10 text-inverse backdrop-blur-sm hover:border-white/70 hover:bg-white/20",
   danger: "border border-danger/40 bg-danger/10 text-danger hover:bg-danger/15",
 };
 

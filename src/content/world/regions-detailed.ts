@@ -3,7 +3,7 @@ import { fauna, flora, reference } from "./helpers";
 
 const UPDATED = "2026-12-28";
 
-export const detailedRegions: WorldRegion[] = [
+export const detailedRegions: Omit<WorldRegion, "media">[] = [
   {
     id: "world-amazon-rainforest",
     slug: "amazon-rainforest",

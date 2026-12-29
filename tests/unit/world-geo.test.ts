@@ -33,11 +33,11 @@ describe("World map projection", () => {
   });
 
   it("clamps latitude and wraps longitude at the antimeridian", () => {
-    expect(clampLatitude(120)).toBe(85);
-    expect(clampLatitude(-120)).toBe(-85);
+    expect(clampLatitude(120)).toBe(90);
+    expect(clampLatitude(-120)).toBe(-90);
     expect(normalizeLongitude(-200)).toBe(160);
     expect(normalizeLongitude(200)).toBe(-160);
-    expect(projectWorldPoint(100, -200)).toEqual(projectWorldPoint(85, 160));
+    expect(projectWorldPoint(100, -200)).toEqual(projectWorldPoint(90, 160));
   });
 
   it("keeps every World region inside the map viewBox", () => {

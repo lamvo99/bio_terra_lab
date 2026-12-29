@@ -46,7 +46,7 @@ export default function WorldPage() {
       <PageHeader
         eyebrow="BioTerra World"
         title="Explore the living world, place by place"
-        intro="An interactive field atlas of real biomes and landscapes. Start at the world map, preview a location, then open a dedicated field guide with an isometric habitat, climate context, species, adaptations, conservation and institutional sources."
+        intro="An interactive field atlas of real biomes and landscapes. Start on a satellite world map, preview a location with real photography, then open a dedicated field guide with landscape photographs, climate context, species, adaptations, conservation and institutional sources."
       >
         <div className="flex flex-wrap items-center gap-3">
           <ButtonLink href="#world-map-panel" prefetch={false}>

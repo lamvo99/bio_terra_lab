@@ -295,7 +295,7 @@ export function WorldJournal() {
             <div className="mt-5">
               <EmptyState
                 title="No species discovered yet"
-                description="In a region field guide, select highlighted trees, animals, plants and habitat features in the isometric scene to discover linked species."
+                description="In a region field guide, open the real landscape photograph and select a field-note layer linked to a species to record the discovery."
                 action={
                   <ButtonLink href="/world/amazon-rainforest" prefetch={false}>
                     Open a detailed scene
@@ -357,7 +357,7 @@ export function WorldJournal() {
             <div className="mt-5">
               <EmptyState
                 title="No field notes collected yet"
-                description="Every region has an interactive isometric scene. Select an object in the scene to collect its field note; objects linked to a species also record a discovery."
+                description="Every region opens with a real landscape photograph and a set of ecological field notes. Select a note to collect it; notes linked to a species also record a discovery."
                 action={
                   <ButtonLink href="/world" prefetch={false}>
                     Find a region to explore

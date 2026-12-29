@@ -1,4 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { WORLD_MAP_MEDIA } from "@/content/world/media";
 import {
   getWorldRegion,
   nearbyWorldRegions,
@@ -213,6 +216,43 @@ describe("BioTerra World region dataset", () => {
       // At least one scene object must link to a species so discovery tracking is usable.
       expect(environment.objects.some((object) => object.speciesId), `${where} species-linked object`).toBe(true);
     }
+  });
+
+  it("provides a licensed real-world photograph for every region plus the satellite base map", () => {
+    const allowedLicense = /^(CC BY(-SA)? \d\.\d|CC0|Public domain|GFDL)/i;
+    const sources = new Set<string>();
+    for (const region of worldRegions) {
+      const media = region.media;
+      expect(media, `${region.slug} media`).toBeTruthy();
+      expect(media.src, `${region.slug} media src`).toBe(`/world/regions/${region.slug}.jpg`);
+      expect(sources.has(media.src), `${region.slug} unique media src`).toBe(false);
+      sources.add(media.src);
+      longText(media.alt, `${region.slug} media alt`);
+      longText(media.caption, `${region.slug} media caption`);
+      present(media.credit, `${region.slug} media credit`);
+      expect(media.credit, `${region.slug} media credit`).not.toMatch(/\?/);
+      expect(media.licenseName, `${region.slug} media license`).toMatch(allowedLicense);
+      expect(media.licenseUrl, `${region.slug} media license URL`).toMatch(/^https:\/\//);
+      expect(media.sourceName, `${region.slug} media source`).toContain("Wikimedia Commons");
+      expect(media.sourceUrl, `${region.slug} media source URL`).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(media.width, `${region.slug} media width`).toBeGreaterThanOrEqual(900);
+      expect(media.height, `${region.slug} media height`).toBeGreaterThanOrEqual(600);
+
+      const file = path.join(process.cwd(), "public", media.src.replace(/^\//, ""));
+      expect(fs.existsSync(file), `${region.slug} local image file`).toBe(true);
+      expect(fs.statSync(file).size, `${region.slug} local image size`).toBeGreaterThan(20_000);
+
+      const summary = summarizeWorldRegion(region);
+      expect(summary.media, `${region.slug} summary media`).toEqual(media);
+    }
+
+    expect(WORLD_MAP_MEDIA.src).toBe("/world/world-map.jpg");
+    expect(WORLD_MAP_MEDIA.licenseName).toMatch(/Public domain/i);
+    expect(WORLD_MAP_MEDIA.sourceUrl).toContain("Blue_Marble_2002");
+    expect(WORLD_MAP_MEDIA.width / WORLD_MAP_MEDIA.height).toBeCloseTo(2, 2);
+    const mapFile = path.join(process.cwd(), "public", WORLD_MAP_MEDIA.src.replace(/^\//, ""));
+    expect(fs.existsSync(mapFile), "world-map.jpg exists").toBe(true);
+    expect(fs.statSync(mapFile).size, "world-map.jpg size").toBeGreaterThan(50_000);
   });
 
   it("gives every region credible institutional references with access dates", () => {

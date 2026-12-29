@@ -1,13 +1,13 @@
 /**
- * Equirectangular projection used by the lightweight SVG world map.
- * The latitude band deliberately includes both Svalbard (78.2°N) and the
- * McMurdo Dry Valleys (77.5°S) so every World location is plotted.
+ * Standard full-globe equirectangular projection matching the NASA Blue Marble
+ * satellite base map (2:1, latitude -90° to +90°). Markers are plotted from
+ * region-centre coordinates over the real satellite image.
  */
 export const WORLD_MAP = {
   width: 1000,
   height: 500,
-  minLat: -85,
-  maxLat: 85,
+  minLat: -90,
+  maxLat: 90,
   minLon: -180,
   maxLon: 180,
 } as const;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { WorldRegion, WorldSpecies } from "@/types/world";
@@ -33,11 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${region.name} — ${biome.label} field guide`,
     description: region.description,
     path: `/world/${slug}`,
+    image: `${siteUrl}${region.media.src}`,
   });
 }
 
 const SECTION_LINKS = [
-  { id: "scene", label: "Interactive scene" },
+  { id: "scene", label: "Landscape & field notes" },
   { id: "geography", label: "Geography" },
   { id: "climate", label: "Climate" },
   { id: "ecosystem", label: "Ecosystem" },
@@ -138,6 +140,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
     alternateName: region.alternateNames,
     description: region.description,
     url: `${siteUrl}/world/${region.slug}`,
+    image: `${siteUrl}${region.media.src}`,
     geo: {
       "@type": "GeoCoordinates",
       latitude: region.latitude,
@@ -166,47 +169,99 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
         </div>
       </div>
 
-      <header className="container-page py-10 md:py-14">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:items-end">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="forest">{biome.label}</Badge>
-              <Badge tone="neutral">{continent}</Badge>
-              <Badge tone="neutral">{region.geographicType}</Badge>
-              {region.detailed ? <Badge tone="earth">Detailed field guide</Badge> : null}
-              {region.featured ? <Badge tone="moss">Featured</Badge> : null}
+      <header data-testid="region-hero" className="relative isolate overflow-hidden border-b border-line bg-deep text-inverse">
+        <Image
+          src={region.media.src}
+          alt={region.media.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#08140f]/95 via-[#08140f]/82 to-[#08140f]/45"
+        />
+        <div className="container-page py-10 md:py-16">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:items-end">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white backdrop-blur-sm">
+                  {biome.label}
+                </span>
+                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90 backdrop-blur-sm">
+                  {continent}
+                </span>
+                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90 backdrop-blur-sm">
+                  {region.geographicType}
+                </span>
+                {region.detailed ? (
+                  <span className="inline-flex items-center rounded-full border border-[#e0b45f]/50 bg-[#e0b45f]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#f4dfb4] backdrop-blur-sm">
+                    Detailed field guide
+                  </span>
+                ) : null}
+                {region.featured ? (
+                  <span className="inline-flex items-center rounded-full border border-[#b7e08a]/50 bg-[#b7e08a]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#e4f6ce] backdrop-blur-sm">
+                    Featured
+                  </span>
+                ) : null}
+              </div>
+              <h1 className="mt-4 text-4xl leading-[1.01] text-white md:text-5xl lg:text-[3.5rem]">{region.name}</h1>
+              {region.alternateNames.length > 0 ? (
+                <p className="mt-3 text-sm text-white/75">Also known as {region.alternateNames.join(", ")}.</p>
+              ) : null}
+              <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-white/90">{region.heroDescription}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <ButtonLink href="#scene" variant="inverse" prefetch={false}>
+                  Explore the real landscape
+                </ButtonLink>
+                <ButtonLink href="/world" variant="inverse-outline" prefetch={false}>
+                  Back to world map
+                </ButtonLink>
+                <RegionVisitTracker regionSlug={region.slug} />
+              </div>
             </div>
-            <h1 className="mt-4 text-4xl leading-[1.01] md:text-5xl lg:text-[3.5rem]">{region.name}</h1>
-            {region.alternateNames.length > 0 ? (
-              <p className="mt-3 text-sm text-muted">Also known as {region.alternateNames.join(", ")}.</p>
-            ) : null}
-            <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{region.heroDescription}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ButtonLink href="#scene" prefetch={false}>
-                Open interactive scene
-              </ButtonLink>
-              <ButtonLink href="/world" variant="secondary" prefetch={false}>
-                Back to world map
-              </ButtonLink>
-              <RegionVisitTracker regionSlug={region.slug} />
-            </div>
-          </div>
 
-          <aside className="rounded-xl border border-line bg-surface p-5 shadow-[var(--shadow-soft)]" aria-label="Region summary">
-            <p className="eyebrow">Field sheet</p>
-            <SpecimenLabel
-              className="mt-4"
-              items={[
-                { label: "Coordinates", value: <span className="font-mono text-xs">{coordinates}</span> },
-                { label: "Continent", value: continent },
-                { label: "Countries", value: region.countries.join(", ") },
-                { label: "Biome", value: biome.label },
-                { label: "Geographic type", value: region.geographicType },
-                { label: "Ecosystems", value: region.ecosystemTypes.map(ecosystemLabel).join("; ") },
-                { label: "Guide updated", value: formatDate(region.updatedAt) },
-              ]}
-            />
-          </aside>
+            <aside
+              className="rounded-xl border border-white/20 bg-surface/95 p-5 text-ink shadow-[var(--shadow-lift)] backdrop-blur-md"
+              aria-label="Region summary"
+            >
+              <p className="eyebrow">Field sheet</p>
+              <SpecimenLabel
+                className="mt-4"
+                items={[
+                  { label: "Coordinates", value: <span className="font-mono text-xs">{coordinates}</span> },
+                  { label: "Continent", value: continent },
+                  { label: "Countries", value: region.countries.join(", ") },
+                  { label: "Biome", value: biome.label },
+                  { label: "Geographic type", value: region.geographicType },
+                  { label: "Ecosystems", value: region.ecosystemTypes.map(ecosystemLabel).join("; ") },
+                  { label: "Guide updated", value: formatDate(region.updatedAt) },
+                ]}
+              />
+              <p className="mt-4 border-t border-line pt-3 text-[0.625rem] leading-relaxed text-muted">
+                Landscape photo:{" "}
+                <a
+                  href={region.media.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="link-underline text-ink/80"
+                >
+                  {region.media.credit}
+                </a>{" "}
+                ·{" "}
+                <a
+                  href={region.media.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="link-underline text-ink/80"
+                >
+                  {region.media.licenseName}
+                </a>{" "}
+                · {region.media.sourceName}
+              </p>
+            </aside>
+          </div>
         </div>
       </header>
 
@@ -238,9 +293,9 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
 
       <section id="scene" className="container-page scroll-mt-24 py-10 md:py-14">
         <SectionHeading
-          eyebrow="Visual environment"
+          eyebrow="Real landscape"
           title={`Inside ${region.name}`}
-          intro="An interactive isometric field sketch, not a photograph. Choose a tree, animal, waterway or landform to read its note and record the species and field note in your Explorer Journal."
+          intro="A real photograph of this landscape, not an illustration. Read how the environment works through the field-note layers below, and record linked species and notes in your Explorer Journal."
         />
         <div className="mt-7">
           <RegionScene
@@ -248,6 +303,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
             regionName={region.name}
             environment={region.visualEnvironment}
             species={allSpecies}
+            media={region.media}
           />
         </div>
       </section>

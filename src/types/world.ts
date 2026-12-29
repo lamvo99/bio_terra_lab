@@ -63,6 +63,20 @@ export interface WorldReference {
   note?: string;
 }
 
+/** Licensed real-world photography for a region, stored locally under /public. */
+export interface WorldRegionMedia {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  licenseName: string;
+  licenseUrl: string;
+  sourceName: string;
+  sourceUrl: string;
+  width: number;
+  height: number;
+}
+
 export interface WorldSpecies {
   id: string;
   commonName: string;
@@ -183,6 +197,8 @@ export interface WorldRegion {
   adaptations: WorldAdaptation[];
   conservation: WorldConservation;
   visualEnvironment: WorldVisualEnvironment;
+  /** Real landscape photograph used as the primary visual environment. */
+  media: WorldRegionMedia;
   references: WorldReference[];
   related: WorldRelatedLinks;
   featured: boolean;
@@ -214,6 +230,7 @@ export interface WorldRegionSummary {
   temperatureBrief: string;
   precipitationBrief: string;
   seasonsBrief: string;
+  media: WorldRegionMedia;
   featured: boolean;
   detailed: boolean;
 }

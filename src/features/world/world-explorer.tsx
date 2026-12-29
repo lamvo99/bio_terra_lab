@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { WorldBiomeId, WorldCatalog, WorldContinentId, WorldRegionSummary } from "@/types/world";
@@ -304,8 +305,8 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted">
                   <p>
                     Showing <span className="font-medium text-ink">{filteredRegions.length}</span> of {regions.length}{" "}
-                    locations. Markers are plotted from approximate region-centre coordinates; displaced markers use a
-                    leader line to their true centre.
+                    locations on a NASA Blue Marble satellite map. Markers use approximate region-centre coordinates;
+                    displaced markers use a leader line to their true centre.
                   </p>
                   <p className="font-mono text-[0.625rem] uppercase tracking-[0.1em]">
                     Click a marker to preview
@@ -332,6 +333,18 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
         <div className="min-w-0 space-y-6 lg:sticky lg:top-24">
           {selectedRegion ? (
             <article className="card-lab p-5 sm:p-6" aria-live="polite" data-testid="world-preview">
+              <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-lg border border-line bg-sunken">
+                <Image
+                  src={selectedRegion.media.src}
+                  alt={selectedRegion.media.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover"
+                />
+                <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+                  Real landscape
+                </span>
+              </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="forest">{selectedRegion.biomeLabel}</Badge>
                 <Badge tone="neutral">{selectedRegion.continentLabel}</Badge>
@@ -340,7 +353,27 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
               </div>
               <h2 className="mt-4 text-3xl leading-tight">{selectedRegion.name}</h2>
               <p className="mt-1 text-xs text-muted">{selectedRegion.geographicType}</p>
-              <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink/85">{selectedRegion.description}</p>
+              <p className="mt-2 text-[0.625rem] leading-relaxed text-muted">
+                Photo:{" "}
+                <a
+                  href={selectedRegion.media.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline text-ink/80"
+                >
+                  {selectedRegion.media.credit}
+                </a>{" "}
+                ·{" "}
+                <a
+                  href={selectedRegion.media.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline text-ink/80"
+                >
+                  {selectedRegion.media.licenseName}
+                </a>
+              </p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/85">{selectedRegion.description}</p>
 
               <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 text-sm">
                 <div>
@@ -393,8 +426,8 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
               {filterActive ? "Filtered locations" : "All World locations"}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              Each location links to a dedicated field guide with geography, climate, ecosystem processes, species,
-              adaptations, conservation and source references.
+              Each location links to a dedicated field guide with licensed real-world photography, geography, climate,
+              ecosystem processes, species, adaptations, conservation and source references.
             </p>
           </div>
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
@@ -410,47 +443,83 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                 <li key={region.slug}>
                   <article
                     className={cn(
-                      "flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors",
+                      "flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors",
                       selectedRegion?.slug === region.slug ? "border-leaf/60 bg-page" : "hover:border-leaf/40",
                     )}
                   >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: region.biomeColor }}
+                    <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-sunken">
+                      <Image
+                        src={region.media.src}
+                        alt={region.media.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                       />
-                      <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted">
-                        {region.biomeLabel}
-                      </span>
-                      {visited ? <Badge tone="moss">Visited</Badge> : null}
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                      <div className="absolute left-2 top-2 flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full"
+                            style={{ backgroundColor: region.biomeColor }}
+                          />
+                          {region.biomeLabel}
+                        </span>
+                        {visited ? (
+                          <span className="rounded-full bg-white/90 px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-deep">
+                            Visited
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="absolute bottom-1.5 right-2 max-w-[92%] truncate rounded bg-black/60 px-2 py-0.5 text-[0.5625rem] text-white/85 backdrop-blur-sm">
+                        Photo:{" "}
+                        <a
+                          href={region.media.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-white/40 underline-offset-2 hover:text-white"
+                        >
+                          {region.media.credit}
+                        </a>{" "}
+                        ·{" "}
+                        <a
+                          href={region.media.licenseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-white/40 underline-offset-2 hover:text-white"
+                        >
+                          {region.media.licenseName}
+                        </a>
+                      </p>
                     </div>
-                    <h3 className="mt-3 text-xl leading-tight">
-                      <Link href={`/world/${region.slug}`} prefetch={false} className="transition-colors hover:text-leaf">
-                        {region.name}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-xs text-muted">
-                      {region.continentLabel} · {formatCoordinates(region.latitude, region.longitude)}
-                    </p>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">{region.description}</p>
-                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">
-                      <Link
-                        href={`/world/${region.slug}`}
-                        prefetch={false}
-                        className="link-underline font-medium text-ink"
-                        aria-label={`Explore ${region.name}`}
-                      >
-                        Explore
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => previewOnMap(region.slug)}
-                        className="text-xs text-muted transition-colors hover:text-ink"
-                        aria-label={`Preview ${region.name} on the map`}
-                      >
-                        Preview on map
-                      </button>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="text-xl leading-tight">
+                        <Link href={`/world/${region.slug}`} prefetch={false} className="transition-colors hover:text-leaf">
+                          {region.name}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-xs text-muted">
+                        {region.continentLabel} · {formatCoordinates(region.latitude, region.longitude)}
+                      </p>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">{region.description}</p>
+                      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">
+                        <Link
+                          href={`/world/${region.slug}`}
+                          prefetch={false}
+                          className="link-underline font-medium text-ink"
+                          aria-label={`Explore ${region.name}`}
+                        >
+                          Explore
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => previewOnMap(region.slug)}
+                          className="text-xs text-muted transition-colors hover:text-ink"
+                          aria-label={`Preview ${region.name} on the map`}
+                        >
+                          Preview on map
+                        </button>
+                      </div>
                     </div>
                   </article>
                 </li>
