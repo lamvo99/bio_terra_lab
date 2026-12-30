@@ -10,6 +10,7 @@ import { Breadcrumbs } from "@/components/ui/navigation";
 import { getAllWorldSlugs, getWorldRegion, nearbyWorldRegions } from "@/content/world/regions";
 import { WORLD_RESOURCE_CATALOG, resolveRelatedResources } from "@/content/world/resources";
 import { biomeMeta, continentLabel, ecosystemLabel } from "@/content/world/taxonomy";
+import { buildRegionSeo } from "@/content/world/seo";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { formatCoordinates, formatLongitude } from "@/lib/world/geo";
 import { formatDate } from "@/lib/utils";
@@ -30,10 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!region) {
     return buildMetadata({ title: "World location not found", path: `/world/${slug}`, noIndex: true });
   }
-  const biome = biomeMeta(region.biome);
+  const seo = buildRegionSeo(region);
   return buildMetadata({
-    title: `${region.name} — ${biome.label} field guide`,
-    description: region.description,
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
     path: `/world/${slug}`,
     image: `${siteUrl}${region.media.src}`,
   });

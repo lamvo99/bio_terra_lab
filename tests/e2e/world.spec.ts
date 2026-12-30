@@ -209,6 +209,8 @@ test("region pages include biome-specific terrarium build guides and plant links
   await expect(haworthia).toHaveAttribute("href", "/plants/haworthia-cooperi");
   const substrate = guide.getByRole("link", { name: /Arid succulent mix/ }).first();
   await expect(substrate).toHaveAttribute("href", "/substrates/arid-succulent-mix");
+  const fullDesertGuide = guide.getByRole("link", { name: "Open the full desert terrarium guide" });
+  await expect(fullDesertGuide).toHaveAttribute("href", "/world/terrarium-guides/desert");
 
   for (const [slug, heading] of [
     ["amazon-rainforest", "Build a rainforest-inspired ecosystem at home"],
@@ -220,6 +222,73 @@ test("region pages include biome-specific terrarium build guides and plant links
     await expect(page.locator("#build-guide").getByRole("heading", { name: heading, exact: true })).toBeVisible();
     await expect(page.locator("#build-guide").getByText("Collect ethically, keep wildlife wild")).toBeVisible();
   }
+  await assertNoConsoleErrors();
+});
+
+test("biome terrarium guide landing pages expose SEO metadata, structured data and internal links", async ({ page }) => {
+  await open(page, "/world");
+  await expect(page.getByRole("heading", { name: "Terrarium guides by biome" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Tropical rainforest terrarium/ }).first()).toHaveAttribute(
+    "href",
+    "/world/terrarium-guides/tropical-rainforest",
+  );
+
+  await open(page, "/world/terrarium-guides");
+  await expect(page.getByRole("heading", { level: 1, name: "Terrarium guides by biome" })).toBeVisible();
+  await expect(page).toHaveTitle("Biome Terrarium Guides: Rainforest to Desert | BioTerraLab");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/world\/terrarium-guides$/);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /index, follow/);
+  await expect(page.locator("#biome-guides a[href^='/world/terrarium-guides/']")).toHaveCount(9);
+  const hubJson = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+    nodes.map((node) => JSON.parse(node.textContent || "{}")),
+  );
+  expect(hubJson.some((data) => data["@type"] === "ItemList" && data.numberOfItems === 9)).toBe(true);
+
+  await open(page, "/world/terrarium-guides/tropical-rainforest");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "How to build a tropical rainforest terrarium" }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle("Tropical Rainforest Terrarium: How to Build | BioTerraLab");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /tropical rainforest terrarium/i);
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /index, follow/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/world\/terrarium-guides\/tropical-rainforest$/,
+  );
+  const graph = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+    nodes.flatMap((node) => {
+      const data = JSON.parse(node.textContent || "{}");
+      return Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+    }),
+  );
+  const types = graph.map((item) => item["@type"]);
+  expect(types).toEqual(expect.arrayContaining(["Article", "HowTo", "BreadcrumbList"]));
+  expect(types).not.toContain("FAQPage");
+  const article = graph.find((item) => item["@type"] === "Article");
+  expect(article?.headline).toBe("How to build a tropical rainforest terrarium");
+  expect(article?.dateModified).toBe("2026-12-30");
+  const howTo = graph.find((item) => item["@type"] === "HowTo");
+  expect(howTo?.step?.length).toBeGreaterThanOrEqual(4);
+  await expect(page.getByRole("link", { name: "Open the Amazon Rainforest field guide" })).toHaveAttribute(
+    "href",
+    "/world/amazon-rainforest",
+  );
+  await expect(page.getByRole("link", { name: /Boston fern/ }).first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "What container is best for a tropical rainforest terrarium?" }),
+  ).toBeVisible();
+
+  await open(page, "/world/terrarium-guides/desert");
+  await expect(page).toHaveTitle("Desert Terrarium Guide: How to Build One | BioTerraLab");
+  await expect(page.getByRole("heading", { level: 1, name: "How to build a desert terrarium" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Use the Arid succulent mix recipe" })).toHaveAttribute(
+    "href",
+    "/substrates/arid-succulent-mix",
+  );
+  await expect(page.getByRole("link", { name: /Open the Sahara Desert field guide/ })).toHaveAttribute(
+    "href",
+    "/world/sahara-desert",
+  );
   await assertNoConsoleErrors();
 });
 

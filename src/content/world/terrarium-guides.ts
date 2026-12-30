@@ -799,6 +799,26 @@ export const REGION_TERRARIUM_NOTES: Record<string, string> = {
     "An Alpine-inspired indoor build should be open, bright, gritty and cool, with moss cushions between stones. Avoid sealed humid builds and never collect wild alpine plants.",
 };
 
+export interface TerrariumConditionRow {
+  key: "container" | "substrate" | "lighting" | "watering" | "humidity" | "airflow" | "temperature" | "cleanupCrew";
+  label: string;
+  value: string;
+}
+
+/** Condition rows shared by the regional build guide and the biome landing page. */
+export function getTerrariumConditions(guide: TerrariumGuide): TerrariumConditionRow[] {
+  return [
+    { key: "container", label: "Container & enclosure", value: guide.container },
+    { key: "substrate", label: "Substrate & drainage", value: guide.substrate },
+    { key: "lighting", label: "Light", value: guide.lighting },
+    { key: "watering", label: "Watering", value: guide.watering },
+    { key: "humidity", label: "Humidity", value: guide.humidity },
+    { key: "airflow", label: "Airflow", value: guide.airflow },
+    { key: "temperature", label: "Temperature", value: guide.temperature },
+    { key: "cleanupCrew", label: "Cleanup crew", value: guide.cleanupCrew },
+  ];
+}
+
 export function getTerrariumGuide(biome: WorldBiomeId): TerrariumGuide {
   return TERRARIUM_GUIDES[biome];
 }

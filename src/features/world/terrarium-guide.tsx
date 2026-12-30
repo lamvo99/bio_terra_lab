@@ -2,26 +2,23 @@ import Link from "next/link";
 import type { WorldRegion } from "@/types/world";
 import { Badge, Notice, SectionHeading } from "@/components/ui/primitives";
 import { WORLD_RESOURCE_CATALOG, resourceHref, resourceTitle } from "@/content/world/resources";
-import { getRegionTerrariumNote, getTerrariumGuide } from "@/content/world/terrarium-guides";
+import {
+  getRegionTerrariumNote,
+  getTerrariumConditions,
+  getTerrariumGuide,
+} from "@/content/world/terrarium-guides";
+import { BIOME_SEO, biomeGuidePath } from "@/content/world/seo";
 import { biomeMeta } from "@/content/world/taxonomy";
 
 export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
   const guide = getTerrariumGuide(region.biome);
   const note = getRegionTerrariumNote(region.slug);
   const biome = biomeMeta(region.biome);
+  const seo = BIOME_SEO[region.biome];
   const biomeLabel = biome.shortLabel.toLowerCase();
   const article = /^[aeiou]/i.test(biomeLabel) ? "an" : "a";
 
-  const conditionRows = [
-    { key: "container", label: "Container & enclosure", value: guide.container },
-    { key: "substrate", label: "Substrate & drainage", value: guide.substrate },
-    { key: "lighting", label: "Light", value: guide.lighting },
-    { key: "watering", label: "Watering", value: guide.watering },
-    { key: "humidity", label: "Humidity", value: guide.humidity },
-    { key: "airflow", label: "Airflow", value: guide.airflow },
-    { key: "temperature", label: "Temperature", value: guide.temperature },
-    { key: "cleanupCrew", label: "Cleanup crew", value: guide.cleanupCrew },
-  ];
+  const conditionRows = getTerrariumConditions(guide);
 
   const substrateValid = guide.substrateSlug ? Boolean(WORLD_RESOURCE_CATALOG.substrate[guide.substrateSlug]) : false;
   const linkGroups: { label: string; items: { label: string; href: string }[] }[] = [
@@ -87,6 +84,12 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
         {note ? <p className="mt-3 text-sm leading-relaxed text-ink/85">{note}</p> : null}
         <p className="mt-3 text-sm leading-relaxed text-muted">
           <span className="font-medium text-ink">Difficulty:</span> {guide.difficulty}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed">
+          <Link href={biomeGuidePath(region.biome)} prefetch={false} className="link-underline font-medium text-ink">
+            Open the full {seo.primaryKeyword} guide
+          </Link>{" "}
+          <span className="text-muted">for conditions, FAQs, regional builds and plant links.</span>
         </p>
       </div>
 

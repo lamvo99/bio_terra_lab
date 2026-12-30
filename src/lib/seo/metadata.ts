@@ -12,6 +12,7 @@ interface MetaInput {
   publishedTime?: string | null;
   modifiedTime?: string | null;
   authors?: string[];
+  keywords?: string[];
 }
 
 const FALLBACK_DESCRIPTION =
@@ -43,6 +44,7 @@ export function buildMetadata(input: MetaInput): Metadata {
   return {
     title,
     description,
+    ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords } : {}),
     alternates: { canonical },
     robots: input.noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {

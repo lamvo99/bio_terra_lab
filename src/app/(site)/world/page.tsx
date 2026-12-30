@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/primitives";
 import { WORLD_BIOMES, WORLD_CONTINENTS } from "@/content/world/taxonomy";
 import { worldCatalog, worldRegions } from "@/content/world/regions";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { BiomeGuideCards } from "@/features/world/biome-guide-cards";
 import { WorldActivities } from "@/features/world/world-activities";
 import { WorldExplorer } from "@/features/world/world-explorer";
 
@@ -84,6 +85,28 @@ export default function WorldPage() {
       </PageHeader>
 
       <WorldExplorer catalog={worldCatalog} />
+
+      <section aria-labelledby="biome-guides-heading" className="border-t border-line bg-sunken/30">
+        <div className="container-page py-12 md:py-16">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Build a biome at home</p>
+              <h2 id="biome-guides-heading" className="mt-3 text-3xl md:text-4xl">
+                Terrarium guides by biome
+              </h2>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+                Each World biome has a practical terrarium blueprint: a tropical rainforest terrarium, desert
+                terrarium, cloud forest terrarium, mossarium and more, with conditions, build steps and cultivated
+                plant links.
+              </p>
+            </div>
+            <ButtonLink href="/world/terrarium-guides" variant="secondary" prefetch={false}>
+              Explore all terrarium guides
+            </ButtonLink>
+          </div>
+          <BiomeGuideCards className="mt-8" />
+        </div>
+      </section>
 
       <section aria-labelledby="place-concepts-heading" className="border-t border-line bg-surface">
         <div className="container-page py-12 md:py-16">

@@ -3,6 +3,8 @@ import { sanityFetch } from "@/lib/sanity/fetch";
 import { sitemapQuery } from "@/sanity/lib/queries";
 import { siteUrl } from "@/sanity/env";
 import { worldRegions } from "@/content/world/regions";
+import { BIOME_SEO, WORLD_TERRARIUM_GUIDES_PATH, biomeGuidePath } from "@/content/world/seo";
+import { WORLD_BIOMES } from "@/content/world/taxonomy";
 
 interface SitemapRow {
   slug: string;
@@ -25,6 +27,7 @@ interface SitemapData {
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/world", priority: 0.9, changeFrequency: "weekly" },
+  { path: WORLD_TERRARIUM_GUIDES_PATH, priority: 0.9, changeFrequency: "weekly" },
   { path: "/world/journal", priority: 0.5, changeFrequency: "monthly" },
   { path: "/plants", priority: 0.9, changeFrequency: "weekly" },
   { path: "/moss", priority: 0.8, changeFrequency: "monthly" },
@@ -69,6 +72,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: region.updatedAt ? new Date(region.updatedAt) : undefined,
       changeFrequency: "monthly",
       priority: region.detailed ? 0.75 : 0.65,
+    });
+  }
+
+  for (const biome of WORLD_BIOMES) {
+    routes.push({
+      url: `${siteUrl}${biomeGuidePath(biome.id)}`,
+      lastModified: new Date(BIOME_SEO[biome.id].updatedAt),
+      changeFrequency: "monthly",
+      priority: 0.85,
     });
   }
 
