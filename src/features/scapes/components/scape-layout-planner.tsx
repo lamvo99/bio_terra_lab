@@ -133,7 +133,7 @@ function SettingNumber({
           onKeyDown={(event) => {
             if (event.key === "Enter") event.currentTarget.blur();
           }}
-          className="h-10 w-full rounded-md border border-line bg-surface px-3 pr-8 text-[0.875rem] text-ink outline-none focus:border-brand"
+          className="h-10 w-full rounded-[2px] border border-line bg-surface px-3 pr-8 text-[0.875rem] text-ink outline-none focus:border-brand"
         />
         <span className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-[0.6875rem] text-muted">{suffix}</span>
       </span>
@@ -615,7 +615,7 @@ export function ScapeLayoutPlanner({
 
   return (
     <div className="container-page py-6 md:py-8">
-      <div className="rounded-xl border border-line bg-surface p-3 shadow-soft">
+      <div className="rounded-[2px] border border-line bg-surface p-3">
         <div className="flex flex-wrap items-center gap-2">
           <label htmlFor="layout-name" className="sr-only">
             Scape name
@@ -628,7 +628,7 @@ export function ScapeLayoutPlanner({
             onBlur={() => {
               if (!planRef.current.settings.name.trim()) changeSettings({ name: "Untitled scape" });
             }}
-            className="h-10 min-w-[12rem] flex-1 rounded-md border border-line bg-page px-3 font-display text-lg text-ink outline-none focus:border-brand"
+            className="h-10 min-w-[12rem] flex-1 rounded-[2px] border border-line bg-page px-3 font-display text-lg text-ink outline-none focus:border-brand"
           />
           <span
             className={cn(
@@ -648,7 +648,7 @@ export function ScapeLayoutPlanner({
           <button
             type="button"
             onClick={() => setProjectsOpen(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[0.75rem] font-medium text-ink hover:bg-sunken"
+            className="inline-flex h-10 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-3 text-[0.75rem] font-medium text-ink hover:bg-sunken"
             aria-label={`My layouts (${library?.projects.length ?? 0})`}
           >
             <PlannerIcon name="layers" size={15} /> My layouts
@@ -657,11 +657,11 @@ export function ScapeLayoutPlanner({
           <button
             type="button"
             onClick={startNewLayout}
-            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[0.75rem] font-medium text-ink hover:bg-sunken"
+            className="inline-flex h-10 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-3 text-[0.75rem] font-medium text-ink hover:bg-sunken"
           >
             <PlannerIcon name="plus" size={15} /> New
           </button>
-          <div className="flex items-center gap-1 rounded-md border border-line bg-surface p-1">
+          <div className="flex items-center gap-1 rounded-[2px] border border-line bg-surface p-1">
             <button type="button" onClick={undo} disabled={pastRef.current.length === 0} aria-label="Undo" className="inline-flex h-8 w-8 items-center justify-center rounded text-ink hover:bg-sunken disabled:opacity-35">
               <PlannerIcon name="undo" size={15} />
             </button>
@@ -673,19 +673,19 @@ export function ScapeLayoutPlanner({
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">
-          <button type="button" onClick={() => downloadPlanJson(planRef.current)} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={() => downloadPlanJson(planRef.current)} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="download" size={14} /> Export JSON
           </button>
-          <button type="button" onClick={() => downloadPlanSvg(planRef.current, view, warnings.length)} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={() => downloadPlanSvg(planRef.current, view, warnings.length)} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="file" size={14} /> Export SVG
           </button>
-          <button type="button" onClick={() => importRef.current?.click()} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={() => importRef.current?.click()} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="upload" size={14} /> Import
           </button>
-          <button type="button" onClick={printPlan} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={printPlan} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="print" size={14} /> Print
           </button>
-          <button type="button" onClick={copyPlanSummary} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={copyPlanSummary} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2.5 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="copy" size={14} /> Copy JSON
           </button>
           <input
@@ -703,7 +703,7 @@ export function ScapeLayoutPlanner({
       </div>
 
       {notice ? (
-        <div className="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-lg rounded-lg border border-line bg-deep px-4 py-3 text-[0.8125rem] text-inverse shadow-lift md:bottom-6" role="status">
+        <div className="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-lg rounded-[2px] border border-line bg-deep px-4 py-3 text-[0.8125rem] text-inverse shadow-lift md:bottom-6" role="status">
           <div className="flex items-start gap-2">
             <PlannerIcon name="check" size={16} className="mt-0.5 shrink-0 text-chlorophyll" />
             <span className="flex-1">{notice}</span>
@@ -716,8 +716,8 @@ export function ScapeLayoutPlanner({
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="min-w-0">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">
-            <div className="flex items-center gap-1 rounded-md bg-sunken p-1" role="group" aria-label="Plan view">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-line bg-surface px-3 py-2">
+            <div className="flex items-center gap-1 rounded-[2px] bg-sunken p-1" role="group" aria-label="Plan view">
               <button type="button" aria-pressed={view === "top"} onClick={() => setView("top")} className={cn("inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-[0.75rem] font-medium", view === "top" ? "bg-brand text-inverse shadow-sm" : "text-muted hover:text-ink")}>
                 <PlannerIcon name="grid" size={14} /> Top
               </button>
@@ -732,7 +732,7 @@ export function ScapeLayoutPlanner({
                   value={gridStep}
                   onChange={(event) => setGridStep(Number(event.target.value) as PlannerGridStep)}
                   aria-label="Placement snap"
-                  className="h-8 rounded-md border border-line bg-surface px-1.5 text-[0.6875rem] text-ink outline-none focus:border-brand"
+                  className="h-8 rounded-[2px] border border-line bg-surface px-1.5 text-[0.6875rem] text-ink outline-none focus:border-brand"
                 >
                   <option value={1}>1 cm</option>
                   <option value={5}>5 cm</option>
@@ -744,7 +744,7 @@ export function ScapeLayoutPlanner({
                 Labels
               </label>
               {outOfBounds.length > 0 ? (
-                <button type="button" onClick={fitItems} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--danger)]/35 bg-[var(--danger)]/7 px-2 text-[0.6875rem] font-medium text-[var(--danger)] hover:bg-[var(--danger)]/12">
+                <button type="button" onClick={fitItems} className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-[var(--danger)]/35 bg-[var(--danger)]/7 px-2 text-[0.6875rem] font-medium text-[var(--danger)] hover:bg-[var(--danger)]/12">
                   <PlannerIcon name="center" size={13} /> Fit {outOfBounds.length}
                 </button>
               ) : null}
@@ -776,7 +776,7 @@ export function ScapeLayoutPlanner({
             />
           </div>
 
-          <div className="mt-3 rounded-xl border border-line bg-sunken/40 px-3 py-2 text-[0.6875rem] leading-relaxed text-muted">
+          <div className="mt-3 rounded-[2px] border border-line bg-sunken/40 px-3 py-2 text-[0.6875rem] leading-relaxed text-muted">
             <strong className="text-ink">Drag</strong> an object to move it. In section view, vertical drag changes its
             height. <strong className="text-ink">Arrow keys</strong> nudge by 1 cm (Shift: 5 cm).{" "}
             <strong className="text-ink">R</strong> rotates, <strong className="text-ink">+ / −</strong> scales,{" "}
@@ -785,7 +785,7 @@ export function ScapeLayoutPlanner({
         </div>
 
         <aside className="min-w-0">
-          <div className="rounded-xl border border-line bg-surface shadow-soft lg:sticky lg:top-[5.5rem] lg:max-h-[calc(100vh-7rem)] lg:overflow-hidden">
+          <div className="rounded-[2px] border border-line bg-surface lg:sticky lg:top-[5.5rem] lg:max-h-[calc(100vh-7rem)] lg:overflow-hidden">
             <div className="flex items-center gap-1 border-b border-line p-2" role="tablist" aria-label="Planner panel">
               {(
                 [
@@ -802,7 +802,7 @@ export function ScapeLayoutPlanner({
                   aria-selected={tab === value}
                   onClick={() => setTab(value)}
                   className={cn(
-                    "relative inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-md text-[0.6875rem] font-medium transition-colors",
+                    "relative inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-[2px] text-[0.6875rem] font-medium transition-colors",
                     tab === value ? "bg-sunken text-ink" : "text-muted hover:text-ink",
                   )}
                 >
@@ -860,7 +860,7 @@ export function ScapeLayoutPlanner({
                           applyPreset(event.target.value);
                           event.currentTarget.value = "";
                         }}
-                        className="mt-1.5 h-10 w-full rounded-md border border-line bg-surface px-2 text-[0.8125rem] text-ink outline-none focus:border-brand"
+                        className="mt-1.5 h-10 w-full rounded-[2px] border border-line bg-surface px-2 text-[0.8125rem] text-ink outline-none focus:border-brand"
                       >
                         <option value="">Choose a published scape preset…</option>
                         {presets.map((preset) => (
@@ -915,7 +915,7 @@ export function ScapeLayoutPlanner({
                     />
                   </Field>
 
-                  <div className="rounded-lg border border-line bg-sunken/35 p-3">
+                  <div className="rounded-[2px] border border-line bg-sunken/35 p-3">
                     <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">Selected plant groups</p>
                     <p className="mt-1 text-[0.75rem] leading-relaxed text-ink">
                       {plantGroups.length > 0 ? plantGroups.join(", ") : "No plants yet."}
@@ -923,10 +923,10 @@ export function ScapeLayoutPlanner({
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={fitItems} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[0.75rem] text-ink hover:bg-sunken">
+                    <button type="button" onClick={fitItems} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-3 text-[0.75rem] text-ink hover:bg-sunken">
                       <PlannerIcon name="center" size={14} /> Fit objects
                     </button>
-                    <button type="button" onClick={clearLayout} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--danger)]/30 bg-[var(--danger)]/7 px-3 text-[0.75rem] text-[var(--danger)] hover:bg-[var(--danger)]/12">
+                    <button type="button" onClick={clearLayout} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-[var(--danger)]/30 bg-[var(--danger)]/7 px-3 text-[0.75rem] text-[var(--danger)] hover:bg-[var(--danger)]/12">
                       <PlannerIcon name="trash" size={14} /> Clear layout
                     </button>
                   </div>
@@ -950,7 +950,7 @@ export function ScapeLayoutPlanner({
                     {substrate ? (
                       <div className="mt-3">
                         <p className="text-[0.6875rem] font-medium text-ink">Substrate quantities, 10% waste</p>
-                        <ul className="mt-1 divide-y divide-line rounded-md border border-line bg-surface">
+                        <ul className="mt-1 divide-y divide-line rounded-[2px] border border-line bg-surface">
                           {substrate.lines.map((line) => (
                             <li key={line.id} className="flex justify-between gap-3 px-2.5 py-1.5 text-[0.6875rem]">
                               <span className="text-ink">{line.name}</span>
@@ -981,7 +981,7 @@ export function ScapeLayoutPlanner({
                     </p>
                   </div>
 
-                  <div className="rounded-lg border border-line bg-sunken/35 p-3">
+                  <div className="rounded-[2px] border border-line bg-sunken/35 p-3">
                     <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">Compatibility snapshot</p>
                     <dl className="mt-2 space-y-1.5 text-[0.75rem]">
                       <div className="flex justify-between gap-3">
@@ -1022,7 +1022,7 @@ export function ScapeLayoutPlanner({
                   </div>
 
                   {alertWarnings.length === 0 ? (
-                    <div className="rounded-lg border border-leaf/25 bg-leaf/8 p-3 text-[0.75rem] leading-relaxed text-ink">
+                    <div className="rounded-[2px] border border-leaf/25 bg-leaf/8 p-3 text-[0.75rem] leading-relaxed text-ink">
                       <p className="flex items-center gap-1.5 font-medium"><PlannerIcon name="check" size={15} className="text-leaf" /> No blocking spatial conflicts detected</p>
                       <p className="mt-1 text-muted">Still check climate, substrate chemistry, drainage, access and the real dimensions of every object.</p>
                     </div>
@@ -1031,7 +1031,7 @@ export function ScapeLayoutPlanner({
                   {warnings.length > 0 ? (
                     <ul className="space-y-2">
                       {warnings.map((warning) => (
-                        <li key={warning.id} className="rounded-lg border border-line bg-surface p-2.5">
+                        <li key={warning.id} className="rounded-[2px] border border-line bg-surface p-2.5">
                           <div className="flex items-start gap-2">
                             <span className={cn("mt-1 h-2 w-2 shrink-0 rounded-full", warning.severity === "danger" ? "bg-[var(--danger)]" : warning.severity === "warning" ? "bg-[var(--warning)]" : "bg-leaf")} />
                             <div className="min-w-0 flex-1">
@@ -1058,7 +1058,7 @@ export function ScapeLayoutPlanner({
                   {plan.items.some((item) => item.source === "plant") ? (
                     <div>
                       <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Plant list</p>
-                      <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
+                      <ul className="mt-2 divide-y divide-line rounded-[2px] border border-line bg-surface">
                         {groupItems(plan.items)
                           .filter((entry) => entry.source === "plant")
                           .map((entry) => {
@@ -1081,7 +1081,7 @@ export function ScapeLayoutPlanner({
                     </div>
                   ) : null}
 
-                  <div className="rounded-lg border border-line bg-page p-3 text-[0.6875rem] leading-relaxed text-muted">
+                  <div className="rounded-[2px] border border-line bg-page p-3 text-[0.6875rem] leading-relaxed text-muted">
                     <p className="font-medium text-ink">What this check does not do</p>
                     <p className="mt-1">It does not simulate temperature, humidity, airflow, UV, substrate chemistry, load-bearing or animal welfare. It does not prove a plant will thrive. Confirm every species record and measure the real materials before buying.</p>
                   </div>
@@ -1094,19 +1094,19 @@ export function ScapeLayoutPlanner({
 
       {projectsOpen ? (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-deep/45 p-3 sm:items-center" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setProjectsOpen(false); }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="projects-title" className="w-full max-w-2xl overflow-hidden rounded-xl border border-line bg-surface shadow-lift">
+          <div role="dialog" aria-modal="true" aria-labelledby="projects-title" className="w-full max-w-2xl overflow-hidden rounded-[2px] border border-line bg-surface shadow-lift">
             <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
               <div>
                 <h2 id="projects-title" className="font-display text-xl text-ink">My layouts</h2>
                 <p className="mt-0.5 text-[0.6875rem] text-muted">Saved in this browser, {library?.projects.length ?? 0}/{MAX_PROJECTS}</p>
               </div>
-              <button ref={dialogCloseRef} type="button" onClick={() => setProjectsOpen(false)} aria-label="Close layouts" className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink hover:bg-sunken">
+              <button ref={dialogCloseRef} type="button" onClick={() => setProjectsOpen(false)} aria-label="Close layouts" className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-line bg-surface text-ink hover:bg-sunken">
                 <PlannerIcon name="close" size={16} />
               </button>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-3">
               {library?.projects.map((project) => (
-                <div key={project.id} className={cn("mb-2 flex flex-wrap items-center gap-2 rounded-lg border p-3", project.id === library.activeId ? "border-leaf/45 bg-leaf/6" : "border-line bg-surface")}>
+                <div key={project.id} className={cn("mb-2 flex flex-wrap items-center gap-2 rounded-[2px] border p-3", project.id === library.activeId ? "border-leaf/45 bg-leaf/6" : "border-line bg-surface")}>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display text-[1rem] text-ink">{project.name}</p>
                     <p className="mt-0.5 text-[0.625rem] text-muted">
@@ -1115,13 +1115,13 @@ export function ScapeLayoutPlanner({
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    <button type="button" onClick={() => openProject(project.id)} className="inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-[0.6875rem] text-ink hover:bg-sunken">
+                    <button type="button" onClick={() => openProject(project.id)} className="inline-flex h-8 items-center rounded-[2px] border border-line bg-surface px-2.5 text-[0.6875rem] text-ink hover:bg-sunken">
                       Open
                     </button>
-                    <button type="button" onClick={() => duplicateLayout(project.id)} className="inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-[0.6875rem] text-ink hover:bg-sunken">
+                    <button type="button" onClick={() => duplicateLayout(project.id)} className="inline-flex h-8 items-center rounded-[2px] border border-line bg-surface px-2.5 text-[0.6875rem] text-ink hover:bg-sunken">
                       Copy
                     </button>
-                    <button type="button" onClick={() => removeLayout(project.id)} disabled={library.projects.length <= 1} className="inline-flex h-8 items-center rounded-md border border-[var(--danger)]/25 bg-[var(--danger)]/7 px-2.5 text-[0.6875rem] text-[var(--danger)] hover:bg-[var(--danger)]/12 disabled:cursor-not-allowed disabled:opacity-40">
+                    <button type="button" onClick={() => removeLayout(project.id)} disabled={library.projects.length <= 1} className="inline-flex h-8 items-center rounded-[2px] border border-[var(--danger)]/25 bg-[var(--danger)]/7 px-2.5 text-[0.6875rem] text-[var(--danger)] hover:bg-[var(--danger)]/12 disabled:cursor-not-allowed disabled:opacity-40">
                       Delete
                     </button>
                   </div>
@@ -1130,7 +1130,7 @@ export function ScapeLayoutPlanner({
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
               <p className="text-[0.625rem] leading-relaxed text-muted">Export important layouts as JSON. Clearing browser storage removes local drafts.</p>
-              <button type="button" onClick={startNewLayout} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-brand px-3 text-[0.75rem] font-medium text-inverse hover:bg-deep">
+              <button type="button" onClick={startNewLayout} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[2px] bg-brand px-3 text-[0.75rem] font-medium text-inverse hover:bg-deep">
                 <PlannerIcon name="plus" size={14} /> New layout
               </button>
             </div>

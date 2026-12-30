@@ -60,7 +60,7 @@ function SpeciesCard({ species }: { species: WorldSpecies }) {
     ? WORLD_RESOURCE_CATALOG.plant[species.relatedPlantSlug]
     : undefined;
   return (
-    <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-5">
+    <article className="flex h-full flex-col rounded-[2px] border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={species.group === "flora" ? "moss" : "earth"}>
           {species.group === "flora" ? "Flora" : "Fauna"}
@@ -109,7 +109,7 @@ function ConservationLists({ region }: { region: WorldRegion }) {
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {lists.map((list) => (
-        <div key={list.title} className="rounded-xl border border-line bg-surface p-5">
+        <div key={list.title} className="rounded-[2px] border border-line bg-surface p-5">
           <h3 className="font-display text-xl text-ink">{list.title}</h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink/80">
             {list.items.map((item) => (
@@ -184,28 +184,28 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#08140f]/95 via-[#08140f]/82 to-[#08140f]/45"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#16201d]/95 via-[#16201d]/82 to-[#16201d]/45"
         />
         <div className="container-page py-10 md:py-16">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:items-end">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white backdrop-blur-sm">
+                <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white">
                   {biome.label}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90 backdrop-blur-sm">
+                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90">
                   {continent}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90 backdrop-blur-sm">
+                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90">
                   {region.geographicType}
                 </span>
                 {region.detailed ? (
-                  <span className="inline-flex items-center rounded-full border border-[#e0b45f]/50 bg-[#e0b45f]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#f4dfb4] backdrop-blur-sm">
+                  <span className="inline-flex items-center rounded-full border border-[#e0b45f]/50 bg-[#e0b45f]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#f4dfb4]">
                     Detailed field guide
                   </span>
                 ) : null}
                 {region.featured ? (
-                  <span className="inline-flex items-center rounded-full border border-[#b7e08a]/50 bg-[#b7e08a]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#e4f6ce] backdrop-blur-sm">
+                  <span className="inline-flex items-center rounded-full border border-[#b7e08a]/50 bg-[#b7e08a]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#e4f6ce]">
                     Featured
                   </span>
                 ) : null}
@@ -227,7 +227,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
             </div>
 
             <aside
-              className="rounded-xl border border-white/20 bg-surface/95 p-5 text-ink shadow-[var(--shadow-lift)] backdrop-blur-md"
+              className="rounded-[2px] border border-white/20 bg-surface/95 p-5 text-ink"
               aria-label="Region summary"
             >
               <p className="eyebrow">Field sheet</p>
@@ -383,7 +383,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
               <DetailFact label="Nutrient cycles" text={region.ecosystem.nutrientCycles} />
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-line bg-surface p-5">
+              <div className="rounded-[2px] border border-line bg-surface p-5">
                 <h3 className="font-display text-xl text-ink">Microhabitats</h3>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
                   {region.ecosystem.microhabitats.map((habitat) => (
@@ -393,7 +393,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border border-line bg-surface p-5">
+              <div className="rounded-[2px] border border-line bg-surface p-5">
                 <h3 className="font-display text-xl text-ink">Ecological interactions</h3>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink/80">
                   {region.ecosystem.interactions.map((interaction) => (
@@ -443,7 +443,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
             />
             <ol className="mt-6 grid gap-4 md:grid-cols-2">
               {region.adaptations.map((adaptation, index) => (
-                <li key={adaptation.title} className="rounded-xl border border-line bg-surface p-5">
+                <li key={adaptation.title} className="rounded-[2px] border border-line bg-surface p-5">
                   <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-warm">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -476,7 +476,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                 <h3 className="font-display text-2xl text-ink">Conservation initiatives and protected areas</h3>
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   {region.conservation.initiatives.map((initiative) => (
-                    <article key={initiative.name} className="rounded-xl border border-line bg-surface p-5">
+                    <article key={initiative.name} className="rounded-[2px] border border-line bg-surface p-5">
                       <h4 className="font-display text-xl leading-tight text-ink">{initiative.name}</h4>
                       <p className="mt-2 text-sm leading-relaxed text-ink/80">{initiative.detail}</p>
                       {initiative.url ? (
@@ -543,7 +543,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                     key={`${resource.type}-${resource.slug}`}
                     href={resource.href}
                     prefetch={false}
-                    className="group rounded-xl border border-line bg-surface p-4 transition-colors hover:border-leaf/50 hover:bg-page"
+                    className="group rounded-[2px] border border-line bg-surface p-4 transition-colors hover:border-leaf/50 hover:bg-page"
                   >
                     <span className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">
                       {resource.typeLabel}
@@ -566,7 +566,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                 <h3 className="font-display text-2xl text-ink">Nearby World locations</h3>
                 <div className="mt-4 grid gap-4 md:grid-cols-3">
                   {relatedRegions.map((neighbor) => (
-                    <article key={neighbor.slug} className="flex h-full flex-col rounded-xl border border-line bg-surface p-5">
+                    <article key={neighbor.slug} className="flex h-full flex-col rounded-[2px] border border-line bg-surface p-5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           aria-hidden="true"

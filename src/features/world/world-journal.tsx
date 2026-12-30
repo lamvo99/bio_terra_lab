@@ -110,7 +110,7 @@ export function WorldJournal() {
             </p>
           </Notice>
 
-          <section aria-labelledby="journal-biomes-heading" className="rounded-xl border border-line bg-surface p-5">
+          <section aria-labelledby="journal-biomes-heading" className="rounded-[2px] border border-line bg-surface p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="eyebrow">Ecosystems explored</p>
@@ -126,7 +126,7 @@ export function WorldJournal() {
               <>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {exploredBiomes.map((biome) => (
-                    <li key={biome.id} className="rounded-lg border border-line bg-page/60 px-4 py-3">
+                    <li key={biome.id} className="rounded-[2px] border border-line bg-page/60 px-4 py-3">
                       <div className="flex items-center gap-2.5">
                         <span
                           aria-hidden="true"
@@ -190,7 +190,7 @@ export function WorldJournal() {
             <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {visitedRegions.map((region) => (
                 <li key={region.slug}>
-                  <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-5">
+                  <article className="flex h-full flex-col rounded-[2px] border border-line bg-surface p-5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         aria-hidden="true"
@@ -258,7 +258,7 @@ export function WorldJournal() {
             <ul className="mt-5 grid gap-4 md:grid-cols-2">
               {discoveredSpecies.map((species) => (
                 <li key={species.key}>
-                  <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-5">
+                  <article className="flex h-full flex-col rounded-[2px] border border-line bg-surface p-5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full border border-line bg-page px-2.5 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-muted">
                         {species.group === "flora" ? "Flora" : "Fauna"}
@@ -322,7 +322,7 @@ export function WorldJournal() {
             <ul className="mt-5 grid gap-4 md:grid-cols-2">
               {collectedNotes.map((note) => (
                 <li key={note.key}>
-                  <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-5">
+                  <article className="flex h-full flex-col rounded-[2px] border border-line bg-surface p-5">
                     <div className="flex flex-wrap items-center gap-2">
                       {note.layer ? (
                         <span className="rounded-full border border-line bg-page px-2.5 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-muted">

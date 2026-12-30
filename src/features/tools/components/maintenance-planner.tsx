@@ -166,7 +166,7 @@ export function MaintenancePlanner() {
                 type="date"
                 value={form.setupDate}
                 onChange={(event) => setForm((current) => ({ ...current, setupDate: event.target.value }))}
-                className="h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
+                className="h-11 w-full rounded-[2px] border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
               />
             </Field>
             <Field label="Time available" htmlFor="preference">
@@ -204,7 +204,7 @@ export function MaintenancePlanner() {
             <button
               type="button"
               onClick={printPlan}
-              className="shrink-0 rounded-md border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
+              className="shrink-0 rounded-[2px] border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
             >
               Print plan
             </button>
@@ -212,7 +212,7 @@ export function MaintenancePlanner() {
 
           <ol className="space-y-2">
             {result.tasks.map((task) => (
-              <li key={task.id} className="rounded-md border border-line bg-surface px-3.5 py-3">
+              <li key={task.id} className="rounded-[2px] border border-line bg-surface px-3.5 py-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-[0.875rem] font-medium text-ink">{task.title}</span>
                   <span className="text-[0.6875rem] text-muted">next {formatDate(task.nextDate)}</span>
@@ -254,7 +254,7 @@ export function MaintenancePlanner() {
                   type="date"
                   value={entry.date}
                   onChange={(event) => setEntry((current) => ({ ...current, date: event.target.value }))}
-                  className="h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
+                  className="h-11 w-full rounded-[2px] border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
                 />
               </Field>
               <Field label="Humidity % (optional)" htmlFor="journal-humidity">
@@ -265,7 +265,7 @@ export function MaintenancePlanner() {
                   max={100}
                   value={entry.humidity}
                   onChange={(event) => setEntry((current) => ({ ...current, humidity: event.target.value }))}
-                  className="h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
+                  className="h-11 w-full rounded-[2px] border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-brand"
                 />
               </Field>
             </div>
@@ -276,7 +276,7 @@ export function MaintenancePlanner() {
                 rows={2}
                 value={entry.note}
                 onChange={(event) => setEntry((current) => ({ ...current, note: event.target.value }))}
-                className="w-full rounded-md border border-line bg-surface px-3 py-2 text-[0.875rem] outline-none focus:border-brand"
+                className="w-full rounded-[2px] border border-line bg-surface px-3 py-2 text-[0.875rem] outline-none focus:border-brand"
               />
             </Field>
 
@@ -284,7 +284,7 @@ export function MaintenancePlanner() {
               type="button"
               onClick={saveEntry}
               disabled={!entry.note.trim()}
-              className="mt-3 rounded-md bg-brand px-3.5 py-2 text-[0.75rem] font-medium text-inverse transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+              className="mt-3 rounded-[2px] bg-brand px-3.5 py-2 text-[0.75rem] font-medium text-inverse transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
             >
               Save check-in
             </button>
@@ -292,7 +292,7 @@ export function MaintenancePlanner() {
             {journal.length > 0 ? (
               <ul className="mt-4 space-y-2">
                 {journal.map((item) => (
-                  <li key={item.id} className="rounded-md border border-line bg-surface px-3 py-2.5">
+                  <li key={item.id} className="rounded-[2px] border border-line bg-surface px-3 py-2.5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted">

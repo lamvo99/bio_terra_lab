@@ -84,7 +84,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
                       <Link
                         href={link.href}
                         prefetch={false}
-                        className="font-sans text-[13px] text-inverse/75 transition-colors hover:text-inverse"
+                        className="inline-flex min-h-6 items-center font-sans text-[13px] text-inverse/75 transition-colors hover:text-inverse"
                       >
                         {link.label}
                       </Link>
@@ -98,12 +98,12 @@ export function SiteFooter({ settings }: { settings?: SiteSettings | null }) {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-inverse/20 pt-6 font-sans text-[12px] text-inverse/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} BioTerraLab. Educational content, not professional advice.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span>Editorial confidence levels are shown on every technical record.</span>
-            <Link href="/editorial-policy" className="hover:text-inverse">
+            <Link href="/editorial-policy" className="inline-flex min-h-6 items-center hover:text-inverse">
               How we work
             </Link>
-            <a href="/feed.xml" className="hover:text-inverse">
+            <a href="/feed.xml" className="inline-flex min-h-6 items-center hover:text-inverse">
               RSS
             </a>
           </div>

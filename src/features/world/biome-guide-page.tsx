@@ -144,19 +144,19 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#08140f]/95 via-[#08140f]/85 to-[#08140f]/55"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#16201d]/95 via-[#16201d]/85 to-[#16201d]/55"
         />
         <div className="container-page py-10 md:py-16">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:items-end">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white backdrop-blur-sm">
+                <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white">
                   {meta.label}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90 backdrop-blur-sm">
+                <span className="inline-flex items-center rounded-full border border-white/20 bg-black/20 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-white/90">
                   Terrarium guide
                 </span>
-                <span className="inline-flex items-center rounded-full border border-[#b7e08a]/50 bg-[#b7e08a]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#e4f6ce] backdrop-blur-sm">
+                <span className="inline-flex items-center rounded-full border border-[#b7e08a]/50 bg-[#b7e08a]/15 px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide text-[#e4f6ce]">
                   Updated {formatDate(seo.updatedAt)}
                 </span>
               </div>
@@ -173,7 +173,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
             </div>
 
             <aside
-              className="rounded-xl border border-white/20 bg-surface/95 p-5 text-ink shadow-[var(--shadow-lift)] backdrop-blur-md"
+              className="rounded-[2px] border border-white/20 bg-surface/95 p-5 text-ink"
               aria-label="Guide summary"
             >
               <p className="eyebrow">Guide sheet</p>
@@ -241,7 +241,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
         />
         <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {conditions.map((row) => (
-            <div key={row.key} className="rounded-xl border border-line bg-surface p-5">
+            <div key={row.key} className="rounded-[2px] border border-line bg-surface p-5">
               <dt className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">{row.label}</dt>
               <dd className="mt-2 text-sm leading-relaxed text-ink/85">
                 {row.value}
@@ -276,7 +276,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
             <li
               key={step.title}
               id={`build-step-${index + 1}`}
-              className="scroll-mt-24 rounded-xl border border-line bg-surface p-5"
+              className="scroll-mt-24 rounded-[2px] border border-line bg-surface p-5"
             >
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sunken font-mono text-[0.5625rem] text-ink">
@@ -304,7 +304,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
                 key={pick.slug}
                 href={pick.href}
                 prefetch={false}
-                className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-leaf/50 hover:bg-page"
+                className="group flex h-full flex-col rounded-[2px] border border-line bg-surface p-5 transition-colors hover:border-leaf/50 hover:bg-page"
               >
                 <span className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">Plant profile</span>
                 <span className="mt-2 font-display text-xl leading-tight text-ink transition-colors group-hover:text-leaf">
@@ -339,7 +339,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
         aria-labelledby="mistakes-heading"
       >
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-[2px] border border-line bg-surface p-5">
             <SectionHeading
               id="mistakes-heading"
               eyebrow="Avoid these"
@@ -361,7 +361,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-[2px] border border-line bg-surface p-5">
             <SectionHeading
               eyebrow="Continue with BioTerraLab"
               title="Recipes, formats and detailed guides"
@@ -404,7 +404,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
             return (
               <article
                 key={region.slug}
-                className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface"
+                className="flex h-full flex-col overflow-hidden rounded-[2px] border border-line bg-surface"
               >
                 <div className="relative aspect-[16/10] bg-sunken">
                   <Image
@@ -464,7 +464,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
         />
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {seo.faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-line bg-surface p-5">
+            <div key={faq.question} className="rounded-[2px] border border-line bg-surface p-5">
               <h3 className="font-display text-xl leading-snug text-ink">{faq.question}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/80">{faq.answer}</p>
             </div>
@@ -473,7 +473,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
       </section>
 
       <section className="container-page pt-12 md:pt-16">
-        <div className="rounded-xl border border-leaf/30 bg-sunken/55 p-6 md:flex md:items-center md:justify-between md:gap-8">
+        <div className="rounded-[2px] border border-leaf/30 bg-sunken/55 p-6 md:flex md:items-center md:justify-between md:gap-8">
           <div className="max-w-2xl">
             <p className="eyebrow">Keep exploring</p>
             <h2 className="mt-3 text-2xl md:text-3xl">Start from a real place, then build your own</h2>

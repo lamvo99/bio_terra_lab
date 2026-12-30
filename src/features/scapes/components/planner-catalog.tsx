@@ -57,14 +57,14 @@ export function PlannerCatalog({
   return (
     <div className="flex min-h-0 flex-col">
       <div className="border-b border-line pb-3">
-        <div className="flex gap-1 rounded-lg bg-sunken p-1" role="tablist" aria-label="Catalog type">
+        <div className="flex gap-1 rounded-[2px] bg-sunken p-1" role="tablist" aria-label="Catalog type">
           <button
             type="button"
             role="tab"
             aria-selected={tab === "plants"}
             onClick={() => setTab("plants")}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[0.75rem] font-medium transition-colors",
+              "flex flex-1 items-center justify-center gap-1.5 rounded-[2px] px-2 py-1.5 text-[0.75rem] font-medium transition-colors",
               tab === "plants" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink",
             )}
           >
@@ -76,7 +76,7 @@ export function PlannerCatalog({
             aria-selected={tab === "hardscape"}
             onClick={() => setTab("hardscape")}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[0.75rem] font-medium transition-colors",
+              "flex flex-1 items-center justify-center gap-1.5 rounded-[2px] px-2 py-1.5 text-[0.75rem] font-medium transition-colors",
               tab === "hardscape" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink",
             )}
           >
@@ -92,7 +92,7 @@ export function PlannerCatalog({
             onChange={(event) => setSearch(event.target.value)}
             placeholder={tab === "plants" ? "Search plants or groups…" : "Search hardscape…"}
             aria-label="Search the planning catalog"
-            className="h-10 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-[0.8125rem] text-ink outline-none focus:border-brand"
+            className="h-10 w-full rounded-[2px] border border-line bg-surface pl-9 pr-3 text-[0.8125rem] text-ink outline-none focus:border-brand"
           />
         </div>
 
@@ -103,7 +103,7 @@ export function PlannerCatalog({
               <select
                 value={group}
                 onChange={(event) => setGroup(event.target.value)}
-                className="h-9 w-full rounded-md border border-line bg-surface px-2 text-[0.75rem] text-ink outline-none focus:border-brand"
+                className="h-9 w-full rounded-[2px] border border-line bg-surface px-2 text-[0.75rem] text-ink outline-none focus:border-brand"
               >
                 {PLANT_GROUP_FILTERS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -117,7 +117,7 @@ export function PlannerCatalog({
               <select
                 value={light}
                 onChange={(event) => setLight(event.target.value)}
-                className="h-9 w-full rounded-md border border-line bg-surface px-2 text-[0.75rem] text-ink outline-none focus:border-brand"
+                className="h-9 w-full rounded-[2px] border border-line bg-surface px-2 text-[0.75rem] text-ink outline-none focus:border-brand"
               >
                 <option value="all">Any light</option>
                 <option value="low">Low light</option>
@@ -152,7 +152,7 @@ export function PlannerCatalog({
       <div className="max-h-[28rem] min-h-0 flex-1 overflow-y-auto py-3 pr-1 lg:max-h-none">
         {tab === "plants" ? (
           filtered.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-line px-4 py-8 text-center text-[0.8125rem] text-muted">
+            <div className="rounded-[2px] border border-dashed border-line px-4 py-8 text-center text-[0.8125rem] text-muted">
               No plants match these filters. Try a broader group or clear the search.
             </div>
           ) : (
@@ -163,9 +163,9 @@ export function PlannerCatalog({
                     ? `recorded ${formatMeasurement(plant.spreadCm)} × ${formatMeasurement(plant.heightCm)} cm`
                     : "recorded size incomplete";
                 return (
-                  <li key={plant.id} className="rounded-lg border border-line bg-surface p-2.5 transition-colors hover:border-leaf/40">
+                  <li key={plant.id} className="rounded-[2px] border border-line bg-surface p-2.5 transition-colors hover:border-leaf/40">
                     <div className="flex gap-2.5">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-sunken">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[2px] border border-line bg-sunken">
                         {plant.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={plant.image} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -190,7 +190,7 @@ export function PlannerCatalog({
                         disabled={full}
                         onClick={() => onAddPlant(plant)}
                         aria-label={`Add ${plant.title} to layout`}
-                        className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-leaf hover:bg-leaf/10 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-line bg-surface text-ink transition-colors hover:border-leaf hover:bg-leaf/10 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <PlannerIcon name="plus" size={15} />
                       </button>
@@ -206,9 +206,9 @@ export function PlannerCatalog({
               const needle = search.trim().toLowerCase();
               return !needle || item.title.toLowerCase().includes(needle) || item.description.toLowerCase().includes(needle);
             }).map((item) => (
-              <li key={item.id} className="rounded-lg border border-line bg-surface p-2.5 transition-colors hover:border-warm/45">
+              <li key={item.id} className="rounded-[2px] border border-line bg-surface p-2.5 transition-colors hover:border-warm/45">
                 <div className="flex gap-2.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-line bg-[color-mix(in_oklab,var(--warm)_12%,var(--surface))] text-warm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[2px] border border-line bg-[color-mix(in_oklab,var(--warm)_12%,var(--surface))] text-warm">
                     <PlannerIcon name={hardscapeIcon(item)} size={22} />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -223,7 +223,7 @@ export function PlannerCatalog({
                     disabled={full}
                     onClick={() => onAddHardscape(item.id)}
                     aria-label={`Add ${item.title} to layout`}
-                    className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-warm hover:bg-warm/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-line bg-surface text-ink transition-colors hover:border-warm hover:bg-warm/10 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <PlannerIcon name="plus" size={15} />
                   </button>

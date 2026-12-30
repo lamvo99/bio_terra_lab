@@ -1815,7 +1815,7 @@ export function Region3DScene(props: Region3DProps) {
 
   return (
     <div ref={mountRef} className="space-y-3">
-      <div className="relative overflow-hidden rounded-xl border border-line bg-deep shadow-[var(--shadow-soft)]">
+      <div className="relative overflow-hidden rounded-[2px] border border-line bg-deep shadow-[var(--)]">
         <div
           ref={containerRef}
           role="group"
@@ -1839,7 +1839,7 @@ export function Region3DScene(props: Region3DProps) {
           {status !== "failed" ? (
             <>
               <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 p-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-white">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#b7e08a]" />
                   3D ecosystem model
                 </span>
@@ -1848,14 +1848,14 @@ export function Region3DScene(props: Region3DProps) {
                     type="button"
                     onClick={toggleAutoRotate}
                     aria-pressed={autoRotate}
-                    className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:bg-black/65"
+                    className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white transition-colors hover:bg-black/65"
                   >
                     {autoRotate ? "Pause orbit" : "Auto orbit"}
                   </button>
                   <button
                     type="button"
                     onClick={() => apiRef.current?.resetView()}
-                    className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:bg-black/65"
+                    className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white transition-colors hover:bg-black/65"
                   >
                     Reset view
                   </button>

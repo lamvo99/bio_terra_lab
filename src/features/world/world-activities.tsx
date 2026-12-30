@@ -104,7 +104,7 @@ function BiomeQuiz({ catalog }: { catalog: WorldCatalog }) {
 
   if (finished) {
     return (
-      <div className="flex h-full flex-col justify-center rounded-xl border border-line bg-page/60 p-6 text-center">
+      <div className="flex h-full flex-col justify-center rounded-[2px] border border-line bg-page/60 p-6 text-center">
         <p className="eyebrow justify-center">Quiz complete</p>
         <p className="mt-3 font-display text-4xl text-ink">
           {score} / {questions.length}
@@ -146,7 +146,7 @@ function BiomeQuiz({ catalog }: { catalog: WorldCatalog }) {
               disabled={answered}
               aria-pressed={chosen}
               className={cn(
-                "flex items-center justify-between gap-2 rounded-lg border px-3.5 py-3 text-left text-sm transition-colors disabled:cursor-default",
+                "flex items-center justify-between gap-2 rounded-[2px] border px-3.5 py-3 text-left text-sm transition-colors disabled:cursor-default",
                 !answered && "border-line bg-surface text-ink hover:border-leaf/50 hover:bg-sunken",
                 answered && isCorrectOption && "border-leaf bg-leaf/15 text-ink",
                 answered && chosen && !isCorrectOption && "border-danger/60 bg-danger/10 text-ink",
@@ -161,7 +161,7 @@ function BiomeQuiz({ catalog }: { catalog: WorldCatalog }) {
         })}
       </div>
       {answered ? (
-        <div className="mt-4 rounded-lg border border-line bg-sunken/70 p-4" aria-live="polite">
+        <div className="mt-4 rounded-[2px] border border-line bg-sunken/70 p-4" aria-live="polite">
           <p className="text-sm font-medium text-ink">
             {isCorrect ? "Correct." : `Not quite — ${question.name} is classified as ${correctMeta.label}.`}
           </p>
@@ -186,7 +186,7 @@ function ClimateComparison({ catalog }: { catalog: WorldCatalog }) {
   const regionB = catalog.regions.find((region) => region.slug === slugB) ?? catalog.regions[0]!;
 
   const selectClass =
-    "mt-1.5 h-10 w-full rounded-lg border border-line bg-page px-3 text-sm text-ink focus:border-leaf focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30";
+    "mt-1.5 h-10 w-full rounded-[2px] border border-line bg-page px-3 text-sm text-ink focus:border-leaf focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30";
 
   return (
     <div>
@@ -215,7 +215,7 @@ function ClimateComparison({ catalog }: { catalog: WorldCatalog }) {
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         {[regionA, regionB].map((region, index) => (
-          <article key={`${region.slug}-${index}`} className="rounded-xl border border-line bg-page/60 p-4">
+          <article key={`${region.slug}-${index}`} className="rounded-[2px] border border-line bg-page/60 p-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="forest">{region.biomeLabel}</Badge>
               {regionA.slug === regionB.slug ? (

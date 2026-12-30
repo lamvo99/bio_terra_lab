@@ -25,7 +25,7 @@ export function RecipeCalculator({ components }: { components: { name: string; p
   }, [target, waste, components]);
 
   return (
-    <div className="rounded-md border border-line bg-surface p-5">
+    <div className="rounded-[2px] border border-line bg-surface p-5">
       <p className="font-display text-lg text-ink">Scale this recipe</p>
       <p className="mt-1 text-[0.8125rem] text-muted">Enter the volume of mix you need; the parts are converted for you.</p>
       <div className="mt-4 grid grid-cols-2 gap-3">
@@ -43,7 +43,7 @@ export function RecipeCalculator({ components }: { components: { name: string; p
             Total to prepare:{" "}
             <span className="font-medium text-ink">{formatLitres(result.totalLitres)}</span>
           </p>
-          <ul className="mt-2 divide-y divide-line rounded-md border border-line">
+          <ul className="mt-2 divide-y divide-line rounded-[2px] border border-line">
             {result.lines.map((line) => (
               <li key={line.id} className="flex items-center justify-between px-3 py-2 text-[0.8125rem]">
                 <span className="text-ink">{line.name}</span>

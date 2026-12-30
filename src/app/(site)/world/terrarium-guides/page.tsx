@@ -97,7 +97,7 @@ export default function TerrariumGuidesHubPage() {
           intro="The terrarium is an approximation of a biome, never a replacement for the wild habitat. Every build here starts with a real field guide and links back to existing BioTerraLab records."
         />
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-[2px] border border-line bg-surface p-5">
             <h3 className="font-display text-xl text-ink">Start with a real place</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink/80">
               Each biome guide links to the World field guides for real regions — the Amazon, Sahara, Svalbard,
@@ -108,7 +108,7 @@ export default function TerrariumGuidesHubPage() {
               Open the World atlas
             </Link>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-[2px] border border-line bg-surface p-5">
             <h3 className="font-display text-xl text-ink">Choose a format that fits</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink/80">
               A rainforest build belongs in a closed terrarium, a desert build in an open one, and a wetland build in
@@ -122,7 +122,7 @@ export default function TerrariumGuidesHubPage() {
               Compare terrarium types
             </Link>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-[2px] border border-line bg-surface p-5">
             <h3 className="font-display text-xl text-ink">Use records you can check</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink/80">
               Plant picks point to existing plant profiles, substrate recipes and step-by-step guides. They are
@@ -136,7 +136,7 @@ export default function TerrariumGuidesHubPage() {
       </section>
 
       <section className="container-page pt-12 md:pt-16">
-        <div className="rounded-xl border border-leaf/30 bg-sunken/55 p-6 md:flex md:items-center md:justify-between md:gap-8">
+        <div className="rounded-[2px] border border-leaf/30 bg-sunken/55 p-6 md:flex md:items-center md:justify-between md:gap-8">
           <div className="max-w-2xl">
             <p className="eyebrow">Keep learning</p>
             <h2 className="mt-3 text-2xl md:text-3xl">Every terrarium starts with understanding the ecosystem</h2>

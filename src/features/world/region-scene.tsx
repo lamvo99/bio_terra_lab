@@ -48,7 +48,7 @@ export function RegionScene({
 
   return (
     <div className="space-y-6">
-      <figure className="overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-soft)]">
+      <figure className="overflow-hidden rounded-[2px] border border-line bg-surface shadow-[var(--)]">
         <div className="relative aspect-[16/10] bg-sunken sm:aspect-[16/9] lg:aspect-[2.15/1]">
           <Image
             src={media.src}
@@ -61,7 +61,7 @@ export function RegionScene({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
           />
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-white">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#b7e08a]" />
             Real landscape photograph
           </span>
@@ -112,7 +112,7 @@ export function RegionScene({
               <p className="mt-3 text-sm leading-relaxed text-ink/85">{selectedObject.detail}</p>
 
               {selectedSpecies ? (
-                <div className="mt-4 rounded-lg border border-line bg-page px-3.5 py-3">
+                <div className="mt-4 rounded-[2px] border border-line bg-page px-3.5 py-3">
                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">
                     Linked species {selectedSpeciesDiscovered ? ", discovered" : ""}
                   </p>
@@ -138,7 +138,7 @@ export function RegionScene({
           ) : null}
         </section>
 
-        <section className="rounded-xl border border-line bg-surface p-4" aria-label="Field note layers">
+        <section className="rounded-[2px] border border-line bg-surface p-4" aria-label="Field note layers">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-display text-lg text-ink">Explore the field notes</h3>
@@ -161,7 +161,7 @@ export function RegionScene({
                     onClick={() => selectObject(object.id)}
                     aria-pressed={selected}
                     className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
+                      "flex w-full items-center justify-between gap-3 rounded-[2px] border px-3 py-2.5 text-left transition-colors",
                       selected
                         ? "border-leaf/60 bg-sunken"
                         : "border-line bg-page/60 hover:border-leaf/40 hover:bg-sunken/60",

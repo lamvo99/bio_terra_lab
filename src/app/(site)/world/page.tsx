@@ -123,7 +123,7 @@ export default function WorldPage() {
           </div>
           <dl className="mt-8 grid gap-4 sm:grid-cols-2">
             {PLACE_CONCEPTS.map((concept) => (
-              <div key={concept.term} className="rounded-xl border border-line bg-page/60 p-5">
+              <div key={concept.term} className="rounded-[2px] border border-line bg-page/60 p-5">
                 <dt className="font-display text-xl text-ink">{concept.term}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-ink/80">{concept.definition}</dd>
               </div>

@@ -72,7 +72,7 @@ function NumberControl({
           onKeyDown={(event) => {
             if (event.key === "Enter") event.currentTarget.blur();
           }}
-          className="h-9 w-full rounded-md border border-line bg-surface px-2 pr-7 text-[0.8125rem] text-ink outline-none focus:border-brand"
+          className="h-9 w-full rounded-[2px] border border-line bg-surface px-2 pr-7 text-[0.8125rem] text-ink outline-none focus:border-brand"
         />
         <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-[0.625rem] text-muted">{suffix}</span>
       </span>
@@ -112,7 +112,7 @@ export function PlannerInspector({
   if (!item) {
     return (
       <div className="space-y-4">
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-[2px] border border-line bg-surface p-4">
           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Plan summary</p>
           <p className="mt-1 font-display text-2xl leading-tight text-ink">{plan.settings.name}</p>
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-[0.75rem]">
@@ -145,7 +145,7 @@ export function PlannerInspector({
           </dl>
         </div>
 
-        <div className="rounded-xl border border-dashed border-line bg-sunken/35 p-4">
+        <div className="rounded-[2px] border border-dashed border-line bg-sunken/35 p-4">
           <p className="flex items-center gap-2 font-display text-lg text-ink">
             <PlannerIcon name="center" size={17} /> Select an object
           </p>
@@ -156,7 +156,7 @@ export function PlannerInspector({
         </div>
 
         {warnings.length > 0 ? (
-          <div className="rounded-xl border border-line bg-surface p-4">
+          <div className="rounded-[2px] border border-line bg-surface p-4">
             <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Open plan notes</p>
             <ul className="mt-2 space-y-2">
               {warnings.slice(0, 5).map((warning) => (
@@ -179,7 +179,7 @@ export function PlannerInspector({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-line bg-surface p-4">
+      <div className="rounded-[2px] border border-line bg-surface p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">
@@ -239,7 +239,7 @@ export function PlannerInspector({
         ) : null}
 
         {plant ? (
-          <div className="mt-3 rounded-md border border-line bg-sunken/35 px-2.5 py-2">
+          <div className="mt-3 rounded-[2px] border border-line bg-sunken/35 px-2.5 py-2">
             <p className="text-[0.625rem] uppercase tracking-[0.1em] text-muted">Recorded mature size</p>
             <p className="mt-0.5 text-[0.75rem] text-ink">
               {plant.spreadCm != null || plant.heightCm != null
@@ -254,7 +254,7 @@ export function PlannerInspector({
               type="button"
               onClick={onUseRecordedSize}
               disabled={plant.spreadCm == null && plant.heightCm == null}
-              className="mt-1.5 inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2 text-[0.6875rem] text-ink hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-1.5 inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2 text-[0.6875rem] text-ink hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-40"
             >
               <PlannerIcon name="ruler" size={13} /> Use recorded size
             </button>
@@ -262,7 +262,7 @@ export function PlannerInspector({
         ) : null}
 
         {item.sizeEstimated ? (
-          <p className="mt-3 rounded-md border border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)] px-2.5 py-2 text-[0.6875rem] leading-relaxed text-ink">
+          <p className="mt-3 rounded-[2px] border border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)] px-2.5 py-2 text-[0.6875rem] leading-relaxed text-ink">
             This plant block uses a neutral planning size. The species record may describe a much larger outdoor
             mature plant. Adjust W/D/H, or apply the recorded size only when it reflects the enclosure.
           </p>
@@ -275,7 +275,7 @@ export function PlannerInspector({
         ) : null}
       </div>
 
-      <div className="rounded-xl border border-line bg-surface p-4">
+      <div className="rounded-[2px] border border-line bg-surface p-4">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Size & position</p>
           <span className="font-mono text-[0.5625rem] text-muted">{formatMeasurement(item.widthCm)} × {formatMeasurement(item.depthCm)} × {formatMeasurement(item.heightCm)} cm</span>
@@ -297,7 +297,7 @@ export function PlannerInspector({
                 type="button"
                 onClick={() => onScale(0.9)}
                 aria-label="Make object smaller"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink hover:bg-sunken"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-line bg-surface text-ink hover:bg-sunken"
               >
                 <PlannerIcon name="minus" size={14} />
               </button>
@@ -305,7 +305,7 @@ export function PlannerInspector({
                 type="button"
                 onClick={() => onScale(1.1)}
                 aria-label="Make object larger"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink hover:bg-sunken"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-line bg-surface text-ink hover:bg-sunken"
               >
                 <PlannerIcon name="plus" size={14} />
               </button>
@@ -314,32 +314,32 @@ export function PlannerInspector({
           </label>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => onRotate(-15)} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={() => onRotate(-15)} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[2px] border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="rotateLeft" size={14} /> −15°
           </button>
-          <button type="button" onClick={() => onRotate(15)} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={() => onRotate(15)} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[2px] border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
             +15° <PlannerIcon name="rotateRight" size={14} />
           </button>
-          <button type="button" onClick={onCenter} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={onCenter} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[2px] border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="center" size={14} /> Centre
           </button>
-          <button type="button" onClick={onSubstrate} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
+          <button type="button" onClick={onSubstrate} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[2px] border border-line bg-surface px-2 text-[0.75rem] text-ink hover:bg-sunken">
             <PlannerIcon name="down" size={14} /> On substrate
           </button>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={onDuplicate} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[0.75rem] text-ink hover:bg-sunken">
+        <button type="button" onClick={onDuplicate} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-3 text-[0.75rem] text-ink hover:bg-sunken">
           <PlannerIcon name="copy" size={14} /> Duplicate
         </button>
-        <button type="button" onClick={onRemove} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[color-mix(in_oklab,var(--danger)_35%,transparent)] bg-[color-mix(in_oklab,var(--danger)_7%,transparent)] px-3 text-[0.75rem] text-[var(--danger)] hover:bg-[color-mix(in_oklab,var(--danger)_12%,transparent)]">
+        <button type="button" onClick={onRemove} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-[color-mix(in_oklab,var(--danger)_35%,transparent)] bg-[color-mix(in_oklab,var(--danger)_7%,transparent)] px-3 text-[0.75rem] text-[var(--danger)] hover:bg-[color-mix(in_oklab,var(--danger)_12%,transparent)]">
           <PlannerIcon name="trash" size={14} /> Remove
         </button>
       </div>
 
       {itemWarnings.length > 0 ? (
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-[2px] border border-line bg-surface p-4">
           <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm">Object notes</p>
           <ul className="mt-2 space-y-2">
             {itemWarnings.map((warning) => (

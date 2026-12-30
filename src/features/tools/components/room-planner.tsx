@@ -193,7 +193,7 @@ export function RoomPlanner() {
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Suggested formats</p>
               <ol className="mt-2 space-y-2">
                 {result.recommendations.map((recommendation, index) => (
-                  <li key={recommendation.key} className="rounded-md border border-line bg-surface px-3.5 py-3">
+                  <li key={recommendation.key} className="rounded-[2px] border border-line bg-surface px-3.5 py-3">
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="font-display text-lg text-ink">
                         {index + 1}. {recommendation.title}
@@ -211,7 +211,7 @@ export function RoomPlanner() {
               </ol>
             </div>
 
-            <div className="space-y-2 rounded-md border border-line bg-surface px-4 py-3">
+            <div className="space-y-2 rounded-[2px] border border-line bg-surface px-4 py-3">
               <p className="text-[0.8125rem] text-ink">
                 <span className="font-medium">Display:</span> {result.displayType}
               </p>

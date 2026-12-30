@@ -105,7 +105,7 @@ export function SubstrateCalculator({
           </Field>
 
           {useCustom ? (
-            <fieldset className="rounded-md border border-line bg-sunken/40 p-3">
+            <fieldset className="rounded-[2px] border border-line bg-sunken/40 p-3">
               <legend className="px-1 text-[0.75rem] font-medium text-ink">Custom ingredients</legend>
               <div className="space-y-2">
                 {custom.map((row, index) => (
@@ -152,7 +152,7 @@ export function SubstrateCalculator({
               ) : null}
             </fieldset>
           ) : (
-            <div className="rounded-md border border-line bg-sunken/40 px-3 py-2.5">
+            <div className="rounded-[2px] border border-line bg-sunken/40 px-3 py-2.5">
               <p className="text-[0.6875rem] uppercase tracking-[0.1em] text-muted">Ratio</p>
               <p className="mt-1 text-[0.8125rem] text-ink">
                 {selectedRecipe?.components.map((component) => `${component.parts} ${component.name}`).join(" : ")}
@@ -220,7 +220,7 @@ export function SubstrateCalculator({
               </div>
               <ul className="space-y-2">
                 {result.lines.map((line) => (
-                  <li key={line.id} className="rounded-md border border-line bg-surface px-3 py-2.5">
+                  <li key={line.id} className="rounded-[2px] border border-line bg-surface px-3 py-2.5">
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="text-[0.875rem] text-ink">{line.name}</span>
                       <span className="shrink-0 text-[0.8125rem] font-medium text-ink">{formatLitres(line.litres)}</span>

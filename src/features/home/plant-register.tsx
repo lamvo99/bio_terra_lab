@@ -131,13 +131,13 @@ export function PlantRegister({ plants }: { plants: HomePlantRow[] }) {
         </div>
       ) : (
         <ul className="divide-y divide-line border-b border-line">
-          {visible.map((plant, index) => (
+          {visible.map((plant) => (
             <li key={plant._id}>
               <Link
                 href={`/plants/${plant.slug.current}`}
                 className="group grid grid-cols-[56px_minmax(0,1fr)] items-start gap-x-4 gap-y-2 py-3.5 sm:grid-cols-[56px_minmax(0,1fr)_10rem_12rem] sm:items-center"
               >
-                <PlantThumb plant={plant} priority={index === 0} />
+                <PlantThumb plant={plant} />
                 <span className="min-w-0">
                   <span className="block font-sans text-[16px] font-semibold leading-snug text-ink group-hover:text-leaf">
                     {plant.title}

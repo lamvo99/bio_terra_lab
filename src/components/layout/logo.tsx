@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="group inline-flex items-center gap-2.5" aria-label="BioTerraLab home">
+    <Link href="/" className="group inline-flex items-center gap-2.5">
       <LogoMark className="h-8 w-8 shrink-0 text-ink" />
       <span className="flex flex-col leading-none">
         <span className="font-sans text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">BioTerraLab</span>

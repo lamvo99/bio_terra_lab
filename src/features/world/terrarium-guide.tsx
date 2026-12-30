@@ -75,7 +75,7 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
         intro={guide.summary}
       />
 
-      <div className="mt-6 rounded-xl border border-leaf/30 bg-sunken/55 p-5">
+      <div className="mt-6 rounded-[2px] border border-leaf/30 bg-sunken/55 p-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="forest">{guide.title}</Badge>
           <Badge tone="neutral">Inspired by {region.name}</Badge>
@@ -94,7 +94,7 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-[2px] border border-line bg-surface p-5">
           <h3 className="font-display text-2xl text-ink">Conditions to aim for</h3>
           <dl className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
             {conditionRows.map((row) => (
@@ -121,7 +121,7 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
           </dl>
         </div>
 
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-[2px] border border-line bg-surface p-5">
           <h3 className="font-display text-2xl text-ink">Step-by-step build</h3>
           <ol className="mt-4 space-y-4">
             {guide.steps.map((step, index) => (
@@ -140,7 +140,7 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-[2px] border border-line bg-surface p-5">
           <h3 className="font-display text-2xl text-ink">Common mistakes</h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink/80">
             {guide.avoid.map((item) => (
@@ -152,7 +152,7 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-[2px] border border-line bg-surface p-5">
           <h3 className="font-display text-2xl text-ink">Continue with BioTerraLab</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted">
             These links open existing plant records, terrarium formats, substrate recipes and detailed guides.
@@ -190,7 +190,7 @@ export function TerrariumGuideSection({ region }: { region: WorldRegion }) {
                 key={pick.slug}
                 href={pick.href}
                 prefetch={false}
-                className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-leaf/50 hover:bg-page"
+                className="group flex h-full flex-col rounded-[2px] border border-line bg-surface p-5 transition-colors hover:border-leaf/50 hover:bg-page"
               >
                 <span className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">Plant record</span>
                 <span className="mt-2 font-display text-xl leading-tight text-ink transition-colors group-hover:text-leaf">

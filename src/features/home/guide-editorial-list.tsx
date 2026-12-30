@@ -43,7 +43,6 @@ export function GuideEditorialList({ guides }: { guides: GuideSummary[] }) {
                       image={guide.mainImage}
                       alt={guide.mainImage?.alt ?? guide.title}
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      priority={index === 0}
                     />
                   </div>
                   <ImageCredit image={guide.mainImage} />

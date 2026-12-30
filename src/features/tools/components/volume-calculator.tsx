@@ -188,7 +188,7 @@ export function VolumeCalculator() {
               <ResultStat label="Gross cubic inches" value={result.grossCubicInches} unit="in³" />
             </div>
 
-            <div className="rounded-md border border-line bg-surface px-4 py-3">
+            <div className="rounded-[2px] border border-line bg-surface px-4 py-3">
               <p className="text-[0.8125rem] font-medium text-ink">Fill depth used</p>
               <p className="mt-0.5 text-[0.8125rem] text-muted">
                 {result.fillCm} cm ({form.unit === "cm" ? result.fillCm : (result.fillCm / 2.54).toFixed(1)} in) at{" "}

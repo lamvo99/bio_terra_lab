@@ -205,7 +205,7 @@ export function LayoutCanvas({
       <div
         ref={canvasRef}
         className={cn(
-          "relative mx-auto w-full max-w-[62rem] overflow-hidden rounded-xl border border-line bg-surface shadow-soft",
+          "relative mx-auto w-full max-w-[62rem] overflow-hidden rounded-[2px] border border-line bg-surface",
           view === "section" && "max-w-[46rem]",
         )}
         style={{
@@ -243,12 +243,12 @@ export function LayoutCanvas({
         ) : null}
 
         <div className="pointer-events-none absolute inset-x-0 top-1 flex justify-center">
-          <span className="rounded-full bg-surface/85 px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
+          <span className="rounded-full bg-surface/85 px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-muted">
             {view === "top" ? "Back" : "Tank top"}
           </span>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-1 flex justify-center">
-          <span className="rounded-full bg-surface/85 px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
+          <span className="rounded-full bg-surface/85 px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-muted">
             {view === "top" ? "Front" : "Tank floor"}
           </span>
         </div>
@@ -321,7 +321,7 @@ export function LayoutCanvas({
 
         {plan.items.length === 0 ? (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-            <div className="max-w-xs rounded-lg border border-dashed border-line bg-surface/90 px-4 py-3 text-center backdrop-blur-sm">
+            <div className="max-w-xs rounded-[2px] border border-dashed border-line bg-surface/90 px-4 py-3 text-center">
               <p className="font-display text-lg text-ink">An empty tank.</p>
               <p className="mt-1 text-[0.75rem] leading-relaxed text-muted">
                 Add a plant or hardscape from the catalog, then drag it into place.

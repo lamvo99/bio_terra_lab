@@ -51,7 +51,7 @@ export function SymptomChecker() {
               {options.map((symptom) => (
                 <label
                   key={symptom.id}
-                  className={`block cursor-pointer rounded-md border px-3 py-2.5 text-[0.8125rem] leading-snug transition-colors ${
+                  className={`block cursor-pointer rounded-[2px] border px-3 py-2.5 text-[0.8125rem] leading-snug transition-colors ${
                     selected === symptom.id
                       ? "border-brand bg-brand/10 text-ink"
                       : "border-line bg-surface text-ink hover:border-brand/35"
@@ -124,7 +124,7 @@ export function SymptomChecker() {
                 {result.problemSlug ? (
                   <Link
                     href={`/problems/${result.problemSlug}`}
-                    className="rounded-md border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
+                    className="rounded-[2px] border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
                   >
                     Read the full problem record
                   </Link>
@@ -132,7 +132,7 @@ export function SymptomChecker() {
                 {result.guideHref ? (
                   <Link
                     href={result.guideHref}
-                    className="rounded-md border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
+                    className="rounded-[2px] border border-line bg-surface px-3 py-2 text-[0.75rem] font-medium text-ink transition-colors hover:border-brand/40 hover:bg-page"
                   >
                     {result.guideLabel ?? "Related guide"}
                   </Link>

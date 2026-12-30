@@ -150,7 +150,7 @@ export function WorldMap({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute whitespace-nowrap rounded-md border border-line bg-surface px-2 py-0.5 text-[0.6875rem] font-medium text-ink shadow-[var(--shadow-soft)]",
+                    "pointer-events-none absolute whitespace-nowrap rounded-[2px] border border-line bg-surface px-2 py-0.5 text-[0.6875rem] font-medium text-ink shadow-[var(--)]",
                     labelBelow ? "top-full mt-1" : "-top-8",
                     labelAlign,
                     selected ? "block" : "hidden group-hover:block group-focus-visible:block",

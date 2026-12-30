@@ -36,7 +36,6 @@ export function BuildFeature({ scapes, reference }: { scapes: ScapeCard[]; refer
                   image={photo}
                   alt={photo.alt ?? (hasFeaturePhoto ? `${featured.title} build plan` : "Reference photograph of a planted terrarium")}
                   sizes="(max-width: 1024px) 100vw, 46vw"
-                  priority
                 />
               </div>
               {!hasFeaturePhoto && reference ? (

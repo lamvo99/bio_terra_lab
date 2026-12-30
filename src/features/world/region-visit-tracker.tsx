@@ -15,7 +15,7 @@ export function RegionVisitTracker({ regionSlug }: { regionSlug: string }) {
     <span
       data-testid="region-journal-status"
       aria-live="polite"
-      className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-surface/90 px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink shadow-[var(--shadow-soft)] backdrop-blur-sm"
+      className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-surface/90 px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink shadow-[var(--)]"
     >
       <span
         aria-hidden="true"

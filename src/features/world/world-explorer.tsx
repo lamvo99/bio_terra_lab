@@ -210,7 +210,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
     <div className="container-page py-10 md:py-14">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start">
         <div className="min-w-0 space-y-6">
-          <section aria-labelledby="world-filters-heading" className="rounded-xl border border-line bg-surface p-4 sm:p-5">
+          <section aria-labelledby="world-filters-heading" className="rounded-[2px] border border-line bg-surface p-4 sm:p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="eyebrow">Map controls</p>
@@ -245,7 +245,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Try jaguar, desert, Svalbard, cloud forest..."
-                  className="h-11 w-full rounded-lg border border-line bg-page pl-9 pr-3 text-sm text-ink placeholder:text-muted/80 focus:border-leaf focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30"
+                  className="h-11 w-full rounded-[2px] border border-line bg-page pl-9 pr-3 text-sm text-ink placeholder:text-muted/80 focus:border-leaf focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf/30"
                 />
               </div>
             </div>
@@ -315,7 +315,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                 </div>
               </>
             ) : (
-              <div className="rounded-xl border border-dashed border-line bg-page/60 px-6 py-14 text-center">
+              <div className="rounded-[2px] border border-dashed border-line bg-page/60 px-6 py-14 text-center">
                 <p className="font-display text-2xl text-ink">No locations match those filters</p>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
                   Try a different continent or biome, or clear the search to see all {regions.length} World locations.
@@ -333,7 +333,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
         <div className="min-w-0 space-y-6 lg:sticky lg:top-24">
           {selectedRegion ? (
             <article className="card-lab p-5 sm:p-6" aria-live="polite" data-testid="world-preview">
-              <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-lg border border-line bg-sunken">
+              <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-[2px] border border-line bg-sunken">
                 <Image
                   src={selectedRegion.media.src}
                   alt={selectedRegion.media.alt}
@@ -341,7 +341,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                   sizes="(max-width: 1024px) 100vw, 420px"
                   className="object-cover"
                 />
-                <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+                <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-white">
                   Real landscape
                 </span>
               </div>
@@ -443,7 +443,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                 <li key={region.slug}>
                   <article
                     className={cn(
-                      "flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors",
+                      "flex h-full flex-col overflow-hidden rounded-[2px] border border-line bg-surface transition-colors",
                       selectedRegion?.slug === region.slug ? "border-leaf/60 bg-page" : "hover:border-leaf/40",
                     )}
                   >
@@ -457,7 +457,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                       />
                       <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                       <div className="absolute left-2 top-2 flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-white">
                           <span
                             aria-hidden="true"
                             className="h-2 w-2 rounded-full"
@@ -471,7 +471,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                           </span>
                         ) : null}
                       </div>
-                      <p className="absolute bottom-1.5 right-2 max-w-[92%] truncate rounded bg-black/60 px-2 py-0.5 text-[0.5625rem] text-white/85 backdrop-blur-sm">
+                      <p className="absolute bottom-1.5 right-2 max-w-[92%] truncate rounded bg-black/60 px-2 py-0.5 text-[0.5625rem] text-white/85">
                         Photo:{" "}
                         <a
                           href={region.media.sourceUrl}
@@ -527,7 +527,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
             })}
           </ul>
         ) : (
-          <div className="mt-6 rounded-xl border border-dashed border-line bg-page/60 px-6 py-10 text-center">
+          <div className="mt-6 rounded-[2px] border border-dashed border-line bg-page/60 px-6 py-10 text-center">
             <p className="text-sm text-muted">No locations match the current search and filters.</p>
             <div className="mt-4">
               <Button type="button" variant="secondary" onClick={resetFilters}>

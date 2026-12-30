@@ -182,7 +182,7 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
                   }
                 }}
                 placeholder="e.g. Ficus pumila, moss, fern…"
-                className="h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-leaf"
+                className="h-11 w-full rounded-[2px] border border-line bg-surface px-3 text-[0.9375rem] outline-none focus:border-leaf"
               />
               {open ? (
                 <ul
@@ -434,7 +434,7 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
 
             <div className="space-y-2">
               {result.assessments.map((assessment) => (
-                <div key={assessment.id} className="rounded-md border border-line bg-surface px-3 py-2.5">
+                <div key={assessment.id} className="rounded-[2px] border border-line bg-surface px-3 py-2.5">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[0.875rem] text-ink">{assessment.title}</span>
                     <span className="font-mono text-[0.75rem] font-medium text-leaf">{assessment.score}</span>
