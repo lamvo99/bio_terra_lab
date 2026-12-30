@@ -165,8 +165,8 @@ export function SearchDialog({
         aria-haspopup="dialog"
         className={cn(
           variant === "full"
-            ? "flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-brand/35 hover:text-ink"
-            : "inline-flex h-10 w-10 items-center justify-center rounded-md text-ink transition-colors hover:bg-page",
+            ? "flex h-9 w-40 items-center gap-2 border border-line-strong bg-surface px-3 font-sans text-[13px] text-muted transition-colors hover:border-ink hover:text-ink"
+            : "inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:bg-sunken",
         )}
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
@@ -175,8 +175,8 @@ export function SearchDialog({
         </svg>
         {variant === "full" ? (
           <>
-            <span>{label}</span>
-            <kbd className="ml-2 hidden rounded border border-line bg-page px-1.5 py-0.5 text-[0.625rem] text-muted sm:inline">
+            <span className="flex-1 text-left">{label}</span>
+            <kbd className="hidden border border-line bg-glass px-1.5 py-0.5 font-sans text-[11px] text-muted sm:inline">
               /
             </kbd>
           </>
@@ -190,7 +190,7 @@ export function SearchDialog({
           <button
             type="button"
             aria-label="Close search"
-            className="absolute inset-0 bg-deep/40 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-deep/55"
             onClick={close}
           />
           <div
@@ -215,7 +215,7 @@ export function SearchDialog({
                 first.focus();
               }
             }}
-            className="relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-md border border-line bg-surface shadow-soft"
+            className="relative mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden border border-line-strong bg-surface shadow-lift"
           >
             <h2 id="search-title" className="sr-only">
               Search BioTerraLab
@@ -238,7 +238,7 @@ export function SearchDialog({
                 placeholder="Search plants, moss, materials, guides…"
                 aria-label="Search query"
                 autoComplete="off"
-                className="h-14 w-full bg-transparent text-[0.9375rem] text-ink outline-none placeholder:text-muted"
+                className="h-14 w-full bg-transparent font-serif text-[1.0625rem] text-ink outline-none placeholder:text-muted"
               />
               {query ? (
                 <button
@@ -297,8 +297,8 @@ export function SearchDialog({
                           }}
                           onMouseEnter={() => setActive(index)}
                           className={cn(
-                            "flex items-start gap-3 rounded px-3 py-3",
-                            index === active ? "bg-page" : "hover:bg-page/70",
+                            "flex items-start gap-3 border-b border-line px-3 py-3 last:border-b-0",
+                            index === active ? "bg-sunken" : "hover:bg-sunken/60",
                           )}
                         >
                           {result.mainImage?.image?.asset?._ref ? (
@@ -311,7 +311,7 @@ export function SearchDialog({
                               />
                             </span>
                           ) : null}
-                          <span className="mt-0.5 shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 text-[0.625rem] uppercase tracking-wide text-muted">
+                          <span className="mt-0.5 shrink-0 border border-line bg-surface px-1.5 py-0.5 font-sans text-[11px] text-muted">
                             {typeLabel(result._type)}
                           </span>
                           <span className="min-w-0">

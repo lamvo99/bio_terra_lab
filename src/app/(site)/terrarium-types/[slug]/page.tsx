@@ -282,7 +282,7 @@ export default async function TerrariumTypePage({ params }: { params: Promise<{ 
                         <span className="block text-[0.9375rem] text-ink group-hover:text-ink">{problem.title}</span>
                         <span className="mt-0.5 line-clamp-1 block text-[0.75rem] text-muted">{problem.summary}</span>
                       </span>
-                      <span aria-hidden="true" className="text-muted">→</span>
+                      <span aria-hidden="true" className="text-muted"></span>
                     </Link>
                   </li>
                 ))}

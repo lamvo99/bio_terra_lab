@@ -209,7 +209,7 @@ export function SubstrateCalculator({
                 </span>
               </p>
               <p className="mt-1 text-[0.8125rem] text-muted">
-                Target {formatLitres(result.targetLitres)} · {result.partsTotal} parts total
+                Target {formatLitres(result.targetLitres)}, {result.partsTotal} parts total
               </p>
             </div>
 
@@ -232,7 +232,7 @@ export function SubstrateCalculator({
                       />
                     </div>
                     <p className="mt-1 text-[0.6875rem] text-muted">
-                      {line.parts} part{line.parts === 1 ? "" : "s"} · {Math.round(line.fraction * 100)}% ·{" "}
+                      {line.parts} part{line.parts === 1 ? "" : "s"}, {Math.round(line.fraction * 100)}% ,{" "}
                       {line.cubicCm.toLocaleString("en-GB")} cm³
                     </p>
                   </li>

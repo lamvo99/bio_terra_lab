@@ -219,7 +219,7 @@ export function MaintenancePlanner() {
                 </div>
                 <p className="mt-1 text-[0.75rem] leading-relaxed text-muted">{task.detail}</p>
                 <p className="mt-1 text-[0.625rem] uppercase tracking-[0.1em] text-ink/80">
-                  every {task.intervalDays} days · {task.category}
+                  every {task.intervalDays} days, {task.category}
                 </p>
               </li>
             ))}
@@ -240,7 +240,7 @@ export function MaintenancePlanner() {
                   {journalReady
                     ? summary.count === 0
                       ? "No check-ins yet. Entries stay in this browser."
-                      : `${summary.count} saved check-in${summary.count === 1 ? "" : "s"} · latest ${formatEntryDate(summary.latest ?? "")}`
+                      : `${summary.count} saved check-in${summary.count === 1 ? "" : "s"}, latest ${formatEntryDate(summary.latest ?? "")}`
                     : "Loading saved check-ins…"}
                 </p>
               </div>
@@ -297,7 +297,7 @@ export function MaintenancePlanner() {
                       <div>
                         <p className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted">
                           {formatEntryDate(item.date)}
-                          {item.humidity ? ` · ${item.humidity}% humidity` : ""}
+                          {item.humidity ? `, ${item.humidity}% humidity` : ""}
                         </p>
                         <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink">{item.note}</p>
                       </div>

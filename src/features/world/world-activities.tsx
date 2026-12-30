@@ -224,7 +224,7 @@ function ClimateComparison({ catalog }: { catalog: WorldCatalog }) {
             </div>
             <h3 className="mt-2 text-xl leading-tight">{region.name}</h3>
             <p className="mt-1 text-xs text-muted">
-              {region.continentLabel} · {formatCoordinates(region.latitude, region.longitude)}
+              {region.continentLabel}, {formatCoordinates(region.latitude, region.longitude)}
             </p>
             <dl className="mt-4 space-y-3 text-sm leading-relaxed">
               <div>

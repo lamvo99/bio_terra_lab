@@ -19,15 +19,15 @@ export function ToolShell({
     <div className="container-page py-10 md:py-14">
       <LabBench className="grid gap-0 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <section aria-labelledby="tool-form-heading" className="border-b border-line bg-surface p-5 md:p-6 lg:border-b-0 lg:border-r">
-          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-warm">Lab bench / input</p>
-          <h2 id="tool-form-heading" className="mt-2 font-display text-xl text-ink">
+          <p className="font-sans text-[12px] font-medium text-muted">Inputs</p>
+          <h2 id="tool-form-heading" className="mt-1 font-sans text-[1.25rem] font-semibold text-ink">
             {title}
           </h2>
-          <p className="mt-1 text-[0.8125rem] text-muted">{intro}</p>
+          <p className="mt-1 font-serif text-[14px] leading-relaxed text-muted">{intro}</p>
           <div className="mt-6 space-y-5">{form}</div>
         </section>
         <section aria-label="Results" className="bg-sunken/45 p-5 md:p-6">
-          <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-warm">Lab bench / output</p>
+          <p className="font-sans text-[12px] font-medium text-muted">Results</p>
           <div className="mt-3">{results}</div>
         </section>
       </LabBench>
@@ -72,7 +72,7 @@ export function Field({
 }
 
 const controlClass =
-  "h-11 w-full rounded-md border border-line bg-surface px-3 text-[0.9375rem] text-ink outline-none transition-colors focus:border-brand disabled:cursor-not-allowed disabled:bg-page disabled:text-muted";
+  "h-11 w-full rounded-[2px] border border-line-strong bg-surface px-3 font-sans text-[16px] text-ink outline-none transition-colors focus:border-moss disabled:cursor-not-allowed disabled:bg-sunken disabled:text-muted md:h-10 md:text-[14px]";
 
 export function NumberInput({
   id,
@@ -197,10 +197,10 @@ export function SegmentedControl<T extends string>({
           <label
             key={option.value}
             className={cn(
-              "cursor-pointer rounded-md border px-3 py-2 text-[0.8125rem] transition-colors",
+              "cursor-pointer rounded-[2px] border px-3 py-2 font-sans text-[13px] transition-colors",
               value === option.value
-                ? "border-brand bg-brand text-inverse"
-                : "border-line bg-surface text-ink hover:border-brand/35",
+                ? "border-moss bg-moss text-white"
+                : "border-line-strong bg-surface text-ink hover:border-ink",
             )}
           >
             <input
@@ -243,7 +243,7 @@ export function CheckboxList({
       {options.length === 0 ? (
         <p className="mt-2 text-sm text-muted">{emptyMessage ?? "No options available."}</p>
       ) : (
-        <div className="mt-2 max-h-56 overflow-y-auto rounded-md border border-line bg-surface p-1.5">
+        <div className="mt-2 max-h-56 overflow-y-auto border border-line-strong bg-surface p-1.5">
           {options.map((option) => {
             const checked = selected.includes(option.value);
             const disabled = !checked && max != null && selected.length >= max;
@@ -251,8 +251,8 @@ export function CheckboxList({
               <label
                 key={option.value}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2.5 rounded px-2 py-1.5 text-[0.8125rem]",
-                  checked ? "bg-page text-ink" : "text-ink/85 hover:bg-page/60",
+                  "flex cursor-pointer items-center gap-2.5 px-2 py-1.5 font-sans text-[13px]",
+                  checked ? "bg-sunken text-ink" : "text-ink/85 hover:bg-sunken/60",
                   disabled && "cursor-not-allowed opacity-45",
                 )}
               >
@@ -261,7 +261,7 @@ export function CheckboxList({
                   checked={checked}
                   disabled={disabled}
                   onChange={() => onToggle(option.value)}
-                  className="h-4 w-4 accent-[var(--brand)]"
+                  className="h-4 w-4 accent-[var(--moss)]"
                 />
                 <span className="min-w-0 flex-1">{option.label}</span>
                 {option.meta ? <span className="shrink-0 text-[0.6875rem] text-muted">{option.meta}</span> : null}
@@ -288,14 +288,14 @@ export function ResultStat({
   return (
     <div
       className={cn(
-        "rounded-md border border-line bg-surface px-3 py-2.5",
-        emphasis && "border-brand/25 bg-brand/[0.04]",
+        "border border-line bg-surface px-3 py-2.5",
+        emphasis && "border-moss/40 bg-moss/5",
       )}
     >
-      <p className="text-[0.625rem] uppercase tracking-[0.1em] text-muted">{label}</p>
-      <p className={cn("mt-0.5 font-display text-xl text-ink", emphasis && "text-2xl")}>
+      <p className="font-sans text-[12px] text-muted">{label}</p>
+      <p className={cn("mt-0.5 font-sans text-[1.25rem] font-semibold tabular-nums text-ink", emphasis && "text-[1.5rem]")}>
         {value}
-        {unit ? <span className="ml-1 font-sans text-[0.6875rem] font-normal text-muted">{unit}</span> : null}
+        {unit ? <span className="ml-1 font-sans text-[12px] font-normal text-muted">{unit}</span> : null}
       </p>
     </div>
   );
@@ -303,11 +303,11 @@ export function ResultStat({
 
 export function ResultNote({ tone = "note", children }: { tone?: "note" | "warn" | "danger"; children: ReactNode }) {
   const classes = {
-    note: "border-line bg-page/70 text-ink/85",
+    note: "border-line bg-surface text-ink/85",
     warn: "border-[color-mix(in_oklab,var(--warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)] text-[var(--warning)]",
     danger: "border-[color-mix(in_oklab,var(--danger)_30%,transparent)] bg-[color-mix(in_oklab,var(--danger)_10%,transparent)] text-[var(--danger)]",
   }[tone];
-  return <div className={cn("rounded-md border px-3.5 py-2.5 text-[0.8125rem] leading-relaxed", classes)}>{children}</div>;
+  return <div className={cn("rounded-[2px] border px-3.5 py-2.5 font-serif text-[14px] leading-relaxed", classes)}>{children}</div>;
 }
 
 export function ResultList({ title, items, empty }: { title: string; items: string[]; empty?: string }) {
@@ -324,8 +324,8 @@ export function ResultList({ title, items, empty }: { title: string; items: stri
       <h3 className="text-[0.8125rem] font-medium text-ink">{title}</h3>
       <ul className="mt-2 space-y-1.5">
         {items.map((item, index) => (
-          <li key={`${item}-${index}`} className="flex gap-2 text-[0.8125rem] leading-relaxed text-ink/85">
-            <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-leaf" />
+          <li key={`${item}-${index}`} className="flex gap-2 font-serif text-[14px] leading-relaxed text-ink/85">
+            <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-moss" />
             <span>{item}</span>
           </li>
         ))}
@@ -348,8 +348,8 @@ export function ResetButton({ onClick }: { onClick: () => void }) {
 
 export function ToolMethod({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-md border border-line bg-sunken/50 p-5 text-[0.8125rem] leading-relaxed text-muted">
-      <p className="mb-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">How this works</p>
+    <div className="border-l-2 border-line-strong pl-4 font-serif text-[14px] leading-relaxed text-muted">
+      <p className="mb-1 font-sans text-[13px] font-semibold text-ink">How this works</p>
       {children}
     </div>
   );

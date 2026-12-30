@@ -50,12 +50,12 @@ export function SiteHeader() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-surface/95 backdrop-blur-sm">
-      <div className="container-page flex h-[4.25rem] items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-line bg-glass">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
 
         <nav aria-label="Main navigation" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
@@ -63,8 +63,10 @@ export function SiteHeader() {
                   prefetch={false}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative rounded-lg px-2.5 py-2 text-[0.8125rem] font-medium transition-colors",
-                    isActive(item.href) ? "bg-sunken text-ink" : "text-ink/75 hover:bg-sunken/60 hover:text-ink",
+                    "relative flex h-16 items-center px-2.5 font-sans text-[13px] font-medium transition-colors",
+                    isActive(item.href)
+                      ? "text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:bg-moss"
+                      : "text-ink/70 hover:text-ink",
                   )}
                 >
                   {item.label}
@@ -86,13 +88,13 @@ export function SiteHeader() {
           </div>
           <Link
             href="/scapes/planner"
-            className="hidden h-10 items-center rounded-md bg-brand px-4 text-[0.8125rem] font-medium text-inverse transition-colors hover:bg-deep lg:inline-flex"
+            className="hidden h-9 items-center border border-moss bg-moss px-3.5 font-sans text-[13px] font-medium text-white transition-colors hover:border-[var(--moss-deep)] hover:bg-[var(--moss-deep)] lg:inline-flex"
           >
             Design a scape
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink transition-colors hover:bg-sunken xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:bg-sunken xl:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((value) => !value)}
@@ -114,39 +116,40 @@ export function SiteHeader() {
       {menuOpen ? (
         <div id="mobile-menu" className="border-t border-line bg-surface xl:hidden">
           <nav aria-label="Mobile navigation" className="container-page max-h-[75vh] overflow-y-auto py-6">
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-0">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className={cn(
-                      "block border-b border-line/70 py-3 text-[0.9375rem]",
-                      isActive(item.href) ? "text-ink" : "text-ink",
-                    )}
+                    className="block border-b border-line py-3 font-sans text-[15px] text-ink"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted">More</p>
-            <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1">
+            <p className="mt-6 font-sans text-[13px] font-semibold text-muted">More</p>
+            <ul className="mt-1 grid grid-cols-2 gap-x-6 gap-y-0">
               {SECONDARY.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} prefetch={false} className="block py-2 text-sm text-ink/80 hover:text-ink">
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    className="block border-b border-line/60 py-2.5 font-sans text-sm text-ink/80 hover:text-ink"
+                  >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-              <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted">Colour theme</span>
+              <span className="font-sans text-[13px] text-muted">Colour theme</span>
               <ThemeToggle />
             </div>
             <Link
               href="/scapes/planner"
-              className="mt-6 inline-flex h-11 items-center rounded-md bg-brand px-5 text-sm font-medium text-inverse"
+              className="mt-6 inline-flex h-11 items-center border border-moss bg-moss px-5 font-sans text-sm font-medium text-white"
             >
               Design a scape
             </Link>

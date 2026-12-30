@@ -82,12 +82,12 @@ export function DirectoryFilters({
         onClick={() => setFiltersOpen((value) => !value)}
         aria-expanded={filtersOpen}
         aria-controls="directory-filters"
-        className="mb-3 flex w-full items-center justify-between border border-line bg-surface px-4 py-3 text-left lg:hidden"
+        className="mb-3 flex w-full items-center justify-between border border-line-strong bg-surface px-4 py-3 text-left lg:hidden"
       >
-        <span className="text-[0.8125rem] font-medium text-ink">
+        <span className="font-sans text-[14px] font-medium text-ink">
           Filters{activeCount > 0 ? ` (${activeCount})` : ""}
         </span>
-        <span aria-hidden="true" className="text-lg leading-none text-muted">
+        <span aria-hidden="true" className="font-sans text-lg leading-none text-muted">
           {filtersOpen ? "−" : "+"}
         </span>
       </button>
@@ -101,7 +101,7 @@ export function DirectoryFilters({
             }}
             className="mb-5"
           >
-            <label htmlFor={searchId} className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">
+            <label htmlFor={searchId} className="font-sans text-[12px] font-medium text-muted">
               {searchLabel}
             </label>
             <div className="mt-1.5 flex gap-1.5">
@@ -111,11 +111,11 @@ export function DirectoryFilters({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="h-10 w-full min-w-0 rounded-md border border-line bg-surface px-3 text-sm outline-none focus:border-brand"
+                className="h-11 w-full min-w-0 border border-line-strong bg-surface px-2.5 font-sans text-[16px] text-ink outline-none focus:border-moss md:h-10 md:text-[14px]"
               />
               <button
                 type="submit"
-                className="h-10 shrink-0 rounded-md bg-brand px-3 text-sm font-medium text-inverse hover:bg-deep"
+                className="h-11 shrink-0 border border-moss bg-moss px-3.5 font-sans text-[13px] font-medium text-white hover:border-[var(--moss-deep)] hover:bg-[var(--moss-deep)] md:h-10"
               >
                 Go
               </button>
@@ -126,17 +126,14 @@ export function DirectoryFilters({
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
           {selects.map((select) => (
             <div key={select.name}>
-              <label
-                htmlFor={`filter-${select.name}`}
-                className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted"
-              >
+              <label htmlFor={`filter-${select.name}`} className="font-sans text-[12px] font-medium text-muted">
                 {select.label}
               </label>
               <select
                 id={`filter-${select.name}`}
                 value={values[select.name] ?? ""}
                 onChange={(event) => push({ [select.name]: event.target.value || undefined })}
-                className="mt-1.5 h-10 w-full min-w-0 appearance-none rounded-md border border-line bg-surface px-2.5 text-[0.8125rem] text-ink outline-none focus:border-brand"
+                className="mt-1.5 h-11 w-full min-w-0 appearance-none border border-line-strong bg-surface px-2.5 font-sans text-[16px] text-ink outline-none focus:border-moss md:h-10 md:text-[14px]"
               >
                 <option value="">All</option>
                 {select.options.map((option) => (
@@ -153,7 +150,7 @@ export function DirectoryFilters({
           <button
             type="button"
             onClick={clear}
-            className="mt-5 text-[0.75rem] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-leaf"
+            className="mt-5 border-b border-line-strong pb-0.5 font-sans text-[13px] font-medium text-ink hover:border-moss hover:text-leaf"
           >
             Clear filters
           </button>

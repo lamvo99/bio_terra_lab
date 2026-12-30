@@ -117,7 +117,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ slug:
                       className="flex items-center justify-between gap-4 py-3 text-[0.9375rem] text-ink hover:text-ink"
                     >
                       {recipe.title}
-                      <span aria-hidden="true">→</span>
+                     
                     </Link>
                   </li>
                 ))}

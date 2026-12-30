@@ -151,7 +151,7 @@ function MouldCycle({ title, caption }: { title?: string | null; caption?: strin
         </marker>
       </defs>
       <path d="M30 58h40" stroke="var(--line)" />
-      <Label x="50" y="62" anchor="middle">Control: vent · dry the surface · remove dead matter · springtails</Label>
+      <Label x="50" y="62" anchor="middle">Control: vent, dry the surface, remove dead matter, springtails</Label>
     </Frame>
   );
 }
@@ -175,7 +175,7 @@ function OpenVsClosed({ title, caption }: { title?: string | null; caption?: str
           <circle cx="25" cy="20" r="0.6" />
           <circle cx="34" cy="24" r="0.7" />
         </g>
-        <Label x="25" y="59" anchor="middle">Closed · high humidity</Label>
+        <Label x="25" y="59" anchor="middle">Closed, high humidity</Label>
         <Label x="25" y="9" anchor="middle">Still air</Label>
       </g>
       <g>
@@ -190,7 +190,7 @@ function OpenVsClosed({ title, caption }: { title?: string | null; caption?: str
             <path d="M0 0 4 2 0 4z" fill="var(--data-cool)" />
           </marker>
         </defs>
-        <Label x="75" y="59" anchor="middle">Open · more airflow</Label>
+        <Label x="75" y="59" anchor="middle">Open, more airflow</Label>
         <Label x="75" y="9" anchor="middle">Dries faster</Label>
       </g>
     </Frame>
@@ -259,7 +259,7 @@ function MossContact({ title, caption }: { title?: string | null; caption?: stri
         <Label x="73" y="13" anchor="middle">Pressed into contact</Label>
         <Label x="73" y="66" anchor="middle">Water film stays connected</Label>
       </g>
-      <Label x="50" y="34" anchor="middle">Same moss · different result</Label>
+      <Label x="50" y="34" anchor="middle">Same moss, different result</Label>
     </Frame>
   );
 }

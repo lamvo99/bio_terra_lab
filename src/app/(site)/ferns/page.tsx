@@ -16,7 +16,7 @@ export default async function FernsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Plant database · Ferns"
+        eyebrow="Plant database, Ferns"
         title="Ferns for humid miniature landscapes"
         intro="Ferns want humidity and moving air. These records cover the common species, their crown-care requirements and the containers they outgrow."
       />

@@ -43,18 +43,20 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
 
   return (
     <article>
-      <div className="container-page py-8">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Inspiration", href: "/scapes" },
-            { label: scape.title },
-          ]}
-        />
+      <div className="border-b border-line">
+        <div className="container-page py-5">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Inspiration", href: "/scapes" },
+              { label: scape.title },
+            ]}
+          />
+        </div>
       </div>
 
-      <div className="container-page grid gap-8 pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-        <div className="relative overflow-hidden rounded-md border border-line">
+      <div className="container-page grid gap-8 pb-10 pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="relative overflow-hidden border border-line lg:self-start">
           {scape.mainImage?.image?.asset?._ref ? (
             <>
               <div className="aspect-[4/3]">
@@ -79,36 +81,38 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
         <div className="flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="forest">{scape.ecosystemType?.title ?? "Scape"}</Badge>
-            <Badge tone="earth">Design plan · not built by us</Badge>
+            <Badge tone="earth">Design plan, not built by us</Badge>
             {scape.buildDifficulty ? <Badge tone="neutral">{difficultyLabel(scape.buildDifficulty)} difficulty</Badge> : null}
             <ConfidenceBadge value={scape.editorialConfidence} sources={scape.sources} />
           </div>
-          <h1 className="mt-3 text-4xl leading-[1.03] md:text-[3.2rem]">{scape.title}</h1>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/85">{scape.summary}</p>
+          <h1 className="mt-3 font-sans text-[2.4rem] font-semibold leading-[1.03] tracking-[-0.03em] text-ink md:text-[3.1rem]">
+            {scape.title}
+          </h1>
+          <p className="mt-4 max-w-[58ch] font-serif text-[1.0625rem] leading-relaxed text-ink/90">{scape.summary}</p>
           <p className="mt-2 text-[0.75rem] leading-relaxed text-muted">
             This is a design plan and planning specification, not documentation of a build we completed or tested.
           </p>
 
-          <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
+          <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 font-sans text-[13px]">
             <div>
-              <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Container</dt>
-              <dd className="mt-1">{scape.containerType ?? "—"}</dd>
+              <dt className="text-[12px] text-muted">Container</dt>
+              <dd className="mt-1 text-ink">{scape.containerType ?? "—"}</dd>
             </div>
             <div>
-              <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Dimensions</dt>
-              <dd className="mt-1">
+              <dt className="text-[12px] text-muted">Dimensions</dt>
+              <dd className="mt-1 tabular-nums text-ink">
                 {scape.dimensions
                   ? `${scape.dimensions.width} × ${scape.dimensions.length} × ${scape.dimensions.height} ${scape.dimensions.unit}`
                   : "—"}
               </dd>
             </div>
             <div>
-              <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Est. build time</dt>
-              <dd className="mt-1">{scape.setupTimeHours ? `~${scape.setupTimeHours} hours (estimate)` : "—"}</dd>
+              <dt className="text-[12px] text-muted">Est. build time</dt>
+              <dd className="mt-1 text-ink">{scape.setupTimeHours ? `~${scape.setupTimeHours} hours (estimate)` : "—"}</dd>
             </div>
             <div>
-              <dt className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">Estimate</dt>
-              <dd className="mt-1">
+              <dt className="text-[12px] text-muted">Estimate</dt>
+              <dd className="mt-1 text-ink">
                 {cost?.min != null && cost?.max != null
                   ? `${cost.currency ?? "USD"} ${cost.min}–${cost.max}`
                   : "Not published"}
@@ -211,15 +215,15 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           ) : null}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
           {scape.substrateRecipe ? (
-            <div className="rounded-md border border-line bg-surface p-4">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Substrate</p>
+            <div className="border-t border-line pt-3">
+              <p className="font-sans text-[12px] font-semibold text-ink">Substrate</p>
               <Link
                 href={`/substrates/${scape.substrateRecipe.slug.current}`}
-                className="mt-1 block text-[0.9375rem] text-ink hover:text-ink"
+                className="link-underline mt-1 block font-serif text-[15px] text-ink"
               >
-                {scape.substrateRecipe.title} →
+                {scape.substrateRecipe.title}
               </Link>
             </div>
           ) : null}
@@ -233,12 +237,12 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           </div>
 
           {scape.materials && scape.materials.length > 0 ? (
-            <div className="rounded-md border border-line bg-surface p-4">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Materials</p>
-              <ul className="mt-2 space-y-1">
+            <div className="border-t border-line pt-3">
+              <p className="font-sans text-[12px] font-semibold text-ink">Materials</p>
+              <ul className="mt-1.5 space-y-1">
                 {scape.materials.map((material) => (
                   <li key={material._id}>
-                    <Link href={`/materials/${material.slug.current}`} className="link-underline text-[0.8125rem] text-ink">
+                    <Link href={`/materials/${material.slug.current}`} className="link-underline font-serif text-[15px] text-ink">
                       {material.title}
                     </Link>
                   </li>
@@ -248,10 +252,10 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
           ) : null}
 
           {cost ? (
-            <div className="rounded-md border border-line bg-sunken/50 p-4 text-[0.75rem] leading-relaxed text-muted">
-              <p className="font-medium text-ink">Cost estimate</p>
+            <div className="border-t border-line pt-3 font-serif text-[13px] leading-relaxed text-muted">
+              <p className="font-sans text-[12px] font-semibold text-ink">Cost estimate</p>
               <p className="mt-1">
-                {cost.currency ?? "USD"} {cost.min ?? "?"}–{cost.max ?? "?"} · {cost.region ?? "region not stated"}
+                {cost.currency ?? "USD"} {cost.min ?? "?"}–{cost.max ?? "?"}, {cost.region ?? "region not stated"}
               </p>
               {cost.note ? <p className="mt-1">{cost.note}</p> : null}
             </div>
@@ -259,18 +263,18 @@ export default async function ScapePage({ params }: { params: Promise<{ slug: st
 
           <Link
             href="/scapes/planner"
-            className="block rounded-md border border-brand/20 bg-brand/[0.04] p-4 text-sm text-ink"
+            className="inline-block border-b border-moss pb-0.5 font-sans text-[13px] font-medium text-ink hover:text-leaf"
           >
-            Plan a variation of this design →
+            Plan a variation of this design
           </Link>
         </aside>
       </div>
 
       {scape.relatedGuides && scape.relatedGuides.length > 0 ? (
-        <section className="border-t border-line bg-sunken/40">
-          <div className="container-page py-14">
-            <h2 className="font-display text-2xl text-ink">Related guides</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="border-t border-line">
+          <div className="container-page py-12">
+            <h2 className="font-sans text-[1.65rem] font-semibold text-ink">Related guides</h2>
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {scape.relatedGuides.map((guide) => (
                 <GuideCardItem key={guide._id} guide={guide} />
               ))}

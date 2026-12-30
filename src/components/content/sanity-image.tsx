@@ -58,24 +58,15 @@ export function SanityImage({
   return (
     <span
       className={cn(
-        "relative flex h-full w-full items-center justify-center overflow-hidden bg-deep",
+        "relative flex h-full w-full items-center justify-center overflow-hidden border border-dashed border-line-strong bg-sunken p-2",
         className,
       )}
     >
-      <span aria-hidden="true" className="absolute inset-3 border border-inverse/15" />
-      <span className="relative flex flex-col items-center gap-3 px-4 text-center">
-        <svg viewBox="0 0 40 24" className="h-7 w-14 text-inverse/30" fill="none" aria-hidden="true">
-          <path d="M2 20h36M7 20V9m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Zm22 4V6m0 3c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Zm0 4c0-2.5-1.8-4-4.5-4 0 2.5 1.9 4 4.5 4Z" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-        </svg>
-        {showPendingLabel ? (
-          <>
-            <span aria-hidden="true" className="h-px w-6 bg-page/20" />
-            <span className="max-w-[11rem] text-[0.5625rem] font-medium uppercase tracking-[0.16em] text-inverse/70">
-              Specimen illustration
-            </span>
-          </>
-        ) : null}
-      </span>
+      {showPendingLabel ? (
+        <span className="max-w-[12rem] text-center font-sans text-[11px] leading-snug text-muted">
+          No photograph yet
+        </span>
+      ) : null}
     </span>
   );
 }

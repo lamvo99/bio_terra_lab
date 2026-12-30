@@ -65,7 +65,7 @@ function FilterChip({
     >
       <span>{children}</span>
       {count != null ? (
-        <span className={cn("text-[0.625rem]", active ? "text-inverse/65" : "text-muted")}>{count}</span>
+        <span className={cn("text-[0.625rem]", active ? "text-white" : "text-muted")}>{count}</span>
       ) : null}
     </button>
   );
@@ -310,7 +310,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                   </p>
                   <p className="font-mono text-[0.625rem] uppercase tracking-[0.1em]">
                     Click a marker to preview
-                    <span className="ml-2 normal-case tracking-normal text-muted sm:hidden">· swipe map sideways to pan</span>
+                    <span className="ml-2 normal-case tracking-normal text-muted sm:hidden">, swipe map sideways to pan</span>
                   </p>
                 </div>
               </>
@@ -363,7 +363,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                 >
                   {selectedRegion.media.credit}
                 </a>{" "}
-                ·{" "}
+                ,{" "}
                 <a
                   href={selectedRegion.media.licenseUrl}
                   target="_blank"
@@ -481,7 +481,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                         >
                           {region.media.credit}
                         </a>{" "}
-                        ·{" "}
+                        ,{" "}
                         <a
                           href={region.media.licenseUrl}
                           target="_blank"
@@ -499,7 +499,7 @@ export function WorldExplorer({ catalog }: { catalog: WorldCatalog }) {
                         </Link>
                       </h3>
                       <p className="mt-1 text-xs text-muted">
-                        {region.continentLabel} · {formatCoordinates(region.latitude, region.longitude)}
+                        {region.continentLabel}, {formatCoordinates(region.latitude, region.longitude)}
                       </p>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">{region.description}</p>
                       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">

@@ -697,7 +697,7 @@ export function ScapeLayoutPlanner({
             onChange={(event) => void importFile(event.currentTarget.files?.[0] ?? null)}
           />
           <span className="ml-auto hidden font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-muted sm:inline">
-            {activeProject ? `Draft · ${activeProject.name}` : "Local draft"}
+            {activeProject ? `Draft, ${activeProject.name}` : "Local draft"}
           </span>
         </div>
       </div>
@@ -918,7 +918,7 @@ export function ScapeLayoutPlanner({
                   <div className="rounded-lg border border-line bg-sunken/35 p-3">
                     <p className="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">Selected plant groups</p>
                     <p className="mt-1 text-[0.75rem] leading-relaxed text-ink">
-                      {plantGroups.length > 0 ? plantGroups.join(" · ") : "No plants yet."}
+                      {plantGroups.length > 0 ? plantGroups.join(", ") : "No plants yet."}
                     </p>
                   </div>
 
@@ -949,7 +949,7 @@ export function ScapeLayoutPlanner({
                     </dl>
                     {substrate ? (
                       <div className="mt-3">
-                        <p className="text-[0.6875rem] font-medium text-ink">Substrate quantities · 10% waste</p>
+                        <p className="text-[0.6875rem] font-medium text-ink">Substrate quantities, 10% waste</p>
                         <ul className="mt-1 divide-y divide-line rounded-md border border-line bg-surface">
                           {substrate.lines.map((line) => (
                             <li key={line.id} className="flex justify-between gap-3 px-2.5 py-1.5 text-[0.6875rem]">
@@ -1045,7 +1045,7 @@ export function ScapeLayoutPlanner({
                                   }}
                                   className="mt-1 text-[0.625rem] font-medium text-ink link-underline"
                                 >
-                                  Select object →
+                                  Select object
                                 </button>
                               ) : null}
                             </div>
@@ -1071,7 +1071,7 @@ export function ScapeLayoutPlanner({
                                   ) : (
                                     <span className="text-ink">{entry.name}</span>
                                   )}
-                                  <p className="mt-0.5 text-[0.625rem] text-muted">{entry.name} · {entry.mixedSize ? "multiple sizes" : `${entry.widthCm} × ${entry.depthCm} × ${entry.heightCm} cm`}{entry.sizeEstimated ? " · estimated" : ""}</p>
+                                  <p className="mt-0.5 text-[0.625rem] text-muted">{entry.name}, {entry.mixedSize ? "multiple sizes" : `${entry.widthCm} × ${entry.depthCm} × ${entry.heightCm} cm`}{entry.sizeEstimated ? ", estimated" : ""}</p>
                                 </div>
                                 <span className="shrink-0 rounded-full bg-sunken px-2 py-0.5 font-mono text-[0.5625rem] text-ink">×{entry.count}</span>
                               </li>
@@ -1098,7 +1098,7 @@ export function ScapeLayoutPlanner({
             <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
               <div>
                 <h2 id="projects-title" className="font-display text-xl text-ink">My layouts</h2>
-                <p className="mt-0.5 text-[0.6875rem] text-muted">Saved in this browser · {library?.projects.length ?? 0}/{MAX_PROJECTS}</p>
+                <p className="mt-0.5 text-[0.6875rem] text-muted">Saved in this browser, {library?.projects.length ?? 0}/{MAX_PROJECTS}</p>
               </div>
               <button ref={dialogCloseRef} type="button" onClick={() => setProjectsOpen(false)} aria-label="Close layouts" className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink hover:bg-sunken">
                 <PlannerIcon name="close" size={16} />
@@ -1110,8 +1110,8 @@ export function ScapeLayoutPlanner({
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display text-[1rem] text-ink">{project.name}</p>
                     <p className="mt-0.5 text-[0.625rem] text-muted">
-                      {project.plan.settings.widthCm} × {project.plan.settings.depthCm} × {project.plan.settings.heightCm} cm ·{" "}
-                      {project.plan.items.length} objects · updated {new Date(project.updatedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                      {project.plan.settings.widthCm} × {project.plan.settings.depthCm} × {project.plan.settings.heightCm} cm ,{" "}
+                      {project.plan.items.length} objects, updated {new Date(project.updatedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-1.5">

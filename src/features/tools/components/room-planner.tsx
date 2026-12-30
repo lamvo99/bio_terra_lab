@@ -199,7 +199,7 @@ export function RoomPlanner() {
                         {index + 1}. {recommendation.title}
                       </span>
                       <Link href={recommendation.href} className="shrink-0 text-[0.75rem] font-medium text-ink">
-                        View →
+                        View
                       </Link>
                     </div>
                     <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted">{recommendation.why}</p>

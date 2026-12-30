@@ -253,7 +253,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                 >
                   {region.media.credit}
                 </a>{" "}
-                ·{" "}
+                ,{" "}
                 <a
                   href={region.media.licenseUrl}
                   target="_blank"
@@ -262,7 +262,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                 >
                   {region.media.licenseName}
                 </a>{" "}
-                · {region.media.sourceName}
+               , {region.media.sourceName}
               </p>
             </aside>
           </div>
@@ -287,7 +287,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-ink/80 transition-colors hover:border-leaf/50 hover:bg-sunken"
+              className="font-sans text-[13px] text-ink/75 underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-moss"
             >
               {item.label}
             </a>
@@ -496,37 +496,31 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
             ) : null}
           </section>
 
-          <section
-            id="field-activities"
-            className="scroll-mt-24 rounded-xl border border-line bg-surface p-5 sm:p-6"
-            aria-labelledby="field-activities-heading"
-          >
-            <p className="eyebrow">Field activities</p>
-            <h2 id="field-activities-heading" className="mt-2 text-2xl md:text-[2rem]">
-              Put this field guide to work
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              Three short prompts for classrooms, nature journals or self-study. They work with the information on this
-              page and the World map.
-            </p>
-            <ol className="mt-5 grid gap-4 md:grid-cols-3">
-              <li className="rounded-lg border border-line bg-page/60 p-4">
-                <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-warm">01 · Map it</span>
-                <p className="mt-2 text-sm leading-relaxed text-ink/85">
+          <section id="field-activities" className="scroll-mt-24" aria-labelledby="field-activities-heading">
+            <SectionHeading
+              id="field-activities-heading"
+              eyebrow="Field activities"
+              title="Put this field guide to work"
+              intro="Three short prompts for classrooms, nature journals or self-study. They work with the information on this page and the World map."
+            />
+            <ol className="mt-5 grid gap-0 border-y border-line md:grid-cols-3 md:divide-x md:divide-line">
+              <li className="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+                <p className="font-sans text-[14px] font-semibold text-ink">Map it</p>
+                <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink/85">
                   Locate {region.name} at {coordinates}. Find another World location in the same biome (
                   {biome.shortLabel}) and explain why both belong to that biome despite the distance between them.
                 </p>
               </li>
-              <li className="rounded-lg border border-line bg-page/60 p-4">
-                <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-warm">02 · Explain it</span>
-                <p className="mt-2 text-sm leading-relaxed text-ink/85">
+              <li className="border-t border-line py-4 md:border-t-0 md:px-5">
+                <p className="font-sans text-[14px] font-semibold text-ink">Explain it</p>
+                <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink/85">
                   Use one detail from the climate section ({region.climate.classification}) and one adaptation from this
                   guide to explain how a plant or animal survives the region&apos;s most demanding season.
                 </p>
               </li>
-              <li className="rounded-lg border border-line bg-page/60 p-4">
-                <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-warm">03 · Classify it</span>
-                <p className="mt-2 text-sm leading-relaxed text-ink/85">
+              <li className="border-t border-line py-4 md:border-t-0 md:px-5 md:last:pr-0">
+                <p className="font-sans text-[14px] font-semibold text-ink">Classify it</p>
+                <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink/85">
                   In two sentences, distinguish the {biome.shortLabel} biome from {region.name} as a{" "}
                   {region.geographicType.toLowerCase()}. Name one ecosystem within it that you would prioritise for
                   protection, and give a reason.
@@ -589,7 +583,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                         </Link>
                       </h4>
                       <p className="mt-1 text-xs text-muted">
-                        {neighbor.continentLabel} · {formatCoordinates(neighbor.latitude, neighbor.longitude)}
+                        {neighbor.continentLabel}, {formatCoordinates(neighbor.latitude, neighbor.longitude)}
                       </p>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">{neighbor.description}</p>
                       <Link
@@ -631,7 +625,7 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
                       </a>
                       <span className="text-muted">
                         {" "}
-                        — {reference.publisher} · accessed {formatDate(reference.accessedAt)}
+                        — {reference.publisher}, accessed {formatDate(reference.accessedAt)}
                       </span>
                       {reference.note ? <p className="mt-1 text-xs leading-relaxed text-muted">{reference.note}</p> : null}
                       <p className="mt-1 break-all font-mono text-[0.625rem] text-muted">{reference.url}</p>

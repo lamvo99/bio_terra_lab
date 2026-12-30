@@ -17,6 +17,12 @@ export const plantCardProjection = `{
   "tags": ${tagFields}
 }`;
 
+/** Minimal plant projection used by the homepage specimen register and filters. */
+export const homePlantProjection = `{
+  _id, _type, title, slug, scientificName, plantGroup, difficulty, lightLevel, humidity, toxicity, featured,
+  "mainImage": mainImage${imageFields}
+}`;
+
 export const materialCardProjection = `{
   _id, _type, title, slug, summary, featured, editorialConfidence,
   materialType, description, waterRetention, drainage, aeration, suitableEcosystems,
@@ -34,7 +40,7 @@ export const substrateCardProjection = `{
 
 export const terrariumTypeCardProjection = `{
   _id, _type, title, slug, summary, featured, editorialConfidence,
-  enclosureType, difficulty,
+  enclosureType, difficulty, humidityProfile, ventilationProfile,
   "mainImage": mainImage${imageFields}
 }`;
 
@@ -389,10 +395,14 @@ export const toolByKeyQuery = `*[_type == "tool" && status == "published" && too
 
 /* ------------------------------- Homepage -------------------------------- */
 export const homepageQuery = `{
-  "plants": *[_type == "plant" && status == "published"] | order(featured desc, title asc) [0...8] ${plantCardProjection},
+  "plants": *[_type == "plant" && status == "published"] | order(featured desc, title asc) ${homePlantProjection},
   "terrariumTypes": *[_type == "terrariumType" && status == "published"] | order(featured desc, title asc) [0...10] ${terrariumTypeCardProjection},
   "guides": *[_type == "guide" && status == "published"] | order(featured desc, publishedAt desc) [0...3] ${guideCardProjection},
-  "scapes": *[_type == "scape" && status == "published"] | order(featured desc, title asc) [0...6] ${scapeCardProjection},
+  "scapes": *[_type == "scape" && status == "published"] | order(featured desc, title asc) [0...4] ${scapeCardProjection},
+  "buildReference": *[_type == "article" && status == "published" && slug.current == "beginner-closed-terrarium"][0] {
+    "title": coalesce(title, "Reference photograph"),
+    "mainImage": mainImage${imageFields}
+  },
   "materials": *[_type == "material" && status == "published"] | order(featured desc, title asc) [0...4] ${materialCardProjection},
   "articles": *[_type == "article" && status == "published"] | order(publishedAt desc) [0...3] ${articleCardProjection},
   "tools": *[_type == "tool" && status == "published"] | order(order asc) [0...6] ${toolCardProjection},

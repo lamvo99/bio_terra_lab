@@ -234,7 +234,7 @@ export function CompatibilityChecker({ plants }: { plants: PlantTrait[] }) {
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-ink">{plant.title}</span>
                             <span className="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-muted">
-                              {humanLevel(plant.lightLevel)} light · {humanLevel(plant.humidity)} humidity
+                              {humanLevel(plant.lightLevel)} light, {humanLevel(plant.humidity)} humidity
                             </span>
                           </span>
                           {checked ? <span className="font-mono text-[0.625rem] text-leaf">selected</span> : null}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { LayerCrossSection } from "@/components/cross-section";
 
 /* ------------------------------ ClocheFrame ----------------------------- */
 
@@ -18,24 +19,17 @@ export function ClocheFrame({
   innerClassName?: string;
 }) {
   return (
-    <figure className={cn("group/cloche relative", className)}>
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-t-[999px] rounded-b-lg border border-line bg-sunken",
-          innerClassName,
-        )}
-      >
-        <div className="pointer-events-none absolute inset-0 z-10 rounded-t-[999px] rounded-b-lg ring-1 ring-inset ring-white/25" />
-        <div className="glass-highlight pointer-events-none absolute inset-0 z-10" />
+    <figure className={cn("group/cloche relative min-w-0", className)}>
+      <div className={cn("relative overflow-hidden border border-line bg-sunken", innerClassName)}>
         {children}
         {label ? (
-          <span className="absolute bottom-3 left-3 z-20 bg-surface/92 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-ink backdrop-blur-sm">
+          <span className="absolute left-2.5 top-2.5 z-20 border border-line bg-glass px-2 py-0.5 font-sans text-[11px] font-medium text-ink">
             {label}
           </span>
         ) : null}
       </div>
       {caption ? (
-        <p className="mt-2 font-mono text-[0.625rem] leading-relaxed text-muted">{caption}</p>
+        <p className="mt-2 font-sans text-[12px] leading-relaxed text-muted">{caption}</p>
       ) : null}
     </figure>
   );
@@ -54,8 +48,8 @@ export function SpecimenLabel({
     <dl className={cn("divide-y divide-line border-y border-line", className)}>
       {items.map((item) => (
         <div key={item.label} className="flex items-baseline justify-between gap-4 py-2">
-          <dt className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">{item.label}</dt>
-          <dd className="text-right text-[0.75rem] leading-snug text-ink">{item.value}</dd>
+          <dt className="font-sans text-[12px] text-muted">{item.label}</dt>
+          <dd className="text-right font-sans text-[13px] font-medium leading-snug text-ink">{item.value}</dd>
         </div>
       ))}
     </dl>
@@ -93,22 +87,19 @@ export function ParamGauge({
   const barTone = tone === "leaf" ? "bg-leaf" : GAUGE_TONES[tone] ?? "bg-leaf";
   return (
     <div className={cn("min-w-0", className)}>
-      <span className="block truncate font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">{label}</span>
-      <span className={cn("mt-0.5 block truncate font-mono text-ink", compact ? "text-[0.625rem]" : "text-[0.75rem]")}>
+      <span className="block font-sans text-[11px] text-muted">{label}</span>
+      <span className={cn("mt-0.5 block font-sans font-medium text-ink", compact ? "text-[12px]" : "text-[13px]")}>
         {value}
       </span>
       <div className="mt-1.5 flex gap-0.5" aria-hidden="true">
         {Array.from({ length: 6 }).map((_, index) => (
           <span
             key={index}
-            className={cn(
-              "h-1 flex-1 rounded-[1px]",
-              index < safeLevel ? barTone : "bg-line",
-            )}
+            className={cn("h-[3px] flex-1", index < safeLevel ? barTone : "bg-line")}
           />
         ))}
       </div>
-      {detail ? <p className="mt-1 text-[0.625rem] leading-snug text-muted">{detail}</p> : null}
+      {detail ? <p className="mt-1 font-sans text-[11px] leading-snug text-muted">{detail}</p> : null}
     </div>
   );
 }
@@ -121,8 +112,6 @@ export interface StrataLayer {
   color?: string;
   note?: string;
 }
-
-const STRATA_COLORS = ["var(--leaf)", "var(--warm)", "var(--data-cool)", "var(--data-light)", "var(--chlorophyll)"];
 
 export function StrataSection({
   layers,
@@ -138,71 +127,17 @@ export function StrataSection({
   className?: string;
 }) {
   const clean = layers.filter((layer) => layer.depthCm > 0);
-  const total = clean.reduce((sum, layer) => sum + layer.depthCm, 0) || 1;
   if (clean.length === 0) return null;
 
   return (
-    <figure className={cn("overflow-hidden border border-line bg-surface", className)}>
-      <div className={cn("relative w-full", compact ? "h-28" : "h-56")}>
-        <svg
-          viewBox={`0 0 100 ${total}`}
-          preserveAspectRatio="none"
-          className="h-full w-full"
-          role="img"
-          aria-label={`${title}: ${clean.map((layer) => `${layer.label}, ${layer.depthCm} centimetres`).join("; ")}`}
-        >
-          {clean.map((layer, index) => {
-            const offset = clean.slice(0, index).reduce((sum, item) => sum + item.depthCm, 0);
-            return (
-              <g key={`${layer.label}-${index}`}>
-                <rect
-                  x="0"
-                  y={offset}
-                  width="100"
-                  height={layer.depthCm}
-                  fill={layer.color ?? STRATA_COLORS[index % STRATA_COLORS.length]}
-                />
-                <line x1="0" x2="100" y1={offset} y2={offset} stroke="var(--line)" strokeWidth="0.2" />
-                {!compact ? (
-                  <text
-                    x="2.2"
-                    y={offset + Math.min(layer.depthCm / 2 + 1.1, layer.depthCm - 0.8)}
-                    fill="var(--ink)"
-                    fontSize="2.1"
-                    fontFamily="IBM Plex Mono, monospace"
-                  >
-                    {layer.label} · {layer.depthCm} cm
-                  </text>
-                ) : null}
-              </g>
-            );
-          })}
-        </svg>
-        <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/10" />
-      </div>
-      <figcaption className="border-t border-line px-3 py-2">
-        <span className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">{title}</span>
-        {caption ? <span className="mt-1 block text-[0.6875rem] leading-relaxed text-muted">{caption}</span> : null}
-      </figcaption>
-      <ul className={cn("grid border-t border-line", compact ? "grid-cols-1" : "grid-cols-2")}>
-        {clean.map((layer, index) => (
-          <li
-            key={`${layer.label}-legend-${index}`}
-            className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-muted last:border-b-0"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 shrink-0"
-                style={{ backgroundColor: layer.color ?? STRATA_COLORS[index % STRATA_COLORS.length] }}
-              />
-              <span className="truncate">{layer.label}</span>
-            </span>
-            <span className="shrink-0 text-ink">{layer.depthCm} cm</span>
-          </li>
-        ))}
-      </ul>
-    </figure>
+    <div className={cn(compact ? "" : "bg-surface p-5", className)}>
+      <LayerCrossSection
+        layers={clean}
+        title={title}
+        caption={caption}
+        compact={compact}
+      />
+    </div>
   );
 }
 
@@ -210,54 +145,21 @@ export function StrataSection({
 
 export function EcosystemDiagram({
   title,
-  enclosure,
   className,
 }: {
   title: string;
   enclosure?: string | null;
   className?: string;
 }) {
-  const open = enclosure === "open";
-  const semi = enclosure === "semi-open";
   return (
-    <div className={cn("relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-sunken px-4", className)}>
-      <span aria-hidden="true" className="absolute inset-3 border border-line" />
-      <svg viewBox="0 0 100 120" className="relative h-40" aria-hidden="true">
-        <path d="M25 110 V52 C25 24 38 8 50 8 C62 8 75 24 75 52 V110 Z" fill="var(--surface)" stroke="var(--ink)" strokeWidth="0.9" opacity="0.9" />
-        <path d="M28 110 V54 C28 28 40 13 50 13 C60 13 72 28 72 54 V110" fill="none" stroke="var(--line)" strokeWidth="0.5" />
-        <rect x="28" y="92" width="44" height="8" fill="var(--data-cool)" opacity="0.65" />
-        <rect x="28" y="84" width="44" height="8" fill="var(--warm)" opacity="0.7" />
-        <rect x="28" y="78" width="44" height="6" fill="var(--leaf)" opacity="0.55" />
-        <g fill="var(--leaf)" opacity="0.85">
-          <path d="M40 80 q-8 -18 2 -30 q8 12 2 30Z" />
-          <path d="M54 80 q-4 -22 8 -34 q4 18 -2 34Z" opacity="0.75" />
-          <path d="M34 82 q-8 -10 -4 -20 q8 4 8 20Z" opacity="0.6" />
-        </g>
-        {open ? (
-          <g stroke="var(--growlight)" strokeWidth="0.7" opacity="0.8">
-            <path d="M36 10 v-6" />
-            <path d="M64 10 v-6" />
-            <path d="M50 8 v-8" />
-          </g>
-        ) : semi ? (
-          <g stroke="var(--growlight)" strokeWidth="0.7" opacity="0.65">
-            <path d="M38 12 l-4 -5" />
-            <path d="M62 12 l4 -5" />
-          </g>
-        ) : (
-          <g fill="var(--data-humidity)" opacity="0.8">
-            <circle cx="38" cy="22" r="1.1" />
-            <circle cx="46" cy="17" r="0.9" />
-            <circle cx="58" cy="24" r="1" />
-            <circle cx="64" cy="18" r="0.8" />
-          </g>
-        )}
-        <line x1="20" y1="110" x2="80" y2="110" stroke="var(--ink)" strokeWidth="0.8" />
-      </svg>
-      <p className="relative mt-2 text-center font-display text-[0.95rem] leading-tight text-ink">{title}</p>
-      <p className="relative mt-1 font-mono text-[0.5rem] uppercase tracking-[0.16em] text-muted">
-        {enclosure ? `${enclosure} climate diagram` : "Climate diagram"}
-      </p>
+    <div
+      className={cn(
+        "flex h-full w-full flex-col items-center justify-center border border-dashed border-line-strong bg-sunken/60 px-4 py-6 text-center",
+        className,
+      )}
+    >
+      <p className="font-sans text-[12px] text-muted">No photograph yet</p>
+      <p className="mt-1 font-sans text-[13px] font-medium leading-snug text-ink">{title}</p>
     </div>
   );
 }
@@ -275,46 +177,22 @@ export function BotanicalPlate({
   className?: string;
   compact?: boolean;
 }) {
-  const seed = hashString(`${title}${scientificName ?? ""}`);
-  const leaves = 5 + (seed % 4);
   return (
-    <div className={cn("relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-sunken px-4", className)}>
-      <span aria-hidden="true" className="absolute inset-3 border border-line/80" />
-      <svg viewBox="0 0 100 120" className={cn("relative", compact ? "h-24" : "h-52")} aria-hidden="true">
-        <path d="M50 112 C48 88 51 40 50 12" stroke="var(--ink)" strokeWidth="1.1" fill="none" opacity="0.65" />
-        {Array.from({ length: leaves }).map((_, index) => {
-          const y = 100 - index * (70 / leaves);
-          const side = index % 2 === 0 ? 1 : -1;
-          const spread = 16 + ((seed + index * 7) % 12);
-          return (
-            <g key={index} opacity={0.7}>
-              <path
-                d={`M50 ${y} C${50 + side * spread * 0.45} ${y - 7}, ${50 + side * spread} ${y - 3}, ${50 + side * spread} ${y + 4} C${50 + side * spread * 0.55} ${y + 6}, ${50 + side * 0.35} ${y + 4}, 50 ${y}Z`}
-                fill="var(--leaf)"
-                opacity="0.35"
-                stroke="var(--leaf)"
-                strokeWidth="0.55"
-              />
-              <path d={`M50 ${y} L${50 + side * spread * 0.88} ${y + 2}`} stroke="var(--ink)" strokeWidth="0.3" opacity="0.5" />
-            </g>
-          );
-        })}
-      </svg>
-      <div className="relative mt-2 text-center">
-        <p className="font-display text-[0.95rem] italic leading-tight text-ink">{scientificName ?? title}</p>
-        <p className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.16em] text-muted">Botanical plate · not a photograph</p>
-      </div>
+    <div
+      className={cn(
+        "flex h-full w-full flex-col items-center justify-center border border-dashed border-line-strong bg-sunken/60 px-4 py-6 text-center",
+        className,
+      )}
+    >
+      <p className="font-sans text-[12px] text-muted">No verified photograph yet</p>
+      <p className={cn("mt-1 font-serif italic leading-snug text-ink", compact ? "text-[13px]" : "text-[15px]")}>
+        {scientificName ?? title}
+      </p>
     </div>
   );
 }
 
 /* --------------------------- RoomPlacement ------------------------------ */
-
-function hashString(value: string): number {
-  let hash = 0;
-  for (let index = 0; index < value.length; index += 1) hash = (hash * 31 + value.charCodeAt(index)) % 997;
-  return hash;
-}
 
 export function RoomPlacementDiagram({
   title,
@@ -329,83 +207,18 @@ export function RoomPlacementDiagram({
   className?: string;
   compact?: boolean;
 }) {
-  const seed = hashString(`${title}${roomContext ?? ""}${lightConditions ?? ""}`);
-  const windowSide = seed % 2 === 0 ? "top" : "left";
-  const furniture = seed % 3 === 0 ? "shelf" : "table";
-  const plantCount = 2 + (seed % 2);
-  const lightLabel = lightConditions?.split(".")[0]?.slice(0, 42) ?? "Room light";
-  const windowX = windowSide === "top" ? 22 : 4;
-  const windowY = windowSide === "top" ? 4 : 18;
-  const windowW = windowSide === "top" ? 56 : 5;
-  const windowH = windowSide === "top" ? 5 : 44;
-
   return (
-    <figure className={cn("aspect-[4/3] overflow-hidden border border-line bg-sunken", className)}>
-      <svg
-        viewBox="0 0 100 72"
-        role="img"
-        aria-label={`Room placement diagram for ${title}. ${lightLabel}. ${furniture === "shelf" ? "Shelf" : "Table"} position.`}
-        className="h-full w-full"
-      >
-        <rect x="1" y="1" width="98" height="70" fill="var(--surface)" stroke="var(--line)" strokeWidth="0.6" />
-        <g opacity="0.55" stroke="var(--line)" strokeWidth="0.35">
-          {Array.from({ length: 9 }).map((_, index) => (
-            <line key={`v-${index}`} x1={12 + index * 10} y1="1" x2={12 + index * 10} y2="71" />
-          ))}
-          {Array.from({ length: 6 }).map((_, index) => (
-            <line key={`h-${index}`} x1="1" y1={12 + index * 10} x2="99" y2={12 + index * 10} />
-          ))}
-        </g>
-        <rect x={windowX} y={windowY} width={windowW} height={windowH} fill="var(--data-light)" opacity="0.55" />
-        <rect x={windowX} y={windowY} width={windowW} height={windowH} fill="none" stroke="var(--warm)" strokeWidth="0.8" />
-        <g stroke="var(--data-light)" strokeWidth="0.5" opacity="0.5">
-          <line x1={windowSide === "top" ? 30 : 10} y1={windowSide === "top" ? 12 : 28} x2={windowSide === "top" ? 52 : 31} y2={windowSide === "top" ? 30 : 49} />
-          <line x1={windowSide === "top" ? 42 : 10} y1={windowSide === "top" ? 12 : 40} x2={windowSide === "top" ? 65 : 31} y2={windowSide === "top" ? 31 : 61} />
-          <line x1={windowSide === "top" ? 55 : 10} y1={windowSide === "top" ? 12 : 51} x2={windowSide === "top" ? 78 : 31} y2={windowSide === "top" ? 30 : 66} />
-        </g>
-        <rect
-          x={furniture === "table" ? 46 : 62}
-          y={furniture === "table" ? 38 : 18}
-          width={furniture === "table" ? 38 : 20}
-          height={furniture === "table" ? 18 : 34}
-          fill="var(--warm)"
-          opacity="0.28"
-          stroke="var(--warm)"
-          strokeWidth="0.6"
-        />
-        {Array.from({ length: plantCount }).map((_, index) => {
-          const cx = furniture === "table" ? 55 + index * 10 : 72;
-          const cy = furniture === "table" ? 47 : 26 + index * 10;
-          return (
-            <g key={`plant-${index}`}>
-              <ellipse cx={cx} cy={cy + 4.2} rx="4.5" ry="1.4" fill="var(--ink)" opacity="0.16" />
-              <path
-                d={`M${cx - 4} ${cy + 4} Q${cx - 4.4} ${cy - 1} ${cx} ${cy - 3} Q${cx + 4.4} ${cy - 1} ${cx + 4} ${cy + 4} Z`}
-                fill="var(--leaf)"
-                opacity="0.85"
-              />
-              <path d={`M${cx} ${cy - 2} q-3 -4 -5 -5 m5 5 q3 -4 5 -5 m-5 5 v-6`} stroke="var(--chlorophyll)" strokeWidth="0.55" fill="none" />
-            </g>
-          );
-        })}
-        <g fontFamily="IBM Plex Mono, monospace" fontSize="2.2" fill="var(--muted)">
-          <text x="3" y="69">N</text>
-          <text x="7" y="69">↑</text>
-          <text x={windowSide === "top" ? 24 : 11} y={windowSide === "top" ? 16 : 21}>
-            window
-          </text>
-          {!compact ? (
-            <text x={furniture === "table" ? 47 : 63} y={furniture === "table" ? 36 : 16}>
-              {furniture}
-            </text>
-          ) : null}
-        </g>
-      </svg>
-      {!compact && roomContext ? (
-        <figcaption className="border-t border-line px-3 py-2 text-[0.6875rem] leading-relaxed text-muted">
-          {roomContext}
-        </figcaption>
-      ) : null}
+    <figure className={cn("flex aspect-[4/3] flex-col justify-center border border-dashed border-line-strong bg-sunken/60 p-4", className)}>
+      <p className="font-sans text-[12px] text-muted">No room photograph yet</p>
+      <figcaption className="mt-1 font-sans text-[13px] font-medium leading-snug text-ink">
+        {title}
+        {!compact && lightConditions ? (
+          <span className="mt-1 block font-serif text-[13px] font-normal text-muted">{lightConditions}</span>
+        ) : null}
+        {!compact && roomContext ? (
+          <span className="mt-1 block font-serif text-[13px] font-normal text-muted">{roomContext}</span>
+        ) : null}
+      </figcaption>
     </figure>
   );
 }
@@ -422,9 +235,9 @@ export function FieldNote({
   className?: string;
 }) {
   return (
-    <aside className={cn("border border-line bg-sunken px-5 py-4", className)}>
-      <p className="font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-warm">{title}</p>
-      <div className="mt-2 text-[0.875rem] leading-relaxed text-ink/85">{children}</div>
+    <aside className={cn("border-l-2 border-moss bg-sunken/40 px-5 py-4", className)}>
+      <p className="font-sans text-[13px] font-semibold text-ink">{title}</p>
+      <div className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink/85">{children}</div>
     </aside>
   );
 }
@@ -441,13 +254,13 @@ export function Callout({
   children: ReactNode;
 }) {
   const tones = {
-    note: "border-line bg-sunken",
-    warn: "border-warning/35 bg-warning/10",
-    danger: "border-danger/35 bg-danger/10",
+    note: "border-line bg-surface",
+    warn: "border-warning/40 bg-warning/8",
+    danger: "border-danger/40 bg-danger/8",
   } as const;
   return (
-    <aside className={cn("border px-5 py-4 text-[0.875rem] leading-relaxed", tones[tone])}>
-      {title ? <p className="mb-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink">{title}</p> : null}
+    <aside className={cn("border-l-2 px-5 py-4 font-serif text-[15px] leading-relaxed", tones[tone])}>
+      {title ? <p className="mb-1 font-sans text-[13px] font-semibold text-ink">{title}</p> : null}
       <div className="text-ink/85">{children}</div>
     </aside>
   );
@@ -473,16 +286,16 @@ export function Chip({
   ariaLabel?: string;
 }) {
   const classes = cn(
-    "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] transition-colors",
+    "inline-flex items-center gap-2 rounded-[2px] border px-2.5 py-1 font-sans text-[12px] transition-colors",
     active
-      ? "border-brand bg-brand text-inverse"
-      : "border-line bg-surface text-ink hover:border-leaf/45 hover:bg-sunken",
+      ? "border-moss bg-moss text-white"
+      : "border-line-strong bg-surface text-ink hover:border-ink hover:bg-sunken",
     className,
   );
   const content = (
     <>
       <span>{children}</span>
-      {count != null ? <span className={cn("text-[0.625rem]", active ? "text-inverse/65" : "text-muted")}>{count}</span> : null}
+      {count != null ? <span className={cn("text-[0.625rem]", active ? "text-white" : "text-muted")}>{count}</span> : null}
     </>
   );
   if (href) {

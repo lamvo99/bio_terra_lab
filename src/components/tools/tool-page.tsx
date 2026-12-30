@@ -68,8 +68,8 @@ export async function ToolPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="border-b border-line bg-sunken/50">
-        <div className="container-page py-8 md:py-10">
+      <div className="border-b border-line">
+        <div className="container-page py-9 md:py-10">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -80,20 +80,21 @@ export async function ToolPage({
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <Badge tone="forest">Working calculation</Badge>
             <Badge tone="neutral">Runs in your browser</Badge>
-            {tool?.slug.current && tool.slug.current !== slug ? null : null}
           </div>
-          <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] md:text-5xl">{title}</h1>
-          <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{summary}</p>
+          <h1 className="mt-3 max-w-3xl font-sans text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-[3rem]">
+            {title}
+          </h1>
+          <p className="mt-4 max-w-[58ch] font-serif text-[1.0625rem] leading-relaxed text-muted">{summary}</p>
         </div>
       </div>
 
       {children}
 
       {tool?.relatedGuides && tool.relatedGuides.length > 0 ? (
-        <section aria-labelledby="related-guides" className="border-t border-line bg-sunken/40">
-          <div className="container-page py-14">
+        <section aria-labelledby="related-guides" className="border-t border-line">
+          <div className="container-page py-12">
             <SectionHeading eyebrow="Before you build" title="Related reading" />
-            <div className="mt-8">
+            <div className="mt-5">
               <CardGrid>
                 {tool.relatedGuides.map((guide) => (
                   <GuideCardItem key={guide._id} guide={guide} />

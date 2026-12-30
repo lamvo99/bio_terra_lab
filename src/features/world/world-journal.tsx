@@ -138,7 +138,7 @@ export function WorldJournal() {
                       <p className="mt-1.5 text-xs leading-relaxed text-muted">
                         {biome.regionSlugs
                           .map((slug) => visitedRegions.find((region) => region.slug === slug)?.name ?? slug)
-                          .join(" · ")}
+                          .join(", ")}
                       </p>
                     </li>
                   ))}
@@ -207,7 +207,7 @@ export function WorldJournal() {
                       </Link>
                     </h3>
                     <p className="mt-1 text-xs text-muted">
-                      {formatCoordinates(region.latitude, region.longitude)} · {region.continentLabel}
+                      {formatCoordinates(region.latitude, region.longitude)}, {region.continentLabel}
                     </p>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">{region.description}</p>
                     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4">

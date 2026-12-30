@@ -332,9 +332,9 @@ export function LayoutCanvas({
       </div>
 
       <div className="mx-auto mt-2 flex max-w-[62rem] flex-wrap items-center justify-between gap-2 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-muted">
-        <span>1 unit = 1 cm · {view === "top" ? "floor plan" : "front section"}</span>
+        <span>1 unit = 1 cm, {view === "top" ? "floor plan" : "front section"}</span>
         <span>
-          {plan.items.length} object{plan.items.length === 1 ? "" : "s"} · {warnings.length} plan note
+          {plan.items.length} object{plan.items.length === 1 ? "" : "s"}, {warnings.length} plan note
           {warnings.length === 1 ? "" : "s"}
         </span>
       </div>

@@ -11,9 +11,9 @@ export function DetailFact({
   fallback?: string;
 }) {
   return (
-    <div className="rounded-md border border-line bg-surface p-4">
-      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
-      <p className="mt-1.5 text-[0.875rem] leading-relaxed text-ink/85">{text?.trim() ? text : fallback}</p>
+    <div className="border-t border-line pt-3">
+      <p className="font-sans text-[12px] font-semibold text-muted">{label}</p>
+      <p className="mt-1 font-serif text-[15px] leading-relaxed text-ink/90">{text?.trim() ? text : fallback}</p>
     </div>
   );
 }

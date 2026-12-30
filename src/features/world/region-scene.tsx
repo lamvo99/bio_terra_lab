@@ -77,7 +77,7 @@ export function RegionScene({
               >
                 {media.credit}
               </a>{" "}
-              ·{" "}
+              ,{" "}
               <a
                 href={media.licenseUrl}
                 target="_blank"
@@ -86,7 +86,7 @@ export function RegionScene({
               >
                 {media.licenseName}
               </a>{" "}
-              · {media.sourceName}
+             , {media.sourceName}
             </p>
           </figcaption>
         </div>
@@ -114,7 +114,7 @@ export function RegionScene({
               {selectedSpecies ? (
                 <div className="mt-4 rounded-lg border border-line bg-page px-3.5 py-3">
                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">
-                    Linked species {selectedSpeciesDiscovered ? "· discovered" : ""}
+                    Linked species {selectedSpeciesDiscovered ? ", discovered" : ""}
                   </p>
                   <p className="mt-1 text-sm font-medium text-ink">{selectedSpecies.commonName}</p>
                   <p className="font-display text-sm italic text-muted">{selectedSpecies.scientificName}</p>
@@ -171,7 +171,7 @@ export function RegionScene({
                       <span className="block truncate text-sm font-medium text-ink">{object.label}</span>
                       <span className="mt-0.5 block truncate text-[0.6875rem] text-muted">
                         {object.kind}
-                        {object.layer ? ` · ${object.layer}` : ""}
+                        {object.layer ? `, ${object.layer}` : ""}
                       </span>
                     </span>
                     <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">

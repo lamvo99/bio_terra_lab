@@ -41,7 +41,7 @@ export function ScapesClient({
               basePath="/scapes"
               values={values}
               searchLabel="Search design plans"
-              searchPlaceholder="Ecosystem, material or plan name"
+              searchPlaceholder="Search design plans"
               searchId="scape-filter-search"
               selects={[
                 {

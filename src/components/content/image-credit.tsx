@@ -31,7 +31,7 @@ export function ImageCredit({
       {hasCredit ? (
         <span>
           {image.creator ? <span>{image.creator}</span> : null}
-          {image.creator && image.sourceName ? <span aria-hidden="true"> · </span> : null}
+          {image.creator && image.sourceName ? <span>, </span> : null}
           {image.sourceName ? (
             image.sourceUrl ? (
               <a
@@ -48,7 +48,7 @@ export function ImageCredit({
           ) : null}
           {image.licenseName ? (
             <>
-              <span aria-hidden="true"> · </span>
+              <span>, </span>
               {image.licenseUrl ? (
                 <a
                   href={image.licenseUrl}

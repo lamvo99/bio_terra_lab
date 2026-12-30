@@ -9,12 +9,10 @@ import { PortableText } from "@/components/content/portable-text";
 import { Breadcrumbs } from "@/components/ui/navigation";
 import { DetailFact } from "@/components/ui/detail";
 import { Badge, ButtonLink, ConfidenceBadge, MetaItem } from "@/components/ui/primitives";
-import { BotanicalPlate, ClocheFrame, FieldNote, ParamGauge, SpecimenLabel } from "@/components/ui/lab";
+import { FieldNote, SpecimenLabel } from "@/components/ui/lab";
 import {
   difficultyLabel,
-  difficultyLevel,
   effectiveEditorialConfidence,
-  levelGauge,
   plantGroupLabel,
 } from "@/lib/content/labels";
 import { sanityFetch, tags } from "@/lib/sanity/fetch";
@@ -79,8 +77,8 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="border-b border-line bg-sunken/40">
-        <div className="container-page py-7">
+      <div className="border-b border-line">
+        <div className="container-page py-5">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -91,31 +89,31 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
         </div>
       </div>
 
-      <div className="container-page py-10 md:py-14">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+      <div className="container-page py-9 md:py-12">
+        <div className="grid gap-9 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-14">
           <div>
-            <ClocheFrame
-              label="Specimen"
-              innerClassName="aspect-[4/5]"
-              caption={
-                hasPhoto
-                  ? "Licensed reference photograph. Always check a living specimen before relying on a single image."
-                  : "Data-driven botanical plate. Illustrative, not a species identification."
-              }
-            >
-              {hasPhoto ? (
-                <SanityImage
-                  image={plant.mainImage}
-                  fallbackSeed={slug}
-                  alt={plant.mainImage?.alt ?? `${plant.title} (${plant.scientificName})`}
-                  sizes="(max-width: 1024px) 100vw, 46vw"
-                  priority
-                />
-              ) : (
-                <BotanicalPlate title={plant.title} scientificName={plant.scientificName} />
-              )}
-            </ClocheFrame>
-            {hasPhoto ? <ImageCredit image={plant.mainImage} className="pr-1" align="right" /> : null}
+            {hasPhoto ? (
+              <>
+                <div className="relative aspect-[4/5] w-full max-w-[30rem] overflow-hidden bg-sunken">
+                  <SanityImage
+                    image={plant.mainImage}
+                    fallbackSeed={slug}
+                    alt={plant.mainImage?.alt ?? `${plant.title} (${plant.scientificName})`}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    priority
+                  />
+                </div>
+                <ImageCredit image={plant.mainImage} className="max-w-[30rem]" />
+              </>
+            ) : (
+              <div className="flex aspect-[4/5] w-full max-w-[30rem] flex-col justify-center border border-dashed border-line-strong bg-sunken/50 p-6">
+                <p className="font-sans text-[15px] font-semibold text-ink">No verified photograph yet</p>
+                <p className="mt-2 max-w-[32ch] font-serif text-[15px] leading-relaxed text-muted">
+                  This record is built from written sources and measured fields. A specimen photograph has not been
+                  attached.
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col justify-center">
@@ -128,39 +126,31 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                 extraUrls={plant.toxicitySourceUrl ? [plant.toxicitySourceUrl] : []}
               />
             </div>
-            <h1 className="mt-4 text-4xl leading-[1.01] md:text-[3.6rem]">{plant.title}</h1>
-            <p className="mt-2 font-display text-xl italic text-ink/80">{plant.scientificName}</p>
+            <h1 className="mt-4 font-sans text-[2.5rem] font-semibold leading-[1] tracking-[-0.035em] text-ink md:text-[3.4rem]">
+              {plant.title}
+            </h1>
+            <p className="mt-2 font-serif text-[1.35rem] italic leading-snug text-muted">{plant.scientificName}</p>
             {plant.commonNames && plant.commonNames.length > 0 ? (
-              <p className="mt-1 text-sm text-muted">Also called {plant.commonNames.join(", ")}.</p>
+              <p className="mt-1 font-sans text-[13px] text-muted">Also called {plant.commonNames.join(", ")}.</p>
             ) : null}
-            <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{plant.summary}</p>
+            <p className="mt-5 max-w-[58ch] font-serif text-[1.0625rem] leading-relaxed text-ink/90">{plant.summary}</p>
 
-            <div className="mt-7 grid grid-cols-2 gap-4 border-y border-line py-5 sm:grid-cols-4">
-              <ParamGauge
-                label="Light"
-                value={plant.lightLevel ? humanLevel(plant.lightLevel) : "Unverified"}
-                level={levelGauge(plant.lightLevel)}
-                tone="light"
-              />
-              <ParamGauge
-                label="Humidity"
-                value={plant.humidity ? humanLevel(plant.humidity) : "Unverified"}
-                level={levelGauge(plant.humidity)}
-                tone="humidity"
-              />
-              <ParamGauge
-                label="Temperature"
-                value={temp}
-                level={plant.temperature?.minC != null ? 3 : 0}
-                tone="temperature"
-              />
-              <ParamGauge
-                label="Difficulty"
-                value={difficultyLabel(plant.difficulty)}
-                level={difficultyLevel(plant.difficulty)}
-                tone="difficulty"
-              />
-            </div>
+            <dl className="mt-7 grid grid-cols-2 border-y border-line sm:grid-cols-4">
+              {[
+                ["Light", plant.lightLevel ? humanLevel(plant.lightLevel) : "Unverified"],
+                ["Humidity", plant.humidity ? humanLevel(plant.humidity) : "Unverified"],
+                ["Temperature", temp],
+                ["Difficulty", difficultyLabel(plant.difficulty)],
+              ].map(([label, value], index) => (
+                <div
+                  key={label}
+                  className={`px-0 py-3.5 sm:px-4 ${index === 0 ? "sm:pl-0" : "sm:border-l sm:border-line"} ${index === 2 ? "max-sm:border-t max-sm:border-line max-sm:pt-4" : ""} ${index === 3 ? "max-sm:border-t max-sm:border-line max-sm:pl-4 max-sm:pt-4" : ""}`}
+                >
+                  <dt className="font-sans text-[12px] text-muted">{label}</dt>
+                  <dd className="mt-1 font-sans text-[15px] font-semibold leading-snug text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={`/scapes/planner?plant=${encodeURIComponent(slug)}`}>
@@ -192,10 +182,15 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                   value: TOXICITY_LABEL[plant.toxicity ?? "unknown"] ?? "Not yet verified",
                 },
                 ...(plant.dormancy?.needed
-                  ? [{
-                      label: "Dormancy",
-                      value: [plant.dormancy.months, plant.dormancy.tempC ? `${plant.dormancy.tempC} °C` : null].filter(Boolean).join(" · ") || "Required",
-                    }]
+                  ? [
+                      {
+                        label: "Dormancy",
+                        value:
+                          [plant.dormancy.months, plant.dormancy.tempC ? `${plant.dormancy.tempC} °C` : null]
+                            .filter(Boolean)
+                            .join(", ") || "Required",
+                      },
+                    ]
                   : []),
                 ...(plant.lastReviewedAt
                   ? [{ label: "Last reviewed", value: formatDate(plant.lastReviewedAt) }]
@@ -204,17 +199,22 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             />
 
             {plant.toxicity === "toxic" || plant.toxicity === "irritant" ? (
-              <div className="mt-4 border border-danger/30 bg-danger/10 px-4 py-3 text-[0.8125rem] leading-relaxed text-danger">
-                <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em]">Handle with care</p>
+              <div className="mt-5 border-l-2 border-danger bg-danger/5 px-4 py-3 font-serif text-[15px] leading-relaxed text-ink">
+                <p className="font-sans text-[13px] font-semibold text-danger">Handle with care</p>
                 <p className="mt-1">{plant.toxicityNotes ?? plant.petSafety}</p>
                 {plant.toxicitySourceUrl ? (
-                  <a href={plant.toxicitySourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="link-underline mt-2 inline-block">
+                  <a
+                    href={plant.toxicitySourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="link-underline mt-2 inline-block font-sans text-[13px]"
+                  >
                     Toxicity source
                   </a>
                 ) : null}
               </div>
             ) : plant.petSafety || plant.toxicitySourceUrl ? (
-              <p className="mt-3 text-[0.75rem] leading-relaxed text-muted">
+              <p className="mt-3 font-sans text-[12px] leading-relaxed text-muted">
                 {plant.petSafety || "Not yet verified"}.
                 {plant.toxicitySourceUrl ? (
                   <>
@@ -234,8 +234,8 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
           </div>
         </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
-          <div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14">
+          <div className="min-w-0">
             <FieldNote title="Field note">
               {plant.airflow
                 ? `Airflow: ${humanLevel(plant.airflow)}. `
@@ -248,13 +248,13 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             {plant.body ? <PortableText value={plant.body} /> : null}
 
             <section aria-labelledby="care-heading" className="mt-12">
-              <h2 id="care-heading" className="font-display text-2xl text-ink">
+              <h2 id="care-heading" className="font-sans text-[1.65rem] font-semibold text-ink">
                 Care notes
               </h2>
-              <p className="mt-1 text-sm text-muted">
+              <p className="mt-1 max-w-[60ch] font-serif text-[15px] text-muted">
                 Environmental values are shown once above. These notes cover what the numbers do not.
               </p>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 <DetailFact label="Light notes" text={plant.lightNotes} fallback="No additional light note." />
                 <DetailFact label="Humidity notes" text={plant.humidityNotes} fallback="No additional humidity note." />
                 <DetailFact label="Moisture" text={plant.moisturePreference} fallback="Not yet verified." />
@@ -263,35 +263,37 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             </section>
 
             <section aria-labelledby="suitability-heading" className="mt-12">
-              <h2 id="suitability-heading" className="font-display text-2xl text-ink">
+              <h2 id="suitability-heading" className="font-sans text-[1.65rem] font-semibold text-ink">
                 Where it fits
               </h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="mt-4 grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {[
                   ["Terrarium", plant.suitability?.terrarium],
                   ["Paludarium", plant.suitability?.paludarium],
                   ["Bioactive vivarium", plant.suitability?.bioactiveVivarium],
                 ].map(([label, value]) => (
-                  <div key={label} className="border border-line bg-surface p-4">
-                    <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">{label}</p>
-                    <p className="mt-1 font-display text-lg text-ink">{humanLevel(String(value ?? "unknown"))}</p>
+                  <div key={label} className="px-0 py-3.5 sm:px-4 sm:first:pl-0 sm:last:pr-0">
+                    <p className="font-sans text-[12px] text-muted">{label}</p>
+                    <p className="mt-1 font-sans text-[16px] font-semibold text-ink">
+                      {humanLevel(String(value ?? "unknown"))}
+                    </p>
                   </div>
                 ))}
               </div>
               {plant.suitability?.notes ? (
-                <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">{plant.suitability.notes}</p>
+                <p className="mt-3 font-serif text-[15px] leading-relaxed text-muted">{plant.suitability.notes}</p>
               ) : null}
             </section>
 
             {plant.incompatibleConditions && plant.incompatibleConditions.length > 0 ? (
               <section aria-labelledby="avoid-heading" className="mt-12">
-                <h2 id="avoid-heading" className="font-display text-2xl text-ink">
+                <h2 id="avoid-heading" className="font-sans text-[1.65rem] font-semibold text-ink">
                   Conditions to avoid
                 </h2>
-                <ul className="mt-3 space-y-1.5">
+                <ul className="mt-3 space-y-2 border-t border-line pt-3">
                   {plant.incompatibleConditions.map((condition) => (
-                    <li key={condition} className="flex gap-2 text-[0.9375rem] text-ink/85">
-                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-warm" />
+                    <li key={condition} className="flex gap-2.5 font-serif text-[16px] text-ink/90">
+                      <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-warm" />
                       {condition}
                     </li>
                   ))}
@@ -301,7 +303,7 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
 
             {plant.commonProblems && plant.commonProblems.length > 0 ? (
               <section aria-labelledby="problems-heading" className="mt-12">
-                <h2 id="problems-heading" className="font-display text-2xl text-ink">
+                <h2 id="problems-heading" className="font-sans text-[1.65rem] font-semibold text-ink">
                   Common problems
                 </h2>
                 <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -309,17 +311,19 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
                     <li key={problem._id}>
                       <Link
                         href={`/problems/${problem.slug.current}`}
-                        className="group flex items-center justify-between gap-4 py-3"
+                        className="group flex items-start justify-between gap-4 py-3"
                       >
-                        <span>
-                          <span className="block text-[0.9375rem] text-ink group-hover:text-ink">
+                        <span className="min-w-0">
+                          <span className="block font-sans text-[15px] font-medium text-ink group-hover:text-leaf">
                             {problem.title}
                           </span>
-                          <span className="mt-0.5 line-clamp-1 block text-[0.8125rem] text-muted">
+                          <span className="mt-0.5 line-clamp-2 block font-serif text-[14px] text-muted">
                             {problem.summary}
                           </span>
                         </span>
-                        <span aria-hidden="true" className="text-muted">→</span>
+                        <span className="shrink-0 pt-0.5 font-sans text-[12px] text-muted group-hover:text-ink">
+                          Open
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -330,8 +334,8 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
             <SourceList sources={plant.sources} />
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <dl className="space-y-4 border border-line bg-sunken/50 p-4">
+          <aside className="space-y-7 lg:sticky lg:top-24 lg:self-start">
+            <dl className="divide-y divide-line border-y border-line py-1">
               <MetaItem label="Propagation" value={plant.propagation ?? "Not recorded"} />
               <MetaItem label="Growth rate" value={humanLevel(plant.growthRate)} />
               <MetaItem label="Airflow" value={humanLevel(plant.airflow)} />
@@ -339,11 +343,11 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
 
             {plant.careGuides && plant.careGuides.length > 0 ? (
               <div>
-                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">Care guides</p>
+                <p className="font-sans text-[13px] font-semibold text-ink">Care guides</p>
                 <ul className="mt-2 space-y-2">
                   {plant.careGuides.map((guide) => (
                     <li key={guide._id}>
-                      <Link href={`/guides/${guide.slug.current}`} className="link-underline text-sm text-ink">
+                      <Link href={`/guides/${guide.slug.current}`} className="link-underline font-serif text-[15px] text-ink">
                         {guide.title}
                       </Link>
                     </li>
@@ -352,13 +356,16 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
               </div>
             ) : null}
 
-            <div className="rounded-md border border-line bg-brand/[0.04] p-4 text-[0.8125rem] leading-relaxed text-ink/80">
-              <p className="font-medium text-ink">A note on certainty</p>
+            <div className="border-l-2 border-moss pl-4 font-serif text-[14px] leading-relaxed text-ink/85">
+              <p className="font-sans text-[13px] font-semibold text-ink">A note on certainty</p>
               <p className="mt-1">
                 Care fields are not interchangeable between cultivars or regions. Use this record as a starting point
                 and observe the plant in your own container.
               </p>
-              <Link href="/editorial-policy" className="mt-2 inline-block text-ink underline underline-offset-4">
+              <Link
+                href="/editorial-policy"
+                className="mt-2 inline-block font-sans text-[13px] text-ink underline decoration-line-strong underline-offset-4 hover:text-leaf"
+              >
                 How confidence is assigned
               </Link>
             </div>
@@ -366,11 +373,11 @@ export default async function PlantPage({ params }: { params: Promise<{ slug: st
         </div>
 
         {plant.compatiblePlants && plant.compatiblePlants.length > 0 ? (
-          <section aria-labelledby="compatible-heading" className="mt-16 border-t border-line pt-10">
-            <h2 id="compatible-heading" className="font-display text-2xl text-ink">
+          <section aria-labelledby="compatible-heading" className="mt-14 border-t border-line pt-9">
+            <h2 id="compatible-heading" className="font-sans text-[1.65rem] font-semibold text-ink">
               Plants with similar needs
             </h2>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1 max-w-[62ch] font-serif text-[15px] text-muted">
               Compatibility here means broadly similar light, moisture and airflow — not a guarantee.
             </p>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

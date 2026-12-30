@@ -97,7 +97,7 @@ export function Pagination({
           <Link
             href={href(page - 1)}
             onClick={handlePageClick(page - 1)}
-            className="rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors hover:border-brand/40 hover:bg-page"
+            className="border border-line-strong px-3 py-2 font-sans text-[13px] text-ink transition-colors hover:border-ink hover:bg-sunken"
           >
             Previous
           </Link>
@@ -113,10 +113,10 @@ export function Pagination({
                 onClick={handlePageClick(value)}
                 aria-current={value === page ? "page" : undefined}
                 className={cn(
-                  "min-w-9 rounded-md px-2.5 py-2 text-center text-sm transition-colors",
+                  "min-w-9 px-2.5 py-2 text-center font-sans text-[13px] transition-colors",
                   value === page
-                    ? "bg-brand text-inverse"
-                    : "border border-line text-ink hover:border-brand/40 hover:bg-page",
+                    ? "bg-moss text-white"
+                    : "border border-line-strong text-ink hover:border-ink hover:bg-sunken",
                 )}
               >
                 {value}
@@ -128,7 +128,7 @@ export function Pagination({
           <Link
             href={href(page + 1)}
             onClick={handlePageClick(page + 1)}
-            className="rounded-md border border-line px-3 py-2 text-sm text-ink transition-colors hover:border-brand/40 hover:bg-page"
+            className="border border-line-strong px-3 py-2 font-sans text-[13px] text-ink transition-colors hover:border-ink hover:bg-sunken"
           >
             Next
           </Link>
@@ -150,12 +150,16 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-line bg-sunken/50">
-      <div className="container-page py-12 md:py-16">
-        {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
-        <h1 className="max-w-4xl text-4xl leading-[1.05] md:text-5xl lg:text-[3.5rem]">{title}</h1>
-        {intro ? <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted">{intro}</p> : null}
-        {children ? <div className="mt-7">{children}</div> : null}
+    <header className="border-b border-line">
+      <div className="container-page py-9 md:py-12">
+        {eyebrow ? <p className="mb-3 font-sans text-[13px] font-medium text-muted">{eyebrow}</p> : null}
+        <h1 className="max-w-4xl font-sans text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink md:text-[3.25rem]">
+          {title}
+        </h1>
+        {intro ? (
+          <p className="mt-4 max-w-[58ch] font-serif text-[1.0625rem] leading-relaxed text-muted">{intro}</p>
+        ) : null}
+        {children ? <div className="mt-6">{children}</div> : null}
       </div>
     </header>
   );

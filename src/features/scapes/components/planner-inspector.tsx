@@ -243,7 +243,7 @@ export function PlannerInspector({
             <p className="text-[0.625rem] uppercase tracking-[0.1em] text-muted">Recorded mature size</p>
             <p className="mt-0.5 text-[0.75rem] text-ink">
               {plant.spreadCm != null || plant.heightCm != null
-                ? `${plant.spreadCm != null ? `${formatMeasurement(plant.spreadCm)} cm spread` : "spread not recorded"} · ${plant.heightCm != null ? `${formatMeasurement(plant.heightCm)} cm high` : "height not recorded"}`
+                ? `${plant.spreadCm != null ? `${formatMeasurement(plant.spreadCm)} cm spread` : "spread not recorded"}, ${plant.heightCm != null ? `${formatMeasurement(plant.heightCm)} cm high` : "height not recorded"}`
                 : "Not recorded"}
             </p>
             <p className="mt-1 text-[0.625rem] leading-relaxed text-muted">
@@ -270,7 +270,7 @@ export function PlannerInspector({
 
         {plant ? (
           <Link href={`/plants/${plant.slug}`} className="mt-3 inline-flex items-center gap-1 text-[0.6875rem] font-medium text-ink link-underline">
-            Open the species record <span aria-hidden="true">→</span>
+            Open the species record
           </Link>
         ) : null}
       </div>

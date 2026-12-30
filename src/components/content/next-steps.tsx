@@ -218,7 +218,7 @@ export function ArticleNextSteps({
           )}
         </div>
         <Link href="/tools" className="text-[0.75rem] font-medium text-ink link-underline">
-          All tools <span aria-hidden="true">→</span>
+          All tools
         </Link>
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -234,7 +234,7 @@ export function ArticleNextSteps({
             <span className="mt-2 block font-display text-[1.05rem] leading-tight text-ink">{step.title}</span>
             <span className="mt-1.5 block text-[0.75rem] leading-relaxed text-muted">{step.description}</span>
             <span className="mt-3 inline-flex items-center gap-1 text-[0.6875rem] font-medium text-ink">
-              {step.label} <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              {step.label} <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5"></span>
             </span>
           </Link>
         ))}

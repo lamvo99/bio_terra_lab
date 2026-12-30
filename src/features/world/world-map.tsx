@@ -52,12 +52,13 @@ export function WorldMap({
   };
 
   return (
-    <div className={cn("scrollbar-none w-full max-w-full overflow-x-auto", className)}>
+    <div className={cn("w-full max-w-full", className)}>
+      <div className="scrollbar-none w-full max-w-full overflow-x-auto">
       <div
         ref={containerRef}
         role="group"
         aria-label="Interactive world map on a real satellite image. Choose a location marker to preview a region."
-        className="relative aspect-[2/1] w-full min-w-[680px] overflow-hidden rounded-xl border border-line bg-[#0d2030] shadow-[var(--shadow-soft)]"
+        className="relative aspect-[2/1] w-full min-w-[680px] overflow-hidden border border-line bg-[#0d2030]"
         data-testid="world-map"
       >
         <Image
@@ -66,11 +67,7 @@ export function WorldMap({
           fill
           priority
           sizes="(max-width: 1024px) 680px, 780px"
-          className="pointer-events-none select-none object-cover saturate-[1.05]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25"
+          className="pointer-events-none select-none object-cover"
         />
 
         <svg viewBox={`0 0 ${WORLD_MAP.width} ${WORLD_MAP.height}`} className="absolute inset-0 h-full w-full" aria-hidden="true" focusable="false">
@@ -142,7 +139,7 @@ export function WorldMap({
                 onClick={() => onSelect(region.slug)}
                 aria-pressed={selected}
                 aria-label={`${region.name}${visited ? ", visited" : ""}`}
-                title={`${region.name} · ${region.biomeLabel}`}
+                title={`${region.name}, ${region.biomeLabel}`}
                 className={cn(
                   "group absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-7 sm:w-7",
                   selected ? "z-20 scale-110" : "z-10 hover:z-20 hover:scale-110",
@@ -166,16 +163,20 @@ export function WorldMap({
           })}
         </div>
 
+      </div>
+      </div>
+      <p className="mt-2 font-sans text-[11px] leading-relaxed text-muted">
+        Base map:{" "}
         <a
           href={WORLD_MAP_MEDIA.sourceUrl}
           target="_blank"
-          rel="noopener noreferrer"
-          className="absolute left-2 top-1.5 z-30 rounded bg-black/60 px-2 py-0.5 font-mono text-[0.5625rem] tracking-[0.02em] text-white/85 backdrop-blur-sm transition-colors hover:text-white"
-          title={`${WORLD_MAP_MEDIA.credit} · ${WORLD_MAP_MEDIA.licenseName}`}
+          rel="noopener noreferrer nofollow"
+          className="link-underline text-ink/80"
         >
-          Base map: NASA Blue Marble
+          NASA Blue Marble
         </a>
-      </div>
+        . {WORLD_MAP_MEDIA.credit}, {WORLD_MAP_MEDIA.licenseName}.
+      </p>
     </div>
   );
 }

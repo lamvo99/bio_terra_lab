@@ -1862,9 +1862,9 @@ export function Region3DScene(props: Region3DProps) {
                 </div>
               </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-2 bg-gradient-to-t from-black/55 to-transparent p-4 pt-10 text-[0.6875rem] leading-relaxed text-white/80">
-                <span>Drag to orbit · scroll or pinch to zoom · arrow keys rotate</span>
+                <span>Drag to orbit, scroll or pinch to zoom, arrow keys rotate</span>
                 <span className="hidden font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-white/60 sm:inline">
-                  {biome.replace(/-/g, " ")} · terrain &amp; ecosystem reconstruction
+                  {biome.replace(/-/g, " ")}, terrain &amp; ecosystem reconstruction
                 </span>
               </div>
             </>

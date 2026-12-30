@@ -2,7 +2,8 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { PlantCardItem } from "@/components/cards";
+import { SanityImage } from "@/components/content/sanity-image";
+import { CompareButton } from "@/features/plants/compare-context";
 import { DirectoryFilters, type SelectFilter } from "@/components/filters/directory-filters";
 import { Chip } from "@/components/ui/lab";
 import { EmptyState } from "@/components/ui/primitives";
@@ -11,7 +12,13 @@ import type { PlantSort } from "@/sanity/lib/queries";
 import type { PlantDirectoryItem } from "@/types/content";
 import { humanLevel } from "@/lib/utils";
 import { matchesSearch, useListingQuery, withoutPage } from "@/lib/listing-query";
-import { DIFFICULTY_OPTIONS, PLANT_GROUP_OPTIONS, difficultyQueryValues } from "@/lib/content/labels";
+import {
+  DIFFICULTY_OPTIONS,
+  PLANT_GROUP_OPTIONS,
+  difficultyLabel,
+  difficultyQueryValues,
+} from "@/lib/content/labels";
+import { imageUrl } from "@/sanity/lib/image";
 
 const PLANT_PAGE_SIZE = 12;
 
@@ -33,6 +40,13 @@ const TOXICITY = [
   { value: "irritant", label: "Irritant" },
   { value: "unknown", label: "Not yet verified" },
 ];
+
+const PET_LABELS: Record<string, string> = {
+  "non-toxic": "Generally non-toxic",
+  toxic: "Toxic if ingested",
+  irritant: "Irritant",
+  unknown: "Pet safety unverified",
+};
 
 const SORTS: { value: PlantSort; label: string }[] = [
   { value: "recommended", label: "Recommended" },
@@ -66,6 +80,26 @@ function sortPlants(plants: PlantDirectoryItem[], sort: PlantSort): PlantDirecto
     );
   }
   return copy;
+}
+
+function PlantThumb({ plant, priority }: { plant: PlantDirectoryItem; priority?: boolean }) {
+  if (plant.mainImage?.image?.asset?._ref) {
+    return (
+      <span className="block h-14 w-14 overflow-hidden border border-line bg-sunken">
+        <SanityImage
+          image={plant.mainImage}
+          alt={plant.mainImage.alt ?? `${plant.title} (${plant.scientificName})`}
+          sizes="56px"
+          priority={priority}
+        />
+      </span>
+    );
+  }
+  return (
+    <span className="flex h-14 w-14 items-center justify-center border border-dashed border-line-strong bg-sunken/60 px-1 text-center font-sans text-[10px] leading-tight text-muted">
+      No photo
+    </span>
+  );
 }
 
 export function PlantDirectoryClient({
@@ -150,11 +184,11 @@ export function PlantDirectoryClient({
   const hasAnyFilter = Object.keys(flatParams).some((key) => key !== "sort");
 
   return (
-    <div className="container-page py-10 md:py-14">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
+    <div className="container-page py-8 md:py-10">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
         <aside aria-label="Filters" className="min-w-0">
-          <div className="lg:sticky lg:top-24">
-            <p className="mb-4 font-display text-lg text-ink">Filter the database</p>
+          <div className="lg:sticky lg:top-20">
+            <p className="mb-4 font-sans text-[16px] font-semibold text-ink">Filter the database</p>
             <DirectoryFilters
               basePath={basePath}
               values={flatParams}
@@ -162,7 +196,7 @@ export function PlantDirectoryClient({
               hideSearch={false}
               onChange={(next) => update(next)}
             />
-            <p className="mt-6 border-t border-line pt-4 text-[0.6875rem] leading-relaxed text-muted">
+            <p className="mt-6 border-t border-line pt-4 font-serif text-[13px] leading-relaxed text-muted">
               &ldquo;Not yet verified&rdquo; means the field has no reliable source. It is not a claim that the plant is
               unsafe or unsuitable.
             </p>
@@ -171,7 +205,7 @@ export function PlantDirectoryClient({
 
         <div className="min-w-0">
           <h2 className="sr-only">Plant records</h2>
-          <div className="sticky top-[4.25rem] z-20 flex w-full min-w-0 gap-2 overflow-x-auto bg-page/95 py-2 backdrop-blur-sm scrollbar-none">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
             <Chip active={!hasAnyFilter} onClick={() => update({})}>
               All
             </Chip>
@@ -191,8 +225,9 @@ export function PlantDirectoryClient({
               ),
             )}
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-            <p className="text-sm text-muted">
+
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line py-3">
+            <p className="font-sans text-[13px] text-muted">
               <span className="font-medium text-ink">{total}</span> {total === 1 ? "record" : "records"}
               {q ? (
                 <>
@@ -202,7 +237,7 @@ export function PlantDirectoryClient({
               ) : null}
             </p>
             {activeLabels.length > 0 ? (
-              <p className="text-[0.75rem] text-muted">{activeLabels.join(" · ")}</p>
+              <p className="font-sans text-[12px] text-muted">{activeLabels.join(", ")}</p>
             ) : null}
           </div>
 
@@ -219,7 +254,7 @@ export function PlantDirectoryClient({
                       event.preventDefault();
                       update({});
                     }}
-                    className="text-sm font-medium text-ink underline underline-offset-4"
+                    className="font-sans text-sm font-medium text-ink underline underline-offset-4"
                   >
                     Reset the directory
                   </Link>
@@ -227,11 +262,55 @@ export function PlantDirectoryClient({
               />
             </div>
           ) : (
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="divide-y divide-line border-b border-line">
               {pagePlants.map((plant, index) => (
-                <PlantCardItem key={plant._id} plant={plant} priority={index < 3} showCompare />
+                <li key={plant._id} className="relative">
+                  <div className="grid grid-cols-[56px_minmax(0,1fr)] items-start gap-x-4 gap-y-2 py-4 pr-10 lg:grid-cols-[56px_minmax(0,1fr)_7rem_7rem_6rem_10rem] lg:items-center lg:pr-12">
+                    <PlantThumb plant={plant} priority={index < 3} />
+                    <div className="min-w-0">
+                      <h3 className="font-sans text-[16px] font-semibold leading-snug text-ink">
+                        <Link href={`/plants/${plant.slug.current}`} className="hover:text-leaf">
+                          {plant.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-0.5 font-serif text-[14px] italic leading-snug text-muted">
+                        {plant.scientificName}
+                      </p>
+                      <p className="mt-1 line-clamp-2 font-serif text-[13px] leading-snug text-ink/70 lg:hidden">
+                        {plant.summary}
+                      </p>
+                    </div>
+                    <p className="col-start-2 font-sans text-[13px] text-ink/85 lg:col-start-auto">
+                      <span className="text-muted">Light </span>
+                      {plant.lightLevel && plant.lightLevel !== "unknown" ? humanLevel(plant.lightLevel) : "Unverified"}
+                    </p>
+                    <p className="col-start-2 font-sans text-[13px] text-ink/85 lg:col-start-auto">
+                      <span className="text-muted">Humidity </span>
+                      {plant.humidity && plant.humidity !== "unknown" ? humanLevel(plant.humidity) : "Unverified"}
+                    </p>
+                    <p className="col-start-2 font-sans text-[13px] text-ink/85 lg:col-start-auto">
+                      <span className="text-muted">Difficulty </span>
+                      {difficultyLabel(plant.difficulty)}
+                    </p>
+                    <p className="col-start-2 font-sans text-[13px] text-ink/85 lg:col-start-auto">
+                      <span className="text-muted">Pets </span>
+                      {PET_LABELS[plant.toxicity ?? "unknown"] ?? PET_LABELS.unknown}
+                    </p>
+                  </div>
+                  <div className="absolute right-0 top-4">
+                    <CompareButton
+                      item={{
+                        id: plant._id,
+                        title: plant.title,
+                        slug: plant.slug.current,
+                        scientificName: plant.scientificName,
+                        image: imageUrl(plant.mainImage?.image, 80, 80),
+                      }}
+                    />
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
           <Pagination

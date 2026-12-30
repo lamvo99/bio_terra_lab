@@ -205,7 +205,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
                 >
                   {heroRegion.media.credit}
                 </a>{" "}
-                ·{" "}
+                ,{" "}
                 <a
                   href={heroRegion.media.licenseUrl}
                   target="_blank"
@@ -214,7 +214,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
                 >
                   {heroRegion.media.licenseName}
                 </a>{" "}
-                · {heroRegion.media.sourceName}
+               , {heroRegion.media.sourceName}
               </p>
             </aside>
           </div>
@@ -417,7 +417,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-muted">
-                    {region.ecosystemTypes.map(ecosystemLabel).join(" · ")}
+                    {region.ecosystemTypes.map(ecosystemLabel).join(", ")}
                   </p>
                   <h3 className="mt-2 font-display text-2xl leading-tight text-ink">{region.name}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/85">{note ?? region.description}</p>
@@ -431,7 +431,7 @@ export function BiomeGuidePage({ biome }: { biome: WorldBiomeId }) {
                     >
                       {region.media.credit}
                     </a>{" "}
-                    ·{" "}
+                    ,{" "}
                     <a
                       href={region.media.licenseUrl}
                       target="_blank"

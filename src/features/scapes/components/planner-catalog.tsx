@@ -143,7 +143,7 @@ export function PlannerCatalog({
         ) : null}
 
         <p className="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">
-          {tab === "plants" ? `${filtered.length} plant records` : `${HARDSCAPE_CATALOG.length} planning blocks`} ·{" "}
+          {tab === "plants" ? `${filtered.length} plant records` : `${HARDSCAPE_CATALOG.length} planning blocks`} ,{" "}
           {itemCount}/{MAX_ITEMS} placed
         </p>
         {full ? <p className="mt-1 text-[0.75rem] text-[var(--danger)]">The layout is full. Remove an object to add another.</p> : null}
@@ -177,7 +177,7 @@ export function PlannerCatalog({
                         <p className="truncate font-display text-[0.95rem] leading-tight text-ink">{plant.title}</p>
                         <p className="truncate font-mono text-[0.5625rem] italic text-muted">{plant.scientificName}</p>
                         <p className="mt-0.5 text-[0.625rem] text-muted">
-                          {plantGroupText(plant)} · {size}
+                          {plantGroupText(plant)}, {size}
                         </p>
                         <p className="mt-0.5 flex flex-wrap gap-x-2 text-[0.5625rem] uppercase tracking-[0.08em] text-muted">
                           <span>{humanLevel(plant.lightLevel)} light</span>

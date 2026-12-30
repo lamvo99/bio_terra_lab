@@ -44,45 +44,46 @@ export default async function GuidesPage() {
       />
 
       <div className="container-page py-10 md:py-14">
-        <section aria-labelledby="start-here-heading" className="mb-10 rounded-xl border border-line bg-surface p-5 shadow-soft md:p-6">
-          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <section aria-labelledby="start-here-heading" className="mb-10 border-y border-line py-6">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-warm">New to terrariums?</p>
-              <h2 id="start-here-heading" className="mt-2 font-display text-2xl text-ink">
+              <p className="font-sans text-[12px] text-muted">New to terrariums?</p>
+              <h2 id="start-here-heading" className="mt-1.5 font-sans text-[1.55rem] font-semibold tracking-[-0.02em] text-ink">
                 Start with the container, then the layers, then the plants.
               </h2>
             </div>
-            <Link href="/tools/terrarium-size-calculator" className="text-[0.75rem] font-medium text-ink link-underline">
-              Check your dimensions first <span aria-hidden="true">→</span>
+            <Link
+              href="/tools/terrarium-size-calculator"
+              className="self-start border-b border-moss pb-0.5 font-sans text-[13px] font-medium text-ink hover:text-leaf md:self-auto"
+            >
+              Check your dimensions first
             </Link>
           </div>
-          <ol className="mt-5 grid gap-3 md:grid-cols-3">
+          <ol className="mt-5 grid gap-0 md:grid-cols-3 md:divide-x md:divide-line">
             {[
               {
                 href: "/guides/choose-container",
-                step: "01",
                 title: "Choose the container",
                 text: "Match the enclosure to the plants and the room, not to a photograph.",
               },
               {
                 href: "/guides/drainage-layer",
-                step: "02",
                 title: "Build the layers",
                 text: "Drainage, mesh and substrate: the part that decides how the system ages.",
               },
               {
                 href: "/guides/planting-terrarium",
-                step: "03",
                 title: "Plant without overcrowding",
                 text: "Leave room for growth, airflow, access and the first pruning.",
               },
             ].map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="group flex h-full gap-3 rounded-lg border border-line bg-page/60 p-3.5 transition-colors hover:border-leaf/45 hover:bg-sunken/40">
-                  <span className="font-mono text-[0.625rem] text-muted">{item.step}</span>
-                  <span>
-                    <span className="block font-display text-[1.05rem] leading-tight text-ink">{item.title}</span>
-                    <span className="mt-1 block text-[0.75rem] leading-relaxed text-muted">{item.text}</span>
+              <li key={item.href} className="border-t border-line py-4 first:border-t-0 md:border-t-0 md:py-0 md:px-5 md:first:pl-0 md:last:pr-0">
+                <Link href={item.href} className="group block">
+                  <span className="block font-sans text-[16px] font-semibold leading-snug text-ink group-hover:text-leaf">
+                    {item.title}
+                  </span>
+                  <span className="mt-1 block max-w-[40ch] font-serif text-[14px] leading-relaxed text-muted">
+                    {item.text}
                   </span>
                 </Link>
               </li>

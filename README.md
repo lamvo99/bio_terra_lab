@@ -147,6 +147,10 @@ npm run test:e2e
 
 The first E2E run requires the browser: `npx playwright install chromium`.
 
+## 6. Interface direction: "Cross-section"
+
+The public interface uses a field-notebook and technical cross-section language rather than a beige marketing template: a cool `--glass` background, ink and line tokens, soil only for substrate and the footer, moss as the single action colour, and water reserved for humidity and water diagrams. Typography is **Archivo** for headings, UI and tabular figures with **Source Serif 4** for prose and Latin names. The homepage opens with a live container volume calculator that reuses `src/features/tools/lib/volume.ts` and draws a proportional cross-section; environments are compared in a table, plants in a specimen register, builds through measured cross-sections, and guides as an editorial list. Tokens live in `src/app/globals.css`.
+
 ## 7. Build and start
 
 ```bash

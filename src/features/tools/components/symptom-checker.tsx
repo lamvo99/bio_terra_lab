@@ -100,7 +100,7 @@ export function SymptomChecker() {
                   {result.causes.map((cause) => (
                     <li key={cause} className="flex gap-2 text-[0.8125rem] leading-relaxed text-ink">
                       <span aria-hidden="true" className="text-muted">
-                        ·
+                        ,
                       </span>
                       {cause}
                     </li>

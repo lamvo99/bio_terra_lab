@@ -79,36 +79,23 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <Badge tone="neutral">{difficultyLabel(guide.difficulty)}</Badge>
           <ConfidenceBadge value={guide.editorialConfidence} sources={guide.sources} />
         </div>
-        <h1 className="mt-4 text-4xl leading-[1.04] md:text-[3.25rem]">{guide.title}</h1>
-        <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink/85">{guide.summary}</p>
+        <h1 className="mt-4 font-sans text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-[3.1rem]">
+          {guide.title}
+        </h1>
+        <p className="mt-4 max-w-[60ch] font-serif text-[1.125rem] leading-relaxed text-ink/90">{guide.summary}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-[0.75rem] text-muted">
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 font-sans text-[12px] text-muted">
           {guide.author ? <span>{guide.author.name}</span> : null}
-          {guide.publishedAt ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>Published {formatDate(guide.publishedAt)}</span>
-            </>
-          ) : null}
-          {guide.updatedAt ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>Updated {formatDate(guide.updatedAt)}</span>
-            </>
-          ) : null}
-          {guide.readingTime ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{guide.readingTime} min read</span>
-            </>
-          ) : null}
+          {guide.publishedAt ? <span>Published {formatDate(guide.publishedAt)}</span> : null}
+          {guide.updatedAt ? <span>Updated {formatDate(guide.updatedAt)}</span> : null}
+          {guide.readingTime ? <span>{guide.readingTime} min read</span> : null}
           <span className="ml-auto">
             <ShareButtons title={guide.title} path={`/guides/${slug}`} />
           </span>
         </div>
         {guide.mainImage?.image?.asset?._ref ? (
           <>
-            <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-md border border-line">
+            <div className="relative mt-8 aspect-[16/7] overflow-hidden border border-line bg-sunken">
               <SanityImage
                 image={guide.mainImage}
                 fallbackSeed={`guide-${slug}`}
@@ -117,7 +104,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 priority
               />
             </div>
-            <ImageCredit image={guide.mainImage} className="pr-1" align="right" />
+            <ImageCredit image={guide.mainImage} className="pr-1" align="left" />
           </>
         ) : null}
       </header>
@@ -125,9 +112,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,42rem)_18rem] lg:justify-center lg:gap-16">
         <div>
           <div className="mb-8 lg:hidden">
-            <div className="hidden lg:block">
             <TableOfContents blocks={guide.body} />
-          </div>
           </div>
           {guide.prerequisites && guide.prerequisites.length > 0 ? (
             <div className="mb-8">
@@ -194,9 +179,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {guide.relatedPlants && guide.relatedPlants.length > 0 ? (
         <section className="border-t border-line bg-sunken/40">
-          <div className="container-page py-14">
-            <h2 className="font-display text-2xl text-ink">Plants in this guide</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="container-page py-12">
+            <h2 className="font-sans text-[1.65rem] font-semibold text-ink">Plants in this guide</h2>
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {guide.relatedPlants.map((plant) => (
                 <PlantCardItem key={plant._id} plant={plant} />
               ))}
@@ -206,9 +191,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       ) : null}
 
       {guide.relatedGuides && guide.relatedGuides.length > 0 ? (
-        <section className="container-page py-14">
-          <h2 className="font-display text-2xl text-ink">Continue reading</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="container-page py-12">
+          <h2 className="font-sans text-[1.65rem] font-semibold text-ink">Continue reading</h2>
+          <div className="mt-4 divide-y divide-line border-y border-line">
             {guide.relatedGuides.map((related) => (
               <GuideCardItem key={related._id} guide={related} />
             ))}

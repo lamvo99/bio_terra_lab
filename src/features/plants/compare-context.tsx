@@ -112,10 +112,10 @@ export function CompareButton({ item }: { item: CompareItem }) {
       title={selected ? "Remove from comparison" : disabled ? "Comparison is full (4 plants)" : "Add to comparison"}
       disabled={disabled}
       className={cn(
-        "absolute right-2 top-2 z-20 inline-flex h-8 w-8 items-center justify-center border font-mono text-[0.875rem] backdrop-blur-sm transition-colors",
+        "inline-flex h-8 w-8 shrink-0 items-center justify-center border font-sans text-[15px] transition-colors",
         selected
-          ? "border-leaf bg-leaf text-accent-contrast"
-          : "border-line bg-surface/90 text-ink hover:border-leaf hover:bg-sunken",
+          ? "border-moss bg-moss text-white"
+          : "border-line-strong bg-surface text-ink hover:border-ink hover:bg-sunken",
         disabled && "cursor-not-allowed opacity-40",
       )}
     >
@@ -136,7 +136,7 @@ export function CompareTray() {
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-1 pb-2">
         <p className="font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-warm" aria-live="polite">
-          Comparison · {items.length}/4
+          Comparison, {items.length}/4
         </p>
         <button
           type="button"
@@ -175,7 +175,7 @@ export function CompareTray() {
           href={`/plants/compare?ids=${items.map((item) => encodeURIComponent(item.id)).join(",")}`}
           className="inline-flex h-9 items-center bg-brand px-3 text-[0.75rem] font-medium text-inverse hover:bg-deep"
         >
-          Compare {items.length} {items.length === 1 ? "plant" : "plants"} →
+          Compare {items.length} {items.length === 1 ? "plant" : "plants"}
         </Link>
       </div>
     </aside>

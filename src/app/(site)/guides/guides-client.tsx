@@ -31,7 +31,7 @@ export function GuidesClient({ guides }: { guides: GuideSummary[] }) {
             basePath="/guides"
             values={values}
             searchLabel="Search guides"
-            searchPlaceholder="Container, substrate or technique"
+            searchPlaceholder="Search guides"
             searchId="guide-filter-search"
             selects={[
               {

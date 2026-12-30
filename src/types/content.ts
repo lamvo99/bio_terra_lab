@@ -133,6 +133,21 @@ export interface PlantCard extends BaseCard {
   tags?: TagRef[] | null;
 }
 
+export interface HomePlantRow {
+  _id: string;
+  _type: "plant";
+  title: string;
+  slug: Slug;
+  scientificName: string;
+  plantGroup: PlantGroup;
+  difficulty: Difficulty;
+  lightLevel?: Level | null;
+  humidity?: Level | null;
+  toxicity?: Toxicity | null;
+  featured?: boolean | null;
+  mainImage?: ImageWithAlt | null;
+}
+
 export interface PlantDirectoryItem extends PlantCard {
   commonNames?: string[] | null;
   synonyms?: string[] | null;
@@ -267,6 +282,8 @@ export interface TerrariumTypeCard extends BaseCard {
   enclosureType: "closed" | "semi-open" | "open" | "bog" | "temperate-open";
   difficulty?: Difficulty | null;
   humidity?: string | null;
+  humidityProfile?: string | null;
+  ventilationProfile?: string | null;
 }
 
 export interface TerrariumTypeDetail extends TerrariumTypeCard {

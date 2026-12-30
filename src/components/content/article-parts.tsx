@@ -8,14 +8,14 @@ export function TableOfContents({ blocks }: { blocks?: PortableTextBlock[] | nul
   if (headings.length < 3) return null;
 
   return (
-    <nav aria-label="On this page" className="rounded-md border border-line bg-sunken/50 p-5">
-      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted">On this page</p>
-      <ol className="mt-3 space-y-2">
+    <nav aria-label="On this page" className="border-l border-line-strong pl-4">
+      <p className="font-sans text-[12px] font-semibold text-ink">On this page</p>
+      <ol className="mt-2.5 space-y-2">
         {headings.map((heading) => (
           <li key={heading.id} className={heading.level === 3 ? "pl-4" : undefined}>
             <a
               href={`#${heading.id}`}
-              className="text-[0.8125rem] leading-snug text-ink/80 transition-colors hover:text-ink"
+              className="font-sans text-[13px] leading-snug text-ink/75 transition-colors hover:text-ink"
             >
               {heading.text}
             </a>
@@ -34,17 +34,17 @@ export function SourceList({ sources }: { sources?: SourceRef[] | null }) {
       <h2 id="sources-heading" className="font-display text-2xl text-ink">
         Sources & further reading
       </h2>
-      <p className="mt-2 max-w-2xl text-sm text-muted">
+      <p className="mt-2 max-w-[62ch] font-serif text-[15px] leading-relaxed text-muted">
         Sources are the institutional references consulted for this record. A page is labelled as a claim-specific
         source only when its URL points to that record; home, search-tool and overview pages are marked as background
         pages and are not treated as proof of a specific claim.
       </p>
-      <ol className="mt-5 space-y-3 list-none">
+      <ol className="mt-5 list-none space-y-3 border-t border-line pt-4">
         {sources.map((source, index) => {
           const specific = sourceUrlIsSpecific(source.url);
           return (
-            <li key={source._id} className="flex gap-3 text-sm leading-relaxed">
-              <span className="w-5 shrink-0 text-muted">{index + 1}.</span>
+            <li key={source._id} className="flex gap-3 font-serif text-[14px] leading-relaxed">
+              <span className="w-5 shrink-0 font-sans text-[12px] tabular-nums text-muted">{index + 1}.</span>
               <div>
                 {source.url ? (
                   <a
@@ -59,11 +59,11 @@ export function SourceList({ sources }: { sources?: SourceRef[] | null }) {
                   <span className="text-ink">{source.title}</span>
                 )}
                 <span className="text-muted">
-                  {" "}
-                  — {source.publisher}
-                  {source.sourceType ? ` · ${titleCase(source.sourceType)}` : ""}
-                  {source.accessedAt ? ` · accessed ${formatDate(source.accessedAt)}` : ""}
-                  {source.url && !specific ? " · institutional overview page (background only)" : ""}
+                  {", "}
+                  {source.publisher}
+                  {source.sourceType ? ` (${titleCase(source.sourceType)})` : ""}
+                  {source.accessedAt ? `, accessed ${formatDate(source.accessedAt)}` : ""}
+                  {source.url && !specific ? ", institutional overview page (background only)" : ""}
                 </span>
               </div>
             </li>

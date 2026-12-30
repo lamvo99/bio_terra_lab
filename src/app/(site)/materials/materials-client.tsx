@@ -54,7 +54,7 @@ export function MaterialsClient({ materials }: { materials: MaterialCard[] }) {
               basePath="/materials"
               values={values}
               searchLabel="Search materials"
-              searchPlaceholder="Material, use or property"
+              searchPlaceholder="Search materials"
               searchId="material-filter-search"
               selects={[
                 { name: "type", label: "Material type", options: TYPES },

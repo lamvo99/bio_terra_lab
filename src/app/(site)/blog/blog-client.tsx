@@ -36,8 +36,8 @@ export function BlogClient({
           href="/blog"
           onClick={handleCategory("")}
           className={cn(
-            "rounded-full border px-3.5 py-1.5 text-[0.8125rem] transition-colors",
-            !category ? "border-brand bg-brand text-inverse" : "border-line text-ink hover:border-brand/35",
+            "rounded-[2px] border px-3 py-1.5 font-sans text-[13px] transition-colors",
+            !category ? "border-moss bg-moss text-white" : "border-line-strong text-ink hover:border-ink hover:bg-sunken",
           )}
         >
           All essays
@@ -50,10 +50,10 @@ export function BlogClient({
               href={`/blog?category=${slug}`}
               onClick={handleCategory(slug)}
               className={cn(
-                "rounded-full border px-3.5 py-1.5 text-[0.8125rem] transition-colors",
+                "rounded-[2px] border px-3 py-1.5 font-sans text-[13px] transition-colors",
                 category === slug
-                  ? "border-brand bg-brand text-inverse"
-                  : "border-line text-ink hover:border-brand/35",
+                  ? "border-moss bg-moss text-white"
+                  : "border-line-strong text-ink hover:border-ink hover:bg-sunken",
               )}
             >
               {item.title}

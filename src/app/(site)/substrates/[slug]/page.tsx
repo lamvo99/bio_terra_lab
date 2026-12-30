@@ -182,7 +182,7 @@ export default async function SubstratePage({ params }: { params: Promise<{ slug
               href={`/terrarium-types/${recipe.ecosystem.slug.current}`}
               className="block rounded-md border border-line bg-brand/[0.04] p-4 text-sm text-ink"
             >
-              Designed for: {recipe.ecosystem.title} →
+              Designed for: {recipe.ecosystem.title}
             </Link>
           ) : null}
         </aside>

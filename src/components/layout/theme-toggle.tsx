@@ -38,7 +38,7 @@ export function ThemeToggle() {
       aria-label={mounted ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Toggle colour theme"}
       aria-pressed={mounted ? theme === "dark" : undefined}
       title={mounted ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Toggle colour theme"}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-ink transition-colors hover:border-line hover:bg-sunken"
+      className="inline-flex h-10 w-10 items-center justify-center border border-transparent text-ink transition-colors hover:border-line hover:bg-sunken"
     >
       {mounted && theme === "dark" ? (
         <svg viewBox="0 0 20 20" className="h-4.5 w-4.5" fill="none" aria-hidden="true">

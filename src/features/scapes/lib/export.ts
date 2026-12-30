@@ -86,7 +86,7 @@ export function buildLayoutSvg(plan: LayoutPlan, view: PlannerView, warnings = 0
 
   const listedItems = items.slice(0, 6).map((item, index) => {
     const y = margin + header + canvasHeight + 30 + index * 18;
-    return `<text x="${margin}" y="${y}" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="9" fill="${COLORS.ink}">${String(index + 1).padStart(2, "0")} · ${escapeXml(item.name)} — ${formatMeasurement(item.widthCm)} × ${formatMeasurement(item.depthCm)} × ${formatMeasurement(item.heightCm)} cm${item.sizeEstimated ? " (estimated)" : ""}</text>`;
+    return `<text x="${margin}" y="${y}" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="9" fill="${COLORS.ink}">${String(index + 1).padStart(2, "0")}, ${escapeXml(item.name)} — ${formatMeasurement(item.widthCm)} × ${formatMeasurement(item.depthCm)} × ${formatMeasurement(item.heightCm)} cm${item.sizeEstimated ? " (estimated)" : ""}</text>`;
   });
   if (items.length > 6) {
     const y = margin + header + canvasHeight + 30 + 6 * 18;
@@ -98,13 +98,13 @@ export function buildLayoutSvg(plan: LayoutPlan, view: PlannerView, warnings = 0
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${svgWidth}" height="${svgHeight}" viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="${escapeXml(settings.name)} — ${view === "top" ? "top view" : "front section"}">
     <rect width="${svgWidth}" height="${svgHeight}" fill="${COLORS.paper}"/>
     <text x="${margin}" y="34" font-family="Fraunces, Georgia, serif" font-size="24" fill="${COLORS.ink}">${escapeXml(settings.name)}</text>
-    <text x="${margin}" y="54" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="10" fill="${COLORS.muted}">${view === "top" ? "Top view" : "Front section"} · ${settings.widthCm} × ${settings.depthCm} × ${settings.heightCm} cm internal · substrate ${settings.substrateCm} cm</text>
-    <text x="${margin}" y="70" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="9" fill="${COLORS.muted}">1 unit = 1 cm · ${items.length} objects${warnings ? ` · ${warnings} plan note${warnings === 1 ? "" : "s"}` : ""}</text>
+    <text x="${margin}" y="54" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="10" fill="${COLORS.muted}">${view === "top" ? "Top view" : "Front section"}, ${settings.widthCm} × ${settings.depthCm} × ${settings.heightCm} cm internal, substrate ${settings.substrateCm} cm</text>
+    <text x="${margin}" y="70" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="9" fill="${COLORS.muted}">1 unit = 1 cm, ${items.length} objects${warnings ? `, ${warnings} plan note${warnings === 1 ? "" : "s"}` : ""}</text>
     <rect x="${margin}" y="${margin + header}" width="${canvasWidth}" height="${canvasHeight}" fill="${COLORS.page}" stroke="${COLORS.ink}" stroke-width="1.2"/>
     ${gridLines.join("")}
     ${substrate}
     ${renderedItems.join("")}
-    <text x="${margin}" y="${margin + header + canvasHeight + 16}" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="8" fill="${COLORS.muted}">${view === "top" ? "Back" : "Tank floor"} ↑ · ${view === "top" ? "Front" : "Tank top"} ↓</text>
+    <text x="${margin}" y="${margin + header + canvasHeight + 16}" font-family="Hanken Grotesk, Segoe UI, sans-serif" font-size="8" fill="${COLORS.muted}">${view === "top" ? "Back" : "Tank floor"} ↑, ${view === "top" ? "Front" : "Tank top"} ↓</text>
     ${listedItems.join("")}
   </svg>`;
 }
@@ -130,7 +130,7 @@ export function buildPrintHtml(plan: LayoutPlan, view: PlannerView, warnings: nu
 <body>
 <div class="sheet">
   <h1>${escapeXml(plan.settings.name)}</h1>
-  <p>${plan.settings.widthCm} × ${plan.settings.depthCm} × ${plan.settings.heightCm} cm internal · ${plan.items.length} objects · ${warnings} plan note${warnings === 1 ? "" : "s"}</p>
+  <p>${plan.settings.widthCm} × ${plan.settings.depthCm} × ${plan.settings.heightCm} cm internal, ${plan.items.length} objects, ${warnings} plan note${warnings === 1 ? "" : "s"}</p>
   ${svg}
   <div class="note">
     <p><strong>Planning note.</strong> Dimensions are in centimetres. Plant sizes come from the species record where recorded; estimated sizes are marked. This printout checks space, not climate, load-bearing, drainage or animal welfare.</p>

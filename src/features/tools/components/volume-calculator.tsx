@@ -176,7 +176,7 @@ export function VolumeCalculator() {
                 <span className="ml-2 font-sans text-sm text-muted">litres</span>
               </p>
               <p className="mt-1 text-[0.8125rem] text-muted">
-                {result.usableUsGallons.toLocaleString("en-GB", { maximumFractionDigits: 2 })} US gallons ·{" "}
+                {result.usableUsGallons.toLocaleString("en-GB", { maximumFractionDigits: 2 })} US gallons ,{" "}
                 {result.usableCubicInches.toLocaleString("en-GB", { maximumFractionDigits: 1 })} in³
               </p>
             </div>
@@ -212,7 +212,7 @@ export function VolumeCalculator() {
                 href={`/tools/substrate-calculator?volume=${encodeURIComponent(result.usableLiters.toFixed(2))}`}
                 className="inline-flex h-10 items-center bg-brand px-4 text-[0.8125rem] font-medium text-inverse hover:bg-deep"
               >
-                Use this volume in the substrate calculator →
+                Use this volume in the substrate calculator
               </Link>
               <span className="text-[0.6875rem] text-muted">Carries the usable litres forward.</span>
             </div>

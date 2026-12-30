@@ -16,7 +16,7 @@ export default async function MossPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Plant database · Moss"
+        eyebrow="Plant database, Moss"
         title="Moss, and the plants sold as moss"
         intro="Moss has no roots and absorbs water through its leaves. These records explain what each species actually needs — including the ones that fail indoors."
       />
