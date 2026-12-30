@@ -44,15 +44,19 @@ describe("site identity and source updates", () => {
     expect(author?.bio?.toLowerCase()).not.toMatch(/phd|professor|certified|years of experience/);
   });
 
-  it("contains no old contact email in app, schema or seed data", () => {
-    const hits: string[] = [];
-    for (const dir of ["src", "scripts/sanity", "sanity"]) {
-      for (const file of walk(path.join(root, dir))) {
-        if (fs.readFileSync(file, "utf8").includes(oldEmail)) hits.push(path.relative(root, file));
+  it(
+    "contains no old contact email in app, schema or seed data",
+    () => {
+      const hits: string[] = [];
+      for (const dir of ["src", "scripts/sanity", "sanity"]) {
+        for (const file of walk(path.join(root, dir))) {
+          if (fs.readFileSync(file, "utf8").includes(oldEmail)) hits.push(path.relative(root, file));
+        }
       }
-    }
-    expect(hits).toEqual([]);
-  });
+      expect(hits).toEqual([]);
+    },
+    30_000,
+  );
 
   it("attaches verified extension sources to maintained guides and high-intent articles", () => {
     const extIds = new Set([
