@@ -14,9 +14,9 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { formatCoordinates, formatLongitude } from "@/lib/world/geo";
 import { formatDate } from "@/lib/utils";
 import { siteUrl } from "@/sanity/env";
-import { Region3DScene } from "@/features/world/region-3d";
 import { RegionScene } from "@/features/world/region-scene";
 import { RegionVisitTracker } from "@/features/world/region-visit-tracker";
+import { TerrariumGuideSection } from "@/features/world/terrarium-guide";
 
 export const dynamicParams = false;
 
@@ -41,11 +41,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const SECTION_LINKS = [
   { id: "scene", label: "Landscape & field notes" },
-  { id: "model-3d", label: "3D model" },
   { id: "geography", label: "Geography" },
   { id: "climate", label: "Climate" },
   { id: "ecosystem", label: "Ecosystem" },
   { id: "species", label: "Flora & fauna" },
+  { id: "build-guide", label: "Terrarium guide" },
   { id: "adaptations", label: "Adaptations" },
   { id: "conservation", label: "Conservation" },
   { id: "field-activities", label: "Field activities" },
@@ -310,26 +310,6 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
         </div>
       </section>
 
-      <section id="model-3d" className="container-page scroll-mt-24 pb-10 md:pb-14">
-        <SectionHeading
-          eyebrow="Interactive 3D"
-          title={`${region.name} in three dimensions`}
-          intro="Explore a real-time 3D reconstruction of the region's terrain and ecosystem. Orbit around the landscape to inspect canopy layers, dune relief, glaciers, wetlands or reef structure from any angle."
-        />
-        <div className="mt-7">
-          <Region3DScene
-            slug={region.slug}
-            name={region.name}
-            biome={region.biome}
-            scene={region.visualEnvironment.scene}
-            variant={region.visualEnvironment.variant}
-            palette={region.visualEnvironment.palette}
-            latitude={region.latitude}
-            longitude={region.longitude}
-          />
-        </div>
-      </section>
-
       <div className="border-t border-line bg-sunken/25">
         <div className="container-page space-y-16 py-12 md:py-16">
           <section id="geography" className="scroll-mt-24" aria-labelledby="geography-heading">
@@ -449,6 +429,8 @@ export default async function WorldRegionPage({ params }: { params: Promise<{ sl
               </div>
             </div>
           </section>
+
+          <TerrariumGuideSection region={region} />
 
           <section id="adaptations" className="scroll-mt-24" aria-labelledby="adaptations-heading">
             <SectionHeading

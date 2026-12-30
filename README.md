@@ -10,7 +10,7 @@ A knowledge platform and working toolset for terrariums, paludariums, mossariums
 
 The site is built as a real product: every calculator runs a tested formula, every database page is populated from Sanity, and technical claims carry a visible editorial confidence level.
 
-**BioTerra World** adds an interactive atlas of 25 real-world biomes and landscapes at `/world`, dedicated field guides at `/world/[slug]`, and a browser-local Explorer Journal at `/world/journal`. The map uses a public-domain NASA Blue Marble satellite base, and each region is presented with a licensed real landscape photograph with visible creator, licence and source attribution (stored locally under `public/world/`, metadata in `src/content/world/media.ts`). Each region guide also includes a lazy-loaded, interactive Three.js 3D landscape reconstruction (terrain, canopy, dunes, glaciers, water and coral ecosystems) with CC0 Poly Haven PBR surface textures stored under `public/world/3d/`; the 3D renderer is dynamically imported and pauses when off-screen. World content is typed in `src/content/world/` (with a matching `worldRegion` Sanity schema for future editorial migration), and every related BioTerraLab link is validated against the existing content inventory.
+**BioTerra World** adds an interactive atlas of 25 real-world biomes and landscapes at `/world`, dedicated field guides at `/world/[slug]`, and a browser-local Explorer Journal at `/world/journal`. The map uses a public-domain NASA Blue Marble satellite base, and each region is presented with a licensed real landscape photograph with visible creator, licence and source attribution (stored locally under `public/world/`, metadata in `src/content/world/media.ts`). Each region guide also includes a biome-specific **terrarium build guide** (conditions to aim for, step-by-step build, common mistakes, ethical sourcing notes and existing plant-profile links) plus a region-specific note in `src/content/world/terrarium-guides.ts`. The interactive Three.js 3D landscape module remains in the codebase (`src/features/world/region-3d.tsx` and `public/world/3d/`) but is temporarily hidden from region pages while the guides focus on terrarium-building content. World content is typed in `src/content/world/` (with a matching `worldRegion` Sanity schema for future editorial migration), and every related BioTerraLab link is validated against the existing content inventory.
 
 Design and release documentation:
 
@@ -188,7 +188,7 @@ src/
   features/
     plants/          plant directory
     tools/           calculation modules + tool UIs
-    world/           satellite map, real landscape photography, Three.js 3D models, journal and activities
+    world/           satellite map, real landscape photography, terrarium guides, journal and activities
   lib/
     content/         routes, portable text helpers
     sanity/          cached fetch wrapper + cache tags

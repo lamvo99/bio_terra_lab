@@ -195,27 +195,31 @@ test("field activities quiz and climate comparison respond to input", async ({ p
   await assertNoConsoleErrors();
 });
 
-test("3D landscape model loads, orbits and resets without errors", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "Desktop WebGL 3D check");
-  test.setTimeout(240_000);
-  await open(page, "/world/swiss-alps");
-  const section = page.locator("#model-3d");
-  await expect(section.getByRole("heading", { name: "Swiss Alps in three dimensions" })).toBeVisible();
-  await section.scrollIntoViewIfNeeded();
-  const canvas = section.locator("canvas");
-  await expect(canvas).toBeVisible({ timeout: 60_000 });
-  await expect(section.getByText("Building 3D landscape")).toHaveCount(0, { timeout: 60_000 });
-  await expect
-    .poll(async () => {
-      const box = await canvas.boundingBox();
-      return Math.min(box?.width ?? 0, box?.height ?? 0);
-    }, { timeout: 30_000 })
-    .toBeGreaterThan(200);
-  await section.getByRole("button", { name: /Pause orbit|Auto orbit/ }).click();
-  await section.getByRole("button", { name: "Reset view" }).click();
-  await section.getByTestId("region-3d-stage").focus();
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("Home");
+test("region pages include biome-specific terrarium build guides and plant links", async ({ page }) => {
+  await open(page, "/world/sahara-desert");
+  await expect(page.locator("#model-3d")).toHaveCount(0);
+  const guide = page.locator("#build-guide");
+  await expect(guide.getByRole("heading", { name: "Build a desert-inspired ecosystem at home" })).toBeVisible();
+  await expect(guide.getByText("Desert terrarium", { exact: true })).toBeVisible();
+  await expect(guide.getByRole("heading", { name: "Conditions to aim for" })).toBeVisible();
+  await expect(guide.getByRole("heading", { name: "Step-by-step build" })).toBeVisible();
+  await expect(guide.getByRole("heading", { name: "Common mistakes" })).toBeVisible();
+  const haworthia = guide.getByRole("link", { name: /Window haworthia/ }).first();
+  await expect(haworthia).toBeVisible();
+  await expect(haworthia).toHaveAttribute("href", "/plants/haworthia-cooperi");
+  const substrate = guide.getByRole("link", { name: /Arid succulent mix/ }).first();
+  await expect(substrate).toHaveAttribute("href", "/substrates/arid-succulent-mix");
+
+  for (const [slug, heading] of [
+    ["amazon-rainforest", "Build a rainforest-inspired ecosystem at home"],
+    ["great-barrier-reef", "Build a coral reef-inspired ecosystem at home"],
+    ["swiss-alps", "Build an alpine-inspired ecosystem at home"],
+  ] as const) {
+    await open(page, `/world/${slug}`);
+    await expect(page.locator("#model-3d")).toHaveCount(0);
+    await expect(page.locator("#build-guide").getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    await expect(page.locator("#build-guide").getByText("Collect ethically, keep wildlife wild")).toBeVisible();
+  }
   await assertNoConsoleErrors();
 });
 

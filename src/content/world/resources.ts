@@ -3,6 +3,7 @@ import { hrefForType, type ContentType } from "@/lib/content/routes";
 export type WorldResourceType =
   | "plant"
   | "terrariumType"
+  | "substrate"
   | "guide"
   | "article"
   | "glossaryTerm"
@@ -41,6 +42,18 @@ export const WORLD_RESOURCE_CATALOG: Record<WorldResourceType, Record<string, st
     "miniature-forest": "Miniature forest",
     bog: "Bog tray",
     "temperate-open": "Temperate open display",
+  },
+  substrate: {
+    "closed-tropical-mix": "Closed tropical terrarium mix",
+    "abg-tropical-mix": "ABG-style tropical mix",
+    "moss-mix": "Moss carpet mix",
+    "fern-mix": "Fern and understory mix",
+    "paludarium-bank-mix": "Paludarium bank mix",
+    "arid-succulent-mix": "Arid succulent mix",
+    "epiphyte-mix": "Epiphyte mount mix",
+    "carnivorous-mix": "Carnivorous plant mix",
+    "propagation-mix": "Cutting and propagation mix",
+    "bioactive-vivarium-mix": "Bioactive vivarium soil",
   },
   guide: {
     "build-closed-terrarium": "How to build a closed terrarium, step by step",
@@ -143,6 +156,7 @@ export interface ResolvedWorldResource {
 const TYPE_LABELS: Record<WorldResourceType, string> = {
   plant: "Plant",
   terrariumType: "Ecosystem",
+  substrate: "Substrate",
   guide: "Guide",
   article: "Article",
   glossaryTerm: "Glossary",
